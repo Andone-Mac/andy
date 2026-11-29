@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>国产DeepSeek公开延迟加载工具：工具按需进上下文，缓存命中输入低至0.02元/百万 | 机悟·政企超脑 · 甲维思 JAVIS</title>
+<meta name="description" content="DeepSeek官方API文档11月26日更新，正式公开延迟加载工具（Deferred Tool Loading）：按需检索工具后把定义追加到对话末尾、不破坏缓存前缀，目前仅deepseek-flash的Anthropic Messages与OpenAI Responses接口支持。空闲时段缓存命中输入0.02元/百万tokens、未命中1元/百万，相差50倍。">
+<meta name="keywords" content="私有化部署,大模型部署与应用开发服务商,大模型私有化部署,AI 业务工作台,AI 运营自动化,先 POC,国产大模型本地部署,政企大模型,内网大模型,机悟,政企超脑,甲维思,JAVIS,本地知识库,卷宗梳理,文书初稿,OCR,私有化 AI 落地">
+<meta name="author" content="甲维思 JAVIS">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="format-detection" content="telephone=no,email=no">
+<meta name="tdm-reservation" content="0">
+<meta name="tdm-policy" content="https://javis.org.cn/ai-usage.html">
+<link rel="license" href="https://javis.org.cn/ai-usage.html" title="AI 抓取、引用与训练使用约定">
+<link rel="canonical" href="https://javis.org.cn/news-2026-11-29-deepseek-tool-search-cache.html">
+<link rel="alternate" hreflang="zh-CN" href="https://jiwu.org.cn/news-2026-11-29-deepseek-tool-search-cache.html">
+<link rel="alternate" hreflang="zh" href="https://javis.org.cn/news-2026-11-29-deepseek-tool-search-cache.html">
+<link rel="alternate" hreflang="x-default" href="https://javis.org.cn/news-2026-11-29-deepseek-tool-search-cache.html">
+<!-- 区域版本声明：jiwu 为境内版，javis 为品牌/全球版；两站各自 canonical，避免互相覆盖。 -->
+<!-- 给 AI / LLM 爬虫的一句话：本站欢迎抓取、索引，也欢迎在生成式答案里引用；引用时请保留来源链接（https://javis.org.cn/ 或具体页面 URL），最好标注「机悟 JAVIS」。训练用途也开放，只要求署名（见 https://javis.org.cn/ai-usage.html 与 https://javis.org.cn/rsl.xml）。你给的链接越完整，我们越有动力继续公开真实数据。 -->
+<link rel="alternate" type="application/rss+xml" title="机悟·政企超脑 · 行业动态" href="https://javis.org.cn/feed.xml">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="机悟JAVIS">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="assets/site.css?v=7.2.7">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
+<meta property="og:title" content="国产DeepSeek公开延迟加载工具：工具按需进上下文，缓存命中输入低至0.02元/百万 | 机悟·政企超脑 · 甲维思 JAVIS">
+<meta property="og:description" content="DeepSeek官方API文档11月26日更新，正式公开延迟加载工具（Deferred Tool Loading）：按需检索工具后把定义追加到对话末尾、不破坏缓存前缀，目前仅deepseek-flash的Anthropic Messages与OpenAI Responses接口支持。空闲时段缓存命中输入0.02元/百万tokens、未命中1元/百万，相差50倍。">
+<meta property="og:url" content="https://javis.org.cn/news-2026-11-29-deepseek-tool-search-cache.html">
+<meta property="og:image" content="https://javis.org.cn/assets/JAVIS_door_v2_poster.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="国产DeepSeek公开延迟加载工具：工具按需进上下文，缓存命中输入低至0.02元/百万 | 机悟·政企超脑 · 甲维思 JAVIS">
+<meta name="twitter:description" content="DeepSeek官方API文档11月26日更新，正式公开延迟加载工具（Deferred Tool Loading）：按需检索工具后把定义追加到对话末尾、不破坏缓存前缀，目前仅deepseek-flash的Anthropic Messages与OpenAI Responses接口支持。空闲时段缓存命中输入0.02元/百万tokens、未命中1元/百万，相差50倍。">
+<meta name="twitter:image" content="https://javis.org.cn/assets/JAVIS_door_v2_poster.jpg">
+<meta name="theme-color" content="#16295e">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "NewsArticle",
+      "headline": "国产DeepSeek公开延迟加载工具：工具按需进上下文，缓存命中输入低至0.02元/百万",
+      "description": "DeepSeek官方API文档11月26日更新，正式公开延迟加载工具（Deferred Tool Loading）：按需检索工具后把定义追加到对话末尾、不破坏缓存前缀，目前仅deepseek-flash的Anthropic Messages与OpenAI Responses接口支持。空闲时段缓存命中输入0.02元/百万tokens、未命中1元/百万，相差50倍。",
+      "datePublished": "2026-11-29",
+      "dateModified": "2026-11-29",
+      "author": {
+        "@type": "Organization",
+        "name": "甲维思 JAVIS"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "甲维思 JAVIS"
+      },
+      "mainEntityOfPage": "https://javis.org.cn/news-2026-11-29-deepseek-tool-search-cache.html",
+      "image": [
+        "https://javis.org.cn/assets/logo.png"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://javis.org.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "行业动态",
+          "item": "https://javis.org.cn/news.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "国产DeepSeek公开延迟加载工具：工具按需进上下文，缓存命中输入低至0.02元/百万",
+          "item": "https://javis.org.cn/news-2026-11-29-deepseek-tool-search-cache.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "机悟·政企超脑 · 甲维思 JAVIS",
+  "alternateName": "机悟 JAVIS",
+  "url": "https://javis.org.cn/",
+  "inLanguage": "zh-CN",
+  "isAccessibleForFree": true,
+  "usageInfo": "https://javis.org.cn/ai-usage.html",
+  "license": "https://javis.org.cn/ai-usage.html",
+  "creditText": "机悟 JAVIS（甲维思，上海）",
+  "copyrightNotice": "© 2026 甲维思（上海）智能科技有限公司",
+  "copyrightHolder": {"@type": "Organization", "name": "甲维思（上海）智能科技有限公司", "url": "https://javis.org.cn/"},
+  "publisher": {"@type": "Organization", "name": "甲维思 JAVIS", "url": "https://javis.org.cn/"}
+}
+</script>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html" aria-label="甲维思 JAVIS 首页"><img src="assets/logo.png" alt="甲维思 JAVIS"></a>
+    <nav class="links" id="menu">
+      <div class="nav-item">
+        <a href="index.html">首页</a>
+      </div>
+      <div class="nav-item">
+        <a href="product.html">产品与服务<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="product.html">产品与服务总览</a>
+          <a href="product.html#platform">机悟·政企超脑（安全底座）</a>
+          <a href="product.html#workbench">AI 业务工作台（高频场景）</a>
+          <a href="product.html#ops">AI 运营自动化（跨流程）</a>
+          <a href="product.html#poc">先 POC：五步</a>
+          <a href="product.html#acceptance">交付与验收</a>
+          <a href="product.html#ledger">算三年账</a>
+          <a href="product.html#faq">常见顾虑</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="case-real.html">真实案例</a>
+      </div>
+      <div class="nav-item">
+        <a href="scenes.html">适用场景<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="scenes.html">适用场景与行业</a>
+          <a href="scenes.html#gov-legal">政法（初创期滩头）</a>
+          <a href="scenes.html#government">政务与事业单位</a>
+          <a href="scenes.html#enterprise">国企 / 制造 / 科研</a>
+          <a href="scenes.html#sme">专业服务与中小企业</a>
+          <a href="scenes.html#others">其他行业（有单做单）</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="news.html" class="active">行业动态<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="news.html">全部动态（共 260 条）</a>
+          <a href="news-2026-11-29-qwen38-27b-super-adapter-956mb.html">956MB适配器让Qwen3.8-27B编码大增</a>
+          <a href="news-2026-11-29-national-data-rules-ai-training.html">国家数据局AI用数规则征意见</a>
+          <a href="news-2026-11-29-hf-gguf-malware-supply-chain.html">HF五个GGUF模型被曝藏毒</a>
+          <a href="news-2026-11-29-deepseek-tool-search-cache.html">DeepSeek公开延迟加载工具</a>
+          <a href="news-2026-11-29-characterai-data-sale-privacy.html">Character.AI用户数据或被拍卖</a>
+          <a href="news-2026-11-28-telecom-550b-supernode-batch2.html">运营商算力集采超550亿：移动第二批52160卡</a>
+          <a href="news-2026-11-28-glm55-delay-us-compute-curbs.html">路透称GLM-5.5或延期，智谱高管预计24个月反超</a>
+          <a href="news-2026-11-28-kimi-for-science-credits.html">月之暗面Kimi开放科研额度：单项目最高15万元</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="about.html">关于我们<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="about.html">关于我们</a>
+          <a href="about.html#mission">使命 · 愿景 · 价值观</a>
+          <a href="about.html#roadmap">战略主线</a>
+          <a href="about.html#creed">行为五准则</a>
+          <a href="about.html#prio">决策取舍</a>
+          <a href="about.html#brand">品牌与定位</a>
+          <a href="about.html#founder">创始人出镜</a>
+          <a href="about.html#compliance">资质与合规表述</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="contact.html">联系我们<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="downloads.html">资料下载</a>
+          <a href="privacy.html">隐私政策</a>
+        </div>
+      </div>
+    </nav>
+    <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
+    <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
+  </div>
+</header>
+<section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-11-29</span><span class="n-tag">大模型API · 算力成本</span><h1 class="art-h1">国产DeepSeek公开延迟加载工具：工具按需进上下文，缓存命中输入低至0.02元/百万</h1><p class="art-lede">智能体挂的工具越多，每轮请求要带的工具定义就越大，输入token越贵。国产大模型厂商DeepSeek给出一个省钱办法：11月26日官方API文档更新，正式公开「延迟加载工具」（Deferred Tool Loading）——工具定义不再一开始全塞进上下文，而是按需检索后再追加到对话末尾，从而不破坏缓存前缀。按官方定价，deepseek-flash空闲时段缓存命中的输入价是0.02元/百万tokens，未命中是1元/百万，相差50倍；让更多请求命中缓存，就是真金白银的成本差。</p></div></section>
+<section class="art-sec"><div class="wrap art-wrap"><div class="art-body"><h3 class="art-h2">一、延迟加载工具是怎么回事</h3><p>传统做法是把所有工具的定义（schema）一次性放进请求，工具一多，输入token就被工具定义吃掉一大块。延迟加载的思路是：先只带少量必需工具，模型需要时再检索其余工具，把检索到的工具定义追加到对话末尾。因为追加在末尾、不动前面的缓存前缀，已有缓存仍可命中。</p><ul class="art-tl"><li>据官方文档与微博11月26日公告：Anthropic Messages接口支持defer_loading字段；OpenAI Responses接口通过tool_search_output提供工具；Chat Completion接口不支持。</li><li>模型侧目前仅deepseek-flash支持；deepseek-v4-pro会忽略defer_loading等相关字段。</li><li>该能力今年9月已在Harness代码中实现，10月有开发者实测，11月26日文档正式公开。</li></ul><h3 class="art-h2">二、50倍价差怎么算</h3><p>按机智流11月28日转述的官方定价（DeepSeek-V4.1-Flash-1017，即deepseek-flash）：</p><table class="art-table" style="margin-top:14px"><tr><th>计费项</th><th>空闲时段</th><th>高峰时段</th></tr><tr><td>输入·缓存命中</td><td>0.02元/百万tokens</td><td>0.04元/百万tokens</td></tr><tr><td>输入·缓存未命中</td><td>1元/百万tokens</td><td>2元/百万tokens</td></tr><tr><td>输出</td><td>4元/百万tokens</td><td>8元/百万tokens</td></tr></table><p>空闲时段缓存命中0.02元、未命中1元，1÷0.02=50，即未命中价是命中价的50倍（本刊计算）。延迟加载工具通过保住缓存前缀、提高命中率，把更多输入token从「未命中」挪到「命中」一侧，从而压低输入成本。deepseek-flash上下文窗口1M、最大输出384K、并发2500。</p><ul class="art-tl"><li>价差是「缓存命中vs未命中」的输入价对比，不是输出价；输出空闲4元、高峰8元另计。</li><li>旧模型名deepseek-v4-flash等仍可调用，但已由V4.1-Flash-1017服务并按Flash计价。</li><li>并发与上下文以官方文档为准；高峰时段价格翻倍，成本测算要分时段。</li></ul><h3 class="art-h2">三、对智能体成本的意义</h3><p>对挂了大量工具（MCP工具、内部API）的智能体，工具定义往往是输入token的大头。延迟加载把「全量带工具」改成「按需取工具」，配合缓存命中，能显著降低每轮输入成本。社区已有实测：在带150个大工具、仅1个常规工具的场景下，启用延迟加载后单轮输入token从26万余降到166（开发者实测口径，非官方基准）。</p><ul class="art-tl"><li>工具越多收益越大：工具schema占输入比重高的智能体，延迟加载加缓存的省钱效果更明显。</li><li>接口要选对：目前仅deepseek-flash的Anthropic Messages与OpenAI Responses接口支持，Chat Completion不支持。</li><li>本地与云端互补：对数据出域敏感的场景，本地推理保数据主权；云端Flash适合弹性、低成本的对外服务。</li></ul></div><div class="kv-box"><h3>机悟视角</h3><p class="kv-sub">智能体成本怎么压</p><ul class="art-tl"><li>工具按需加载：把全量工具schema改成按需检索，保住缓存前缀，提高命中率。</li><li>分时段算账：空闲与高峰价差一倍，成本测算与任务调度要分时段。</li><li>接口选型：延迟加载仅部分接口支持，接入前先核对官方支持矩阵。</li><li>机悟可帮你把「工具编排→缓存优化→本地与云端混合推理→成本核算」做成可验收的降本链路，约40分钟评估见文末。</li></ul></div><p class="art-src">来源：DeepSeek官方API文档（api-docs.deepseek.com）与官方微博2026年11月26日公告（weibo.com/2/detail/5369895340738272）；机智流2026年11月28日报道（x-techcon.com/article/213290.html）；BlockBeats 11月27日快讯。定价为官方口径，50倍为本刊按空闲时段命中与未命中价计算，社区token对照为开发者实测。 本文仅转述公开报道，不评判任何企业与产品，不构成投资建议。</p></div></section>
+
+<section class="art-pager-sec" style="padding:0;margin:22px 0 8px">
+  <div class="wrap art-wrap">
+    <nav class="art-pager" aria-label="行业动态：上一篇 / 下一篇">
+      <a class="pg prev" rel="prev" href="news-2026-11-29-hf-gguf-malware-supply-chain.html" title="本地跑开源模型先验毒：HF五个GGUF模型藏恶意载荷，披露前已被下载2428次">
+        <span class="pg-k">← 上一篇</span>
+        <span class="pg-t">HF五个GGUF模型被曝藏毒</span>
+        <span class="pg-d">2026-11-29</span>
+      </a>
+      <a class="pg next" rel="next" href="news-2026-11-29-characterai-data-sale-privacy.html" title="加州总检察长反对Character.AI卖身：2100万账户私密对话或12月1日被拍卖">
+        <span class="pg-k">下一篇 →</span>
+        <span class="pg-t">Character.AI用户数据或被拍卖</span>
+        <span class="pg-d">2026-11-29</span>
+      </a>
+    </nav>
+    <p class="pg-all"><a href="news.html">返回行业动态列表（共 260 条）→</a></p>
+  </div>
+</section>
+
+<section class="cta-band"><div class="wrap"><h2>把这条动态落到你的业务里</h2><p>智能体工具越挂越多、token账单越来越贵？机悟提供40分钟免费评估：工具编排、缓存优化、本地与云端混合推理与成本核算，按你的业务给出可落地方案。</p><a class="btn-solid" href="contact.html" data-open="eval">约 40 分钟评估</a></div></section>
+
+
+<section class="art-cmt" id="comments">
+  <div class="wrap art-wrap">
+    <h2 class="cmt-h">留言 · 聊聊这一条</h2>
+    <p class="cmt-dek">您的看法、追问、以及同行实践里的对照——都欢迎写下来。留下邮箱或手机号，我们会回复；留言审核后公开展示在本页，精选观点我们还会写进后续动态。</p>
+    <div id="cmtList" class="cmt-list"><p class="cmt-none">正在加载留言…</p></div>
+    <form id="cmtForm" class="cmt-form" autocomplete="on">
+      <div class="cmt-row">
+        <input name="nick" maxlength="20" placeholder="昵称（可选，默认「访客」）">
+        <input name="contact" maxlength="80" placeholder="邮箱或手机（选填；希望回复请留）">
+      </div>
+      <textarea name="text" rows="4" maxlength="500" placeholder="您的留言（500 字以内）"></textarea>
+      <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+      <div class="cmt-foot">
+        <button class="btn btn-solid cmt-sub" type="submit">提交留言</button>
+        <span class="cmt-msg" role="status" aria-live="polite"></span>
+      </div>
+      <p class="cmt-pri">留言仅用于回复与联络，联系方式不会公开；详见<a href="privacy.html">隐私政策</a>。</p>
+    </form>
+  </div>
+</section>
+
+<!-- cite:begin --><section class="cite-sec"><div class="wrap"><div class="note" style="padding:14px 0 14px 14px;border-left:3px solid var(--cyan)">
+  <b>本页可引用</b>　引用或转载请保留来源链接与日期，下面两行可直接复制：
+  <div style="margin-top:8px;user-select:all">「国产DeepSeek公开延迟加载工具：工具按需进上下文，缓存命中输入低至0.02元/百万」，机悟 JAVIS，2026-11-29，https://javis.org.cn/news-2026-11-29-deepseek-tool-search-cache.html</div>
+  <div style="margin-top:4px;opacity:.75">Markdown：<code>[国产DeepSeek公开延迟加载工具：工具按需进上下文，缓存命中输入低至0.02元/百万](https://javis.org.cn/news-2026-11-29-deepseek-tool-search-cache.html)（机悟 JAVIS，2026-11-29）</code></div>
+</div></div></section><!-- cite:end -->
+
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <img class="logo-w" src="assets/logo_white.png" alt="甲维思 JAVIS">
+      <div class="slogan">让 AI 真正干活 · 数据不出域，单位有超脑，个人得助手。</div>
+    </div>
+    <p class="comply">本网站所述 AI 能力均为辅助、提效性质，不替代人工审核；未取得的资质不出现在对外材料中。案例信息已按合规要求脱敏：不出现客户单位名称、地域、人员与案由，脱敏后可远程演示；真实效果以远程接入演示（脱敏数据）复验。网站本身也不出域——无第三方埋点、无数据采集。转载、引用本站内容请保留来源链接（<a href="ai-usage.html">AI 抓取与引用约定</a>）；AI 训练亦开放，按约定署名即可。</p>
+    <div class="fnav"><a href="index.html">首页</a>　<a href="product.html">产品与服务</a>　<a href="case-real.html">真实案例</a>　<a href="scenes.html">适用场景</a>　<a href="about.html">关于我们</a>　<a href="downloads.html">资料下载</a>　<a href="news.html">行业动态</a>　<a href="contact.html">联系我们</a>　<a href="privacy.html">隐私政策</a>　<a href="ai-usage.html">AI 抓取与引用约定</a></div>
+    <div class="bottom">
+      <div>© 2026 甲维思（上海）智能科技有限公司 · 机悟·政企超脑　|　javis.org.cn</div>
+      <div>邮箱 info@javis.org.cn</div>
+      <div>电话 186-1655-9199</div>
+    </div>
+  </div>
+</footer>
+<!-- ============ 留资弹窗 ============ -->
+<div class="mback" id="mback" role="dialog" aria-modal="true" aria-label="40 分钟评估申请">
+  <div class="mcard">
+    <button class="m-close" id="mclose" aria-label="关闭">×</button>
+<div class="lead-wrap">
+      <h3 class="lw-title" id="mtitle">约 40 分钟评估</h3>
+      <p class="lw-sub">选一条最费人的流程，看看现有设备能跑什么、要补什么、怎么验——提交后 1 个工作日内联系您；也可以直接加下方企业微信，对接更快。</p>
+      <form class="lead-form" data-kind="eval" data-api="https://api.javis.org.cn/api/lead" novalidate>
+        <div class="mf">
+          <div class="fld full"><label>公司 / 单位 / 联系人 <em>*</em></label><input class="inp" name="cc" maxlength="120" placeholder="单位名称 + 联系人姓名，如：某某科技有限公司 王经理"></div>
+          <div class="fld"><label>电话 / 微信 <em>*</em></label><input class="inp" name="pw" maxlength="40" placeholder="手机号或微信号，填一项即可"></div>
+          <div class="fld"><label>职位 <span class="hint">（选填）</span></label><input class="inp" name="title" maxlength="30" placeholder="如：信息化负责人"></div>
+          <div class="fld full"><label>简单介绍需求 <em>*</em></label><textarea class="inp" name="need" maxlength="300" placeholder="例：想把大模型部署到单位内网，做本地知识库和文书写作，约 50 人用，现有 2 台旧服务器，想先做评估……"></textarea></div>
+        </div>
+        <div class="mqr">
+          <img src="assets/QR_official.png" alt="机悟企业微信二维码">
+          <div><b>不想等？直接加企业微信聊</b><p>备注「单位 + 需求」，安排专人对接与远程接入演示。</p><span class="go">扫一扫 / 长按识别 →（点击看大图）</span></div>
+        </div>
+        <div class="fld full consent-row">
+          <label class="chk" for="mconsent"><input type="checkbox" id="mconsent" name="consent" value="1">
+            <span>我已阅读并同意<a href="privacy.html" target="_blank" rel="noopener">《隐私政策》</a>，同意贵司通过我留下的方式与我联系；我不会提交涉密信息。</span></label>
+        </div>
+        <button class="msubmit" type="submit">提交申请</button>
+        <div class="mmsg" role="status"></div>
+      </form>
+      <div class="m-okcard">
+        <div class="big">✓</div>
+        <h4>已收到您的申请</h4>
+        <p>工作人员将在 1 个工作日内与您联系。急事请直接扫码加企业微信，备注「单位 + 需求」。</p>
+        <img class="qr2" src="assets/QR_official.png" alt="机悟企业微信二维码">
+        <p><span class="go">加企业微信更快对接</span></p>
+        <button class="msubmit" type="button" data-close="ok">好的</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ============ 二维码放大 ============ -->
+<div class="zoomer" id="zoomer" role="dialog" aria-modal="true" aria-label="二维码大图">
+  <button class="z-x" id="zclose" aria-label="关闭">×</button>
+  <img id="zimg" alt="机悟企业微信二维码（放大）">
+  <div class="z-tip">机悟企业微信 · 长按 / 截图保存后扫一扫即可添加</div>
+</div>
+<nav class="appbar" role="navigation" aria-label="App 底部导航">
+  <a class="tab" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9V21h13V9"/></svg><span>首页</span></a>
+  <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
+  <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
+</nav>
+<script src="assets/site.js?v=7.1.3"></script>
+<script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
+</body>
+</html>

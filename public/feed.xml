@@ -6,7 +6,47 @@
     <atom:link href="https://javis.org.cn/feed.xml" rel="self" type="application/rss+xml"/>
     <description>与数据安全、云端 AI 可用性、本地化部署密切相关的重大公开事件与合规解读。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sat, 28 Nov 2026 10:23:42 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 29 Nov 2026 10:36:57 +0000</lastBuildDate>
+    <item>
+      <title>国产Qwen3.8-27B编码大增：956MB适配器合三套智能体，难题通过率47.1%升至66.7%</title>
+      <link>https://javis.org.cn/news-2026-11-29-qwen38-27b-super-adapter-956mb.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-11-29-qwen38-27b-super-adapter-956mb.html</guid>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 +0000</pubDate>
+      <category>开源模型 · 本地编码</category>
+      <description>Hugging Face harness-hub团队发布956MB、rank-96的GGUF LoRA适配器，把pi、Hermes Agent、OpenCode三套编码智能体的强化学习适配器零额外训练拼接合一；OpenCode开启思考时SWE-bench Pro最难51题通过率从47.1%升至66.7%，Apache-2.0许可、需自备Qwen3.8-27B底座。</description>
+    </item>
+    <item>
+      <title>中国AI用数规则征意见：国家数据局12项举措，训练推理须依法合规、鼓励为数据付费</title>
+      <link>https://javis.org.cn/news-2026-11-29-national-data-rules-ai-training.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-11-29-national-data-rules-ai-training.html</guid>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 +0000</pubDate>
+      <category>数据政策 · 合规训练</category>
+      <description>国家数据局11月26日发布《关于完善数据规则 赋能人工智能创新发展的若干意见》公开征求意见稿，从三大方面提出十二项举措，推动数据产权制度用于AI用数、数据依法合规用于训练推理，支持鼓励为数据付费、建立AI企业输出风险防控机制；征求意见时间为2026年11月26日至12月6日。</description>
+    </item>
+    <item>
+      <title>本地跑开源模型先验毒：HF五个GGUF模型藏恶意载荷，披露前已被下载2428次</title>
+      <link>https://javis.org.cn/news-2026-11-29-hf-gguf-malware-supply-chain.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-11-29-hf-gguf-malware-supply-chain.html</guid>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 +0000</pubDate>
+      <category>AI安全 · 供应链</category>
+      <description>安全团队Malspark（研究员Root0ne）11月26日扫描327万余个Hugging Face公开模型仓库，发现5个恶意GGUF模型，截至11月27日累计下载2428次；Mir2k在权重后追加Windows远控程序、timdedid用投毒聊天模板诱导带shell的智能体执行命令。本地部署开源模型须审查聊天模板与张量之外的字节。</description>
+    </item>
+    <item>
+      <title>国产DeepSeek公开延迟加载工具：工具按需进上下文，缓存命中输入低至0.02元/百万</title>
+      <link>https://javis.org.cn/news-2026-11-29-deepseek-tool-search-cache.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-11-29-deepseek-tool-search-cache.html</guid>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 +0000</pubDate>
+      <category>大模型API · 算力成本</category>
+      <description>DeepSeek官方API文档11月26日更新，正式公开延迟加载工具（Deferred Tool Loading）：按需检索工具后把定义追加到对话末尾、不破坏缓存前缀，目前仅deepseek-flash的Anthropic Messages与OpenAI Responses接口支持。空闲时段缓存命中输入0.02元/百万tokens、未命中1元/百万，相差50倍。</description>
+    </item>
+    <item>
+      <title>加州总检察长反对Character.AI卖身：2100万账户私密对话或12月1日被拍卖</title>
+      <link>https://javis.org.cn/news-2026-11-29-characterai-data-sale-privacy.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-11-29-characterai-data-sale-privacy.html</guid>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 +0000</pubDate>
+      <category>AI隐私 · 数据治理</category>
+      <description>加州总检察长Bonta联合42位州总检察长组成的两党联盟，反对Character.AI出售平台及超2100万美国账户的私密聊天记录（其中超210万为未成年人），相关数据拟于2026年12月1日拍卖；Character.AI曾承诺不出售个人信息，联盟要求破产法院驳回该出售。</description>
+    </item>
     <item>
       <title>中国运营商算力集采再加码：移动第二批52160卡约300亿元，两家合计超550亿元</title>
       <link>https://javis.org.cn/news-2026-11-28-telecom-550b-supernode-batch2.html</link>
