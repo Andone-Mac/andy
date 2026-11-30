@@ -6,7 +6,15 @@
     <atom:link href="https://javis.org.cn/feed.xml" rel="self" type="application/rss+xml"/>
     <description>与数据安全、云端 AI 可用性、本地化部署密切相关的重大公开事件与合规解读。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sun, 29 Nov 2026 10:36:57 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 30 Nov 2026 07:24:50 +0000</lastBuildDate>
+    <item>
+      <title>算力芯片天梯榜刷屏：RTX5090垫底、Rubin一柜72卡，国产昇腾950DT差在单卡</title>
+      <link>https://javis.org.cn/news-2026-11-30-ai-chip-ladder-top10.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-11-30-ai-chip-ladder-top10.html</guid>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
+      <category>算力成本 · 芯片格局</category>
+      <description>第三方公众号「划水周」发布《2026算力芯片天梯榜top10》：RTX5090排第10、英伟达Rubin第1。按厂商官方规格核对：Rubin单卡288GB HBM4、50 PFLOPS NVFP4稀疏推理，NVL72整柜72颗GPU加36颗Vera CPU、3.6 EFLOPS；AMD MI455X 432GB HBM4；华为昇腾950DT 144GB自研HBM、FP8约1 PFLOPS。榜单「一柜75张芯片」等三处说法口径需修正。</description>
+    </item>
     <item>
       <title>国产Qwen3.8-27B编码大增：956MB适配器合三套智能体，难题通过率47.1%升至66.7%</title>
       <link>https://javis.org.cn/news-2026-11-29-qwen38-27b-super-adapter-956mb.html</link>
