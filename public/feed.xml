@@ -6,7 +6,47 @@
     <atom:link href="https://javis.org.cn/feed.xml" rel="self" type="application/rss+xml"/>
     <description>与数据安全、云端 AI 可用性、本地化部署密切相关的重大公开事件与合规解读。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Mon, 30 Nov 2026 07:35:18 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 30 Nov 2026 10:10:28 +0000</lastBuildDate>
+    <item>
+      <title>中国国产算力集群出海商用：灵衢昇腾950 集群海外开服，Token 吞吐比上代提升 20%</title>
+      <link>https://javis.org.cn/news-2026-11-30-huawei-lingqu-ascend950-overseas.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-11-30-huawei-lingqu-ascend950-overseas.html</guid>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
+      <category>算力成本 · 国产集群</category>
+      <description>11月30日，华为云灵衢昇腾950智算集群服务正式面向海外市场商用，国内版本已于9月30日上线。官方口径：五级快速恢复机制把故障恢复压到10分钟内、保障云上训练40天稳定运行，Token吞吐性能比上一代算力提升20%。昇腾950超节点真机为16台计算柜、1024张卡、256TB统一内存，FP8算力1 EFLOPS。</description>
+    </item>
+    <item>
+      <title>内网一台机器跑 31B 医疗模型：难题分 22.95→41.87，同配方还能套 27B</title>
+      <link>https://javis.org.cn/news-2026-11-30-kmed31b-onprem-medical.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-11-30-kmed31b-onprem-medical.html</guid>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
+      <category>本地部署 · 行业模型</category>
+      <description>NAVER KMed 团队 11 月 21 日发布 KMed-31B 技术报告：31B 医疗大模型，从开放权重底座后训练，目标就是硬件受限的本地部署。HealthBench Hard 从 22.95 升到 41.87（非思考）、23.80 到 51.48（思考），Professional 从 37.92 到 50.20，四项医学选择题不掉分；同一套配方套到 Qwen3.8-27B 上同样涨分。</description>
+    </item>
+    <item>
+      <title>中国人形机器人国产化率超 93%：优必选 Walker S3 减重 14.29%，单次作业 8 小时</title>
+      <link>https://javis.org.cn/news-2026-11-30-ubtech-walker-s3-93pct.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-11-30-ubtech-walker-s3-93pct.html</guid>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
+      <category>具身智能 · 国产机器人</category>
+      <description>11月29日优必选发布新一代工业人形机器人 Walker S3：身高174cm、整机59.3kg（较上代降14.29%），51个自由度、2m/s拟人行走、单次作业最长8小时；线束减少66%、螺丝减少50%，供应链全链条国产化率超93%。11月30日港股早盘一度涨超10%。</description>
+    </item>
+    <item>
+      <title>国产音频模型开源：Qwen-Audio-Jev 一次前向直接给判断，团队称推理提速约 20 倍</title>
+      <link>https://javis.org.cn/news-2026-11-30-qwen-audio-jev-open.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-11-30-qwen-audio-jev-open.html</guid>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
+      <category>开源模型 · 音频决策</category>
+      <description>阿里千问音频团队开源 Qwen-Audio-Jev，MIT 许可，代码、演示与决策头权重同步放出。它把「选一个、判真假、打分」三类任务做成专用决策头，单次前向直接输出概率或评分，省掉逐字生成与答案解析。Base 版基于 Qwen3.5-35B-A3B，Tiny 版 0.8B 支持 160 毫秒步长流式判断。</description>
+    </item>
+    <item>
+      <title>国产匿名模型 HungerG 被认领：阶跃星辰确认 Step 5 进入发布倒计时</title>
+      <link>https://javis.org.cn/news-2026-11-30-stepfun-step5-teaser.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-11-30-stepfun-step5-teaser.html</guid>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
+      <category>国产模型 · 发布前瞻</category>
+      <description>11月30日阶跃星辰发布预热视频，配文「HungerG, step into the light. Step 5 is coming.」，正式认领在海外开发者社区引发关注的匿名模型 HungerG。此前 HungerG 在未公开团队、架构与参数的情况下登陆 OpenCode、Qoder 两大编程平台，位列 OpenCode 周总调用量前三。</description>
+    </item>
     <item>
       <title>算力芯片天梯榜刷屏：RTX5090垫底、Rubin一柜72卡，国产昇腾950DT差在单卡</title>
       <link>https://javis.org.cn/news-2026-11-30-ai-chip-ladder-top10.html</link>
