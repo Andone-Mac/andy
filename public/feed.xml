@@ -6,7 +6,7 @@
     <atom:link href="https://javis.org.cn/feed.xml" rel="self" type="application/rss+xml"/>
     <description>与数据安全、云端 AI 可用性、本地化部署密切相关的重大公开事件与合规解读。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Tue, 01 Dec 2026 08:16:12 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 09:07:58 +0000</lastBuildDate>
     <item>
       <title>单张 24 GB AMD 卡跑满 26 万上下文：手写 HIP 引擎 Nib 解码 186.8 tok/s，代价是只认一个模型</title>
       <link>https://javis.org.cn/news-2026-12-01-nib-amd-262k.html</link>
@@ -14,6 +14,14 @@
       <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
       <category>本地部署 · 推理引擎</category>
       <description>11月24日开源的 Nib 是一个不装 PyTorch、不套 llama.cpp 的专用推理引擎，只服务 Inkling 2 Mini 一个 26B 模型。作者在 RX 7900 XTX 单卡上把 262,848 token 上下文、Q8_0 的 KV、稀疏注意力与 23 层视觉编码器装进 23 GiB 级显存，自测单流解码 186.8 tok/s、8 路聚合 268.0 tok/s、GSM8K 93%；但 8 针 128K–256K 检索只有 37.28%。</description>
+    </item>
+    <item>
+      <title>一张 24 GB 显卡能跑什么：竖屏短视频生成与 27B 级文本智能体</title>
+      <link>https://javis.org.cn/news-2026-12-01-assessment-local-benchmark.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-01-assessment-local-benchmark.html</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <category>本地实测 · 综合</category>
+      <description>2026-12-01 单台工作站实测：24 GB 卡上完成竖屏 480×864 带音频 5.2 秒镜头（单条约 16 分钟）与两条 27B 级本地文本路线——稠密 48.3 t/s vs MoE 126.6 t/s（2.6×），能力基本持平（44/45 vs 43/45）。</description>
     </item>
     <item>
       <title>中国国产算力集群出海商用：灵衢昇腾950 集群海外开服，Token 吞吐比上代提升 20%</title>

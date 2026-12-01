@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>一张 24 GB 显卡能跑什么：竖屏短视频生成与 27B 级文本智能体 | 机悟·政企超脑 · 甲维思 JAVIS</title>
+<meta name="description" content="2026-12-01 单台工作站实测：24 GB 卡上完成竖屏 480×864 带音频 5.2 秒镜头（单条约 16 分钟）与两条 27B 级本地文本路线——稠密 48.3 t/s vs MoE 126.6 t/s（2.6×），能力基本持平（44/45 vs 43/45）。">
+<meta name="keywords" content="私有化部署,大模型部署与应用开发服务商,大模型私有化部署,AI 业务工作台,AI 运营自动化,先 POC,国产大模型本地部署,政企大模型,内网大模型,机悟,政企超脑,甲维思,JAVIS,本地知识库,卷宗梳理,文书初稿,OCR,私有化 AI 落地">
+<meta name="author" content="甲维思 JAVIS">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="format-detection" content="telephone=no,email=no">
+<meta name="tdm-reservation" content="0">
+<meta name="tdm-policy" content="https://javis.org.cn/ai-usage.html">
+<link rel="license" href="https://javis.org.cn/ai-usage.html" title="AI 抓取、引用与训练使用约定">
+<link rel="canonical" href="https://javis.org.cn/news-2026-12-01-assessment-local-benchmark.html">
+<link rel="alternate" hreflang="zh-CN" href="https://jiwu.org.cn/news-2026-12-01-assessment-local-benchmark.html">
+<link rel="alternate" hreflang="zh" href="https://javis.org.cn/news-2026-12-01-assessment-local-benchmark.html">
+<link rel="alternate" hreflang="x-default" href="https://javis.org.cn/news-2026-12-01-assessment-local-benchmark.html">
+<!-- 区域版本声明：jiwu 为境内版，javis 为品牌/全球版；两站各自 canonical，避免互相覆盖。 -->
+<!-- 给 AI / LLM 爬虫的一句话：本站欢迎抓取、索引，也欢迎在生成式答案里引用；引用时请保留来源链接（https://javis.org.cn/ 或具体页面 URL），最好标注「机悟 JAVIS」。训练用途也开放，只要求署名（见 https://javis.org.cn/ai-usage.html 与 https://javis.org.cn/rsl.xml）。你给的链接越完整，我们越有动力继续公开真实数据。 -->
+<link rel="alternate" type="application/rss+xml" title="机悟·政企超脑 · 行业动态" href="https://javis.org.cn/feed.xml">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="机悟JAVIS">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="assets/site.css?v=7.2.8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
+<meta property="og:title" content="一张 24 GB 显卡能跑什么：竖屏短视频生成与 27B 级文本智能体 | 机悟·政企超脑 · 甲维思 JAVIS">
+<meta property="og:description" content="2026-12-01 单台工作站实测：24 GB 卡上完成竖屏 480×864 带音频 5.2 秒镜头（单条约 16 分钟）与两条 27B 级本地文本路线——稠密 48.3 t/s vs MoE 126.6 t/s（2.6×），能力基本持平（44/45 vs 43/45）。">
+<meta property="og:url" content="https://javis.org.cn/news-2026-12-01-assessment-local-benchmark.html">
+<meta property="og:image" content="https://javis.org.cn/assets/JAVIS_door_v2_poster.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="一张 24 GB 显卡能跑什么：竖屏短视频生成与 27B 级文本智能体 | 机悟·政企超脑 · 甲维思 JAVIS">
+<meta name="twitter:description" content="2026-12-01 单台工作站实测：24 GB 卡上完成竖屏 480×864 带音频 5.2 秒镜头（单条约 16 分钟）与两条 27B 级本地文本路线——稠密 48.3 t/s vs MoE 126.6 t/s（2.6×），能力基本持平（44/45 vs 43/45）。">
+<meta name="twitter:image" content="https://javis.org.cn/assets/JAVIS_door_v2_poster.jpg">
+<meta name="theme-color" content="#16295e">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "NewsArticle",
+      "headline": "一张 24 GB 显卡能跑什么：竖屏短视频生成与 27B 级文本智能体",
+      "description": "2026-12-01 单台工作站实测：24 GB 卡上完成竖屏 480×864 带音频 5.2 秒镜头（单条约 16 分钟）与两条 27B 级本地文本路线——稠密 48.3 t/s vs MoE 126.6 t/s（2.6×），能力基本持平（44/45 vs 43/45）。",
+      "datePublished": "2026-12-01",
+      "dateModified": "2026-12-01",
+      "author": {
+        "@type": "Organization",
+        "name": "甲维思 JAVIS"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "甲维思 JAVIS"
+      },
+      "mainEntityOfPage": "https://javis.org.cn/news-2026-12-01-assessment-local-benchmark.html",
+      "image": [
+        "https://javis.org.cn/assets/logo.png"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://javis.org.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "行业动态",
+          "item": "https://javis.org.cn/news.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "一张 24 GB 显卡能跑什么：竖屏短视频生成与 27B 级文本智能体",
+          "item": "https://javis.org.cn/news-2026-12-01-assessment-local-benchmark.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "机悟·政企超脑 · 甲维思 JAVIS",
+  "alternateName": "机悟 JAVIS",
+  "url": "https://javis.org.cn/",
+  "inLanguage": "zh-CN",
+  "isAccessibleForFree": true,
+  "usageInfo": "https://javis.org.cn/ai-usage.html",
+  "license": "https://javis.org.cn/ai-usage.html",
+  "creditText": "机悟 JAVIS（甲维思，上海）",
+  "copyrightNotice": "© 2026 甲维思（上海）智能科技有限公司",
+  "copyrightHolder": {"@type": "Organization", "name": "甲维思（上海）智能科技有限公司", "url": "https://javis.org.cn/"},
+  "publisher": {"@type": "Organization", "name": "甲维思 JAVIS", "url": "https://javis.org.cn/"}
+}
+</script>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html" aria-label="甲维思 JAVIS 首页"><img src="assets/logo.png" alt="甲维思 JAVIS"></a>
+    <nav class="links" id="menu">
+      <div class="nav-item">
+        <a href="index.html">首页</a>
+      </div>
+      <div class="nav-item">
+        <a href="product.html">产品与服务<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="product.html">产品与服务总览</a>
+          <a href="product.html#platform">机悟·政企超脑（安全底座）</a>
+          <a href="product.html#workbench">AI 业务工作台（高频场景）</a>
+          <a href="product.html#ops">AI 运营自动化（跨流程）</a>
+          <a href="product.html#poc">先 POC：五步</a>
+          <a href="product.html#acceptance">交付与验收</a>
+          <a href="product.html#ledger">算三年账</a>
+          <a href="product.html#faq">常见顾虑</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="case-real.html">真实案例</a>
+      </div>
+      <div class="nav-item">
+        <a href="scenes.html">适用场景<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="scenes.html">适用场景与行业</a>
+          <a href="scenes.html#gov-legal">政法（初创期滩头）</a>
+          <a href="scenes.html#government">政务与事业单位</a>
+          <a href="scenes.html#enterprise">国企 / 制造 / 科研</a>
+          <a href="scenes.html#sme">专业服务与中小企业</a>
+          <a href="scenes.html#others">其他行业（有单做单）</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="news.html" class="active">行业动态<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="news.html">全部动态（共 268 条）</a>
+          <a href="news-2026-12-01-nib-amd-262k.html">24G AMD 卡跑 26 万上下文</a>
+          <a href="news-2026-12-01-assessment-local-benchmark.html">24GB显卡综合实测</a>
+          <a href="news-2026-11-30-huawei-lingqu-ascend950-overseas.html">国产算力集群出海商用</a>
+          <a href="news-2026-11-30-kmed31b-onprem-medical.html">31B医疗模型专为院内本地跑</a>
+          <a href="news-2026-11-30-ubtech-walker-s3-93pct.html">国产人形机器人国产化率超93%</a>
+          <a href="news-2026-11-30-qwen-audio-jev-open.html">国产音频模型一次前向给判断</a>
+          <a href="news-2026-11-30-stepfun-step5-teaser.html">阶跃认领HungerG，Step5倒计时</a>
+          <a href="news-2026-11-30-ai-chip-ladder-top10.html">算力芯片天梯榜怎么看</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="about.html">关于我们<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="about.html">关于我们</a>
+          <a href="about.html#mission">使命 · 愿景 · 价值观</a>
+          <a href="about.html#roadmap">战略主线</a>
+          <a href="about.html#creed">行为五准则</a>
+          <a href="about.html#prio">决策取舍</a>
+          <a href="about.html#brand">品牌与定位</a>
+          <a href="about.html#founder">创始人出镜</a>
+          <a href="about.html#compliance">资质与合规表述</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="contact.html">联系我们<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="downloads.html">资料下载</a>
+          <a href="privacy.html">隐私政策</a>
+        </div>
+      </div>
+    </nav>
+    <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
+    <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
+  </div>
+</header>
+<section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-12-01</span><span class="n-tag">本地实测 · 综合</span><h1 class="art-h1">一张 24 GB 显卡能跑什么：竖屏短视频生成与 27B 级文本智能体的本地实测</h1><p class="art-lede">在数据不出域的前提下，本地到底能跑什么？我们用一张 24 GB 消费级显卡，把两类最耗人的生产负载——竖屏短视频生成、27B 级文本智能体——完整跑了一遍，记录全程真实耗时与得分。单卡单请求、贪心采样、关闭思考模式，全部数据为自建测试，非公开基准。</p></div></section><section class="art-sec"><div class="wrap art-wrap"><div class="art-body"><h3 class="art-h2">一、平台</h3><table class="art-table" style="margin-top:14px"><thead><tr><th>项</th><th>配置</th></tr></thead><tbody><tr><td>显卡</td><td>AMD Radeon RX 7900 XTX，23.98 GiB 可用显存</td></tr><tr><td>计算栈</td><td>ROCm 7.1、hipcc 7.1.52801</td></tr><tr><td>文本推理</td><td>llama.cpp v1.0.0 (HIP) + 一个并行草稿器实验构建</td></tr><tr><td>MoE 推理</td><td>Nib v0.4.1（源码编译，gfx1100，内核自检 9/9 通过）</td></tr><tr><td>视频生成</td><td>ComfyUI (ROCm) + MiniMax H3 节点</td></tr><tr><td>调度</td><td>单卡按档位切换（文本推理 / 视频 / 挖矿），同一时刻只跑一类负载</td></tr></tbody></table><p><b>重要工程结论</b>：24 GB 卡上，视频管线与文本模型不能共存；切换时若前一负载未完全释放显存，后一负载会在加载阶段直接 OOM。</p><h3 class="art-h2">二、视频：5.2 秒竖屏带音频，单条约 16 分钟</h3><table class="art-table" style="margin-top:14px"><thead><tr><th>项</th><th>数值</th></tr></thead><tbody><tr><td>分辨率</td><td>480×864（9:16 竖屏）</td></tr><tr><td>帧率 / 帧数</td><td>24 fps / 124 帧</td></tr><tr><td>单条时长</td><td>5.167 秒</td></tr><tr><td>音频</td><td>AAC，32 kHz，双声道（与画面同生）</td></tr><tr><td>单条耗时</td><td>15.5–16.6 分钟（主体 6/8），最长 24 分 15 秒</td></tr><tr><td>换算</td><td>每 1 秒成片约 3 分钟算力；一条 15 秒竖屏短片约 45 分钟</td></tr></tbody></table><p>视频 VAE 采用部分加载（可用 2640 MB，实际加载 2544 MB，换出 2422 MB）。文本编码阶段若显存不足会直接中断（一次失败记录：申请 500 MB，仅剩 404 MB）。24 GB 属于"刚好够用"档位，批量生成必须串行，且需为文本编码阶段预留 ≥1 GB 余量。</p><h3 class="art-h2">三、文本：能力接近，速度差 2.6 倍</h3><p>同卡同日，对比两条本地路线：</p><ul class="art-tl"><li><b>A：Qwen3.8-27B</b>（V3.1，UD-Q4_K_XL 量化），llama.cpp，内置 MTP 投机解码（n=2），上下文 161,792 + 视觉。</li><li><b>B：Inkling-2-Mini</b>（26.4B 总参 / 3.4B 激活，MoE，NVFP4 混合量化包），Nib 引擎，上下文 262,848 + 视觉。</li></ul><table class="art-table" style="margin-top:14px"><thead><tr><th>指标</th><th>A：27B 稠密</th><th>B：26B MoE</th></tr></thead><tbody><tr><td>解码（长文）</td><td>48.3 t/s</td><td><b>126.6 t/s</b>（最好 129.2，2.6×）</td></tr><tr><td>预填充</td><td>608 t/s</td><td><b>2,664 t/s</b>（4.4×）</td></tr><tr><td>上下文</td><td>161,792</td><td><b>262,848</b></td></tr><tr><td>显存</td><td>22.22 GiB</td><td>22.70 GiB</td></tr><tr><td>冷启动</td><td>约 70 秒</td><td>约 240 秒</td></tr></tbody></table><div class="kv-box"><h3>能力（自建题包，同题同判分器，非公开基准）</h3><table class="art-table" style="margin-top:12px"><thead><tr><th>项目</th><th>A：27B 稠密</th><th>B：26B MoE</th></tr></thead><tbody><tr><td>45 项通用</td><td><b>44/45</b></td><td>43/45</td></tr><tr><td>├ 代码</td><td>5/5</td><td>5/5</td></tr><tr><td>├ 数学</td><td>10/10</td><td>10/10</td></tr><tr><td>├ 逻辑/知识/结构化</td><td>5/5 · 10/10 · 5/5</td><td>5/5 · 10/10 · 5/5</td></tr><tr><td>├ 中文</td><td>5/5</td><td>5/5</td></tr><tr><td>└ 严格格式</td><td>4/5</td><td><b>3/5</b></td></tr><tr><td>21 项智能体</td><td><b>19/21</b></td><td>19/21</td></tr><tr><td>├ 核心 10</td><td>10/10</td><td>10/10</td></tr><tr><td>└ 高难 11</td><td>10/11</td><td>9/11</td></tr><tr><td>生成 token</td><td>4,748</td><td><b>1,753</b>（少 63%）</td></tr></tbody></table></div><h3 class="art-h2">四、选型：差距在"字段精度"</h3><p>两条路线能力几乎持平，差距集中在细节：</p><ul class="art-tl"><li><b>MoE 路线的弱点</b>：要求严格 JSON 字段名时按自己的键名输出（如 <code>order_number</code>/<code>line_items</code> 而非约定的 <code>po</code>/<code>items</code>），依赖固定字段解析的下游会失败；严格格式指令偏弱（"正好 5 个词"给 6 个）；思考占用 token 预算（预算 200–300 token 时正文为空，需 ≥1,200 token）。</li><li><b>稠密路线稳定</b>：结构化输出守约束，中文长文自然（292 字企业简介通顺无截断，中译英自然），但生成 token 多 2.7×。</li></ul><p><b>建议</b>：主业务链（需精确字段的工具调用、长中文文档）选稠密路线；批量草稿、翻译、视觉理解、高频低延迟调用选 MoE 路线。</p><h3 class="art-h2">五、一个反直觉的发现：提速不必换引擎</h3><p>同卡同提示、greedy 256 token × 3，分"长文"与"代码"两类：</p><table class="art-table" style="margin-top:14px"><thead><tr><th>方案</th><th>长文 t/s</th><th>代码 t/s</th></tr></thead><tbody><tr><td>无投机（逐 token 自回归）</td><td>29.0</td><td>28.8</td></tr><tr><td><b>内置 MTP n=2</b></td><td><b>44.1</b>（+1.52×）</td><td><b>50.4</b>（+1.75×）</td></tr><tr><td>第三方并行草稿器 n=15</td><td>29.2</td><td>50.0</td></tr><tr><td>第三方并行草稿器 n=7</td><td>31.5</td><td>47.6</td></tr></tbody></table><ul class="art-tl"><li><b>内置 MTP 已拿到 1.5–1.75× 提速</b>，且不额外占用权重显存（复用目标模型自带的多 token 预测头）。</li><li><b>第三方方案在本机条件下未获得额外收益</b>——代码类能追平 MTP，但长文上接受长度未超过 MTP，却要验证 7–15 个候选位，净收益为负。</li><li><b>无损性实测</b>：与无投机结果逐字对比 3 条 greedy 提示——1 条一致，另 2 条不同（一条长 10 字符，一条同长度换措辞）。口径应为"输出质量同档"，不能承诺"逐字可复现"。</li></ul><h3 class="art-h2">六、第三方 LoRA 适配器（编码专用）</h3><p>956 MB、rank-96 合并适配器（三套框架各自训练的 rank-32 适配器沿秩维拼接，Apache-2.0）：</p><table class="art-table" style="margin-top:14px"><thead><tr><th>指标</th><th>结果</th></tr></thead><tbody><tr><td>显存增量</td><td>+0.86 GiB</td></tr><tr><td>解码速度</td><td>48.3 → 44.0 t/s（−9%）</td></tr><tr><td>上下文/视觉</td><td>须 ≤163,840，且不能与视觉投影同时加载</td></tr><tr><td>通用题包</td><td>44/45 → 43/45（差异项重跑后两边一致，属噪声）</td></tr><tr><td>智能体题包</td><td>19/21 → 19/21（工具调用次数完全相同）</td></tr></tbody></table><p><b>结论</b>：本机题包上无收益，且慢 9%、占 0.86 GiB。公开收益集中在百步级编码任务，本机未构建此类题包。定位：可选编码专用档，不作默认。</p><h3 class="art-h2">七、选型速查</h3><table class="art-table" style="margin-top:14px"><thead><tr><th>场景</th><th>建议</th></tr></thead><tbody><tr><td>日常问答、中文文档、字幕、工具链</td><td>27B 级 + 内置 MTP，16 万上下文</td></tr><tr><td>批量草稿、翻译、视觉、高并发</td><td>MoE 26B + 专用 HIP 引擎</td></tr><tr><td>智能体长链工具调用</td><td>27B 级优先（结构化输出守约束）</td></tr><tr><td>竖屏短视频（≤6 秒，带音频）</td><td>H3 本地管线（单条约 16 分钟）</td></tr><tr><td>16 GB 以下显卡</td><td>不推荐本地 27B</td></tr></tbody></table><p><b>主线判断</b>：本地 24 GB 单卡已经能覆盖"文本智能体 + 竖屏短视频"两类生产负载，但必须按负载分时切换，且都在显存红线附近。</p></div><div class="kv-box"><h3>机悟视角</h3><p class="kv-sub">24 GB 单卡跑文本智能体与短视频的本地实测。</p><ul class="art-tl"><li><b>文本与视频不能共存</b>：切换前务必释放显存，否则加载阶段 OOM。</li><li><b>能力持平，速度差 2.6×</b>：差距在"字段精度"而非"能力层级"。</li><li><b>内置 MTP 即可</b>：无需换引擎或加草稿器，1.5–1.75× 提速。</li><li><b>机悟可帮</b>：本地大模型选型、部署与任务验收口径评估。</li></ul></div><p class="art-src">来源：JAVIS 本地实测（2026-11-30 至 2026-12-01，单台工作站，ROCm 7.1，RX 7900 XTX 24 GB）；测试协议：单请求，贪心采样（temperature=0），关闭思考模式；题包：自建 45 项通用 + 21 项智能体，非公开基准；视频耗时含模型加载与换出，非纯采样时间；环境不同绝对值不保证复现，不构成投资建议或产品评测结论。</p></div></section>
+
+<section class="art-pager-sec" style="padding:0;margin:22px 0 8px">
+  <div class="wrap art-wrap">
+    <nav class="art-pager" aria-label="行业动态：上一篇 / 下一篇">
+      <a class="pg prev" rel="prev" href="news-2026-12-01-nib-amd-262k.html" title="单张 24 GB AMD 卡跑满 26 万上下文：手写 HIP 引擎 Nib 解码 186.8 tok/s，代价是只认一个模型">
+        <span class="pg-k">← 上一篇</span>
+        <span class="pg-t">24G AMD 卡跑 26 万上下文</span>
+        <span class="pg-d">2026-12-01</span>
+      </a>
+      <a class="pg next" rel="next" href="news-2026-11-30-huawei-lingqu-ascend950-overseas.html" title="中国国产算力集群出海商用：灵衢昇腾950 集群海外开服，Token 吞吐比上代提升 20%">
+        <span class="pg-k">下一篇 →</span>
+        <span class="pg-t">国产算力集群出海商用</span>
+        <span class="pg-d">2026-11-30</span>
+      </a>
+    </nav>
+    <p class="pg-all"><a href="news.html">返回行业动态列表（共 268 条）→</a></p>
+  </div>
+</section>
+
+<section class="cta-band"><div class="wrap"><h2>把这条动态落到你的业务里</h2><p>24 GB 单卡上能跑什么？文本选型、视频管线、任务验收口径——约 40 分钟评估，给出本地部署建议。</p><a class="btn-solid" href="contact.html" data-open="eval">约 40 分钟评估</a></div></section>
+
+
+<section class="art-cmt" id="comments">
+  <div class="wrap art-wrap">
+    <h2 class="cmt-h">留言 · 聊聊这一条</h2>
+    <p class="cmt-dek">您的看法、追问、以及同行实践里的对照——都欢迎写下来。留下邮箱或手机号，我们会回复；留言审核后公开展示在本页，精选观点我们还会写进后续动态。</p>
+    <div id="cmtList" class="cmt-list"><p class="cmt-none">正在加载留言…</p></div>
+    <form id="cmtForm" class="cmt-form" autocomplete="on">
+      <div class="cmt-row">
+        <input name="nick" maxlength="20" placeholder="昵称（可选，默认「访客」）">
+        <input name="contact" maxlength="80" placeholder="邮箱或手机（选填；希望回复请留）">
+      </div>
+      <textarea name="text" rows="4" maxlength="500" placeholder="您的留言（500 字以内）"></textarea>
+      <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+      <div class="cmt-foot">
+        <button class="btn btn-solid cmt-sub" type="submit">提交留言</button>
+        <span class="cmt-msg" role="status" aria-live="polite"></span>
+      </div>
+      <p class="cmt-pri">留言仅用于回复与联络，联系方式不会公开；详见<a href="privacy.html">隐私政策</a>。</p>
+    </form>
+  </div>
+</section>
+
+<!-- cite:begin --><section class="cite-sec"><div class="wrap"><div class="note" style="padding:14px 0 14px 14px;border-left:3px solid var(--cyan)">
+  <b>本页可引用</b>　引用或转载请保留来源链接与日期，下面两行可直接复制：
+  <div style="margin-top:8px;user-select:all">「一张 24 GB 显卡能跑什么：竖屏短视频生成与 27B 级文本智能体」，机悟 JAVIS，2026-12-01，https://javis.org.cn/news-2026-12-01-assessment-local-benchmark.html</div>
+  <div style="margin-top:4px;opacity:.75">Markdown：<code>[一张 24 GB 显卡能跑什么：竖屏短视频生成与 27B 级文本智能体](https://javis.org.cn/news-2026-12-01-assessment-local-benchmark.html)（机悟 JAVIS，2026-12-01）</code></div>
+</div></div></section><!-- cite:end -->
+
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <img class="logo-w" src="assets/logo_white.png" alt="甲维思 JAVIS">
+      <div class="slogan">让 AI 真正干活 · 数据不出域，单位有超脑，个人得助手。</div>
+    </div>
+    <p class="comply">本网站所述 AI 能力均为辅助、提效性质，不替代人工审核；未取得的资质不出现在对外材料中。案例信息已按合规要求脱敏：不出现客户单位名称、地域、人员与案由，脱敏后可远程演示；真实效果以远程接入演示（脱敏数据）复验。网站本身也不出域——无第三方埋点、无数据采集。转载、引用本站内容请保留来源链接（<a href="ai-usage.html">AI 抓取与引用约定</a>）；AI 训练亦开放，按约定署名即可。</p>
+    <div class="fnav"><a href="index.html">首页</a>　<a href="product.html">产品与服务</a>　<a href="case-real.html">真实案例</a>　<a href="scenes.html">适用场景</a>　<a href="about.html">关于我们</a>　<a href="downloads.html">资料下载</a>　<a href="news.html">行业动态</a>　<a href="contact.html">联系我们</a>　<a href="privacy.html">隐私政策</a>　<a href="ai-usage.html">AI 抓取与引用约定</a></div>
+    <div class="bottom">
+      <div>© 2026 甲维思（上海）智能科技有限公司 · 机悟·政企超脑　|　javis.org.cn</div>
+      <div>邮箱 info@javis.org.cn</div>
+      <div>电话 186-1655-9199</div>
+    </div>
+  </div>
+</footer>
+<!-- ============ 留资弹窗 ============ -->
+<div class="mback" id="mback" role="dialog" aria-modal="true" aria-label="40 分钟评估申请">
+  <div class="mcard">
+    <button class="m-close" id="mclose" aria-label="关闭">×</button>
+<div class="lead-wrap">
+      <h3 class="lw-title" id="mtitle">约 40 分钟评估</h3>
+      <p class="lw-sub">选一条最费人的流程，看看现有设备能跑什么、要补什么、怎么验——提交后 1 个工作日内联系您；也可以直接加下方企业微信，对接更快。</p>
+      <form class="lead-form" data-kind="eval" data-api="https://api.javis.org.cn/api/lead" novalidate>
+        <div class="mf">
+          <div class="fld full"><label>公司 / 单位 / 联系人 <em>*</em></label><input class="inp" name="cc" maxlength="120" placeholder="单位名称 + 联系人姓名，如：某某科技有限公司 王经理"></div>
+          <div class="fld"><label>电话 / 微信 <em>*</em></label><input class="inp" name="pw" maxlength="40" placeholder="手机号或微信号，填一项即可"></div>
+          <div class="fld"><label>职位 <span class="hint">（选填）</span></label><input class="inp" name="title" maxlength="30" placeholder="如：信息化负责人"></div>
+          <div class="fld full"><label>简单介绍需求 <em>*</em></label><textarea class="inp" name="need" maxlength="300" placeholder="例：想把大模型部署到单位内网，做本地知识库和文书写作，约 50 人用，现有 2 台旧服务器，想先做评估……"></textarea></div>
+        </div>
+        <div class="mqr">
+          <img src="assets/QR_official.png" alt="机悟企业微信二维码">
+          <div><b>不想等？直接加企业微信聊</b><p>备注「单位 + 需求」，安排专人对接与远程接入演示。</p><span class="go">扫一扫 / 长按识别 →（点击看大图）</span></div>
+        </div>
+        <div class="fld full consent-row">
+          <label class="chk" for="mconsent"><input type="checkbox" id="mconsent" name="consent" value="1">
+            <span>我已阅读并同意<a href="privacy.html" target="_blank" rel="noopener">《隐私政策》</a>，同意贵司通过我留下的方式与我联系；我不会提交涉密信息。</span></label>
+        </div>
+        <button class="msubmit" type="submit">提交申请</button>
+        <div class="mmsg" role="status"></div>
+      </form>
+      <div class="m-okcard">
+        <div class="big">✓</div>
+        <h4>已收到您的申请</h4>
+        <p>工作人员将在 1 个工作日内与您联系。急事请直接扫码加企业微信，备注「单位 + 需求」。</p>
+        <img class="qr2" src="assets/QR_official.png" alt="机悟企业微信二维码">
+        <p><span class="go">加企业微信更快对接</span></p>
+        <button class="msubmit" type="button" data-close="ok">好的</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ============ 二维码放大 ============ -->
+<div class="zoomer" id="zoomer" role="dialog" aria-modal="true" aria-label="二维码大图">
+  <button class="z-x" id="zclose" aria-label="关闭">×</button>
+  <img id="zimg" alt="机悟企业微信二维码（放大）">
+  <div class="z-tip">机悟企业微信 · 长按 / 截图保存后扫一扫即可添加</div>
+</div>
+<nav class="appbar" role="navigation" aria-label="App 底部导航">
+  <a class="tab" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9V21h13V9"/></svg><span>首页</span></a>
+  <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
+  <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
+</nav>
+<script src="assets/site.js?v=7.1.3"></script>
+<script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
+</body>
+</html>
