@@ -6,7 +6,39 @@
     <atom:link href="https://javis.org.cn/feed.xml" rel="self" type="application/rss+xml"/>
     <description>与数据安全、云端 AI 可用性、本地化部署密切相关的重大公开事件与合规解读。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Tue, 01 Dec 2026 09:07:58 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 10:14:20 +0000</lastBuildDate>
+    <item>
+      <title>国产旗舰Step 5官宣：AA智能指数40分、每任务输出Token砍半、API价格不动</title>
+      <link>https://javis.org.cn/news-2026-12-01-step5-official-launch.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-01-step5-official-launch.html</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <category>国产模型 · 智能体</category>
+      <description>12月1日阶跃星辰正式发布旗舰基座模型Step 5——此前以HungerG代号匿名盲测的正是它的早期版本。Artificial Analysis智能指数40分（Preview为29），整套评测输出Token总量少约38%、单任务加权平均少53%，加权平均API成本降36%，每百万token价格不动。稀疏MoE约600B总参、27B激活，100万上下文。本轮先以闭源权重开放API，官方称开放权重即将到来。</description>
+    </item>
+    <item>
+      <title>美国AI巨头同踩刹车：Anthropic把下一代训练推迟至少6周，OpenAI提议给超级智能设上限</title>
+      <link>https://javis.org.cn/news-2026-12-01-anthropic-frontier-pause.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-01-anthropic-frontier-pause.html</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <category>国际厂商 · AI治理</category>
+      <description>11月30日（美东），AnthropicCEO阿莫代伊发长文披露：下一代模型预训练从11月推迟到明年1月，至少6周——不是出了事故，是主动抬高安全标准；超百名核心能力工程师转入安全项目。同一天，奥特曼与布罗克曼联合发文，提议给超级智能设动态能力上限。两家喊停的是同一件事：模型造模型的递归自我改进跑得太快。</description>
+    </item>
+    <item>
+      <title>中国AI规则密集落地：科技部给智能机器人研发划红线，全国首部地级市AI法规今天施行</title>
+      <link>https://javis.org.cn/news-2026-12-01-china-robot-ethics-suzhou-rule.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-01-china-robot-ethics-suzhou-rule.html</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <category>监管合规 · 具身智能</category>
+      <description>11月30日17时，科技部官网发布《智能机器人研发伦理指引》：人类须握有可中止的控制权，机器人身份须显著标识，情感陪伴产品不得以延长使用时长为优化目标，合成数据须标注属性、不得混同真实数据。同周，《苏州市人工智能产业发展和应用促进条例》定于12月1日施行——全国首部地级市AI专项地方性法规。一个管研发行为，一个促产业落地，具身智能被同时写进两份文件。</description>
+    </item>
+    <item>
+      <title>国产语音模型转向全双工：边听边说边办事，十项双工子能力平均83.65分（官方口径）</title>
+      <link>https://javis.org.cn/news-2026-12-01-qwen-audio-live-fullduplex.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-01-qwen-audio-live-fullduplex.html</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <category>国产模型 · 语音交互</category>
+      <description>11月30日，阿里千问发布全双工实时语音模型Qwen-Audio-3.1-Live：用户语音（A流）与模型发言状态（S流）沿同一时间线交错推进，模型发声时仍持续收听、可被打断修正。官方公布十类双工子能力测试平均83.65分，对比GPT-Live-1的64.21与SeedDuplex的50.64；打断场景响应率94.5%、话轮接管率99.16%。已上线千问AI平台提供API，处Preview阶段，最多四路任务并行。</description>
+    </item>
     <item>
       <title>单张 24 GB AMD 卡跑满 26 万上下文：手写 HIP 引擎 Nib 解码 186.8 tok/s，代价是只认一个模型</title>
       <link>https://javis.org.cn/news-2026-12-01-nib-amd-262k.html</link>
