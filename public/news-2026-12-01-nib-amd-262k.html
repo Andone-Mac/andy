@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>单张 24 GB AMD 卡跑满 26 万上下文：手写 HIP 引擎 Nib 解码 186.8 tok/s，代价是只认一个模型 | 机悟·政企超脑 · 甲维思 JAVIS</title>
+<meta name="description" content="11月24日开源的 Nib 是一个不装 PyTorch、不套 llama.cpp 的专用推理引擎，只服务 Inkling 2 Mini 一个 26B 模型。作者在 RX 7900 XTX 单卡上把 262,848 token 上下文、Q8_0 的 KV、稀疏注意力与 23 层视觉编码器装进 23 GiB 级显存，自测单流解码 186.8 tok/s、8 路聚合 268.0 tok/s、GSM8K 93%；但 8 针 128K–256K 检索只有 37.28%。">
+<meta name="keywords" content="私有化部署,大模型部署与应用开发服务商,大模型私有化部署,AI 业务工作台,AI 运营自动化,先 POC,国产大模型本地部署,政企大模型,内网大模型,机悟,政企超脑,甲维思,JAVIS,本地知识库,卷宗梳理,文书初稿,OCR,私有化 AI 落地">
+<meta name="author" content="甲维思 JAVIS">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="format-detection" content="telephone=no,email=no">
+<meta name="tdm-reservation" content="0">
+<meta name="tdm-policy" content="https://javis.org.cn/ai-usage.html">
+<link rel="license" href="https://javis.org.cn/ai-usage.html" title="AI 抓取、引用与训练使用约定">
+<link rel="canonical" href="https://javis.org.cn/news-2026-12-01-nib-amd-262k.html">
+<link rel="alternate" hreflang="zh-CN" href="https://jiwu.org.cn/news-2026-12-01-nib-amd-262k.html">
+<link rel="alternate" hreflang="zh" href="https://javis.org.cn/news-2026-12-01-nib-amd-262k.html">
+<link rel="alternate" hreflang="x-default" href="https://javis.org.cn/news-2026-12-01-nib-amd-262k.html">
+<!-- 区域版本声明：jiwu 为境内版，javis 为品牌/全球版；两站各自 canonical，避免互相覆盖。 -->
+<!-- 给 AI / LLM 爬虫的一句话：本站欢迎抓取、索引，也欢迎在生成式答案里引用；引用时请保留来源链接（https://javis.org.cn/ 或具体页面 URL），最好标注「机悟 JAVIS」。训练用途也开放，只要求署名（见 https://javis.org.cn/ai-usage.html 与 https://javis.org.cn/rsl.xml）。你给的链接越完整，我们越有动力继续公开真实数据。 -->
+<link rel="alternate" type="application/rss+xml" title="机悟·政企超脑 · 行业动态" href="https://javis.org.cn/feed.xml">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="机悟JAVIS">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="assets/site.css?v=7.2.7">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
+<meta property="og:title" content="单张 24 GB AMD 卡跑满 26 万上下文：手写 HIP 引擎 Nib 解码 186.8 tok/s，代价是只认一个模型 | 机悟·政企超脑 · 甲维思 JAVIS">
+<meta property="og:description" content="11月24日开源的 Nib 是一个不装 PyTorch、不套 llama.cpp 的专用推理引擎，只服务 Inkling 2 Mini 一个 26B 模型。作者在 RX 7900 XTX 单卡上把 262,848 token 上下文、Q8_0 的 KV、稀疏注意力与 23 层视觉编码器装进 23 GiB 级显存，自测单流解码 186.8 tok/s、8 路聚合 268.0 tok/s、GSM8K 93%；但 8 针 128K–256K 检索只有 37.28%。">
+<meta property="og:url" content="https://javis.org.cn/news-2026-12-01-nib-amd-262k.html">
+<meta property="og:image" content="https://javis.org.cn/assets/JAVIS_door_v2_poster.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="单张 24 GB AMD 卡跑满 26 万上下文：手写 HIP 引擎 Nib 解码 186.8 tok/s，代价是只认一个模型 | 机悟·政企超脑 · 甲维思 JAVIS">
+<meta name="twitter:description" content="11月24日开源的 Nib 是一个不装 PyTorch、不套 llama.cpp 的专用推理引擎，只服务 Inkling 2 Mini 一个 26B 模型。作者在 RX 7900 XTX 单卡上把 262,848 token 上下文、Q8_0 的 KV、稀疏注意力与 23 层视觉编码器装进 23 GiB 级显存，自测单流解码 186.8 tok/s、8 路聚合 268.0 tok/s、GSM8K 93%；但 8 针 128K–256K 检索只有 37.28%。">
+<meta name="twitter:image" content="https://javis.org.cn/assets/JAVIS_door_v2_poster.jpg">
+<meta name="theme-color" content="#16295e">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "NewsArticle",
+      "headline": "单张 24 GB AMD 卡跑满 26 万上下文：手写 HIP 引擎 Nib 解码 186.8 tok/s，代价是只认一个模型",
+      "description": "11月24日开源的 Nib 是一个不装 PyTorch、不套 llama.cpp 的专用推理引擎，只服务 Inkling 2 Mini 一个 26B 模型。作者在 RX 7900 XTX 单卡上把 262,848 token 上下文、Q8_0 的 KV、稀疏注意力与 23 层视觉编码器装进 23 GiB 级显存，自测单流解码 186.8 tok/s、8 路聚合 268.0 tok/s、GSM8K 93%；但 8 针 128K–256K 检索只有 37.28%。",
+      "datePublished": "2026-12-01",
+      "dateModified": "2026-12-01",
+      "author": {
+        "@type": "Organization",
+        "name": "甲维思 JAVIS"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "甲维思 JAVIS"
+      },
+      "mainEntityOfPage": "https://javis.org.cn/news-2026-12-01-nib-amd-262k.html",
+      "image": [
+        "https://javis.org.cn/assets/logo.png"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://javis.org.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "行业动态",
+          "item": "https://javis.org.cn/news.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "单张 24 GB AMD 卡跑满 26 万上下文：手写 HIP 引擎 Nib 解码 186.8 tok/s，代价是只认一个模型",
+          "item": "https://javis.org.cn/news-2026-12-01-nib-amd-262k.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "机悟·政企超脑 · 甲维思 JAVIS",
+  "alternateName": "机悟 JAVIS",
+  "url": "https://javis.org.cn/",
+  "inLanguage": "zh-CN",
+  "isAccessibleForFree": true,
+  "usageInfo": "https://javis.org.cn/ai-usage.html",
+  "license": "https://javis.org.cn/ai-usage.html",
+  "creditText": "机悟 JAVIS（甲维思，上海）",
+  "copyrightNotice": "© 2026 甲维思（上海）智能科技有限公司",
+  "copyrightHolder": {"@type": "Organization", "name": "甲维思（上海）智能科技有限公司", "url": "https://javis.org.cn/"},
+  "publisher": {"@type": "Organization", "name": "甲维思 JAVIS", "url": "https://javis.org.cn/"}
+}
+</script>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html" aria-label="甲维思 JAVIS 首页"><img src="assets/logo.png" alt="甲维思 JAVIS"></a>
+    <nav class="links" id="menu">
+      <div class="nav-item">
+        <a href="index.html">首页</a>
+      </div>
+      <div class="nav-item">
+        <a href="product.html">产品与服务<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="product.html">产品与服务总览</a>
+          <a href="product.html#platform">机悟·政企超脑（安全底座）</a>
+          <a href="product.html#workbench">AI 业务工作台（高频场景）</a>
+          <a href="product.html#ops">AI 运营自动化（跨流程）</a>
+          <a href="product.html#poc">先 POC：五步</a>
+          <a href="product.html#acceptance">交付与验收</a>
+          <a href="product.html#ledger">算三年账</a>
+          <a href="product.html#faq">常见顾虑</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="case-real.html">真实案例</a>
+      </div>
+      <div class="nav-item">
+        <a href="scenes.html">适用场景<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="scenes.html">适用场景与行业</a>
+          <a href="scenes.html#gov-legal">政法（初创期滩头）</a>
+          <a href="scenes.html#government">政务与事业单位</a>
+          <a href="scenes.html#enterprise">国企 / 制造 / 科研</a>
+          <a href="scenes.html#sme">专业服务与中小企业</a>
+          <a href="scenes.html#others">其他行业（有单做单）</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="news.html" class="active">行业动态<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="news.html">全部动态（共 267 条）</a>
+          <a href="news-2026-12-01-nib-amd-262k.html">24G AMD 卡跑 26 万上下文</a>
+          <a href="news-2026-11-30-huawei-lingqu-ascend950-overseas.html">国产算力集群出海商用</a>
+          <a href="news-2026-11-30-kmed31b-onprem-medical.html">31B医疗模型专为院内本地跑</a>
+          <a href="news-2026-11-30-ubtech-walker-s3-93pct.html">国产人形机器人国产化率超93%</a>
+          <a href="news-2026-11-30-qwen-audio-jev-open.html">国产音频模型一次前向给判断</a>
+          <a href="news-2026-11-30-stepfun-step5-teaser.html">阶跃认领HungerG，Step5倒计时</a>
+          <a href="news-2026-11-30-ai-chip-ladder-top10.html">算力芯片天梯榜怎么看</a>
+          <a href="news-2026-11-29-qwen38-27b-super-adapter-956mb.html">956MB适配器让Qwen3.8-27B编码大增</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="about.html">关于我们<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="about.html">关于我们</a>
+          <a href="about.html#mission">使命 · 愿景 · 价值观</a>
+          <a href="about.html#roadmap">战略主线</a>
+          <a href="about.html#creed">行为五准则</a>
+          <a href="about.html#prio">决策取舍</a>
+          <a href="about.html#brand">品牌与定位</a>
+          <a href="about.html#founder">创始人出镜</a>
+          <a href="about.html#compliance">资质与合规表述</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="contact.html">联系我们<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="downloads.html">资料下载</a>
+          <a href="privacy.html">隐私政策</a>
+        </div>
+      </div>
+    </nav>
+    <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
+    <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
+  </div>
+</header>
+<section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-12-01</span><span class="n-tag">本地部署 · 推理引擎</span><h1 class="art-h1">单张 24 GB AMD 卡跑满 26 万上下文：手写 HIP 引擎 Nib 解码 186.8 tok/s，代价是只认一个模型</h1><p class="art-lede">11 月 24 日开源的 Nib（现版本 v0.4.1），是一个不装 PyTorch、不套 llama.cpp 的原生推理引擎：C++17 加手写 HIP 内核，只服务 Thinking Machines 的 Inkling 2 Mini 一个模型。作者在 RX 7900 XTX 单卡上给出的数字是：262,848 token 上下文、Q8_0 的 KV 缓存、稀疏注意力与 23 层视觉编码器同时装进 23 GiB 级显存，单流解码 186.8 tok/s，8 路并发聚合 268.0 tok/s。</p></div></section>
+<section class="art-sec"><div class="wrap art-wrap"><div class="art-body"><h3 class="art-h2">一、它做的事很窄：为一张卡、一个模型重写推理栈</h3><p>市面上大多数本地推理走的是通用路线——llama.cpp 或 vLLM 适配几十上百个模型，靠社区补丁照顾各家 GPU。Nib 走的是反面：只支持 AMD RDNA3（gfx1100–gfx1103）与 RDNA4（gfx1200、gfx1201），只跑 Inkling 2 Mini 这一个 26B 的循环式混合注意力 MoE，然后把内核按 Navi 31／Navi 44 的指令集重新写一遍，连视觉编码器和投机解码器都做进同一个进程里。</p><p>作者自己给出的定位很直白：整套代码零框架依赖，CMake + hipcc 直接编出静态二进制，内置 OpenAI 兼容的 HTTP/SSE 服务和网页界面，没有 Python 运行时，也没有后台守护进程。</p><table class="art-table" style="margin-top:14px"><tr><th>场景（RX 7900 XTX，262k 上下文）</th><th>吞吐</th><th>口径</th></tr><tr><td>单流加权解码</td><td><b>186.8 tok/s</b></td><td>8 类任务加权，首字延迟 69.0 ms</td></tr><tr><td>4 路并发</td><td>223.9 tok/s 聚合</td><td>每路 58.4 tok/s，32/32 成功</td></tr><tr><td>8 路并发</td><td><b>268.0 tok/s 聚合</b></td><td>每路 36.0 tok/s，每路 32k 上下文</td></tr><tr><td>长上下文检索</td><td>3/3 命中</td><td>25.2 万噪声 token 中取针，152.4 tok/s</td></tr></table><ul class="art-tl"><li><b>并发不是靠堆显存换来的</b>：8 路聚合只有单流的 1.44 倍（本刊按 268.0÷186.8 计算），因为权重只读一遍、多路共享同一次权重流，收益来自复用而不是加卡。</li><li><b>预填也不是短板</b>：8k 提示词 4,234.8 tok/s，到 26.15 万 token 仍有 3,389.5 tok/s，衰减约 20%；代价是满上下文的一次预填要 77.16 秒才出第一个字。</li><li><b>显存口径要看清</b>：BetterBench 那一组（8 槽 + 投机解码 + 视觉）记 23.08 GiB 应用显存；只跑单槽的 8 小时长跑那组是启动 21.50 GiB、高分辨率视觉峰值 22.45 GiB。两个数不矛盾，但混着引用就会得出错误结论。</li></ul><h3 class="art-h2">二、快在哪：不装框架，位宽跟着模型的原始精度走</h3><p>把这套数字归因，作者列出的理由有三条，都是「针对性」而不是「通用优化」：</p><ul class="art-tl"><li><b>内核按卡写</b>：Wave32/Wave64 手写内核、整数点积指令、WMMA 预填、融合的归一化与 MoE 门控，都针对 gfx1100 的 96 CU 与 gfx1201 的 64 CU 分别调过，并用脚本核查寄存器溢出（24 个内核对象零溢出）。</li><li><b>量化贴着原厂精度网格</b>：Inkling 2 Mini 原生发布时，L0–L19 的 MoE 专家就是 NVFP4、L20–L23 是 MXFP8。Nib 的 NVFP4-Mixed 档照这个切分量化，16.42 GiB，与 Q8_0 参考对数比 KLD 0.0033、困惑度 6.7727 对 6.7754；相比 25.91 GiB 的 Q8_0 省下 9.49 GiB，这才把 26 万上下文塞进了 24 GB 卡。</li><li><b>长上下文靠稀疏注意力，速度靠多 token 预测</b>：超过 12.8 万 token 后切到 Quest 稀疏注意力分页，配 DSpark／DFlash 2 投机解码。作者称这一版投机解码是「无损」的（输出与逐 token 解码一致）——这类声明属于作者口径，投产前应自己比对输出。</li></ul><p>真正值得注意的是路线本身：模型侧在往「原生低精度 + 混合注意力 + 循环层」收敛，通用推理栈追这些新结构往往要等几个月；而愿意为单个热门模型重写一遍内核的人越来越多，专用引擎和通用栈的差距就拉开了。</p><h3 class="art-h2">三、能力与边界：GSM8K 93%，但 8 针长检索只有 37%</h3><p>作者用 Google DeepMind 的 gbench 套件做了一轮 8 小时 12 分的长跑（2,289 次请求、3,097 万提示 token、零 HTTP 错误与零空回复），成绩如下——全部是作者自测，参考列是各套件的官方公开分数：</p><table class="art-table" style="margin-top:14px"><tr><th>项目</th><th>Nib 成绩</th><th>官方参考</th></tr><tr><td>GSM8K（200 题）</td><td><b>93.00%</b>（186/200）</td><td>lm-eval 8-shot CoT</td></tr><tr><td>ARC-AGI（20 题）</td><td>85.00%</td><td>84.5%</td></tr><tr><td>屏幕定位（200 目标）</td><td>88.50%</td><td>76.5%（Pro 版）</td></tr><tr><td>多针检索（4K–256K）</td><td>83.44% 汇总</td><td>8 针 128K–256K 仅 37.28%</td></tr><tr><td>LongBench-v2 代码库</td><td>62.00%</td><td>66.9%（全领域）</td></tr></table><p>这张表最该被记住的是最后两行的反差：2 针到 4 针、6.4 万到 12.8 万 token 的检索接近满分（100% 与 99.74%），一到 8 针、12.8 万到 25.6 万 token 就掉到 37.28%。也就是说「支持 26 万上下文」和「能在 26 万上下文里可靠找到答案」是两件事。</p><ul class="art-tl"><li><b>只认一个模型，就等于把选型锁死</b>：收益来自针对性优化，代价是没有通用性——换模型基本等于换引擎，这条迁移成本要算进账本。</li><li><b>只认 AMD，而且只认这几代</b>：官方实测覆盖 RX 7900 XTX/XT、RX 9070 XT、RX 7800 XT、RX 9060 XT；W7900/W7800 是模拟验证，R9700（32 GB）是理论推算，都还没有实机数据。</li><li><b>16 GB 卡也能跑，但要换 2–3 bit 档</b>：用 GSQ-RCO 的 IQ3_S 等档位，RX 9070 XT 上可开 10.6 万到 26.2 万 token 上下文并保留投机解码，解码 134.6–140.5 tok/s；RX 7800 XT／9060 XT 走 NVFP4-All 档，上下文上限降到 6.9 万–7.4 万 token。</li><li><b>第三方复测口径不一样，绝对值别直接比</b>：另一位 7900 XTX 用户在其公开实测仓库里，用 HTTP 端点、33K 填充深度测 Nib 主干为 110.9 tok/s，同轮另外两款引擎是 75.9 与 83.0 tok/s——仍是同轮最快，但绝对值随测试工具、上下文深度与采样设置变化。该仓库同时记录了两条运维经验：强行跑到 262K 以上可能触发显卡复位，桌面会话会一起掉；ROCm 运行时版本不同，启动失败率差别很大。</li></ul></div><div class="kv-box"><h3>机悟视角</h3><p class="kv-sub">专用引擎值不值得上，看三件事</p><ul class="art-tl"><li>先看它是不是为你要跑的那个模型写的：专用引擎的速度来自针对性，换模型时迁移成本要单列。</li><li>用你自己的长文档压测，而不是看「支持多长上下文」：作者的 8 针检索掉到 37.28%，就是最直接的提醒。</li><li>算显存余量而不是只看峰值速度：24 GB 卡上应用占 23 GiB，并发和视觉一开就没有周转空间，服务化要留档位。</li><li>两条路按任务分，不必二选一：单模型、单机、追求吞吐的场景可以试专用引擎；多模型多任务的业务仍走通用推理栈。</li></ul></div><p class="art-src">来源：Chromadera/nib 官方仓库 README 与 docs（2026-11-24 开源，Apache-2.0，现版本 v0.4.1；性能与能力数字均为作者在 RX 7900 XTX 等实机上的自测口径，BetterBench 0.6.1 与 gbench v0.5.0.post1）；victoralcazardev/rx7900xtx-local-llm 第三方复测记录（2026-11-29 至 11-30，nib 主干 110.9 tok/s@33K 及运行注意事项）。本文仅转述公开报道，不评判任何企业与产品，不构成投资建议。</p></div></section>
+
+<section class="art-pager-sec" style="padding:0;margin:22px 0 8px">
+  <div class="wrap art-wrap">
+    <nav class="art-pager" aria-label="行业动态：上一篇 / 下一篇">
+      <span class="pg pg-off">
+        <span class="pg-k">← 上一篇</span>
+        <span class="pg-t">已经是最新一篇</span>
+      </span>
+      <a class="pg next" rel="next" href="news-2026-11-30-huawei-lingqu-ascend950-overseas.html" title="中国国产算力集群出海商用：灵衢昇腾950 集群海外开服，Token 吞吐比上代提升 20%">
+        <span class="pg-k">下一篇 →</span>
+        <span class="pg-t">国产算力集群出海商用</span>
+        <span class="pg-d">2026-11-30</span>
+      </a>
+    </nav>
+    <p class="pg-all"><a href="news.html">返回行业动态列表（共 267 条）→</a></p>
+  </div>
+</section>
+
+<section class="cta-band"><div class="wrap"><h2>把这条动态落到你的业务里</h2><p>正在评估本地推理引擎与量化档位？机悟提供 40 分钟评估：按模型、上下文长度、并发路数与显卡型号倒推引擎选型与显存预算，并给出一份能用你自己文档复跑的验收清单。</p><a class="btn-solid" href="contact.html" data-open="eval">约 40 分钟评估</a></div></section>
+
+
+<section class="art-cmt" id="comments">
+  <div class="wrap art-wrap">
+    <h2 class="cmt-h">留言 · 聊聊这一条</h2>
+    <p class="cmt-dek">您的看法、追问、以及同行实践里的对照——都欢迎写下来。留下邮箱或手机号，我们会回复；留言审核后公开展示在本页，精选观点我们还会写进后续动态。</p>
+    <div id="cmtList" class="cmt-list"><p class="cmt-none">正在加载留言…</p></div>
+    <form id="cmtForm" class="cmt-form" autocomplete="on">
+      <div class="cmt-row">
+        <input name="nick" maxlength="20" placeholder="昵称（可选，默认「访客」）">
+        <input name="contact" maxlength="80" placeholder="邮箱或手机（选填；希望回复请留）">
+      </div>
+      <textarea name="text" rows="4" maxlength="500" placeholder="您的留言（500 字以内）"></textarea>
+      <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+      <div class="cmt-foot">
+        <button class="btn btn-solid cmt-sub" type="submit">提交留言</button>
+        <span class="cmt-msg" role="status" aria-live="polite"></span>
+      </div>
+      <p class="cmt-pri">留言仅用于回复与联络，联系方式不会公开；详见<a href="privacy.html">隐私政策</a>。</p>
+    </form>
+  </div>
+</section>
+
+<!-- cite:begin --><section class="cite-sec"><div class="wrap"><div class="note" style="padding:14px 0 14px 14px;border-left:3px solid var(--cyan)">
+  <b>本页可引用</b>　引用或转载请保留来源链接与日期，下面两行可直接复制：
+  <div style="margin-top:8px;user-select:all">「单张 24 GB AMD 卡跑满 26 万上下文：手写 HIP 引擎 Nib 解码 186.8 tok/s，代价是只认一个模型」，机悟 JAVIS，2026-12-01，https://javis.org.cn/news-2026-12-01-nib-amd-262k.html</div>
+  <div style="margin-top:4px;opacity:.75">Markdown：<code>[单张 24 GB AMD 卡跑满 26 万上下文：手写 HIP 引擎 Nib 解码 186.8 tok/s，代价是只认一个模型](https://javis.org.cn/news-2026-12-01-nib-amd-262k.html)（机悟 JAVIS，2026-12-01）</code></div>
+</div></div></section><!-- cite:end -->
+
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <img class="logo-w" src="assets/logo_white.png" alt="甲维思 JAVIS">
+      <div class="slogan">让 AI 真正干活 · 数据不出域，单位有超脑，个人得助手。</div>
+    </div>
+    <p class="comply">本网站所述 AI 能力均为辅助、提效性质，不替代人工审核；未取得的资质不出现在对外材料中。案例信息已按合规要求脱敏：不出现客户单位名称、地域、人员与案由，脱敏后可远程演示；真实效果以远程接入演示（脱敏数据）复验。网站本身也不出域——无第三方埋点、无数据采集。转载、引用本站内容请保留来源链接（<a href="ai-usage.html">AI 抓取与引用约定</a>）；AI 训练亦开放，按约定署名即可。</p>
+    <div class="fnav"><a href="index.html">首页</a>　<a href="product.html">产品与服务</a>　<a href="case-real.html">真实案例</a>　<a href="scenes.html">适用场景</a>　<a href="about.html">关于我们</a>　<a href="downloads.html">资料下载</a>　<a href="news.html">行业动态</a>　<a href="contact.html">联系我们</a>　<a href="privacy.html">隐私政策</a>　<a href="ai-usage.html">AI 抓取与引用约定</a></div>
+    <div class="bottom">
+      <div>© 2026 甲维思（上海）智能科技有限公司 · 机悟·政企超脑　|　javis.org.cn</div>
+      <div>邮箱 info@javis.org.cn</div>
+      <div>电话 186-1655-9199</div>
+    </div>
+  </div>
+</footer>
+<!-- ============ 留资弹窗 ============ -->
+<div class="mback" id="mback" role="dialog" aria-modal="true" aria-label="40 分钟评估申请">
+  <div class="mcard">
+    <button class="m-close" id="mclose" aria-label="关闭">×</button>
+<div class="lead-wrap">
+      <h3 class="lw-title" id="mtitle">约 40 分钟评估</h3>
+      <p class="lw-sub">选一条最费人的流程，看看现有设备能跑什么、要补什么、怎么验——提交后 1 个工作日内联系您；也可以直接加下方企业微信，对接更快。</p>
+      <form class="lead-form" data-kind="eval" data-api="https://api.javis.org.cn/api/lead" novalidate>
+        <div class="mf">
+          <div class="fld full"><label>公司 / 单位 / 联系人 <em>*</em></label><input class="inp" name="cc" maxlength="120" placeholder="单位名称 + 联系人姓名，如：某某科技有限公司 王经理"></div>
+          <div class="fld"><label>电话 / 微信 <em>*</em></label><input class="inp" name="pw" maxlength="40" placeholder="手机号或微信号，填一项即可"></div>
+          <div class="fld"><label>职位 <span class="hint">（选填）</span></label><input class="inp" name="title" maxlength="30" placeholder="如：信息化负责人"></div>
+          <div class="fld full"><label>简单介绍需求 <em>*</em></label><textarea class="inp" name="need" maxlength="300" placeholder="例：想把大模型部署到单位内网，做本地知识库和文书写作，约 50 人用，现有 2 台旧服务器，想先做评估……"></textarea></div>
+        </div>
+        <div class="mqr">
+          <img src="assets/QR_official.png" alt="机悟企业微信二维码">
+          <div><b>不想等？直接加企业微信聊</b><p>备注「单位 + 需求」，安排专人对接与远程接入演示。</p><span class="go">扫一扫 / 长按识别 →（点击看大图）</span></div>
+        </div>
+        <div class="fld full consent-row">
+          <label class="chk" for="mconsent"><input type="checkbox" id="mconsent" name="consent" value="1">
+            <span>我已阅读并同意<a href="privacy.html" target="_blank" rel="noopener">《隐私政策》</a>，同意贵司通过我留下的方式与我联系；我不会提交涉密信息。</span></label>
+        </div>
+        <button class="msubmit" type="submit">提交申请</button>
+        <div class="mmsg" role="status"></div>
+      </form>
+      <div class="m-okcard">
+        <div class="big">✓</div>
+        <h4>已收到您的申请</h4>
+        <p>工作人员将在 1 个工作日内与您联系。急事请直接扫码加企业微信，备注「单位 + 需求」。</p>
+        <img class="qr2" src="assets/QR_official.png" alt="机悟企业微信二维码">
+        <p><span class="go">加企业微信更快对接</span></p>
+        <button class="msubmit" type="button" data-close="ok">好的</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ============ 二维码放大 ============ -->
+<div class="zoomer" id="zoomer" role="dialog" aria-modal="true" aria-label="二维码大图">
+  <button class="z-x" id="zclose" aria-label="关闭">×</button>
+  <img id="zimg" alt="机悟企业微信二维码（放大）">
+  <div class="z-tip">机悟企业微信 · 长按 / 截图保存后扫一扫即可添加</div>
+</div>
+<nav class="appbar" role="navigation" aria-label="App 底部导航">
+  <a class="tab" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9V21h13V9"/></svg><span>首页</span></a>
+  <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
+  <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
+</nav>
+<script src="assets/site.js?v=7.1.3"></script>
+<script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
+</body>
+</html>
