@@ -6,7 +6,15 @@
     <atom:link href="https://javis.org.cn/feed.xml" rel="self" type="application/rss+xml"/>
     <description>与数据安全、云端 AI 可用性、本地化部署密切相关的重大公开事件与合规解读。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Tue, 01 Dec 2026 10:14:20 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 05:57:37 +0000</lastBuildDate>
+    <item>
+      <title>DeepSeek 开源昇腾 950 生产推理代码：98K 输入首字 277 ms、每卡每小时 118 元，单卡吞吐仍是对照机型的 1/2.4</title>
+      <link>https://javis.org.cn/news-2026-12-02-deepseek-ascend950-production.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-02-deepseek-ascend950-production.html</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
+      <category>国产算力 · 芯模协同</category>
+      <description>12月1日晚间 DeepSeek 开源 DeepInfer 在华为昇腾 950 上的生产级推理代码（同日提交 259 个文件，CANN 9.3、aarch64、8 卡预填充 + 64 卡解码）。官方线上数据：9.84 万 token 输入、首字 P50 277 ms、单流 137.9 tok/s、每卡每小时 118 元；单卡吞吐仍是对照机型的 1/2.4 到 1/3。正文梳理 2025 春节至今的芯模协同时间线、FlashMLA 98.5% 峰值利用率，以及三项未开源的缺件。</description>
+    </item>
     <item>
       <title>国产旗舰Step 5官宣：AA智能指数40分、每任务输出Token砍半、API价格不动</title>
       <link>https://javis.org.cn/news-2026-12-01-step5-official-launch.html</link>

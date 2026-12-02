@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DeepSeek 开源昇腾 950 生产推理代码：98K 输入首字 277 ms、每卡每小时 118 元，单卡吞吐仍是对照机型的 1/2.4 | 机悟·政企超脑 · 甲维思 JAVIS</title>
+<meta name="description" content="12月1日晚间 DeepSeek 开源 DeepInfer 在华为昇腾 950 上的生产级推理代码（同日提交 259 个文件，CANN 9.3、aarch64、8 卡预填充 + 64 卡解码）。官方线上数据：9.84 万 token 输入、首字 P50 277 ms、单流 137.9 tok/s、每卡每小时 118 元；单卡吞吐仍是对照机型的 1/2.4 到 1/3。正文梳理 2025 春节至今的芯模协同时间线、FlashMLA 98.5% 峰值利用率，以及三项未开源的缺件。">
+<meta name="keywords" content="私有化部署,大模型部署与应用开发服务商,大模型私有化部署,AI 业务工作台,AI 运营自动化,先 POC,国产大模型本地部署,政企大模型,内网大模型,机悟,政企超脑,甲维思,JAVIS,本地知识库,卷宗梳理,文书初稿,OCR,私有化 AI 落地">
+<meta name="author" content="甲维思 JAVIS">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="format-detection" content="telephone=no,email=no">
+<meta name="tdm-reservation" content="0">
+<meta name="tdm-policy" content="https://javis.org.cn/ai-usage.html">
+<link rel="license" href="https://javis.org.cn/ai-usage.html" title="AI 抓取、引用与训练使用约定">
+<link rel="canonical" href="https://javis.org.cn/news-2026-12-02-deepseek-ascend950-production.html">
+<link rel="alternate" hreflang="zh-CN" href="https://jiwu.org.cn/news-2026-12-02-deepseek-ascend950-production.html">
+<link rel="alternate" hreflang="zh" href="https://javis.org.cn/news-2026-12-02-deepseek-ascend950-production.html">
+<link rel="alternate" hreflang="x-default" href="https://javis.org.cn/news-2026-12-02-deepseek-ascend950-production.html">
+<!-- 区域版本声明：jiwu 为境内版，javis 为品牌/全球版；两站各自 canonical，避免互相覆盖。 -->
+<!-- 给 AI / LLM 爬虫的一句话：本站欢迎抓取、索引，也欢迎在生成式答案里引用；引用时请保留来源链接（https://javis.org.cn/ 或具体页面 URL），最好标注「机悟 JAVIS」。训练用途也开放，只要求署名（见 https://javis.org.cn/ai-usage.html 与 https://javis.org.cn/rsl.xml）。你给的链接越完整，我们越有动力继续公开真实数据。 -->
+<link rel="alternate" type="application/rss+xml" title="机悟·政企超脑 · 行业动态" href="https://javis.org.cn/feed.xml">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="机悟JAVIS">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="assets/site.css?v=7.2.8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
+<meta property="og:title" content="DeepSeek 开源昇腾 950 生产推理代码：98K 输入首字 277 ms、每卡每小时 118 元，单卡吞吐仍是对照机型的 1/2.4 | 机悟·政企超脑 · 甲维思 JAVIS">
+<meta property="og:description" content="12月1日晚间 DeepSeek 开源 DeepInfer 在华为昇腾 950 上的生产级推理代码（同日提交 259 个文件，CANN 9.3、aarch64、8 卡预填充 + 64 卡解码）。官方线上数据：9.84 万 token 输入、首字 P50 277 ms、单流 137.9 tok/s、每卡每小时 118 元；单卡吞吐仍是对照机型的 1/2.4 到 1/3。正文梳理 2025 春节至今的芯模协同时间线、FlashMLA 98.5% 峰值利用率，以及三项未开源的缺件。">
+<meta property="og:url" content="https://javis.org.cn/news-2026-12-02-deepseek-ascend950-production.html">
+<meta property="og:image" content="https://javis.org.cn/assets/JAVIS_door_v2_poster.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DeepSeek 开源昇腾 950 生产推理代码：98K 输入首字 277 ms、每卡每小时 118 元，单卡吞吐仍是对照机型的 1/2.4 | 机悟·政企超脑 · 甲维思 JAVIS">
+<meta name="twitter:description" content="12月1日晚间 DeepSeek 开源 DeepInfer 在华为昇腾 950 上的生产级推理代码（同日提交 259 个文件，CANN 9.3、aarch64、8 卡预填充 + 64 卡解码）。官方线上数据：9.84 万 token 输入、首字 P50 277 ms、单流 137.9 tok/s、每卡每小时 118 元；单卡吞吐仍是对照机型的 1/2.4 到 1/3。正文梳理 2025 春节至今的芯模协同时间线、FlashMLA 98.5% 峰值利用率，以及三项未开源的缺件。">
+<meta name="twitter:image" content="https://javis.org.cn/assets/JAVIS_door_v2_poster.jpg">
+<meta name="theme-color" content="#16295e">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "NewsArticle",
+      "headline": "DeepSeek 开源昇腾 950 生产推理代码：98K 输入首字 277 ms、每卡每小时 118 元，单卡吞吐仍是对照机型的 1/2.4",
+      "description": "12月1日晚间 DeepSeek 开源 DeepInfer 在华为昇腾 950 上的生产级推理代码（同日提交 259 个文件，CANN 9.3、aarch64、8 卡预填充 + 64 卡解码）。官方线上数据：9.84 万 token 输入、首字 P50 277 ms、单流 137.9 tok/s、每卡每小时 118 元；单卡吞吐仍是对照机型的 1/2.4 到 1/3。正文梳理 2025 春节至今的芯模协同时间线、FlashMLA 98.5% 峰值利用率，以及三项未开源的缺件。",
+      "datePublished": "2026-12-02",
+      "dateModified": "2026-12-02",
+      "author": {
+        "@type": "Organization",
+        "name": "甲维思 JAVIS"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "甲维思 JAVIS"
+      },
+      "mainEntityOfPage": "https://javis.org.cn/news-2026-12-02-deepseek-ascend950-production.html",
+      "image": [
+        "https://javis.org.cn/assets/logo.png"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://javis.org.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "行业动态",
+          "item": "https://javis.org.cn/news.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "DeepSeek 开源昇腾 950 生产推理代码：98K 输入首字 277 ms、每卡每小时 118 元，单卡吞吐仍是对照机型的 1/2.4",
+          "item": "https://javis.org.cn/news-2026-12-02-deepseek-ascend950-production.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "机悟·政企超脑 · 甲维思 JAVIS",
+  "alternateName": "机悟 JAVIS",
+  "url": "https://javis.org.cn/",
+  "inLanguage": "zh-CN",
+  "isAccessibleForFree": true,
+  "usageInfo": "https://javis.org.cn/ai-usage.html",
+  "license": "https://javis.org.cn/ai-usage.html",
+  "creditText": "机悟 JAVIS（甲维思，上海）",
+  "copyrightNotice": "© 2026 甲维思（上海）智能科技有限公司",
+  "copyrightHolder": {"@type": "Organization", "name": "甲维思（上海）智能科技有限公司", "url": "https://javis.org.cn/"},
+  "publisher": {"@type": "Organization", "name": "甲维思 JAVIS", "url": "https://javis.org.cn/"}
+}
+</script>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html" aria-label="甲维思 JAVIS 首页"><img src="assets/logo.png" alt="甲维思 JAVIS"></a>
+    <nav class="links" id="menu">
+      <div class="nav-item">
+        <a href="index.html">首页</a>
+      </div>
+      <div class="nav-item">
+        <a href="product.html">产品与服务<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="product.html">产品与服务总览</a>
+          <a href="product.html#platform">机悟·政企超脑（安全底座）</a>
+          <a href="product.html#workbench">AI 业务工作台（高频场景）</a>
+          <a href="product.html#ops">AI 运营自动化（跨流程）</a>
+          <a href="product.html#poc">先 POC：五步</a>
+          <a href="product.html#acceptance">交付与验收</a>
+          <a href="product.html#ledger">算三年账</a>
+          <a href="product.html#faq">常见顾虑</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="case-real.html">真实案例</a>
+      </div>
+      <div class="nav-item">
+        <a href="scenes.html">适用场景<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="scenes.html">适用场景与行业</a>
+          <a href="scenes.html#gov-legal">政法（初创期滩头）</a>
+          <a href="scenes.html#government">政务与事业单位</a>
+          <a href="scenes.html#enterprise">国企 / 制造 / 科研</a>
+          <a href="scenes.html#sme">专业服务与中小企业</a>
+          <a href="scenes.html#others">其他行业（有单做单）</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="news.html" class="active">行业动态<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="news.html">全部动态（共 273 条）</a>
+          <a href="news-2026-12-02-deepseek-ascend950-production.html">DeepSeek昇腾生产推理开源</a>
+          <a href="news-2026-12-01-step5-official-launch.html">Step 5 官宣</a>
+          <a href="news-2026-12-01-anthropic-frontier-pause.html">Anthropic推迟训练</a>
+          <a href="news-2026-12-01-china-robot-ethics-suzhou-rule.html">机器人伦理+苏州条例</a>
+          <a href="news-2026-12-01-qwen-audio-live-fullduplex.html">千问全双工语音</a>
+          <a href="news-2026-12-01-nib-amd-262k.html">24G AMD 卡跑 26 万上下文</a>
+          <a href="news-2026-12-01-assessment-local-benchmark.html">24GB显卡综合实测</a>
+          <a href="news-2026-11-30-huawei-lingqu-ascend950-overseas.html">国产算力集群出海商用</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="about.html">关于我们<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="about.html">关于我们</a>
+          <a href="about.html#mission">使命 · 愿景 · 价值观</a>
+          <a href="about.html#roadmap">战略主线</a>
+          <a href="about.html#creed">行为五准则</a>
+          <a href="about.html#prio">决策取舍</a>
+          <a href="about.html#brand">品牌与定位</a>
+          <a href="about.html#founder">创始人出镜</a>
+          <a href="about.html#compliance">资质与合规表述</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="contact.html">联系我们<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="downloads.html">资料下载</a>
+          <a href="privacy.html">隐私政策</a>
+        </div>
+      </div>
+    </nav>
+    <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
+    <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
+  </div>
+</header>
+<section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-12-02</span><span class="n-tag">国产算力 · 芯模协同</span><h1 class="art-h1">DeepSeek 开源昇腾 950 生产推理代码：98K 输入首字 277 ms、每卡每小时 118 元，单卡吞吐仍是对照机型的 1/2.4</h1><p class="art-lede">12 月 1 日晚间，DeepSeek 把 DeepInfer 在华为昇腾 950 上的生产级推理代码开源了。这不是框架首发——框架本身 10 月 20 日就以 Apache-2.0 开源；这次交出来的是线上真正跑着的那条昇腾路径：算子、通信、内存管理、调度与部署文档，并附上真实流量的运行账本。同一张表里，DeepSeek 也把对照机型放在旁边：平均 9.84 万 token 输入下首字时延 277 ms、单流 138 tok/s、每卡每小时 118 元，单卡吞吐却是对方的 1/2.4 到 1/3。</p></div></section>
+<section class="art-sec"><div class="wrap art-wrap"><div class="art-body"><h3 class="art-h2">一、这次开源的不是框架，是「昇腾上的那条生产路径」</h3><p>把两件事分开看，才不会被「又开源了」带偏：</p><ul class="art-tl"><li><b>框架层面，10 月已经开完</b>：DeepInfer 是 DeepSeek 支撑大规模线上服务的高性能推理框架，Apache-2.0，脱胎于 vLLM，参考了 SGLang 与 TensorRT-LLM。开源版只支持一个模型——DeepSeek-V4.1-Flash-1017（Hugging Face 上权重为 MIT 许可），硬件列的是英伟达 SM100 与带 aarch64 主机的昇腾 950。两个许可不同，商用前要分别核对。</li><li><b>这次补的是昇腾生产路径</b>：12 月 1 日同日提交修改 259 个文件，CANN 从 9.2 升到 9.3，基准拓扑改为 8 张 NPU 做预填充、64 张做解码（各自跑在一个 scale-up 域内）。官方 Q&amp;A 还给了最小部署单元：1P+1D 能部署（实际 P/D 比例约 1:1），最小高效单元是 64+64。</li><li><b>「生产级」有明确边界</b>：README 把三项列为「完整推理服务需要、但本次不包含」——KV cache 系统、VE/PreFill/Decode 拆分部署、DP 副本之间的负载均衡。只拉起 offline_inference.py，拿到的是经过生产验证的推理核心，不是一套能对外开服的在线服务。</li></ul><p>换句话说，这次开源的价值不在「多了一个推理框架」，而在于：国产卡上跑头部模型的生产参数，第一次以可核对代码的形式公开，别人不必从零再铺一遍算子和调度。</p><h3 class="art-h2">二、线上账本：首字 277 ms、每卡每小时 118 元</h3><p>DeepSeek 公布的是昇腾 950DT-PC16 UBL128 机型上、V4.1-Flash 在 12 月 1 日 16:00–18:00 两个小时内承接线上流量的真实数据（厂商生产口径，非实验室跑分）：</p><table class="art-table" style="margin-top:14px"><tr><th>指标</th><th>昇腾 950DT</th><th>对照机型</th></tr><tr><td>预填充·每卡满载吞吐（不含缓存命中）</td><td>26.03K tps</td><td>77.74K tps</td></tr><tr><td>预填充·每卡满载吞吐（含缓存命中）</td><td>929.6K tps</td><td>2.776M tps</td></tr><tr><td>平均输入长度 / 缓存命中率</td><td>98.44K tokens / 97.20%</td><td>—</td></tr><tr><td>首字时延 P50 / P90</td><td><b>277 ms / 459 ms</b></td><td>205 ms / 380 ms</td></tr><tr><td>解码·每卡吞吐 / 单流输出</td><td>7.409K tps / <b>137.9 tok/s</b></td><td>17.84K tps / 238.9 tok/s</td></tr><tr><td>每卡每小时收入（闲时价）</td><td>¥117.9（$17.6）</td><td>¥318.1（$47.5）</td></tr><tr><td>P:D 卡数比</td><td>1.24 : 1</td><td>1 : 1</td></tr></table><p>口径要说清：收入按闲时价格折算，缓存命中 0.02 元/百万、未命中 1 元/百万、输出 4 元/百万，汇率按 1 美元 = 6.7 元，预填充按 80% 负载计；对照机型原文只写「某竞品」，未点名。</p><ul class="art-tl"><li><b>时延在同一量级</b>：首字 P50 只差 1.35 倍（本刊按 277÷205 计算），P90 差 1.21 倍——对 98K 这种重度输入，这是可用与不可用的区别，而不是快与慢的区别。</li><li><b>吞吐差 2.4 到 3 倍</b>：解码每卡 1/2.41、预填充每卡 1/2.99、每卡每小时收入 1/2.70，都是本刊按公告数字直接相除。这条不能省略——它说明「国产卡跑生产推理」成立，但不等于「单卡追平」。</li><li><b>「经济性」要看单位成本，不是每卡产出</b>：每卡产出低 2.7 倍，若卡价与整机成本也低出同量级，摊到每百万 token 的成本才可能接近。公告没有给卡价与整机报价，这句话目前无法独立核算，采购时要把两列并排：每百万 token 成本 + 时延分布。</li><li><b>别和 10 月那组数字直接相减</b>：10 月 20 日框架开源时，官方口径是每卡每小时营收 38 美元（NVIDIA 集群、谷价）；这次昇腾是 17.6 美元、对照 47.5 美元。三次的集群、观测窗口与 P:D 比例都不同，只能各自引用。</li></ul><h3 class="art-h2">三、单卡差在哪：算子已经榨到 98.5%，剩下的填不平</h3><p>11 月 26 日至 27 日，DeepSeek 在 GitHub 上集中更新了五个面向昇腾 950 的开源组件，其中 FlashMLA 的读数很扎眼：昇腾 950 上稀疏注意力预填充跑到 425 TFLOPS，约为硬件理论峰值的 98.5%；解码 372 TFLOPS，约 86.1%。同一份文档里，英伟达 B200 的对应数字是 1350 与 1024 TFLOPS。</p><table class="art-table" style="margin-top:14px"><tr><th>稀疏注意力算力</th><th>昇腾 950</th><th>英伟达 B200</th><th>比值</th></tr><tr><td>预填充</td><td>425 TFLOPS（98.5% 峰值）</td><td>1,350 TFLOPS</td><td>1 / 3.2</td></tr><tr><td>解码</td><td>372 TFLOPS（86.1% 峰值）</td><td>1,024 TFLOPS</td><td>1 / 2.8</td></tr><tr><td>9 月 30 日首版</td><td>410 / 360 TFLOPS</td><td>—</td><td>一月提升约 3.5 个点</td></tr></table><ul class="art-tl"><li><b>软件侧已经很难再挤</b>：98.5% 的峰值利用率意味着算子融合（把归一化、位置编码、注意力、精度转换合成一次计算）已经把片上内存往返压到很低；解码只有 86.1%，卡在 FP8/FP4 KV 的访存带宽上，这是结构性的。</li><li><b>差距来自芯片本身</b>：第三方机构 SemiAnalysis 10 月实测口径是，昇腾 950PR 的矩阵算力约为 H100 的 43%、B300 的 21%。制程代差造成的单卡差距，靠软件填不平——这也是为什么这次公告里主要讲的是系统吞吐与经济回报，而不是单卡跑分。</li><li><b>通信是另一条被补上的腿</b>：DeepEP-Ascend 在多卡专家并行场景下，8 到 32 卡的并行通信带宽做到物理链路的 90%–95%。对这个级别的 MoE 推理，通信效率往往比单卡算力更决定端到端表现。</li><li><b>升级会断旧模型</b>：这轮更新移除了 Hopper 架构与 V3、V3.2、V4.0 前代模型的支持，KV cache 格式也变了；跑旧模型要回退到旧 commit。生产环境升级前先冻结版本。</li></ul><h3 class="art-h2">四、从推理到训练：一条 18 个月的时间线</h3><p>把公开信息按时间排开，能看清这条合作不是一次发布会，而是逐层往底层走：</p><table class="art-table" style="margin-top:14px"><tr><th>时间</th><th>发生了什么</th><th>性质</th></tr><tr><td>2025 年 1 月</td><td>除夕夜到大年初二，3000 多张昇腾卡完成 V3/R1 部署验证，上线华为云贵安</td><td>推理侧首次规模化（《昇腾崛起》记载）</td></tr><tr><td>2025 年下半年</td><td>V3.2-Exp 发布，昇腾 0day 适配并开源推理代码</td><td>适配速度成为卖点</td></tr><tr><td>2026 年 4 月</td><td>V4 发布，昇腾进入首发名单，提出「芯模协同」；官方称 V4-Pro 受限于高端算力，等昇腾 950 超节点批量上市后价格大幅下调</td><td>模型厂商公开把算力写进定价预期</td></tr><tr><td>2026 年 9 月 30 日</td><td>开源面向昇腾的六项基础组件（TileLang、DeepGEMM-Ascend、FlashMLA、DeepEP-Ascend、DeepSelect、DeepJIT）；华为给 SuperPoD Flex 与 UBL128 组网、开放 Ascend C</td><td>软件栈逐项对齐，为训练迁移铺路</td></tr><tr><td>2026 年 10 月 20 日</td><td>DeepInfer 全量开源</td><td>框架层</td></tr><tr><td>2026 年 11 月 26–27 日</td><td>五个昇腾组件集中更新，FlashMLA 预填充利用率到 98.5%</td><td>算子层榨到极限</td></tr><tr><td>2026 年 12 月 1 日</td><td>昇腾 950 生产推理路径开源 + 线上运行账本</td><td>总装，且可核对</td></tr></table><p>训练侧仍在「报道」阶段，官方没有确认。可查的说法有三条：其一，《科创板日报》11 月 3 日引多名产业链人士称，下一代模型 V5 计划基于昇腾芯片做预训练；其二，The Information 10 月 20 日报道，DeepSeek 工程师已参与昇腾后续芯片的设计反馈，计划最快今年年底用 950DT 预训练，当前测试用了逾 1000 枚处理器，而完成大型模型预训练可能需要逾 1 万枚连续运行数周，2027 年一季度推出的 960DT 大部分产能将优先分配给它；其三，彭博 9 月报道称其在内蒙古乌兰察布的数据中心将部署至少 16 万颗 950DT。</p><p>另一条能落地的证据来自训练侧的下游：深圳河套学院 AI 训练平台团队联合哈工大（深圳）、深圳市大数据研究院与华为团队，依托昇腾 910C 集群完成了 1.6 万亿参数 DeepSeek-V4-Pro 的全参数后训练——注意是后训练，不含基础预训练。基础预训练能否在国产算力上跑通，目前还是问号。</p><p>供给侧的官方口径来自华为轮值董事长徐直军 11 月 30 日的媒体圆桌：昇腾 950 先出的是面向推理的 PR 版本，上市体量还不大；面向训练的 950DT 超节点仍在测试，规模供货预计今年年底或明年初；「从明年开始，大量模型的训练会构筑在 950DT 超节点上」，而产能「能产多少就供多少」。同日，华为云灵衢昇腾 950 智算集群服务面向全球商用上线（本站 11 月 30 日已单独成稿）。</p><h3 class="art-h2">五、该冷静看的四件事</h3><ul class="art-tl"><li><b>数字是厂商自测，没有第三方复现</b>：277 ms、138 tok/s、118 元都来自 DeepSeek 自己的生产窗口，「某竞品」未点名（业内多推测为 B200/GB200）。拿它当 SLA 之前，先在自己的机型与流量分布上重测一遍。</li><li><b>「生产级」不等于开箱即用</b>：KV cache、EPD 拆分、DP 负载均衡三项没给，自建在线服务要自己补存储、编排与调度，预算里别漏这块。</li><li><b>只支持昇腾 950，存量 910C 不在这条路径上</b>：算子与框架都指向 950 与最新 KV 格式，手里是 910C 集群的单位，短期拿不到这轮收益，得等对应的适配版本或厂商支持。</li><li><b>规模与能效仍是硬约束</b>：8192 卡无收敛全互联是官方标称的设计上限，公开可查的最大落地是 1024 卡超节点；第三方测算 CloudMatrix 384 的超节点单位算力耗电约为 GB200 NVL72 的两倍多。份额口径也要留神：IDC 给的 2026 年上半年数据是英伟达 34%、华为 28%，另有媒体引《经济学人》口径称英伟达已降到个位数份额，两者差异很大，不宜混用。</li></ul></div><div class="kv-box"><h3>机悟视角</h3><p class="kv-sub">国产算力进入「有账本」阶段，采购口径要跟着换</p><ul class="art-tl"><li>比价别再看每卡 TFLOPS：要两列——每百万 token 成本、首字与解码时延分布，再乘上你自己的输入长度与缓存命中率。</li><li>推理侧可以先上：已有真实流量账本，说明这条路能跑；训练侧仍要等 950DT 规模供货与实测，不要拿推理数据反推训练能力。</li><li>拿到开源代码先查缺件：KV cache、EPD 拆分、DP 负载均衡三项不在包里，自建预算与工期要按「补三个系统」算。</li><li>存量 910C 集群别套用这轮收益：算子只认 950 与最新 KV 格式，升级还会断旧模型，先冻结版本再评估。</li></ul></div><p class="art-src">来源：DeepSeek 官方公众号公告（2026-12-01）与 deepseek-ai/DeepInfer 仓库 README、doc（Apache-2.0，同日提交 259 个文件，昇腾基准 8P+64D）；C114 通信网、21 世纪经济报道、新京报贝壳财经、上海证券报（线上运行数据表、P:D 比例、闲时价与汇率口径、徐直军 11-30 媒体圆桌）；《科创板日报》2026-11-03（V5 计划基于昇腾预训练，引产业链人士）；The Information 2026-10-20（芯片设计协同、950DT 预训练时间表，经电子工程专辑等转述）；彭博 2026-09（内蒙古 16 万颗 950DT）；驱动中国 2026-11-29（FlashMLA 425/372 TFLOPS 与 9 月首版对照）；SemiAnalysis（第三方单卡与能效测算）；IDC（2026 年上半年中国 AI 芯片份额）。本文仅转述公开报道，性能与收入数字为厂商自测与生产口径、未经第三方独立复现，不评判任何企业与产品，不构成投资建议。</p></div></section>
+
+<section class="art-pager-sec" style="padding:0;margin:22px 0 8px">
+  <div class="wrap art-wrap">
+    <nav class="art-pager" aria-label="行业动态：上一篇 / 下一篇">
+      <span class="pg pg-off">
+        <span class="pg-k">← 上一篇</span>
+        <span class="pg-t">已经是最新一篇</span>
+      </span>
+      <a class="pg next" rel="next" href="news-2026-12-01-step5-official-launch.html" title="国产旗舰Step 5官宣：AA智能指数40分、每任务输出Token砍半、API价格不动">
+        <span class="pg-k">下一篇 →</span>
+        <span class="pg-t">Step 5 官宣</span>
+        <span class="pg-d">2026-12-01</span>
+      </a>
+    </nav>
+    <p class="pg-all"><a href="news.html">返回行业动态列表（共 273 条）→</a></p>
+  </div>
+</section>
+
+<section class="cta-band"><div class="wrap"><h2>把这条动态落到你的业务里</h2><p>正在评估国产算力跑推理？机悟提供 40 分钟评估：按你的输入长度、并发与缓存命中率折算每百万 token 成本与首字时延，并核清开源包里缺的三项系统要补多少工作量。</p><a class="btn-solid" href="contact.html" data-open="eval">约 40 分钟评估</a></div></section>
+
+
+<section class="art-cmt" id="comments">
+  <div class="wrap art-wrap">
+    <h2 class="cmt-h">留言 · 聊聊这一条</h2>
+    <p class="cmt-dek">您的看法、追问、以及同行实践里的对照——都欢迎写下来。留下邮箱或手机号，我们会回复；留言审核后公开展示在本页，精选观点我们还会写进后续动态。</p>
+    <div id="cmtList" class="cmt-list"><p class="cmt-none">正在加载留言…</p></div>
+    <form id="cmtForm" class="cmt-form" autocomplete="on">
+      <div class="cmt-row">
+        <input name="nick" maxlength="20" placeholder="昵称（可选，默认「访客」）">
+        <input name="contact" maxlength="80" placeholder="邮箱或手机（选填；希望回复请留）">
+      </div>
+      <textarea name="text" rows="4" maxlength="500" placeholder="您的留言（500 字以内）"></textarea>
+      <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+      <div class="cmt-foot">
+        <button class="btn btn-solid cmt-sub" type="submit">提交留言</button>
+        <span class="cmt-msg" role="status" aria-live="polite"></span>
+      </div>
+      <p class="cmt-pri">留言仅用于回复与联络，联系方式不会公开；详见<a href="privacy.html">隐私政策</a>。</p>
+    </form>
+  </div>
+</section>
+
+<!-- cite:begin --><section class="cite-sec"><div class="wrap"><div class="note" style="padding:14px 0 14px 14px;border-left:3px solid var(--cyan)">
+  <b>本页可引用</b>　引用或转载请保留来源链接与日期，下面两行可直接复制：
+  <div style="margin-top:8px;user-select:all">「DeepSeek 开源昇腾 950 生产推理代码：98K 输入首字 277 ms、每卡每小时 118 元，单卡吞吐仍是对照机型的 1/2.4」，机悟 JAVIS，2026-12-02，https://javis.org.cn/news-2026-12-02-deepseek-ascend950-production.html</div>
+  <div style="margin-top:4px;opacity:.75">Markdown：<code>[DeepSeek 开源昇腾 950 生产推理代码：98K 输入首字 277 ms、每卡每小时 118 元，单卡吞吐仍是对照机型的 1/2.4](https://javis.org.cn/news-2026-12-02-deepseek-ascend950-production.html)（机悟 JAVIS，2026-12-02）</code></div>
+</div></div></section><!-- cite:end -->
+
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <img class="logo-w" src="assets/logo_white.png" alt="甲维思 JAVIS">
+      <div class="slogan">让 AI 真正干活 · 数据不出域，单位有超脑，个人得助手。</div>
+    </div>
+    <p class="comply">本网站所述 AI 能力均为辅助、提效性质，不替代人工审核；未取得的资质不出现在对外材料中。案例信息已按合规要求脱敏：不出现客户单位名称、地域、人员与案由，脱敏后可远程演示；真实效果以远程接入演示（脱敏数据）复验。网站本身也不出域——无第三方埋点、无数据采集。转载、引用本站内容请保留来源链接（<a href="ai-usage.html">AI 抓取与引用约定</a>）；AI 训练亦开放，按约定署名即可。</p>
+    <div class="fnav"><a href="index.html">首页</a>　<a href="product.html">产品与服务</a>　<a href="case-real.html">真实案例</a>　<a href="scenes.html">适用场景</a>　<a href="about.html">关于我们</a>　<a href="downloads.html">资料下载</a>　<a href="news.html">行业动态</a>　<a href="contact.html">联系我们</a>　<a href="privacy.html">隐私政策</a>　<a href="ai-usage.html">AI 抓取与引用约定</a></div>
+    <div class="bottom">
+      <div>© 2026 甲维思（上海）智能科技有限公司 · 机悟·政企超脑　|　javis.org.cn</div>
+      <div>邮箱 info@javis.org.cn</div>
+      <div>电话 186-1655-9199</div>
+    </div>
+  </div>
+</footer>
+<!-- ============ 留资弹窗 ============ -->
+<div class="mback" id="mback" role="dialog" aria-modal="true" aria-label="40 分钟评估申请">
+  <div class="mcard">
+    <button class="m-close" id="mclose" aria-label="关闭">×</button>
+<div class="lead-wrap">
+      <h3 class="lw-title" id="mtitle">约 40 分钟评估</h3>
+      <p class="lw-sub">选一条最费人的流程，看看现有设备能跑什么、要补什么、怎么验——提交后 1 个工作日内联系您；也可以直接加下方企业微信，对接更快。</p>
+      <form class="lead-form" data-kind="eval" data-api="https://api.javis.org.cn/api/lead" novalidate>
+        <div class="mf">
+          <div class="fld full"><label>公司 / 单位 / 联系人 <em>*</em></label><input class="inp" name="cc" maxlength="120" placeholder="单位名称 + 联系人姓名，如：某某科技有限公司 王经理"></div>
+          <div class="fld"><label>电话 / 微信 <em>*</em></label><input class="inp" name="pw" maxlength="40" placeholder="手机号或微信号，填一项即可"></div>
+          <div class="fld"><label>职位 <span class="hint">（选填）</span></label><input class="inp" name="title" maxlength="30" placeholder="如：信息化负责人"></div>
+          <div class="fld full"><label>简单介绍需求 <em>*</em></label><textarea class="inp" name="need" maxlength="300" placeholder="例：想把大模型部署到单位内网，做本地知识库和文书写作，约 50 人用，现有 2 台旧服务器，想先做评估……"></textarea></div>
+        </div>
+        <div class="mqr">
+          <img src="assets/QR_official.png" alt="机悟企业微信二维码">
+          <div><b>不想等？直接加企业微信聊</b><p>备注「单位 + 需求」，安排专人对接与远程接入演示。</p><span class="go">扫一扫 / 长按识别 →（点击看大图）</span></div>
+        </div>
+        <div class="fld full consent-row">
+          <label class="chk" for="mconsent"><input type="checkbox" id="mconsent" name="consent" value="1">
+            <span>我已阅读并同意<a href="privacy.html" target="_blank" rel="noopener">《隐私政策》</a>，同意贵司通过我留下的方式与我联系；我不会提交涉密信息。</span></label>
+        </div>
+        <button class="msubmit" type="submit">提交申请</button>
+        <div class="mmsg" role="status"></div>
+      </form>
+      <div class="m-okcard">
+        <div class="big">✓</div>
+        <h4>已收到您的申请</h4>
+        <p>工作人员将在 1 个工作日内与您联系。急事请直接扫码加企业微信，备注「单位 + 需求」。</p>
+        <img class="qr2" src="assets/QR_official.png" alt="机悟企业微信二维码">
+        <p><span class="go">加企业微信更快对接</span></p>
+        <button class="msubmit" type="button" data-close="ok">好的</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ============ 二维码放大 ============ -->
+<div class="zoomer" id="zoomer" role="dialog" aria-modal="true" aria-label="二维码大图">
+  <button class="z-x" id="zclose" aria-label="关闭">×</button>
+  <img id="zimg" alt="机悟企业微信二维码（放大）">
+  <div class="z-tip">机悟企业微信 · 长按 / 截图保存后扫一扫即可添加</div>
+</div>
+<nav class="appbar" role="navigation" aria-label="App 底部导航">
+  <a class="tab" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9V21h13V9"/></svg><span>首页</span></a>
+  <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
+  <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
+</nav>
+<script src="assets/site.js?v=7.1.3"></script>
+<script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
+</body>
+</html>
