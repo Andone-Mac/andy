@@ -6,7 +6,39 @@
     <atom:link href="https://javis.org.cn/feed.xml" rel="self" type="application/rss+xml"/>
     <description>与数据安全、云端 AI 可用性、本地化部署密切相关的重大公开事件与合规解读。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Wed, 02 Dec 2026 05:57:37 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 10:13:55 +0000</lastBuildDate>
+    <item>
+      <title>亚马逊交出 1.1 万亿参数开源底牌：Ergo 权重 626GB 可下载，Bedrock 每百万 token 输入 $1、输出 $3</title>
+      <link>https://javis.org.cn/news-2026-12-02-amazon-ergo-open-weights.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-02-amazon-ergo-open-weights.html</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
+      <category>国际模型 · 开放权重</category>
+      <description>12月1日（当地时间）亚马逊在 re:Invent 2026 发布首个自研开放权重模型 Ergo：总参数 1.1 万亿、每 token 激活 550 亿、上下文 100 万。权重以 MXFP4 626GB 起在 Hugging Face 开放下载，vLLM/SGLang 首日支持；Bedrock 托管跑自研 Trainium3，标准模式超 400 tok/s。官方称七项编程基准均列美国开放权重模型之首，许可对年收入超 2000 万美元的模型即服务业务另设条款。</description>
+    </item>
+    <item>
+      <title>中国模型发布 9 天就 API 商用：智谱 GLM-5.4 定价一分没涨，输入 ¥8、输出 ¥28 每百万 token</title>
+      <link>https://javis.org.cn/news-2026-12-02-glm54-api-price-flat.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-02-glm54-api-price-flat.html</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
+      <category>国产模型 · API 定价</category>
+      <description>12月2日智谱宣布 GLM-5.4 API 正式上线智谱开放平台，价格与上代一致：输入 ¥8、缓存命中 ¥2、输出 ¥28 每百万 token，上下文 1M、最大输出 128K，支持图片、视频、文件输入。官方称 Loop Transformer 架构循环复用 GLM-5 基座层不增参数，智能达 2–3T 级模型水平。距 11 月 23 日模型发布仅 9 天（本刊计算）。</description>
+    </item>
+    <item>
+      <title>AI 用 5 小时打穿人类专家 5 个月的靶场：OpenAI 发布 GPT-6.2 Cyber，再掏 2500 万美元补贴关键行业</title>
+      <link>https://javis.org.cn/news-2026-12-02-openai-gpt62-cyber.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-02-openai-gpt62-cyber.html</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
+      <category>国际厂商 · 网络安全</category>
+      <description>12月1日OpenAI在AWS re:Invent发布网络安全专用模型GPT-6.2 Cyber，称网安能力更强、token效率更高，并面向医疗、金融、交通、食品、水务、通信、能源七类关键服务行业提供最高2500万美元AWS额度（每家合格客户5万美元、2027年3月31日到期）。同日英国AISI公布测评：GPT-6.2 Astra在Zero Energy靶场12次测试全部通关，中位15.4小时、估算成本168美元。</description>
+    </item>
+    <item>
+      <title>国产 GPU 先囤下 59.6 亿元存货与预付：摩尔线程业绩会称「花港」全功能 GPU 年内推出、新增 FP4</title>
+      <link>https://javis.org.cn/news-2026-12-02-moore-threads-huagang-plan.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-02-moore-threads-huagang-plan.html</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
+      <category>国产算力 · 供应链</category>
+      <description>12月1日摩尔线程三季度业绩说明会上，董事长张建中表示预计年内推出基于「花港」架构的全功能GPU产品，新架构已增加FP4精度支持；截至9月末存货33.6亿元＋预付款项26.0亿元，合计59.6亿元，为提前采购晶圆、存储等备料。MTT S5000面向词元服务商的PD分离方案已承接头部模型厂商实际业务流量。MDC 2026定于12月29—30日举行。</description>
+    </item>
     <item>
       <title>DeepSeek 开源昇腾 950 生产推理代码：98K 输入首字 277 ms、每卡每小时 118 元，单卡吞吐仍是对照机型的 1/2.4</title>
       <link>https://javis.org.cn/news-2026-12-02-deepseek-ascend950-production.html</link>
