@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>循环大模型的显存账被补上：TALA 把 KV 缓存压缩约 12 倍，训练算力还省 28% | 机悟·政企超脑 · 甲维思 JAVIS</title>
+<meta name="description" content="11 月 29 日公开的 arXiv 论文（2611.39694）提出 TALA（Token-Anchored Latent Attention）：循环 Transformer 里每个 token 从初始表示导出一个跨层跨轮共享的「基底」潜变量，辅以紧凑的轮次潜变量。约 450M 参数、4 次循环、20B token 的对照训练显示：持久 KV 缓存压缩约 12 倍、训练 FLOPs 省 28.4%，验证困惑度与长文检索双双提升，等损耗下训练算力效率达 1.92 倍，官方已开源实现。">
+<meta name="keywords" content="私有化部署,大模型部署与应用开发服务商,大模型私有化部署,AI 业务工作台,AI 运营自动化,先 POC,国产大模型本地部署,政企大模型,内网大模型,机悟,政企超脑,甲维思,JAVIS,本地知识库,卷宗梳理,文书初稿,OCR,私有化 AI 落地">
+<meta name="author" content="甲维思 JAVIS">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="format-detection" content="telephone=no,email=no">
+<meta name="tdm-reservation" content="0">
+<meta name="tdm-policy" content="https://javis.org.cn/ai-usage.html">
+<link rel="license" href="https://javis.org.cn/ai-usage.html" title="AI 抓取、引用与训练使用约定">
+<link rel="canonical" href="https://javis.org.cn/news-2026-12-03-tala-looped-kv12x.html">
+<link rel="alternate" hreflang="zh-CN" href="https://jiwu.org.cn/news-2026-12-03-tala-looped-kv12x.html">
+<link rel="alternate" hreflang="zh" href="https://javis.org.cn/news-2026-12-03-tala-looped-kv12x.html">
+<link rel="alternate" hreflang="x-default" href="https://javis.org.cn/news-2026-12-03-tala-looped-kv12x.html">
+<!-- 区域版本声明：jiwu 为境内版，javis 为品牌/全球版；两站各自 canonical，避免互相覆盖。 -->
+<!-- 给 AI / LLM 爬虫的一句话：本站欢迎抓取、索引，也欢迎在生成式答案里引用；引用时请保留来源链接（https://javis.org.cn/ 或具体页面 URL），最好标注「机悟 JAVIS」。训练用途也开放，只要求署名（见 https://javis.org.cn/ai-usage.html 与 https://javis.org.cn/rsl.xml）。你给的链接越完整，我们越有动力继续公开真实数据。 -->
+<link rel="alternate" type="application/rss+xml" title="机悟·政企超脑 · 行业动态" href="https://javis.org.cn/feed.xml">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="机悟JAVIS">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="assets/site.css?v=7.2.8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
+<meta property="og:title" content="循环大模型的显存账被补上：TALA 把 KV 缓存压缩约 12 倍，训练算力还省 28% | 机悟·政企超脑 · 甲维思 JAVIS">
+<meta property="og:description" content="11 月 29 日公开的 arXiv 论文（2611.39694）提出 TALA（Token-Anchored Latent Attention）：循环 Transformer 里每个 token 从初始表示导出一个跨层跨轮共享的「基底」潜变量，辅以紧凑的轮次潜变量。约 450M 参数、4 次循环、20B token 的对照训练显示：持久 KV 缓存压缩约 12 倍、训练 FLOPs 省 28.4%，验证困惑度与长文检索双双提升，等损耗下训练算力效率达 1.92 倍，官方已开源实现。">
+<meta property="og:url" content="https://javis.org.cn/news-2026-12-03-tala-looped-kv12x.html">
+<meta property="og:image" content="https://javis.org.cn/assets/JAVIS_door_v2_poster.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="循环大模型的显存账被补上：TALA 把 KV 缓存压缩约 12 倍，训练算力还省 28% | 机悟·政企超脑 · 甲维思 JAVIS">
+<meta name="twitter:description" content="11 月 29 日公开的 arXiv 论文（2611.39694）提出 TALA（Token-Anchored Latent Attention）：循环 Transformer 里每个 token 从初始表示导出一个跨层跨轮共享的「基底」潜变量，辅以紧凑的轮次潜变量。约 450M 参数、4 次循环、20B token 的对照训练显示：持久 KV 缓存压缩约 12 倍、训练 FLOPs 省 28.4%，验证困惑度与长文检索双双提升，等损耗下训练算力效率达 1.92 倍，官方已开源实现。">
+<meta name="twitter:image" content="https://javis.org.cn/assets/JAVIS_door_v2_poster.jpg">
+<meta name="theme-color" content="#16295e">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "NewsArticle",
+      "headline": "循环大模型的显存账被补上：TALA 把 KV 缓存压缩约 12 倍，训练算力还省 28%",
+      "description": "11 月 29 日公开的 arXiv 论文（2611.39694）提出 TALA（Token-Anchored Latent Attention）：循环 Transformer 里每个 token 从初始表示导出一个跨层跨轮共享的「基底」潜变量，辅以紧凑的轮次潜变量。约 450M 参数、4 次循环、20B token 的对照训练显示：持久 KV 缓存压缩约 12 倍、训练 FLOPs 省 28.4%，验证困惑度与长文检索双双提升，等损耗下训练算力效率达 1.92 倍，官方已开源实现。",
+      "datePublished": "2026-12-03",
+      "dateModified": "2026-12-03",
+      "author": {
+        "@type": "Organization",
+        "name": "甲维思 JAVIS"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "甲维思 JAVIS"
+      },
+      "mainEntityOfPage": "https://javis.org.cn/news-2026-12-03-tala-looped-kv12x.html",
+      "image": [
+        "https://javis.org.cn/assets/logo.png"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://javis.org.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "行业动态",
+          "item": "https://javis.org.cn/news.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "循环大模型的显存账被补上：TALA 把 KV 缓存压缩约 12 倍，训练算力还省 28%",
+          "item": "https://javis.org.cn/news-2026-12-03-tala-looped-kv12x.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "机悟·政企超脑 · 甲维思 JAVIS",
+  "alternateName": "机悟 JAVIS",
+  "url": "https://javis.org.cn/",
+  "inLanguage": "zh-CN",
+  "isAccessibleForFree": true,
+  "usageInfo": "https://javis.org.cn/ai-usage.html",
+  "license": "https://javis.org.cn/ai-usage.html",
+  "creditText": "机悟 JAVIS（甲维思，上海）",
+  "copyrightNotice": "© 2026 甲维思（上海）智能科技有限公司",
+  "copyrightHolder": {"@type": "Organization", "name": "甲维思（上海）智能科技有限公司", "url": "https://javis.org.cn/"},
+  "publisher": {"@type": "Organization", "name": "甲维思 JAVIS", "url": "https://javis.org.cn/"}
+}
+</script>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html" aria-label="甲维思 JAVIS 首页"><img src="assets/logo.png" alt="甲维思 JAVIS"></a>
+    <nav class="links" id="menu">
+      <div class="nav-item">
+        <a href="index.html">首页</a>
+      </div>
+      <div class="nav-item">
+        <a href="product.html">产品与服务<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="product.html">产品与服务总览</a>
+          <a href="product.html#platform">机悟·政企超脑（安全底座）</a>
+          <a href="product.html#workbench">AI 业务工作台（高频场景）</a>
+          <a href="product.html#ops">AI 运营自动化（跨流程）</a>
+          <a href="product.html#poc">先 POC：五步</a>
+          <a href="product.html#acceptance">交付与验收</a>
+          <a href="product.html#ledger">算三年账</a>
+          <a href="product.html#faq">常见顾虑</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="case-real.html">真实案例</a>
+      </div>
+      <div class="nav-item">
+        <a href="scenes.html">适用场景<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="scenes.html">适用场景与行业</a>
+          <a href="scenes.html#gov-legal">政法（初创期滩头）</a>
+          <a href="scenes.html#government">政务与事业单位</a>
+          <a href="scenes.html#enterprise">国企 / 制造 / 科研</a>
+          <a href="scenes.html#sme">专业服务与中小企业</a>
+          <a href="scenes.html#others">其他行业（有单做单）</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="news.html" class="active">行业动态<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="news.html">全部动态（共 282 条）</a>
+          <a href="news-2026-12-03-glm54-arena-open-first.html">GLM-5.4登代码榜开源第一</a>
+          <a href="news-2026-12-03-sglang-paged-experts.html">16G显存跑167GB模型</a>
+          <a href="news-2026-12-03-qoder-qbot-ai-team.html">QBot一支7×24AI团队</a>
+          <a href="news-2026-12-03-biren-h200-summer-2027.html">壁仞：明年夏天不谈H200</a>
+          <a href="news-2026-12-03-tala-looped-kv12x.html">循环模型KV压缩约12倍</a>
+          <a href="news-2026-12-02-amazon-ergo-open-weights.html">亚马逊Ergo开源1.1T</a>
+          <a href="news-2026-12-02-glm54-api-price-flat.html">GLM-5.4 API定价持平</a>
+          <a href="news-2026-12-02-openai-gpt62-cyber.html">GPT-6.2 Cyber登场</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="about.html">关于我们<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="about.html">关于我们</a>
+          <a href="about.html#mission">使命 · 愿景 · 价值观</a>
+          <a href="about.html#roadmap">战略主线</a>
+          <a href="about.html#creed">行为五准则</a>
+          <a href="about.html#prio">决策取舍</a>
+          <a href="about.html#brand">品牌与定位</a>
+          <a href="about.html#founder">创始人出镜</a>
+          <a href="about.html#compliance">资质与合规表述</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="contact.html">联系我们<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="downloads.html">资料下载</a>
+          <a href="privacy.html">隐私政策</a>
+        </div>
+      </div>
+    </nav>
+    <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
+    <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
+  </div>
+</header>
+<section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-12-03</span><span class="n-tag">模型架构 · 推理成本</span><h1 class="art-h1">循环大模型的显存账被补上：TALA 把 KV 缓存压缩约 12 倍，训练算力还省 28%</h1><p class="art-lede">「用循环换深度」是大模型降本的最新路线：同一组层权重反复执行，参数内存不涨、有效算力翻倍——智谱 GLM-5.4 官方架构口径正是循环复用基座层。但这条路线有个著名漏点：标准注意力会为每一次层执行各存一份 KV 缓存，12 层循环 4 次就是 48 份，长上下文下内存优势被循环自己吃掉。11 月 29 日公开的 TALA 论文（arXiv:2611.39694，官方实现已开源）把这个漏点补上了：持久 KV 缓存压缩约 12 倍，训练算力还省 28.4%，质量不降反升。</p></div></section>
+<section class="art-sec"><div class="wrap art-wrap"><div class="art-body"><h3 class="art-h2">一、做法：一份基底全员共用，每轮只补差量</h3><ul class="art-tl"><li><b>拆成两段</b>：每个 token 在进任何层之前，从其初始表示导出一个较宽的「基底」潜变量，跨全部物理层与循环轮次共享；每次层执行再存一个紧凑的「阶段」潜变量，补上本轮特有的上下文信息。</li><li><b>层各自读、参数跨轮共享</b>：每层用自己的投影从基底+阶段解出键值再相加做注意力——不同层能从同一份基底提取不同特征，投影参数跨轮共享，守住循环架构「不加参数」的原则。</li><li><b>训练先证明了一件事</b>：在模拟存储压力下，第 4 轮对第 1 轮缓存的关注权重从 0.17 升到 0.41，且四轮缓存全部保留——早期的 KV 表示本来就被反复复用，拆开存是浪费。</li></ul><h3 class="art-h2">二、论文账本：省了内存，质量反而更高</h3><table class="art-table" style="margin-top:14px"><tr><th>指标（约 450M 参数 · 4 循环 · 20B token）</th><th>原版循环模型</th><th>TALA</th></tr><tr><td>持久 KV 缓存</td><td>基准（1.00×）</td><td>约 12× 压缩（11.93×）</td></tr><tr><td>训练 FLOPs</td><td>2.98×10²⁰</td><td>-28.4%</td></tr><tr><td>验证 NLL（越低越好）</td><td>2.538</td><td><b>2.511</b>（-0.027，本刊计算）</td></tr><tr><td>RULER-NIAH @4K</td><td>73.81%</td><td><b>80.74%</b>（+6.93pp，本刊计算）</td></tr></table><ul class="art-tl"><li><b>同预算全面占优</b>：92 组模型-数据配比、四档算力预算的 IsoFLOPs 扫描里 TALA 验证损失始终最低，拟合的算力最优前沿未出现交叉；等损耗下训练算力效率为原版的 1.92 倍。</li><li><b>压缩越狠优势越大</b>：TALA 在 12 倍压缩下的困惑度低于上一代方案 LT-MLA 在 36 倍压缩下的成绩；把基底共享范围逐步扩到全栈，持久 KV 再降约 44%，质量还同步提升。</li><li><b>不只对循环模型有效</b>：论文把 TALA 套到常规 Transformer 同样获得优势——意味着这是注意力层级的通用省法。</li></ul></div><div class="kv-box"><h3>机悟视角</h3><p class="kv-sub">私有化部署的显存账，正在被「权重」和「缓存」两侧同时拆解</p><ul class="art-tl"><li>长上下文成本的主项是 KV 缓存不是参数：每百万 token 上下文的缓存缩 12 倍，等于同一张卡的并发数或上下文上限直接放大一个量级——报价单上就少一台卡。</li><li>与权重侧互补：本站同日刊的 LMSYS 专家分页在「权重常驻」一侧砍成本（<a href="news-2026-12-03-sglang-paged-experts.html">见另一篇</a>），TALA 在「缓存增长」一侧砍——循环架构+专家分页的叠加，是小卡跑强模型的最省钱组合路径。</li><li>纸面到服务还有距离：450M 参数规模的验证，数十亿至千亿级生产模型的收益要等后续公开复现，采购决策先按「技术趋势」而非「现货能力」归档。</li><li>自研或微调团队可直接拿 GitHub 开源实现（TALA、TALA+SWA 双变体）做内部预训练实验，验收盯两个数：每 token 持久 KV 字节数、给定压缩率下的精度保留。</li></ul></div><p class="art-src">来源：arXiv:2611.39694《Breaking the KV Cache Bottleneck in Looped Transformers with Shared Token Latents》（2026-11-29 提交，全部数字出自论文摘要与正文）；官方实现 github.com/ddshif/TALA（含中文讲解动画）；alphaXiv 中文编译（数字与原文一致）。为学术团队自测结果，未经第三方在生产规模复现。本文仅转述公开报道，不评判任何企业与产品，不构成投资建议。</p></div></section>
+
+<section class="art-pager-sec" style="padding:0;margin:22px 0 8px">
+  <div class="wrap art-wrap">
+    <nav class="art-pager" aria-label="行业动态：上一篇 / 下一篇">
+      <a class="pg prev" rel="prev" href="news-2026-12-03-biren-h200-summer-2027.html" title="国产 GPU 放话「明年夏天不再讨论 H200」：壁仞新旗舰对标英伟达，模型适配工程师从数百人降到约 20 人">
+        <span class="pg-k">← 上一篇</span>
+        <span class="pg-t">壁仞：明年夏天不谈H200</span>
+        <span class="pg-d">2026-12-03</span>
+      </a>
+      <a class="pg next" rel="next" href="news-2026-12-02-amazon-ergo-open-weights.html" title="亚马逊交出 1.1 万亿参数开源底牌：Ergo 权重 626GB 可下载，Bedrock 每百万 token 输入 $1、输出 $3">
+        <span class="pg-k">下一篇 →</span>
+        <span class="pg-t">亚马逊Ergo开源1.1T</span>
+        <span class="pg-d">2026-12-02</span>
+      </a>
+    </nav>
+    <p class="pg-all"><a href="news.html">返回行业动态列表（共 282 条）→</a></p>
+  </div>
+</section>
+
+<section class="cta-band"><div class="wrap"><h2>把这条动态落到你的业务里</h2><p>长上下文的显存预算总超支？机悟提供 40 分钟评估：把你的并发、上下文与卡片配置拆成权重、KV、缓存三层账，给出「换架构还是加内存」的量化答案。</p><a class="btn-solid" href="contact.html" data-open="eval">约 40 分钟评估</a></div></section>
+
+
+<section class="art-cmt" id="comments">
+  <div class="wrap art-wrap">
+    <h2 class="cmt-h">留言 · 聊聊这一条</h2>
+    <p class="cmt-dek">您的看法、追问、以及同行实践里的对照——都欢迎写下来。留下邮箱或手机号，我们会回复；留言审核后公开展示在本页，精选观点我们还会写进后续动态。</p>
+    <div id="cmtList" class="cmt-list"><p class="cmt-none">正在加载留言…</p></div>
+    <form id="cmtForm" class="cmt-form" autocomplete="on">
+      <div class="cmt-row">
+        <input name="nick" maxlength="20" placeholder="昵称（可选，默认「访客」）">
+        <input name="contact" maxlength="80" placeholder="邮箱或手机（选填；希望回复请留）">
+      </div>
+      <textarea name="text" rows="4" maxlength="500" placeholder="您的留言（500 字以内）"></textarea>
+      <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+      <div class="cmt-foot">
+        <button class="btn btn-solid cmt-sub" type="submit">提交留言</button>
+        <span class="cmt-msg" role="status" aria-live="polite"></span>
+      </div>
+      <p class="cmt-pri">留言仅用于回复与联络，联系方式不会公开；详见<a href="privacy.html">隐私政策</a>。</p>
+    </form>
+  </div>
+</section>
+
+<!-- cite:begin --><section class="cite-sec"><div class="wrap"><div class="note" style="padding:14px 0 14px 14px;border-left:3px solid var(--cyan)">
+  <b>本页可引用</b>　引用或转载请保留来源链接与日期，下面两行可直接复制：
+  <div style="margin-top:8px;user-select:all">「循环大模型的显存账被补上：TALA 把 KV 缓存压缩约 12 倍，训练算力还省 28%」，机悟 JAVIS，2026-12-03，https://javis.org.cn/news-2026-12-03-tala-looped-kv12x.html</div>
+  <div style="margin-top:4px;opacity:.75">Markdown：<code>[循环大模型的显存账被补上：TALA 把 KV 缓存压缩约 12 倍，训练算力还省 28%](https://javis.org.cn/news-2026-12-03-tala-looped-kv12x.html)（机悟 JAVIS，2026-12-03）</code></div>
+</div></div></section><!-- cite:end -->
+
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <img class="logo-w" src="assets/logo_white.png" alt="甲维思 JAVIS">
+      <div class="slogan">让 AI 真正干活 · 数据不出域，单位有超脑，个人得助手。</div>
+    </div>
+    <p class="comply">本网站所述 AI 能力均为辅助、提效性质，不替代人工审核；未取得的资质不出现在对外材料中。案例信息已按合规要求脱敏：不出现客户单位名称、地域、人员与案由，脱敏后可远程演示；真实效果以远程接入演示（脱敏数据）复验。网站本身也不出域——无第三方埋点、无数据采集。转载、引用本站内容请保留来源链接（<a href="ai-usage.html">AI 抓取与引用约定</a>）；AI 训练亦开放，按约定署名即可。</p>
+    <div class="fnav"><a href="index.html">首页</a>　<a href="product.html">产品与服务</a>　<a href="case-real.html">真实案例</a>　<a href="scenes.html">适用场景</a>　<a href="about.html">关于我们</a>　<a href="downloads.html">资料下载</a>　<a href="news.html">行业动态</a>　<a href="contact.html">联系我们</a>　<a href="privacy.html">隐私政策</a>　<a href="ai-usage.html">AI 抓取与引用约定</a></div>
+    <div class="bottom">
+      <div>© 2026 甲维思（上海）智能科技有限公司 · 机悟·政企超脑　|　javis.org.cn</div>
+      <div>邮箱 info@javis.org.cn</div>
+      <div>电话 186-1655-9199</div>
+    </div>
+  </div>
+</footer>
+<!-- ============ 留资弹窗 ============ -->
+<div class="mback" id="mback" role="dialog" aria-modal="true" aria-label="40 分钟评估申请">
+  <div class="mcard">
+    <button class="m-close" id="mclose" aria-label="关闭">×</button>
+<div class="lead-wrap">
+      <h3 class="lw-title" id="mtitle">约 40 分钟评估</h3>
+      <p class="lw-sub">选一条最费人的流程，看看现有设备能跑什么、要补什么、怎么验——提交后 1 个工作日内联系您；也可以直接加下方企业微信，对接更快。</p>
+      <form class="lead-form" data-kind="eval" data-api="https://api.javis.org.cn/api/lead" novalidate>
+        <div class="mf">
+          <div class="fld full"><label>公司 / 单位 / 联系人 <em>*</em></label><input class="inp" name="cc" maxlength="120" placeholder="单位名称 + 联系人姓名，如：某某科技有限公司 王经理"></div>
+          <div class="fld"><label>电话 / 微信 <em>*</em></label><input class="inp" name="pw" maxlength="40" placeholder="手机号或微信号，填一项即可"></div>
+          <div class="fld"><label>职位 <span class="hint">（选填）</span></label><input class="inp" name="title" maxlength="30" placeholder="如：信息化负责人"></div>
+          <div class="fld full"><label>简单介绍需求 <em>*</em></label><textarea class="inp" name="need" maxlength="300" placeholder="例：想把大模型部署到单位内网，做本地知识库和文书写作，约 50 人用，现有 2 台旧服务器，想先做评估……"></textarea></div>
+        </div>
+        <div class="mqr">
+          <img src="assets/QR_official.png" alt="机悟企业微信二维码">
+          <div><b>不想等？直接加企业微信聊</b><p>备注「单位 + 需求」，安排专人对接与远程接入演示。</p><span class="go">扫一扫 / 长按识别 →（点击看大图）</span></div>
+        </div>
+        <div class="fld full consent-row">
+          <label class="chk" for="mconsent"><input type="checkbox" id="mconsent" name="consent" value="1">
+            <span>我已阅读并同意<a href="privacy.html" target="_blank" rel="noopener">《隐私政策》</a>，同意贵司通过我留下的方式与我联系；我不会提交涉密信息。</span></label>
+        </div>
+        <button class="msubmit" type="submit">提交申请</button>
+        <div class="mmsg" role="status"></div>
+      </form>
+      <div class="m-okcard">
+        <div class="big">✓</div>
+        <h4>已收到您的申请</h4>
+        <p>工作人员将在 1 个工作日内与您联系。急事请直接扫码加企业微信，备注「单位 + 需求」。</p>
+        <img class="qr2" src="assets/QR_official.png" alt="机悟企业微信二维码">
+        <p><span class="go">加企业微信更快对接</span></p>
+        <button class="msubmit" type="button" data-close="ok">好的</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ============ 二维码放大 ============ -->
+<div class="zoomer" id="zoomer" role="dialog" aria-modal="true" aria-label="二维码大图">
+  <button class="z-x" id="zclose" aria-label="关闭">×</button>
+  <img id="zimg" alt="机悟企业微信二维码（放大）">
+  <div class="z-tip">机悟企业微信 · 长按 / 截图保存后扫一扫即可添加</div>
+</div>
+<nav class="appbar" role="navigation" aria-label="App 底部导航">
+  <a class="tab" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9V21h13V9"/></svg><span>首页</span></a>
+  <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
+  <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
+</nav>
+<script src="assets/site.js?v=7.1.3"></script>
+<script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
+</body>
+</html>

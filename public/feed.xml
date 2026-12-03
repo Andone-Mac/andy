@@ -6,7 +6,47 @@
     <atom:link href="https://javis.org.cn/feed.xml" rel="self" type="application/rss+xml"/>
     <description>与数据安全、云端 AI 可用性、本地化部署密切相关的重大公开事件与合规解读。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Wed, 02 Dec 2026 10:13:55 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 10:18:12 +0000</lastBuildDate>
+    <item>
+      <title>中国模型拿下全球代码竞技场开源第一：智谱 GLM-5.4 首秀 1692 分，比上代多 69 分，权重即将开放</title>
+      <link>https://javis.org.cn/news-2026-12-03-glm54-arena-open-first.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-03-glm54-arena-open-first.html</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+      <category>国产模型 · 全球榜单</category>
+      <description>Arena 平台 12 月 2 日公告：智谱 GLM-5.4（Max）以 1692 分进入 Code Arena WebDev 总榜第 15、开源模型第一，较 GLM-5.3（Max）提升 69 分、排名升 21 位；Task Outcome Index 1183 分开源第一；Agent Arena Index 1134 分总榜 26。参数同为 750B，单任务中位成本持平 1.41 美元，榜单方称计划开放权重。</description>
+    </item>
+    <item>
+      <title>16GB 显存装下 167GB 模型：LMSYS「专家分页」合入 SGLang 主分支，单张消费卡跑通 DeepSeek-V4-Flash</title>
+      <link>https://javis.org.cn/news-2026-12-03-sglang-paged-experts.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-03-sglang-paged-experts.html</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+      <category>本地推理 · 算力成本</category>
+      <description>12 月 2 日 LMSYS 公布 Paged Experts：把 GPU 显存当作 MoE 专家权重的缓存，只常驻每步真正被选中的 K 个专家，其余放锁页内存与 NVMe。单张 RTX 5070 Ti 16GB 上，48GB 的 Qwen3-Next-80B 解码 116.2 tok/s，167GB 的 DeepSeek-V4-Flash 借 NVMe 跑通 13.0 tok/s；8GB 笔记本显卡也能跑 48GB 模型（16.2 tok/s）。功能已合入 SGLang main，一个启动参数开启。</description>
+    </item>
+    <item>
+      <title>一个人带 20 个 AI 员工：阿里 Qoder 发布 QBot，智能体开始 7×24 常驻干活</title>
+      <link>https://javis.org.cn/news-2026-12-03-qoder-qbot-ai-team.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-03-qoder-qbot-ai-team.html</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+      <category>AI 智能体 · 企业研发</category>
+      <description>12 月 2 日阿里云「码上 2027」AI Coding 大会（上海）：Qoder 发布 QBot，官方定义「0 门槛配置、7×24 在线、自主完成任务的 AI 团队」——用户交代目标，多 Bot 云端分工推进，本机关机照跑；首期每人限带 20 个 Bot，上岗约 10 分钟。官方称 Qoder 已服务全球超 800 万用户、数十万家企业。同日发布 Qwen4-max，QBot 目前内测。</description>
+    </item>
+    <item>
+      <title>国产 GPU 放话「明年夏天不再讨论 H200」：壁仞新旗舰对标英伟达，模型适配工程师从数百人降到约 20 人</title>
+      <link>https://javis.org.cn/news-2026-12-03-biren-h200-summer-2027.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-03-biren-h200-summer-2027.html</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+      <category>国产算力 · GPU 交付</category>
+      <description>壁仞科技高级副总裁李艳琳 11 月底香港峰会表示：H20 已被国产芯片有效替代，业界下一道题是 H200；新一代国产芯片设计参数已对标甚至超越 H200，且实测达到设计指标，按英伟达「发布到量产约 9 个月」的节奏，明年夏天国产芯片完成交付、从做好到用好后，H200 讨论将不复存在。壁仞旗舰 BR20X 计划 2026 年四季度回片送测、2027 年规模化部署。</description>
+    </item>
+    <item>
+      <title>循环大模型的显存账被补上：TALA 把 KV 缓存压缩约 12 倍，训练算力还省 28%</title>
+      <link>https://javis.org.cn/news-2026-12-03-tala-looped-kv12x.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-03-tala-looped-kv12x.html</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+      <category>模型架构 · 推理成本</category>
+      <description>11 月 29 日公开的 arXiv 论文（2611.39694）提出 TALA（Token-Anchored Latent Attention）：循环 Transformer 里每个 token 从初始表示导出一个跨层跨轮共享的「基底」潜变量，辅以紧凑的轮次潜变量。约 450M 参数、4 次循环、20B token 的对照训练显示：持久 KV 缓存压缩约 12 倍、训练 FLOPs 省 28.4%，验证困惑度与长文检索双双提升，等损耗下训练算力效率达 1.92 倍，官方已开源实现。</description>
+    </item>
     <item>
       <title>亚马逊交出 1.1 万亿参数开源底牌：Ergo 权重 626GB 可下载，Bedrock 每百万 token 输入 $1、输出 $3</title>
       <link>https://javis.org.cn/news-2026-12-02-amazon-ergo-open-weights.html</link>
