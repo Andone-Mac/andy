@@ -6,7 +6,23 @@
     <atom:link href="https://javis.org.cn/feed.xml" rel="self" type="application/rss+xml"/>
     <description>与数据安全、云端 AI 可用性、本地化部署密切相关的重大公开事件与合规解读。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Thu, 03 Dec 2026 10:18:12 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 02:40:08 +0000</lastBuildDate>
+    <item>
+      <title>国产 2.74 万亿参数 M4 上昇腾：官方称吞吐 3 倍于 GB300 上的 Kimi，权重未开放</title>
+      <link>https://javis.org.cn/news-2026-12-04-minimax-m4-ascend-weights.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-04-minimax-m4-ascend-weights.html</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <category>国产算力 · 模型发布</category>
+      <description>12 月 3 日 MiniMax 发布 M4：2.74 万亿总参数、每 token 激活 660 亿、100 万 token 上下文、原生多模态，已在华为昇腾 950DT 与阿里平头哥真武 M890 超节点部署。官方称 100 token/秒/用户条件下吞吐是 GB300 上 Kimi K3.1 的 3 倍，而 950DT 的 HBM 容量与算力只有 GB300 的 50% 与 13%——这是跨模型跨硬件对比，不是同模型横评。权重尚未开放，官方称安全评估后数周内开源。</description>
+    </item>
+    <item>
+      <title>中国 350 亿参数扩散模型称 16GB 显存可跑：官方最小档 19.6GB，得挑社区低比特档</title>
+      <link>https://javis.org.cn/news-2026-12-04-clover-16gb-vram-budget.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-04-clover-16gb-vram-budget.html</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <category>本地推理 · 显存账</category>
+      <description>12 月 3 日扩散智能（DiffuSpace）联合创始人龚珊三在「读懂中国」论坛称，Clover-35B-A3B-Preview 量化版可在 16GB 显存消费级显卡运行、生成速度约为同规模自回归模型的 2–3 倍，累计下载近 300 万。本刊按 Hugging Face 仓库字节现算：官方 GGUF 三档最小 19.59GB（18.24GiB），全部超过 16GB；社区 bartowski 25 档里 IQ3_XXS 为 14.51GiB，在 16GiB 卡上只剩 1.49GiB 给 KV 与上下文。</description>
+    </item>
     <item>
       <title>中国模型拿下全球代码竞技场开源第一：智谱 GLM-5.4 首秀 1692 分，比上代多 69 分，权重即将开放</title>
       <link>https://javis.org.cn/news-2026-12-03-glm54-arena-open-first.html</link>

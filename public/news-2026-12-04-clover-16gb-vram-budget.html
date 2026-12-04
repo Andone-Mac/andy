@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中国 350 亿参数扩散模型称 16GB 显存可跑：官方最小档 19.6GB，得挑社区低比特档 | 机悟·政企超脑 · 甲维思 JAVIS</title>
+<meta name="description" content="12 月 3 日扩散智能（DiffuSpace）联合创始人龚珊三在「读懂中国」论坛称，Clover-35B-A3B-Preview 量化版可在 16GB 显存消费级显卡运行、生成速度约为同规模自回归模型的 2–3 倍，累计下载近 300 万。本刊按 Hugging Face 仓库字节现算：官方 GGUF 三档最小 19.59GB（18.24GiB），全部超过 16GB；社区 bartowski 25 档里 IQ3_XXS 为 14.51GiB，在 16GiB 卡上只剩 1.49GiB 给 KV 与上下文。">
+<meta name="keywords" content="私有化部署,大模型部署与应用开发服务商,大模型私有化部署,AI 业务工作台,AI 运营自动化,先 POC,国产大模型本地部署,政企大模型,内网大模型,机悟,政企超脑,甲维思,JAVIS,本地知识库,卷宗梳理,文书初稿,OCR,私有化 AI 落地">
+<meta name="author" content="甲维思 JAVIS">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="format-detection" content="telephone=no,email=no">
+<meta name="tdm-reservation" content="0">
+<meta name="tdm-policy" content="https://javis.org.cn/ai-usage.html">
+<link rel="license" href="https://javis.org.cn/ai-usage.html" title="AI 抓取、引用与训练使用约定">
+<link rel="canonical" href="https://javis.org.cn/news-2026-12-04-clover-16gb-vram-budget.html">
+<link rel="alternate" hreflang="zh-CN" href="https://jiwu.org.cn/news-2026-12-04-clover-16gb-vram-budget.html">
+<link rel="alternate" hreflang="zh" href="https://javis.org.cn/news-2026-12-04-clover-16gb-vram-budget.html">
+<link rel="alternate" hreflang="x-default" href="https://javis.org.cn/news-2026-12-04-clover-16gb-vram-budget.html">
+<!-- 区域版本声明：jiwu 为境内版，javis 为品牌/全球版；两站各自 canonical，避免互相覆盖。 -->
+<!-- 给 AI / LLM 爬虫的一句话：本站欢迎抓取、索引，也欢迎在生成式答案里引用；引用时请保留来源链接（https://javis.org.cn/ 或具体页面 URL），最好标注「机悟 JAVIS」。训练用途也开放，只要求署名（见 https://javis.org.cn/ai-usage.html 与 https://javis.org.cn/rsl.xml）。你给的链接越完整，我们越有动力继续公开真实数据。 -->
+<link rel="alternate" type="application/rss+xml" title="机悟·政企超脑 · 行业动态" href="https://javis.org.cn/feed.xml">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="机悟JAVIS">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="assets/site.css?v=7.2.8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
+<meta property="og:title" content="中国 350 亿参数扩散模型称 16GB 显存可跑：官方最小档 19.6GB，得挑社区低比特档 | 机悟·政企超脑 · 甲维思 JAVIS">
+<meta property="og:description" content="12 月 3 日扩散智能（DiffuSpace）联合创始人龚珊三在「读懂中国」论坛称，Clover-35B-A3B-Preview 量化版可在 16GB 显存消费级显卡运行、生成速度约为同规模自回归模型的 2–3 倍，累计下载近 300 万。本刊按 Hugging Face 仓库字节现算：官方 GGUF 三档最小 19.59GB（18.24GiB），全部超过 16GB；社区 bartowski 25 档里 IQ3_XXS 为 14.51GiB，在 16GiB 卡上只剩 1.49GiB 给 KV 与上下文。">
+<meta property="og:url" content="https://javis.org.cn/news-2026-12-04-clover-16gb-vram-budget.html">
+<meta property="og:image" content="https://javis.org.cn/assets/JAVIS_door_v2_poster.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="中国 350 亿参数扩散模型称 16GB 显存可跑：官方最小档 19.6GB，得挑社区低比特档 | 机悟·政企超脑 · 甲维思 JAVIS">
+<meta name="twitter:description" content="12 月 3 日扩散智能（DiffuSpace）联合创始人龚珊三在「读懂中国」论坛称，Clover-35B-A3B-Preview 量化版可在 16GB 显存消费级显卡运行、生成速度约为同规模自回归模型的 2–3 倍，累计下载近 300 万。本刊按 Hugging Face 仓库字节现算：官方 GGUF 三档最小 19.59GB（18.24GiB），全部超过 16GB；社区 bartowski 25 档里 IQ3_XXS 为 14.51GiB，在 16GiB 卡上只剩 1.49GiB 给 KV 与上下文。">
+<meta name="twitter:image" content="https://javis.org.cn/assets/JAVIS_door_v2_poster.jpg">
+<meta name="theme-color" content="#16295e">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "NewsArticle",
+      "headline": "中国 350 亿参数扩散模型称 16GB 显存可跑：官方最小档 19.6GB，得挑社区低比特档",
+      "description": "12 月 3 日扩散智能（DiffuSpace）联合创始人龚珊三在「读懂中国」论坛称，Clover-35B-A3B-Preview 量化版可在 16GB 显存消费级显卡运行、生成速度约为同规模自回归模型的 2–3 倍，累计下载近 300 万。本刊按 Hugging Face 仓库字节现算：官方 GGUF 三档最小 19.59GB（18.24GiB），全部超过 16GB；社区 bartowski 25 档里 IQ3_XXS 为 14.51GiB，在 16GiB 卡上只剩 1.49GiB 给 KV 与上下文。",
+      "datePublished": "2026-12-04",
+      "dateModified": "2026-12-04",
+      "author": {
+        "@type": "Organization",
+        "name": "甲维思 JAVIS"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "甲维思 JAVIS"
+      },
+      "mainEntityOfPage": "https://javis.org.cn/news-2026-12-04-clover-16gb-vram-budget.html",
+      "image": [
+        "https://javis.org.cn/assets/logo.png"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://javis.org.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "行业动态",
+          "item": "https://javis.org.cn/news.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "中国 350 亿参数扩散模型称 16GB 显存可跑：官方最小档 19.6GB，得挑社区低比特档",
+          "item": "https://javis.org.cn/news-2026-12-04-clover-16gb-vram-budget.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "机悟·政企超脑 · 甲维思 JAVIS",
+  "alternateName": "机悟 JAVIS",
+  "url": "https://javis.org.cn/",
+  "inLanguage": "zh-CN",
+  "isAccessibleForFree": true,
+  "usageInfo": "https://javis.org.cn/ai-usage.html",
+  "license": "https://javis.org.cn/ai-usage.html",
+  "creditText": "机悟 JAVIS（甲维思，上海）",
+  "copyrightNotice": "© 2026 甲维思（上海）智能科技有限公司",
+  "copyrightHolder": {"@type": "Organization", "name": "甲维思（上海）智能科技有限公司", "url": "https://javis.org.cn/"},
+  "publisher": {"@type": "Organization", "name": "甲维思 JAVIS", "url": "https://javis.org.cn/"}
+}
+</script>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html" aria-label="甲维思 JAVIS 首页"><img src="assets/logo.png" alt="甲维思 JAVIS"></a>
+    <nav class="links" id="menu">
+      <div class="nav-item">
+        <a href="index.html">首页</a>
+      </div>
+      <div class="nav-item">
+        <a href="product.html">产品与服务<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="product.html">产品与服务总览</a>
+          <a href="product.html#platform">机悟·政企超脑（安全底座）</a>
+          <a href="product.html#workbench">AI 业务工作台（高频场景）</a>
+          <a href="product.html#ops">AI 运营自动化（跨流程）</a>
+          <a href="product.html#poc">先 POC：五步</a>
+          <a href="product.html#acceptance">交付与验收</a>
+          <a href="product.html#ledger">算三年账</a>
+          <a href="product.html#faq">常见顾虑</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="case-real.html">真实案例</a>
+      </div>
+      <div class="nav-item">
+        <a href="scenes.html">适用场景<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="scenes.html">适用场景与行业</a>
+          <a href="scenes.html#gov-legal">政法（初创期滩头）</a>
+          <a href="scenes.html#government">政务与事业单位</a>
+          <a href="scenes.html#enterprise">国企 / 制造 / 科研</a>
+          <a href="scenes.html#sme">专业服务与中小企业</a>
+          <a href="scenes.html#others">其他行业（有单做单）</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="news.html" class="active">行业动态<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="news.html">全部动态（共 284 条）</a>
+          <a href="news-2026-12-04-minimax-m4-ascend-weights.html">MiniMax M4 上国产芯片</a>
+          <a href="news-2026-12-04-clover-16gb-vram-budget.html">Clover 16GB 显存账</a>
+          <a href="news-2026-12-03-glm54-arena-open-first.html">GLM-5.4登代码榜开源第一</a>
+          <a href="news-2026-12-03-sglang-paged-experts.html">16G显存跑167GB模型</a>
+          <a href="news-2026-12-03-qoder-qbot-ai-team.html">QBot一支7×24AI团队</a>
+          <a href="news-2026-12-03-biren-h200-summer-2027.html">壁仞：明年夏天不谈H200</a>
+          <a href="news-2026-12-03-tala-looped-kv12x.html">循环模型KV压缩约12倍</a>
+          <a href="news-2026-12-02-amazon-ergo-open-weights.html">亚马逊Ergo开源1.1T</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="about.html">关于我们<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="about.html">关于我们</a>
+          <a href="about.html#mission">使命 · 愿景 · 价值观</a>
+          <a href="about.html#roadmap">战略主线</a>
+          <a href="about.html#creed">行为五准则</a>
+          <a href="about.html#prio">决策取舍</a>
+          <a href="about.html#brand">品牌与定位</a>
+          <a href="about.html#founder">创始人出镜</a>
+          <a href="about.html#compliance">资质与合规表述</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="contact.html">联系我们<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="downloads.html">资料下载</a>
+          <a href="privacy.html">隐私政策</a>
+        </div>
+      </div>
+    </nav>
+    <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
+    <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
+  </div>
+</header>
+<section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-12-04</span><span class="n-tag">本地推理 · 显存账</span><h1 class="art-h1">中国 350 亿参数扩散模型称 16GB 显存可跑：官方最小档 19.6GB，得挑社区低比特档</h1><p class="art-lede">12 月 3 日，扩散智能（DiffuSpace）联合创始人、首席科学家龚珊三在「读懂中国」国际论坛披露：块扩散语言模型 Clover-35B-A3B-Preview 累计下载近 300 万，团队测试称量化版可在 16GB 显存的消费级显卡上运行，生成速度约为同规模自回归模型的 2–3 倍，并将开源新款多模态模型。「16GB 能跑」对本地部署是个真门槛，但门槛要按字节算：本刊从 Hugging Face 仓库现算，官方 GGUF 只放了三个档，最小的 Q4_0 也有 19.59GB（18.24GiB），比 16GiB 显存多出 2.24GiB——三档全部装不下。能塞进 16GiB 卡的，是社区量化档。</p></div></section>
+<section class="art-sec"><div class="wrap art-wrap"><div class="art-body"><h3 class="art-h2">一、12 月 3 日说了什么（团队口径）</h3><ul class="art-tl"><li><b>累计下载近 300 万</b>：公司口径，含社区衍生量化档；Hugging Face 上官方主仓与官方 GGUF 仓的下载计数分别可见，社区 bartowski、AtomicChat、MLX 4bit 等衍生仓各自计数。</li><li><b>16GB 显存可跑</b>：团队测试称量化版可在 16GB 显存消费级显卡运行——未指明是哪一档量化、多长上下文。</li><li><b>速度 2–3 倍</b>：称生成速度约为同规模自回归模型的 2–3 倍。注意本站 10 月 29 日报道过官方发布博客的另一组口径：整体生成 680 token/秒、为同尺寸自回归的 5–10 倍（<a href="news-2026-10-29-dllm-clover-agent-open.html">全文在此</a>）。两组数字测试条件不同，本站并列保留、不合并。</li><li><b>将开源多模态</b>：官方称将开源新款多模态模型；现有 Clover-35B-A3B-Preview 是纯文本模型。</li><li><b>海外需求</b>：报道称超七成内测申请来自海外。</li></ul><h3 class="art-h2">二、模型本体：官方 model card 的硬指标</h3><table class="art-table" style="margin-top:14px"><tr><th>指标</th><th>官方口径</th></tr><tr><td>总参数 / 每 token 激活</td><td>350 亿 / 约 30 亿（激活占比 8.57%，本刊计算）</td></tr><tr><td>上下文窗口</td><td>128K（131,072 token，提示与生成合计）</td></tr><tr><td>许可</td><td>Apache-2.0</td></tr><tr><td>骨干来源</td><td>衍生自 Qwen3.6-35B-A3B，保留 GDN / 全注意力混合 MoE</td></tr><tr><td>结构</td><td>40 层、256 个路由专家、top-8 路由、每层 1 个共享专家</td></tr><tr><td>解码默认值</td><td>block_size=32、threshold=0.95（LowConfidence 块扩散解码）</td></tr><tr><td>BF16 原权重</td><td>约 69 GB（官方 model card）</td></tr></table><p>块扩散与自回归的差别在于：一个块内的多个位置同时从掩码开始，置信度高的位置并行填上，填完的块成为下一块的前缀。官方仓库另提供 SGLang 与 llama.cpp 的自投机（self-speculative）实现。</p><h3 class="art-h2">三、官方 GGUF 三档：16GB 显存全部装不下</h3><table class="art-table" style="margin-top:14px"><tr><th>官方档位</th><th>体积（GB）</th><th>体积（GiB）</th><th>16GiB 显卡</th></tr><tr><td>Q4_0</td><td>19.59 GB</td><td>18.24 GiB</td><td>装不下</td></tr><tr><td>Q4_K_M</td><td>23.00 GB</td><td>21.42 GiB</td><td>装不下</td></tr><tr><td>Q8_0</td><td>37.86 GB</td><td>35.26 GiB</td><td>装不下</td></tr></table><p>字节数取自 Hugging Face 仓库 Diffuspace/Clover-35B-A3B-Preview-GGUF 的文件清单（本刊现算，1 GiB = 2³⁰ 字节）。最小的 Q4_0 为 19.59GB（18.24GiB），比 16GiB 显存多 2.24GiB；这还没算 KV 缓存、上下文与运行时开销。所以「官方档 + 16GB 单卡全放」这条路，此刻不存在。</p><h3 class="art-h2">四、社区档才塞得进：25 档里的显存余量账</h3><table class="art-table" style="margin-top:14px"><tr><th>社区档位（bartowski）</th><th>体积（GB）</th><th>体积（GiB）</th><th>16GiB 卡余量</th></tr><tr><td>IQ2_XXS</td><td>10.79 GB</td><td>10.05 GiB</td><td>剩 5.95 GiB</td></tr><tr><td>IQ2_XS</td><td>11.27 GB</td><td>10.49 GiB</td><td>剩 5.51 GiB</td></tr><tr><td>IQ2_S</td><td>11.98 GB</td><td>11.16 GiB</td><td>剩 4.84 GiB</td></tr><tr><td>IQ2_M</td><td>13.23 GB</td><td>12.32 GiB</td><td>剩 3.68 GiB</td></tr><tr><td>Q2_K</td><td>13.84 GB</td><td>12.89 GiB</td><td>剩 3.11 GiB</td></tr><tr><td>IQ3_XXS</td><td>15.58 GB</td><td>14.51 GiB</td><td>剩 1.49 GiB</td></tr><tr><td>IQ3_XS</td><td>16.32 GB</td><td>15.20 GiB</td><td>剩 0.80 GiB</td></tr><tr><td>Q3_K_S</td><td>16.32 GB</td><td>15.20 GiB</td><td>剩 0.80 GiB</td></tr><tr><td>Q3_K_M</td><td>17.34 GB</td><td>16.15 GiB</td><td>装不下</td></tr><tr><td>IQ4_XS</td><td>19.89 GB</td><td>18.52 GiB</td><td>装不下</td></tr><tr><td>Q4_K_M</td><td>22.32 GB</td><td>20.79 GiB</td><td>装不下</td></tr></table><p>社区仓 bartowski/Diffuspace_Clover-35B-A3B-Preview-GGUF 共 25 个文件（含 imatrix）。IQ3_XXS 为 14.51GiB，装进 16GiB 卡后只剩 1.49GiB 给 KV 与上下文——长上下文基本别想；IQ2_M 为 12.32GiB，余量 3.68GiB，才谈得上稍长的提示。另一条路是把部分层放内存（offload），显存压力换 PCIe 带宽与首字时间。</p><ul class="art-tl"><li><b>「16GB 可跑」成立，但有三个前提</b>：用社区低比特档（不是官方三档）、上下文要短、或接受部分层 offload 到内存。</li><li><b>低比特不是免费的</b>：IQ2/IQ3 档的能力损失需要按你自己的任务复测，别拿官方 BF16 跑分当低比特档的成绩。</li><li><b>引擎版本要对</b>：Clover 是新架构（clover_moe），社区 README 提示需要较新的 llama.cpp 构建；官方仓库提供 SGLang 与 llama.cpp 自投机实现。</li></ul><h3 class="art-h2">五、这条路线为什么值得盯</h3><p>扩散语言模型把「逐 token 串行」换成「块内并行 + 置信度筛选」，理论上更适合批量生成与可修正的场景。它从 Qwen3.6-35B-A3B 衍生、Apache-2.0、权重已开放，意味着读者现在就能下载复测——这与「权重还没放」的旗舰模型是两种完全不同的可用性。本站此前两篇可作背景：10 月 29 日的开源发布报道（<a href="news-2026-10-29-dllm-clover-agent-open.html">全文在此</a>）与 11 月 21 日的技术报告解读（<a href="news-2026-11-21-clover-35b-diffusion-report.html">35B 总参 3B 激活、七项智能体基准</a>）；本篇只补「16GB 显存到底装不装得下」这笔账。本站 12 月 3 日报道的 SGLang 专家分页解决的是「装得下」，Clover 这类块扩散解决的是「生成得快」，两条路可以叠加。</p></div><div class="kv-box"><h3>机悟视角</h3><p class="kv-sub">「16GB 能跑」要落到具体档位与上下文长度，否则是一句无法验收的承诺</p><ul class="art-tl"><li>采购口径写清三件事：哪一档量化、多长上下文、是否 offload。只写「16GB 可跑」的合同条款无法验收——官方最小档 18.24GiB 就装不进 16GiB 卡。</li><li>显存余量按 GiB 算：厂商标称 16GB 的卡，实际可用约 15.9GiB 还要扣运行时；IQ3_XXS 占 14.51GiB，只剩 1.49GiB，长上下文与并发都要让步。</li><li>速度倍数必须问测试条件：同一模型在发布博客里是 5–10 倍、在论坛口径里是 2–3 倍，差别来自硬件、量化档与是否 offload。要求供应商用你的配置复测。</li><li>权重已开放 + Apache-2.0 是它此刻最大的优势：可以立即下载、内网复测、按自己的任务判分，不必等任何「数周内开源」的承诺。</li></ul></div><p class="art-src">来源：央广网/《科创板日报》（2026-12-03，龚珊三在「读懂中国」国际论坛的发言：累计下载近 300 万、16GB 显存可跑、2–3 倍、将开源多模态，均为团队口径）；Hugging Face 官方仓 Diffuspace/Clover-35B-A3B-Preview 的 model card（Apache-2.0、350 亿/30 亿、128K、40 层/256 专家/top-8、block_size=32、threshold=0.95、BF16 约 69GB）；官方 GGUF 仓与社区 bartowski/Diffuspace_Clover-35B-A3B-Preview-GGUF 的文件字节清单（本刊现算）；本站 10 月 29 日报道的官方发布博客口径（680 token/秒、5–10 倍）。速度为厂商自测口径，未第三方统一环境复现。 本文仅转述公开报道，不评判任何企业与产品，不构成投资建议。</p></div></section>
+
+<section class="art-pager-sec" style="padding:0;margin:22px 0 8px">
+  <div class="wrap art-wrap">
+    <nav class="art-pager" aria-label="行业动态：上一篇 / 下一篇">
+      <a class="pg prev" rel="prev" href="news-2026-12-04-minimax-m4-ascend-weights.html" title="国产 2.74 万亿参数 M4 上昇腾：官方称吞吐 3 倍于 GB300 上的 Kimi，权重未开放">
+        <span class="pg-k">← 上一篇</span>
+        <span class="pg-t">MiniMax M4 上国产芯片</span>
+        <span class="pg-d">2026-12-04</span>
+      </a>
+      <a class="pg next" rel="next" href="news-2026-12-03-glm54-arena-open-first.html" title="中国模型拿下全球代码竞技场开源第一：智谱 GLM-5.4 首秀 1692 分，比上代多 69 分，权重即将开放">
+        <span class="pg-k">下一篇 →</span>
+        <span class="pg-t">GLM-5.4登代码榜开源第一</span>
+        <span class="pg-d">2026-12-03</span>
+      </a>
+    </nav>
+    <p class="pg-all"><a href="news.html">返回行业动态列表（共 284 条）→</a></p>
+  </div>
+</section>
+
+<section class="cta-band"><div class="wrap"><h2>把这条动态落到你的业务里</h2><p>想在 16GB 显存的卡上跑国产开源模型？机悟提供 40 分钟评估：按你的任务与上下文长度，把量化档位、显存余量、offload 取舍与能力复测一起算成一张可验收的部署单。</p><a class="btn-solid" href="contact.html" data-open="eval">约 40 分钟评估</a></div></section>
+
+
+<section class="art-cmt" id="comments">
+  <div class="wrap art-wrap">
+    <h2 class="cmt-h">留言 · 聊聊这一条</h2>
+    <p class="cmt-dek">您的看法、追问、以及同行实践里的对照——都欢迎写下来。留下邮箱或手机号，我们会回复；留言审核后公开展示在本页，精选观点我们还会写进后续动态。</p>
+    <div id="cmtList" class="cmt-list"><p class="cmt-none">正在加载留言…</p></div>
+    <form id="cmtForm" class="cmt-form" autocomplete="on">
+      <div class="cmt-row">
+        <input name="nick" maxlength="20" placeholder="昵称（可选，默认「访客」）">
+        <input name="contact" maxlength="80" placeholder="邮箱或手机（选填；希望回复请留）">
+      </div>
+      <textarea name="text" rows="4" maxlength="500" placeholder="您的留言（500 字以内）"></textarea>
+      <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+      <div class="cmt-foot">
+        <button class="btn btn-solid cmt-sub" type="submit">提交留言</button>
+        <span class="cmt-msg" role="status" aria-live="polite"></span>
+      </div>
+      <p class="cmt-pri">留言仅用于回复与联络，联系方式不会公开；详见<a href="privacy.html">隐私政策</a>。</p>
+    </form>
+  </div>
+</section>
+
+<!-- cite:begin --><section class="cite-sec"><div class="wrap"><div class="note" style="padding:14px 0 14px 14px;border-left:3px solid var(--cyan)">
+  <b>本页可引用</b>　引用或转载请保留来源链接与日期，下面两行可直接复制：
+  <div style="margin-top:8px;user-select:all">「中国 350 亿参数扩散模型称 16GB 显存可跑：官方最小档 19.6GB，得挑社区低比特档」，机悟 JAVIS，2026-12-04，https://javis.org.cn/news-2026-12-04-clover-16gb-vram-budget.html</div>
+  <div style="margin-top:4px;opacity:.75">Markdown：<code>[中国 350 亿参数扩散模型称 16GB 显存可跑：官方最小档 19.6GB，得挑社区低比特档](https://javis.org.cn/news-2026-12-04-clover-16gb-vram-budget.html)（机悟 JAVIS，2026-12-04）</code></div>
+</div></div></section><!-- cite:end -->
+
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <img class="logo-w" src="assets/logo_white.png" alt="甲维思 JAVIS">
+      <div class="slogan">让 AI 真正干活 · 数据不出域，单位有超脑，个人得助手。</div>
+    </div>
+    <p class="comply">本网站所述 AI 能力均为辅助、提效性质，不替代人工审核；未取得的资质不出现在对外材料中。案例信息已按合规要求脱敏：不出现客户单位名称、地域、人员与案由，脱敏后可远程演示；真实效果以远程接入演示（脱敏数据）复验。网站本身也不出域——无第三方埋点、无数据采集。转载、引用本站内容请保留来源链接（<a href="ai-usage.html">AI 抓取与引用约定</a>）；AI 训练亦开放，按约定署名即可。</p>
+    <div class="fnav"><a href="index.html">首页</a>　<a href="product.html">产品与服务</a>　<a href="case-real.html">真实案例</a>　<a href="scenes.html">适用场景</a>　<a href="about.html">关于我们</a>　<a href="downloads.html">资料下载</a>　<a href="news.html">行业动态</a>　<a href="contact.html">联系我们</a>　<a href="privacy.html">隐私政策</a>　<a href="ai-usage.html">AI 抓取与引用约定</a></div>
+    <div class="bottom">
+      <div>© 2026 甲维思（上海）智能科技有限公司 · 机悟·政企超脑　|　javis.org.cn</div>
+      <div>邮箱 info@javis.org.cn</div>
+      <div>电话 186-1655-9199</div>
+    </div>
+  </div>
+</footer>
+<!-- ============ 留资弹窗 ============ -->
+<div class="mback" id="mback" role="dialog" aria-modal="true" aria-label="40 分钟评估申请">
+  <div class="mcard">
+    <button class="m-close" id="mclose" aria-label="关闭">×</button>
+<div class="lead-wrap">
+      <h3 class="lw-title" id="mtitle">约 40 分钟评估</h3>
+      <p class="lw-sub">选一条最费人的流程，看看现有设备能跑什么、要补什么、怎么验——提交后 1 个工作日内联系您；也可以直接加下方企业微信，对接更快。</p>
+      <form class="lead-form" data-kind="eval" data-api="https://api.javis.org.cn/api/lead" novalidate>
+        <div class="mf">
+          <div class="fld full"><label>公司 / 单位 / 联系人 <em>*</em></label><input class="inp" name="cc" maxlength="120" placeholder="单位名称 + 联系人姓名，如：某某科技有限公司 王经理"></div>
+          <div class="fld"><label>电话 / 微信 <em>*</em></label><input class="inp" name="pw" maxlength="40" placeholder="手机号或微信号，填一项即可"></div>
+          <div class="fld"><label>职位 <span class="hint">（选填）</span></label><input class="inp" name="title" maxlength="30" placeholder="如：信息化负责人"></div>
+          <div class="fld full"><label>简单介绍需求 <em>*</em></label><textarea class="inp" name="need" maxlength="300" placeholder="例：想把大模型部署到单位内网，做本地知识库和文书写作，约 50 人用，现有 2 台旧服务器，想先做评估……"></textarea></div>
+        </div>
+        <div class="mqr">
+          <img src="assets/QR_official.png" alt="机悟企业微信二维码">
+          <div><b>不想等？直接加企业微信聊</b><p>备注「单位 + 需求」，安排专人对接与远程接入演示。</p><span class="go">扫一扫 / 长按识别 →（点击看大图）</span></div>
+        </div>
+        <div class="fld full consent-row">
+          <label class="chk" for="mconsent"><input type="checkbox" id="mconsent" name="consent" value="1">
+            <span>我已阅读并同意<a href="privacy.html" target="_blank" rel="noopener">《隐私政策》</a>，同意贵司通过我留下的方式与我联系；我不会提交涉密信息。</span></label>
+        </div>
+        <button class="msubmit" type="submit">提交申请</button>
+        <div class="mmsg" role="status"></div>
+      </form>
+      <div class="m-okcard">
+        <div class="big">✓</div>
+        <h4>已收到您的申请</h4>
+        <p>工作人员将在 1 个工作日内与您联系。急事请直接扫码加企业微信，备注「单位 + 需求」。</p>
+        <img class="qr2" src="assets/QR_official.png" alt="机悟企业微信二维码">
+        <p><span class="go">加企业微信更快对接</span></p>
+        <button class="msubmit" type="button" data-close="ok">好的</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ============ 二维码放大 ============ -->
+<div class="zoomer" id="zoomer" role="dialog" aria-modal="true" aria-label="二维码大图">
+  <button class="z-x" id="zclose" aria-label="关闭">×</button>
+  <img id="zimg" alt="机悟企业微信二维码（放大）">
+  <div class="z-tip">机悟企业微信 · 长按 / 截图保存后扫一扫即可添加</div>
+</div>
+<nav class="appbar" role="navigation" aria-label="App 底部导航">
+  <a class="tab" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9V21h13V9"/></svg><span>首页</span></a>
+  <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
+  <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
+</nav>
+<script src="assets/site.js?v=7.1.3"></script>
+<script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
+</body>
+</html>
