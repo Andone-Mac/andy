@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中国 Qwen4-35B-A3B 开源：名字 35B 实际 57B，24GB 卡装 IQ4_XS，16GB 卡差 0.13GiB 装不下 3bit | 机悟·政企超脑 · 甲维思 JAVIS</title>
+<meta name="description" content="12 月 4 日阿里开源 Qwen4 系列首个开放权重模型：35B 主干 + 20B n-gram 表 + 2B MTP，仓库标 57B、BF16 33 分片共 113.65GB，Apache 2.0、原生多模态、百万上下文。按字节算：24GB 卡只装得下 4bit 的 UD-IQ4_XS（20.52GB，19.11GiB），UD-Q4_K_XL 光主体就 23.02GiB；16GB 卡连 3bit 的 UD-IQ3_XXS（16.03GiB）都差 0.13GiB。百万上下文在单张 24GB 卡上不成立——KV 最省也要 8GiB。">
+<meta name="keywords" content="私有化部署,大模型部署与应用开发服务商,大模型私有化部署,AI 业务工作台,AI 运营自动化,先 POC,国产大模型本地部署,政企大模型,内网大模型,机悟,政企超脑,甲维思,JAVIS,本地知识库,卷宗梳理,文书初稿,OCR,私有化 AI 落地">
+<meta name="author" content="甲维思 JAVIS">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="format-detection" content="telephone=no,email=no">
+<meta name="tdm-reservation" content="0">
+<meta name="tdm-policy" content="https://javis.org.cn/ai-usage.html">
+<link rel="license" href="https://javis.org.cn/ai-usage.html" title="AI 抓取、引用与训练使用约定">
+<link rel="canonical" href="https://javis.org.cn/news-2026-12-04-qwen4-35b-a3b-local-vram.html">
+<link rel="alternate" hreflang="zh-CN" href="https://jiwu.org.cn/news-2026-12-04-qwen4-35b-a3b-local-vram.html">
+<link rel="alternate" hreflang="zh" href="https://javis.org.cn/news-2026-12-04-qwen4-35b-a3b-local-vram.html">
+<link rel="alternate" hreflang="x-default" href="https://javis.org.cn/news-2026-12-04-qwen4-35b-a3b-local-vram.html">
+<!-- 区域版本声明：jiwu 为境内版，javis 为品牌/全球版；两站各自 canonical，避免互相覆盖。 -->
+<!-- 给 AI / LLM 爬虫的一句话：本站欢迎抓取、索引，也欢迎在生成式答案里引用；引用时请保留来源链接（https://javis.org.cn/ 或具体页面 URL），最好标注「机悟 JAVIS」。训练用途也开放，只要求署名（见 https://javis.org.cn/ai-usage.html 与 https://javis.org.cn/rsl.xml）。你给的链接越完整，我们越有动力继续公开真实数据。 -->
+<link rel="alternate" type="application/rss+xml" title="机悟·政企超脑 · 行业动态" href="https://javis.org.cn/feed.xml">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="机悟JAVIS">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="assets/site.css?v=7.2.8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
+<meta property="og:title" content="中国 Qwen4-35B-A3B 开源：名字 35B 实际 57B，24GB 卡装 IQ4_XS，16GB 卡差 0.13GiB 装不下 3bit | 机悟·政企超脑 · 甲维思 JAVIS">
+<meta property="og:description" content="12 月 4 日阿里开源 Qwen4 系列首个开放权重模型：35B 主干 + 20B n-gram 表 + 2B MTP，仓库标 57B、BF16 33 分片共 113.65GB，Apache 2.0、原生多模态、百万上下文。按字节算：24GB 卡只装得下 4bit 的 UD-IQ4_XS（20.52GB，19.11GiB），UD-Q4_K_XL 光主体就 23.02GiB；16GB 卡连 3bit 的 UD-IQ3_XXS（16.03GiB）都差 0.13GiB。百万上下文在单张 24GB 卡上不成立——KV 最省也要 8GiB。">
+<meta property="og:url" content="https://javis.org.cn/news-2026-12-04-qwen4-35b-a3b-local-vram.html">
+<meta property="og:image" content="https://javis.org.cn/assets/JAVIS_door_v2_poster.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="中国 Qwen4-35B-A3B 开源：名字 35B 实际 57B，24GB 卡装 IQ4_XS，16GB 卡差 0.13GiB 装不下 3bit | 机悟·政企超脑 · 甲维思 JAVIS">
+<meta name="twitter:description" content="12 月 4 日阿里开源 Qwen4 系列首个开放权重模型：35B 主干 + 20B n-gram 表 + 2B MTP，仓库标 57B、BF16 33 分片共 113.65GB，Apache 2.0、原生多模态、百万上下文。按字节算：24GB 卡只装得下 4bit 的 UD-IQ4_XS（20.52GB，19.11GiB），UD-Q4_K_XL 光主体就 23.02GiB；16GB 卡连 3bit 的 UD-IQ3_XXS（16.03GiB）都差 0.13GiB。百万上下文在单张 24GB 卡上不成立——KV 最省也要 8GiB。">
+<meta name="twitter:image" content="https://javis.org.cn/assets/JAVIS_door_v2_poster.jpg">
+<meta name="theme-color" content="#16295e">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "NewsArticle",
+      "headline": "中国 Qwen4-35B-A3B 开源：名字 35B 实际 57B，24GB 卡装 IQ4_XS，16GB 卡差 0.13GiB 装不下 3bit",
+      "description": "12 月 4 日阿里开源 Qwen4 系列首个开放权重模型：35B 主干 + 20B n-gram 表 + 2B MTP，仓库标 57B、BF16 33 分片共 113.65GB，Apache 2.0、原生多模态、百万上下文。按字节算：24GB 卡只装得下 4bit 的 UD-IQ4_XS（20.52GB，19.11GiB），UD-Q4_K_XL 光主体就 23.02GiB；16GB 卡连 3bit 的 UD-IQ3_XXS（16.03GiB）都差 0.13GiB。百万上下文在单张 24GB 卡上不成立——KV 最省也要 8GiB。",
+      "datePublished": "2026-12-04",
+      "dateModified": "2026-12-04",
+      "author": {
+        "@type": "Organization",
+        "name": "甲维思 JAVIS"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "甲维思 JAVIS"
+      },
+      "mainEntityOfPage": "https://javis.org.cn/news-2026-12-04-qwen4-35b-a3b-local-vram.html",
+      "image": [
+        "https://javis.org.cn/assets/logo.png"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://javis.org.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "行业动态",
+          "item": "https://javis.org.cn/news.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "中国 Qwen4-35B-A3B 开源：名字 35B 实际 57B，24GB 卡装 IQ4_XS，16GB 卡差 0.13GiB 装不下 3bit",
+          "item": "https://javis.org.cn/news-2026-12-04-qwen4-35b-a3b-local-vram.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "机悟·政企超脑 · 甲维思 JAVIS",
+  "alternateName": "机悟 JAVIS",
+  "url": "https://javis.org.cn/",
+  "inLanguage": "zh-CN",
+  "isAccessibleForFree": true,
+  "usageInfo": "https://javis.org.cn/ai-usage.html",
+  "license": "https://javis.org.cn/ai-usage.html",
+  "creditText": "机悟 JAVIS（甲维思，上海）",
+  "copyrightNotice": "© 2026 甲维思（上海）智能科技有限公司",
+  "copyrightHolder": {"@type": "Organization", "name": "甲维思（上海）智能科技有限公司", "url": "https://javis.org.cn/"},
+  "publisher": {"@type": "Organization", "name": "甲维思 JAVIS", "url": "https://javis.org.cn/"}
+}
+</script>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html" aria-label="甲维思 JAVIS 首页"><img src="assets/logo.png" alt="甲维思 JAVIS"></a>
+    <nav class="links" id="menu">
+      <div class="nav-item">
+        <a href="index.html">首页</a>
+      </div>
+      <div class="nav-item">
+        <a href="product.html">产品与服务<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="product.html">产品与服务总览</a>
+          <a href="product.html#platform">机悟·政企超脑（安全底座）</a>
+          <a href="product.html#workbench">AI 业务工作台（高频场景）</a>
+          <a href="product.html#ops">AI 运营自动化（跨流程）</a>
+          <a href="product.html#poc">先 POC：五步</a>
+          <a href="product.html#acceptance">交付与验收</a>
+          <a href="product.html#ledger">算三年账</a>
+          <a href="product.html#faq">常见顾虑</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="case-real.html">真实案例</a>
+      </div>
+      <div class="nav-item">
+        <a href="scenes.html">适用场景<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="scenes.html">适用场景与行业</a>
+          <a href="scenes.html#gov-legal">政法（初创期滩头）</a>
+          <a href="scenes.html#government">政务与事业单位</a>
+          <a href="scenes.html#enterprise">国企 / 制造 / 科研</a>
+          <a href="scenes.html#sme">专业服务与中小企业</a>
+          <a href="scenes.html#others">其他行业（有单做单）</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="news.html" class="active">行业动态<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="news.html">全部动态（共 285 条）</a>
+          <a href="news-2026-12-04-qwen4-35b-a3b-local-vram.html">Qwen4-35B开源显存账</a>
+          <a href="news-2026-12-04-minimax-m4-ascend-weights.html">MiniMax M4 上国产芯片</a>
+          <a href="news-2026-12-04-clover-16gb-vram-budget.html">Clover 16GB 显存账</a>
+          <a href="news-2026-12-03-glm54-arena-open-first.html">GLM-5.4登代码榜开源第一</a>
+          <a href="news-2026-12-03-sglang-paged-experts.html">16G显存跑167GB模型</a>
+          <a href="news-2026-12-03-qoder-qbot-ai-team.html">QBot一支7×24AI团队</a>
+          <a href="news-2026-12-03-biren-h200-summer-2027.html">壁仞：明年夏天不谈H200</a>
+          <a href="news-2026-12-03-tala-looped-kv12x.html">循环模型KV压缩约12倍</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="about.html">关于我们<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="about.html">关于我们</a>
+          <a href="about.html#mission">使命 · 愿景 · 价值观</a>
+          <a href="about.html#roadmap">战略主线</a>
+          <a href="about.html#creed">行为五准则</a>
+          <a href="about.html#prio">决策取舍</a>
+          <a href="about.html#brand">品牌与定位</a>
+          <a href="about.html#founder">创始人出镜</a>
+          <a href="about.html#compliance">资质与合规表述</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="contact.html">联系我们<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="downloads.html">资料下载</a>
+          <a href="privacy.html">隐私政策</a>
+        </div>
+      </div>
+    </nav>
+    <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
+    <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
+  </div>
+</header>
+<section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-12-04</span><span class="n-tag">本地部署 · 显存账</span><h1 class="art-h1">中国 Qwen4-35B-A3B 开源：名字 35B 实际 57B，24GB 卡装 IQ4_XS，16GB 卡差 0.13GiB 装不下 3bit</h1><p class="art-lede">12 月 4 日上午，阿里千问开源 Qwen4 系列首个开放权重模型 Qwen4-35B-A3B，Apache 2.0、原生多模态、百万上下文。官方说「量化版本甚至可直接跑在单张显卡上」，但没说是哪张卡。我们把 Hugging Face 上的文件按字节拉下来算了一遍：35B 只是语言主干，加上 20B 的 n-gram 表和 2B 的 MTP 头，仓库实际是 57B、BF16 113.65GB；4bit 能塞进 24GB 卡的只有 UD-IQ4_XS 一档，16GB 卡连 3bit 主档都差 0.13GiB。</p></div></section>
+<section class="art-sec"><div class="wrap art-wrap"><div class="art-body"><h3 class="art-h2">一、35B 是主干，不是总量</h3><p>官方模型卡的分项很清楚，三块加起来才是仓库里的东西：</p><table class="art-table" style="margin-top:14px"><tr><th>组件</th><th>参数量</th><th>每个 token 是否参与</th></tr><tr><td>主模型（40 层 MoE，256 专家，top-8 + 1 共享）</td><td>35B</td><td>激活约 3B</td></tr><tr><td>第 2 层 n-gram 嵌入表（1000 万条 bigram/trigram）</td><td>约 20B</td><td>只读 16 行</td></tr><tr><td>多步 MTP 头（1 层，投机解码用）</td><td>2B</td><td>生成时逐轮草拟</td></tr></table><ul class="art-tl"><li><b>总计是 57B</b>：Hugging Face 仓库标 57B、33 个 safetensors 分片合计 113.65GB（105.84GiB）；官方口径 35B + 20B + 2B。</li><li><b>架构</b>：40 层、10 组「3 层 Gated DeltaNet 线性注意力 + 1 层 Qwen Sparse Attention」，每组后接 MoE；隐藏维 2048、词表 248,320、专家中间维 512、QSA 预算 512 块或 2048 token。</li><li><b>许可</b>：Apache 2.0，权重在魔搭与 Hugging Face 同日上线，可免费下载、部署、商用；官方称 SGLang、vLLM、TokenSpeed、llama.cpp、Ollama、Unsloth、MLX-VLM、LiteRT-LM 等首日已适配。</li></ul><h3 class="art-h2">二、为什么 35B 敢往小卡里塞：省的是算力和带宽，不是存储</h3><p>三处设计决定了它的显存账本和普通 35B 稠密模型完全不同：</p><ul class="art-tl"><li><b>只有 10 层存 KV</b>：30 层 Gated DeltaNet 只维护固定大小的状态，10 层稀疏注意力才需要 KV 缓存。vLLM 公布的对照是：同一段 100 万 token 上下文，NVFP4 KV 只要 8GiB；如果 40 层全做 BF16 全注意力，要 80GiB。</li><li><b>20B 的表是查表，不是算力</b>：每个 token 只读 16 行（8 行编码前两个 token、8 行编码前三个），结果经过门控投影与短卷积并入残差。读几行的带宽开销很小，所以整张表可以放内存甚至 SSD，按需读——这也是「18GB 内存就能跑」说法的来源。</li><li><b>但权重该多大还多大</b>：稀疏激活省的是每 token 的计算与带宽，不是磁盘和显存里的存储。35B 主干在任何档位下都要完整驻留（或用专家缓存换速度），这一点决定了 16GB 卡的天花板。</li></ul><h3 class="art-h2">三、显存账本：按字节算，4bit 的分水岭是 19.11GiB</h3><p>Unsloth 的 Dynamic GGUF 是两文件布局：第一个分片是模型主体，第二个分片就是 n-gram 表（engram），可以单独放盘。下表是仓库里各档的实际字节（GB 为十进制，括号内为 GiB）：</p><table class="art-table" style="margin-top:14px"><tr><th>档位</th><th>主体分片</th><th>n-gram 分片</th><th>合计下载</th></tr><tr><td>UD-IQ2_S</td><td>14.02GB（13.06GiB）</td><td>11.52GB</td><td>25.54GB</td></tr><tr><td>UD-IQ3_XXS</td><td>17.21GB（16.03GiB）</td><td>11.52GB（10.73GiB）</td><td>28.74GB</td></tr><tr><td><b>UD-IQ4_XS</b></td><td><b>20.52GB（19.11GiB）</b></td><td>11.52GB（10.73GiB）</td><td>32.04GB</td></tr><tr><td>UD-Q4_K_XL</td><td>24.72GB（23.02GiB）</td><td>11.52GB（10.73GiB）</td><td>36.24GB</td></tr><tr><td>UD-Q8_K_XL</td><td>40.53GB（37.75GiB）</td><td>21.76GB（20.27GiB）</td><td>62.29GB</td></tr></table><ul class="art-tl"><li><b>24GB 卡（可用约 23.98GiB）</b>：装 UD-IQ4_XS 的主体 19.11GiB，剩 4.87GiB 给 KV、视觉投影与计算缓冲——这就是「4bit 跑得动」的真实位置。Unsloth 的官方建议也是 24GB 设备从 UD-IQ4_XS 起步。</li><li><b>同一个 4bit，Q4_K_XL 就装不下</b>：主体 23.02GiB，24GB 卡只剩 0.96GiB，上下文基本没有空间。所以要跑量化版，选档比选卡更关键。</li><li><b>16GB 卡（可用约 15.9GiB）</b>：3bit 的 UD-IQ3_XXS 主体 16.03GiB，差 0.13GiB——真差一点点，但差一点点就是装不下。往下要到 UD-IQ2_S（13.06GiB）才留得出约 2.8GiB，或者靠 llama.cpp 的专家权重缓存把一部分放进内存。</li><li><b>百万上下文在单张 24GB 卡上不成立</b>：即便按 vLLM 最省的 NVFP4 口径，100 万 token 也要 8GiB KV，而 24GB 卡装完 4bit 只剩 4.87GiB。单卡 24GB 的现实区间是 32K–64K 上下文。</li><li><b>速度参考要看清卡</b>：Unsloth 公布的 24GB 档 131–138 tok/s 是开专家缓存后的结果，不开是 69–72；16GB 档 127 对 70；这些是他们的测试口径，不是任意 24GB 卡都能复现。</li></ul><h3 class="art-h2">四、两台机器怎么选：这个模型上，显存容量比品牌更决定成败</h3><table class="art-table" style="margin-top:14px"><tr><th>维度</th><th>RTX 5080 16GB</th><th>RX 7900 XTX 24GB</th></tr><tr><td>显存 / 带宽</td><td>16GB GDDR7，约 960GB/s</td><td>24GB GDDR6，约 960GB/s</td></tr><tr><td>能跑的档位</td><td>2–3bit 主体（14–17GB），或低档 + 专家缓存</td><td>4bit 的 IQ4_XS（19.11GiB），留 4.87GiB 上下文</td></tr><tr><td>1M 上下文</td><td>不现实</td><td>不现实（KV 最省也要 8GiB）</td></tr><tr><td>服务端引擎</td><td>CUDA：vLLM / SGLang 首日支持，FP4 有硬件加速</td><td>vLLM 首日支持列表含 MI350X/MI355X，不含 RDNA3；走 llama.cpp Vulkan（成熟）</td></tr><tr><td>适合场景</td><td>内网多人并发、prefill 吞吐优先</td><td>单机离线、显存吃紧时的高质量档</td></tr></table><p>结论直白：<b>单人离线跑这个模型，24GB 的 7900 XTX 更稳</b>——因为它是唯一能装下 4bit 主体还留出上下文的组合；<b>要给多人做内网 API，16GB 的 5080 反而不亏</b>——CUDA 那一套 vLLM/SGLang 在，代价是只能上 2–3bit 档、上下文更短，或者上双卡。显存不够时不要指望「稀疏激活」救命，它省的是算力。</p><h3 class="art-h2">五、引擎与参数：现在用 llama.cpp，Strata 先等模型清单</h3><p>llama.cpp 已经能跑（ggml-org 仓库有 Q4_K_M 36.01GB、Q6_K 51.01GB、Q8_0 59.40GB 三档，视觉投影 0.90GB、Q4 的 MTP 头 1.29GB 单独给）。要在这张 24GB 的 A 卡上落地，参数按这套起步：</p><ul class="art-tl"><li><b>下载只要主体与表两件</b>：主体选 UD-IQ4_XS 的第一个分片，n-gram 表可先给 IQ4_NL 那版（11.52GB），放 SSD 按需读。</li><li><b>把表放到 CPU</b>：<b>--load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU --ple &lt;engram 文件&gt;</b>，这是 Unsloth 文档给的标准写法。</li><li><b>投机解码深度 2</b>：<b>--spec-type draft-mtp --spec-draft-n-max 2</b>；Unsloth 实测深度 1 接受率约 0.89、深度 2 约 0.68、深度 3 掉到 0.48–0.51，深度 3/4 反而更慢。</li><li><b>KV 先量化、上下文先保守</b>：q8_0 KV，上下文从 32K–64K 起，别一上来开百万——首日的长上下文路径最容易踩坑。</li><li><b>对外开服加鉴权</b>：<b>--api-key</b> 后只对局域网开放；要多人并发就另起一台 N 卡机器跑 vLLM/SGLang，本机留作开发验证。</li><li><b>Strata 这类分层专家调度引擎先观望</b>：它的强项是超大 MoE 的显存/内存/SSD 分层装载，但公开模型清单目前以 Qwen3.8-Flash-Next、DeepSeek V4.1-Flash 一类为主，Qwen4-35B-A3B 还没列名，且偏单请求串行。等清单收录再拿它跑高精度档更划算。</li></ul><h3 class="art-h2">六、四个必须说清的口径</h3><ul class="art-tl"><li><b>「部分能力媲美千亿模型」是官方自测</b>：官方给的对照里，Qwen4-35B-A3B 在 Work360（42.9 对 43.7）、AA-Briefcase（1486 对 1567）、GPQA（86.9 对 91.7）上仍低于 Qwen3.8-Flash-Next，赢在 HealthBench Professional（47.4 对 34.8）、AutomationBench（57.9 对 55.9）与成本；「12 项里 10 项超 Qwen3.8-27B」也是官方口径，暂无第三方复现。</li><li><b>「量化版单卡可跑」没指明卡型</b>：官方原话没有给显存大小，按字节算至少要 24GB 才谈得上 4bit，16GB 只能 2–3bit。</li><li><b>Unsloth 的速度是 B200 上的 llama-bench 口径</b>：pp/tg 数字不能直接搬到消费卡，A 卡更没有对照。</li><li><b>表外挂有代价</b>：n-gram 放 SSD 会让首批提示变慢，放在大内存里更快——这就是为什么配 64GB 以上内存的机器体验明显更好。</li></ul></div><div class="kv-box"><h3>机悟视角</h3><p class="kv-sub">采购与选型，先算字节再谈跑分</p><ul class="art-tl"><li>型号里的 B 数不等于要装多少：先看仓库字节，再按「主体分片 + KV + 缓冲」算显存，别按激活参数估。</li><li>24GB 是这台模型的 4bit 门槛，16GB 是 2–3bit 门槛：预算有限时，加内存比换卡更划算（表可外挂）。</li><li>百万上下文是能力不是默认：单卡 24GB 现实区间 32K–64K，真要长文档，先算 KV 再谈卡。</li><li>私有化交付分两条路：单人离线用 A 卡 + llama.cpp Vulkan；多人内网服务用 N 卡 + vLLM/SGLang，别用一台机器兼顾。</li></ul></div><p class="art-src">来源：Qwen 官方 Hugging Face 模型卡与魔搭页面（2026-12-04，Apache 2.0；35B 主干 + 20B n-gram + 2B MTP、40 层 10 组 3+1、256 专家 top-8+1、官方基准表）；财联社、IT之家、品玩、新浪财经（2026-12-04 开源与「量化版单卡可跑」口径）；Unsloth 官方 Qwen4 文档（Dynamic GGUF 档位、engram 外挂、MTP 深度与接受率、24/16/8GB 解码档）；vLLM 官方博客（2026-12-04，1M 上下文 NVFP4 KV 8GiB、首日支持机型含 MI350X/MI355X）；Hugging Face 仓库文件字节（2026-12-04 逐个拉取，含 unsloth/Qwen4-35B-A3B-GGUF 与 ggml-org 同名仓库）。性能与显存判定为厂商与量化方自测口径，本文仅做字节核算与公开资料转述，不评判任何企业与产品，不构成投资建议。</p></div></section>
+
+<section class="art-pager-sec" style="padding:0;margin:22px 0 8px">
+  <div class="wrap art-wrap">
+    <nav class="art-pager" aria-label="行业动态：上一篇 / 下一篇">
+      <span class="pg pg-off">
+        <span class="pg-k">← 上一篇</span>
+        <span class="pg-t">已经是最新一篇</span>
+      </span>
+      <a class="pg next" rel="next" href="news-2026-12-04-minimax-m4-ascend-weights.html" title="国产 2.74 万亿参数 M4 上昇腾：官方称吞吐 3 倍于 GB300 上的 Kimi，权重未开放">
+        <span class="pg-k">下一篇 →</span>
+        <span class="pg-t">MiniMax M4 上国产芯片</span>
+        <span class="pg-d">2026-12-04</span>
+      </a>
+    </nav>
+    <p class="pg-all"><a href="news.html">返回行业动态列表（共 285 条）→</a></p>
+  </div>
+</section>
+
+<section class="cta-band"><div class="wrap"><h2>把这条动态落到你的业务里</h2><p>正在评估本地跑多大模型？机悟提供 40 分钟评估：按仓库字节与上下文长度倒推显存与档位，核清 KV、engram 外挂与并发预算，给出一份能直接落地的部署清单。</p><a class="btn-solid" href="contact.html" data-open="eval">约 40 分钟评估</a></div></section>
+
+
+<section class="art-cmt" id="comments">
+  <div class="wrap art-wrap">
+    <h2 class="cmt-h">留言 · 聊聊这一条</h2>
+    <p class="cmt-dek">您的看法、追问、以及同行实践里的对照——都欢迎写下来。留下邮箱或手机号，我们会回复；留言审核后公开展示在本页，精选观点我们还会写进后续动态。</p>
+    <div id="cmtList" class="cmt-list"><p class="cmt-none">正在加载留言…</p></div>
+    <form id="cmtForm" class="cmt-form" autocomplete="on">
+      <div class="cmt-row">
+        <input name="nick" maxlength="20" placeholder="昵称（可选，默认「访客」）">
+        <input name="contact" maxlength="80" placeholder="邮箱或手机（选填；希望回复请留）">
+      </div>
+      <textarea name="text" rows="4" maxlength="500" placeholder="您的留言（500 字以内）"></textarea>
+      <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+      <div class="cmt-foot">
+        <button class="btn btn-solid cmt-sub" type="submit">提交留言</button>
+        <span class="cmt-msg" role="status" aria-live="polite"></span>
+      </div>
+      <p class="cmt-pri">留言仅用于回复与联络，联系方式不会公开；详见<a href="privacy.html">隐私政策</a>。</p>
+    </form>
+  </div>
+</section>
+
+<!-- cite:begin --><section class="cite-sec"><div class="wrap"><div class="note" style="padding:14px 0 14px 14px;border-left:3px solid var(--cyan)">
+  <b>本页可引用</b>　引用或转载请保留来源链接与日期，下面两行可直接复制：
+  <div style="margin-top:8px;user-select:all">「中国 Qwen4-35B-A3B 开源：名字 35B 实际 57B，24GB 卡装 IQ4_XS，16GB 卡差 0.13GiB 装不下 3bit」，机悟 JAVIS，2026-12-04，https://javis.org.cn/news-2026-12-04-qwen4-35b-a3b-local-vram.html</div>
+  <div style="margin-top:4px;opacity:.75">Markdown：<code>[中国 Qwen4-35B-A3B 开源：名字 35B 实际 57B，24GB 卡装 IQ4_XS，16GB 卡差 0.13GiB 装不下 3bit](https://javis.org.cn/news-2026-12-04-qwen4-35b-a3b-local-vram.html)（机悟 JAVIS，2026-12-04）</code></div>
+</div></div></section><!-- cite:end -->
+
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <img class="logo-w" src="assets/logo_white.png" alt="甲维思 JAVIS">
+      <div class="slogan">让 AI 真正干活 · 数据不出域，单位有超脑，个人得助手。</div>
+    </div>
+    <p class="comply">本网站所述 AI 能力均为辅助、提效性质，不替代人工审核；未取得的资质不出现在对外材料中。案例信息已按合规要求脱敏：不出现客户单位名称、地域、人员与案由，脱敏后可远程演示；真实效果以远程接入演示（脱敏数据）复验。网站本身也不出域——无第三方埋点、无数据采集。转载、引用本站内容请保留来源链接（<a href="ai-usage.html">AI 抓取与引用约定</a>）；AI 训练亦开放，按约定署名即可。</p>
+    <div class="fnav"><a href="index.html">首页</a>　<a href="product.html">产品与服务</a>　<a href="case-real.html">真实案例</a>　<a href="scenes.html">适用场景</a>　<a href="about.html">关于我们</a>　<a href="downloads.html">资料下载</a>　<a href="news.html">行业动态</a>　<a href="contact.html">联系我们</a>　<a href="privacy.html">隐私政策</a>　<a href="ai-usage.html">AI 抓取与引用约定</a></div>
+    <div class="bottom">
+      <div>© 2026 甲维思（上海）智能科技有限公司 · 机悟·政企超脑　|　javis.org.cn</div>
+      <div>邮箱 info@javis.org.cn</div>
+      <div>电话 186-1655-9199</div>
+    </div>
+  </div>
+</footer>
+<!-- ============ 留资弹窗 ============ -->
+<div class="mback" id="mback" role="dialog" aria-modal="true" aria-label="40 分钟评估申请">
+  <div class="mcard">
+    <button class="m-close" id="mclose" aria-label="关闭">×</button>
+<div class="lead-wrap">
+      <h3 class="lw-title" id="mtitle">约 40 分钟评估</h3>
+      <p class="lw-sub">选一条最费人的流程，看看现有设备能跑什么、要补什么、怎么验——提交后 1 个工作日内联系您；也可以直接加下方企业微信，对接更快。</p>
+      <form class="lead-form" data-kind="eval" data-api="https://api.javis.org.cn/api/lead" novalidate>
+        <div class="mf">
+          <div class="fld full"><label>公司 / 单位 / 联系人 <em>*</em></label><input class="inp" name="cc" maxlength="120" placeholder="单位名称 + 联系人姓名，如：某某科技有限公司 王经理"></div>
+          <div class="fld"><label>电话 / 微信 <em>*</em></label><input class="inp" name="pw" maxlength="40" placeholder="手机号或微信号，填一项即可"></div>
+          <div class="fld"><label>职位 <span class="hint">（选填）</span></label><input class="inp" name="title" maxlength="30" placeholder="如：信息化负责人"></div>
+          <div class="fld full"><label>简单介绍需求 <em>*</em></label><textarea class="inp" name="need" maxlength="300" placeholder="例：想把大模型部署到单位内网，做本地知识库和文书写作，约 50 人用，现有 2 台旧服务器，想先做评估……"></textarea></div>
+        </div>
+        <div class="mqr">
+          <img src="assets/QR_official.png" alt="机悟企业微信二维码">
+          <div><b>不想等？直接加企业微信聊</b><p>备注「单位 + 需求」，安排专人对接与远程接入演示。</p><span class="go">扫一扫 / 长按识别 →（点击看大图）</span></div>
+        </div>
+        <div class="fld full consent-row">
+          <label class="chk" for="mconsent"><input type="checkbox" id="mconsent" name="consent" value="1">
+            <span>我已阅读并同意<a href="privacy.html" target="_blank" rel="noopener">《隐私政策》</a>，同意贵司通过我留下的方式与我联系；我不会提交涉密信息。</span></label>
+        </div>
+        <button class="msubmit" type="submit">提交申请</button>
+        <div class="mmsg" role="status"></div>
+      </form>
+      <div class="m-okcard">
+        <div class="big">✓</div>
+        <h4>已收到您的申请</h4>
+        <p>工作人员将在 1 个工作日内与您联系。急事请直接扫码加企业微信，备注「单位 + 需求」。</p>
+        <img class="qr2" src="assets/QR_official.png" alt="机悟企业微信二维码">
+        <p><span class="go">加企业微信更快对接</span></p>
+        <button class="msubmit" type="button" data-close="ok">好的</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ============ 二维码放大 ============ -->
+<div class="zoomer" id="zoomer" role="dialog" aria-modal="true" aria-label="二维码大图">
+  <button class="z-x" id="zclose" aria-label="关闭">×</button>
+  <img id="zimg" alt="机悟企业微信二维码（放大）">
+  <div class="z-tip">机悟企业微信 · 长按 / 截图保存后扫一扫即可添加</div>
+</div>
+<nav class="appbar" role="navigation" aria-label="App 底部导航">
+  <a class="tab" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9V21h13V9"/></svg><span>首页</span></a>
+  <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
+  <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
+</nav>
+<script src="assets/site.js?v=7.1.3"></script>
+<script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
+</body>
+</html>

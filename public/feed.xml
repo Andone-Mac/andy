@@ -6,7 +6,15 @@
     <atom:link href="https://javis.org.cn/feed.xml" rel="self" type="application/rss+xml"/>
     <description>与数据安全、云端 AI 可用性、本地化部署密切相关的重大公开事件与合规解读。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Fri, 04 Dec 2026 02:49:05 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 05:27:48 +0000</lastBuildDate>
+    <item>
+      <title>中国 Qwen4-35B-A3B 开源：名字 35B 实际 57B，24GB 卡装 IQ4_XS，16GB 卡差 0.13GiB 装不下 3bit</title>
+      <link>https://javis.org.cn/news-2026-12-04-qwen4-35b-a3b-local-vram.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-04-qwen4-35b-a3b-local-vram.html</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <category>本地部署 · 显存账</category>
+      <description>12 月 4 日阿里开源 Qwen4 系列首个开放权重模型：35B 主干 + 20B n-gram 表 + 2B MTP，仓库标 57B、BF16 33 分片共 113.65GB，Apache 2.0、原生多模态、百万上下文。按字节算：24GB 卡只装得下 4bit 的 UD-IQ4_XS（20.52GB，19.11GiB），UD-Q4_K_XL 光主体就 23.02GiB；16GB 卡连 3bit 的 UD-IQ3_XXS（16.03GiB）都差 0.13GiB。百万上下文在单张 24GB 卡上不成立——KV 最省也要 8GiB。</description>
+    </item>
     <item>
       <title>国产 2.74 万亿参数 M4 上昇腾：官方称吞吐 3 倍于 GB300 上的 Kimi，权重未开放</title>
       <link>https://javis.org.cn/news-2026-12-04-minimax-m4-ascend-weights.html</link>
