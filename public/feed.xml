@@ -6,7 +6,47 @@
     <atom:link href="https://javis.org.cn/feed.xml" rel="self" type="application/rss+xml"/>
     <description>与数据安全、云端 AI 可用性、本地化部署密切相关的重大公开事件与合规解读。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Fri, 04 Dec 2026 05:27:48 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 10:16:35 +0000</lastBuildDate>
+    <item>
+      <title>中国端侧模型开源：15B 参数只激活 2.5B 反超 35B 级，手机 3GB 内存跑 30 tok/s</title>
+      <link>https://javis.org.cn/news-2026-12-04-minicpm5-15b-edge-open.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-04-minicpm5-15b-edge-open.html</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <category>端侧部署 · 智能体模型</category>
+      <description>12 月 3 日（中国时间）面壁智能（OpenBMB）开源 MiniCPM5-15B-A2.5B：稀疏 MoE，总参数 15B、每 token 激活 2.5B，524,288 上下文，Apache 2.0 可商用。厂商基准表 36 项平均 64.4，高于参数近两倍的 Qwen3.6-35B-A3B（59.9），36 项中 25 项占优；官方称在约 3GB 内存占用下手机上仍可达 30 tokens/s。定位是「数据与执行全程留在用户设备」的端侧原生智能体，Base/Midtrain/SFT/终版四档检查点一并开放。</description>
+    </item>
+    <item>
+      <title>中国厂商给开源划下第一道红线：DeepSeek 12 页政策——高危能力追平前沿，权重就不再开放</title>
+      <link>https://javis.org.cn/news-2026-12-04-deepseek-open-weight-redline.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-04-deepseek-open-weight-redline.html</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <category>开源生态 · AI 治理</category>
+      <description>DeepSeek 官网 12 月披露《AI 系统性风险管理政策摘要》：12 页、四大风险领域、L1–L3 三档。模型能力达到或超过全球前沿水平时，除非证明剩余风险与安全红线之间有充分安全裕度并完成内部记录，否则不公开权重；网页/API 服务与权重开放分两条通道评估——「能上线服务」不再等于「能下载权重」。公司重申整体坚持开放权重路线，未宣布任何现有模型转闭源。</description>
+    </item>
+    <item>
+      <title>中国文档解析模型率先破 90%：PaddleOCR-VL-1.8 开源，生僻字识别 47.9% 拉到 98.9%</title>
+      <link>https://javis.org.cn/news-2026-12-04-paddleocr-vl18-first-90.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-04-paddleocr-vl18-first-90.html</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <category>文档 AI · 开源模型</category>
+      <description>12 月 3 日百度开源 PaddleOCR-VL-1.8：识别模型仍只有 0.9B，OmniDocBench v1.6 得 97.44%，17 语种 MDPBench 得 91.02%——官方称全球首个在该基准破 90%；生僻字识别从 47.92% 跃至 98.91%，单张 A100 解析吞吐 4.34 页/秒。首次支持藏、维、哈、蒙等 8 种中国少数民族文字，官方称平均 86.8%、领先第二名 16.5 个百分点，也是全球首个原生支持传统蒙古文与凉山规范彝文的通用 OCR 模型。</description>
+    </item>
+    <item>
+      <title>中国大厂正式下场具身智能：腾讯开源 Apexio，真机长程任务成功率 95%，认知 token 开销省 74%</title>
+      <link>https://javis.org.cn/news-2026-12-04-tencent-apexio-embodied.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-04-tencent-apexio-embodied.html</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <category>具身智能 · 开源</category>
+      <description>12 月 3 日腾讯 Robotics X、福田实验室与混元团队发布分层具身架构 Hy-Embodied-Apexio-1.0 并开源代码与预训练权重（Apache 2.0）：常驻感知行动核 PerAction 仅 1.46B、单动作延迟 17.5ms；官方称真机四轮长程任务成功率 95%，每分钟送入慢思考层的 token 比固定 5 秒轮询约降 74%。降本思路是「按需唤醒」——大模型推理不每秒跑，异常与阶段完成才唤它。</description>
+    </item>
+    <item>
+      <title>中国平台的 AI 分身开始替人办事：京东 JoyAI 公测，代下单、代打电话订座，付款仍要本人确认</title>
+      <link>https://javis.org.cn/news-2026-12-04-joyai-agent-do-tasks.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-04-joyai-agent-do-tasks.html</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <category>AI 智能体 · 生活场景</category>
+      <description>12 月 1 日京东「能办事的 AI 分身」JoyAI 开启邀请制公测：搜商品、选规格、凑优惠后直接下单，可规划机酒出行，还能主动打电话订座、预约并把结果反馈。官方称已接入京东零售、物流、健康、外卖、家政、酒旅、养车，并接入滴滴、曹操出行、瑞幸咖啡、麦当劳、微信读书等外部应用。媒体实测：支付与身份核验保留本人确认，付款环节可选择开启自动扣款。</description>
+    </item>
     <item>
       <title>中国 Qwen4-35B-A3B 开源：名字 35B 实际 57B，24GB 卡装 IQ4_XS，16GB 卡差 0.13GiB 装不下 3bit</title>
       <link>https://javis.org.cn/news-2026-12-04-qwen4-35b-a3b-local-vram.html</link>
