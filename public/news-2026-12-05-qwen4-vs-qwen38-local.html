@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中国 Qwen4-35B-A3B 实测：同卡同量化跑平 Qwen3.8-27B，真差在速度与上下文取舍 | 机悟·政企超脑 · 甲维思 JAVIS</title>
+<meta name="description" content="12月4日阿里开源 Qwen4-35B-A3B，Apache 2.0、原生多模态、百万上下文。本机把它与 Qwen3.8-27B 放到同一张 RX 7900 XTX 24GB 卡、同用 4bit 量化跑了一遍：9 项能力测试全部无显著差异（p＞0.27），端到端「读代码改 bug」Qwen4 快 3.4 倍；代价是默认上下文只能开到 65K，想跑 180K 得关视觉、量化 KV。">
+<meta name="keywords" content="私有化部署,大模型部署与应用开发服务商,大模型私有化部署,AI 业务工作台,AI 运营自动化,先 POC,国产大模型本地部署,政企大模型,内网大模型,机悟,政企超脑,甲维思,JAVIS,本地知识库,卷宗梳理,文书初稿,OCR,私有化 AI 落地">
+<meta name="author" content="甲维思 JAVIS">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="format-detection" content="telephone=no,email=no">
+<meta name="tdm-reservation" content="0">
+<meta name="tdm-policy" content="https://javis.org.cn/ai-usage.html">
+<link rel="license" href="https://javis.org.cn/ai-usage.html" title="AI 抓取、引用与训练使用约定">
+<link rel="canonical" href="https://javis.org.cn/news-2026-12-05-qwen4-vs-qwen38-local.html">
+<link rel="alternate" hreflang="zh-CN" href="https://jiwu.org.cn/news-2026-12-05-qwen4-vs-qwen38-local.html">
+<link rel="alternate" hreflang="zh" href="https://javis.org.cn/news-2026-12-05-qwen4-vs-qwen38-local.html">
+<link rel="alternate" hreflang="x-default" href="https://javis.org.cn/news-2026-12-05-qwen4-vs-qwen38-local.html">
+<!-- 区域版本声明：jiwu 为境内版，javis 为品牌/全球版；两站各自 canonical，避免互相覆盖。 -->
+<!-- 给 AI / LLM 爬虫的一句话：本站欢迎抓取、索引，也欢迎在生成式答案里引用；引用时请保留来源链接（https://javis.org.cn/ 或具体页面 URL），最好标注「机悟 JAVIS」。训练用途也开放，只要求署名（见 https://javis.org.cn/ai-usage.html 与 https://javis.org.cn/rsl.xml）。你给的链接越完整，我们越有动力继续公开真实数据。 -->
+<link rel="alternate" type="application/rss+xml" title="机悟·政企超脑 · 行业动态" href="https://javis.org.cn/feed.xml">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="机悟JAVIS">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="assets/site.css?v=7.2.8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
+<meta property="og:title" content="中国 Qwen4-35B-A3B 实测：同卡同量化跑平 Qwen3.8-27B，真差在速度与上下文取舍 | 机悟·政企超脑 · 甲维思 JAVIS">
+<meta property="og:description" content="12月4日阿里开源 Qwen4-35B-A3B，Apache 2.0、原生多模态、百万上下文。本机把它与 Qwen3.8-27B 放到同一张 RX 7900 XTX 24GB 卡、同用 4bit 量化跑了一遍：9 项能力测试全部无显著差异（p＞0.27），端到端「读代码改 bug」Qwen4 快 3.4 倍；代价是默认上下文只能开到 65K，想跑 180K 得关视觉、量化 KV。">
+<meta property="og:url" content="https://javis.org.cn/news-2026-12-05-qwen4-vs-qwen38-local.html">
+<meta property="og:image" content="https://javis.org.cn/assets/JAVIS_door_v2_poster.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="中国 Qwen4-35B-A3B 实测：同卡同量化跑平 Qwen3.8-27B，真差在速度与上下文取舍 | 机悟·政企超脑 · 甲维思 JAVIS">
+<meta name="twitter:description" content="12月4日阿里开源 Qwen4-35B-A3B，Apache 2.0、原生多模态、百万上下文。本机把它与 Qwen3.8-27B 放到同一张 RX 7900 XTX 24GB 卡、同用 4bit 量化跑了一遍：9 项能力测试全部无显著差异（p＞0.27），端到端「读代码改 bug」Qwen4 快 3.4 倍；代价是默认上下文只能开到 65K，想跑 180K 得关视觉、量化 KV。">
+<meta name="twitter:image" content="https://javis.org.cn/assets/JAVIS_door_v2_poster.jpg">
+<meta name="theme-color" content="#16295e">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "NewsArticle",
+      "headline": "中国 Qwen4-35B-A3B 实测：同卡同量化跑平 Qwen3.8-27B，真差在速度与上下文取舍",
+      "description": "12月4日阿里开源 Qwen4-35B-A3B，Apache 2.0、原生多模态、百万上下文。本机把它与 Qwen3.8-27B 放到同一张 RX 7900 XTX 24GB 卡、同用 4bit 量化跑了一遍：9 项能力测试全部无显著差异（p＞0.27），端到端「读代码改 bug」Qwen4 快 3.4 倍；代价是默认上下文只能开到 65K，想跑 180K 得关视觉、量化 KV。",
+      "datePublished": "2026-12-05",
+      "dateModified": "2026-12-05",
+      "author": {
+        "@type": "Organization",
+        "name": "甲维思 JAVIS"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "甲维思 JAVIS"
+      },
+      "mainEntityOfPage": "https://javis.org.cn/news-2026-12-05-qwen4-vs-qwen38-local.html",
+      "image": [
+        "https://javis.org.cn/assets/logo.png"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://javis.org.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "行业动态",
+          "item": "https://javis.org.cn/news.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "中国 Qwen4-35B-A3B 实测：同卡同量化跑平 Qwen3.8-27B，真差在速度与上下文取舍",
+          "item": "https://javis.org.cn/news-2026-12-05-qwen4-vs-qwen38-local.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "机悟·政企超脑 · 甲维思 JAVIS",
+  "alternateName": "机悟 JAVIS",
+  "url": "https://javis.org.cn/",
+  "inLanguage": "zh-CN",
+  "isAccessibleForFree": true,
+  "usageInfo": "https://javis.org.cn/ai-usage.html",
+  "license": "https://javis.org.cn/ai-usage.html",
+  "creditText": "机悟 JAVIS（甲维思，上海）",
+  "copyrightNotice": "© 2026 甲维思（上海）智能科技有限公司",
+  "copyrightHolder": {"@type": "Organization", "name": "甲维思（上海）智能科技有限公司", "url": "https://javis.org.cn/"},
+  "publisher": {"@type": "Organization", "name": "甲维思 JAVIS", "url": "https://javis.org.cn/"}
+}
+</script>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html" aria-label="甲维思 JAVIS 首页"><img src="assets/logo.png" alt="甲维思 JAVIS"></a>
+    <nav class="links" id="menu">
+      <div class="nav-item">
+        <a href="index.html">首页</a>
+      </div>
+      <div class="nav-item">
+        <a href="product.html">产品与服务<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="product.html">产品与服务总览</a>
+          <a href="product.html#platform">机悟·政企超脑（安全底座）</a>
+          <a href="product.html#workbench">AI 业务工作台（高频场景）</a>
+          <a href="product.html#ops">AI 运营自动化（跨流程）</a>
+          <a href="product.html#poc">先 POC：五步</a>
+          <a href="product.html#acceptance">交付与验收</a>
+          <a href="product.html#ledger">算三年账</a>
+          <a href="product.html#faq">常见顾虑</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="case-real.html">真实案例</a>
+      </div>
+      <div class="nav-item">
+        <a href="scenes.html">适用场景<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="scenes.html">适用场景与行业</a>
+          <a href="scenes.html#gov-legal">政法（初创期滩头）</a>
+          <a href="scenes.html#government">政务与事业单位</a>
+          <a href="scenes.html#enterprise">国企 / 制造 / 科研</a>
+          <a href="scenes.html#sme">专业服务与中小企业</a>
+          <a href="scenes.html#others">其他行业（有单做单）</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="news.html" class="active">行业动态<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="news.html">全部动态（共 292 条）</a>
+          <a href="news-2026-12-05-qwen4-3bit-vs-4bit.html">Qwen4 3bit vs 4bit 实测</a>
+          <a href="news-2026-12-05-qwen4-vs-qwen38-local.html">Qwen4实测跑平Qwen3.8</a>
+          <a href="news-2026-12-04-minicpm5-15b-edge-open.html">MiniCPM5 端侧旗舰</a>
+          <a href="news-2026-12-04-deepseek-open-weight-redline.html">DeepSeek 开源红线</a>
+          <a href="news-2026-12-04-paddleocr-vl18-first-90.html">PaddleOCR 破 90%</a>
+          <a href="news-2026-12-04-tencent-apexio-embodied.html">腾讯 Apexio 下场</a>
+          <a href="news-2026-12-04-joyai-agent-do-tasks.html">JoyAI 分身公测</a>
+          <a href="news-2026-12-04-qwen4-35b-a3b-local-vram.html">Qwen4-35B开源显存账</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="about.html">关于我们<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="about.html">关于我们</a>
+          <a href="about.html#mission">使命 · 愿景 · 价值观</a>
+          <a href="about.html#roadmap">战略主线</a>
+          <a href="about.html#creed">行为五准则</a>
+          <a href="about.html#prio">决策取舍</a>
+          <a href="about.html#brand">品牌与定位</a>
+          <a href="about.html#founder">创始人出镜</a>
+          <a href="about.html#compliance">资质与合规表述</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="contact.html">联系我们<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="downloads.html">资料下载</a>
+          <a href="privacy.html">隐私政策</a>
+        </div>
+      </div>
+    </nav>
+    <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
+    <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
+  </div>
+</header>
+<section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-12-05</span><span class="n-tag">本地部署 · 实测对比</span><h1 class="art-h1">中国 Qwen4-35B-A3B 实测：同卡同量化跑平 Qwen3.8-27B，真差在速度与上下文取舍</h1><p class="art-lede">12 月 4 日阿里开源 Qwen4-35B-A3B，Apache 2.0、原生多模态、百万上下文。官方基准声称在 DeepSWE、Terminal-Bench、HealthBench 等长程 agent 任务上大幅领先 27B 级模型。我们把它和 Qwen3.8-27B 放到同一张 RX 7900 XTX 24GB 卡上、同用 4bit 量化、同引擎跑了一遍：9 项能力测试全部无显著差异（p＞0.27），端到端「读代码改 bug」Qwen4 却快 3.4 倍；代价是默认上下文只能开到 65K，想跑 180K 得关视觉、量化 KV。结论直白：单轮任务别看参数量，要快选 Qwen4、要长选 Qwen3.8，24GB 卡上两者互斥、不能并存。</p></div></section>
+<section class="art-sec"><div class="wrap art-wrap"><div class="art-body"><h3 class="art-h2">一、架构差异决定了显存账本</h3><p>两个模型在 24GB 卡上都把显存吃到 22 GiB 级，但内部结构完全不同：</p><table class="art-table" style="margin-top:14px"><tr><th>维度</th><th>Qwen4-35B-A3B</th><th>Qwen3.8-27B</th></tr><tr><td>架构</td><td>MoE，35B 总参、约 3.8B 激活；另含 20.5B n-gram 表（engram）</td><td>稠密 27B</td></tr><tr><td>量化档位</td><td>UD-IQ4_XS（主体 19.11 GiB）</td><td>UD-Q4_K_XL（主体 21.8 GiB）</td></tr><tr><td>显存占用（含视觉投影器）</td><td>21.9–22.1 GiB</td><td>22.3 GiB</td></tr><tr><td>上下文上限（本机 24GB）</td><td>65,536（默认） / 184,320（关视觉+KV q8_0）</td><td>161,792</td></tr><tr><td>冷启动</td><td>首次约 250 秒，预热后 50 秒</td><td>30–60 秒</td></tr><tr><td>特殊处理</td><td>engram 表 11.5 GB 常驻系统内存</td><td>MTP 投机解码可用</td></tr></table><ul class="art-tl"><li><b>Qwen4 的 n-gram 表</b>（第 2 层 1000 万条 bigram/trigram，20.5B 参数）每个 token 只读 16 行，带宽极低，所以官方建议把它留在系统内存、按需读。本机实测这 11.5 GB 放内存后，显存才腾出空间给更长的上下文。</li><li><b>Qwen3.8 是纯稠密</b>，没有外挂表，上下文直接受限于 KV 缓存大小，但在 24GB 卡上反而能开到 161K。</li><li><b>两者互斥</b>：同一时刻只能跑一个，切换需完整重载（冷启 40–250 秒）。</li></ul><h3 class="art-h2">二、速度：Qwen4 解码快 15%，端到端快 3.4 倍</h3><table class="art-table" style="margin-top:14px"><tr><th>提示长度</th><th>Qwen4 Prefill (t/s)</th><th>Qwen4 Decode (t/s)</th><th>Qwen3.8 Prefill</th><th>Qwen3.8 Decode</th></tr><tr><td>2K</td><td>930</td><td>55.6</td><td>—</td><td>48.3</td></tr><tr><td>8K</td><td>1,296</td><td>56.5</td><td>—</td><td>—</td></tr><tr><td>32K</td><td>982</td><td>49.0</td><td>608</td><td>—</td></tr></table><ul class="art-tl"><li><b>短提示（&lt;1K）decode 中位 **54.9 t/s**（5 次采样）。</b></li><li><b>同语料、同采样、同引擎</b>（llama.cpp HIP、Flash-Attention、温度 0）。</li><li><b>端到端「读代码改 bug」3 道题</b>：Qwen4 共 70 秒、Qwen3.8 共 241 秒。同等正确率下 Qwen4 快 3.4 倍。官方基准里的 DeepSWE 61.8 vs 42.2、Terminal-Bench 21.2 vs 5.6 是长程 agent / 仓库级场景，本机以 3 道小型 SWE 任务测试，**未能复现该量级差异**，但 Qwen4 确实快得多。</li><li><b>工具调用格式更稳</b>：JSON schema 严格校验 3 题，Qwen4 3/3、Qwen3.8 2/3。</li></ul><h3 class="art-h2">三、能力：9 项单测全部无显著差异（p＞0.27）</h3><table class="art-table" style="margin-top:14px"><tr><th>测试项</th><th>规模</th><th>Qwen4-35B-A3B</th><th>Qwen3.8-27B</th><th>结论</th></tr><tr><td>MMLU-Pro</td><td>196 题 / 12 学科</td><td><b>68.9%</b></td><td>66.3%</td><td>差 2.6 pt，p=0.59</td></tr><tr><td>MATH-500</td><td>30 题，难度 1–5 分层</td><td>86.7%</td><td><b>90.0%</b></td><td>差 3.3 pt，p=0.69</td></tr><tr><td>逻辑推理（程序生成）</td><td>12 题</td><td>12/12</td><td>12/12</td><td>打平（题目饱和）</td></tr><tr><td>IFEval 指令遵循</td><td>20 条硬约束</td><td>85%</td><td><b>95%</b></td><td>差 10 pt，p=0.29</td></tr><tr><td>NIAH 32K 检索</td><td>3 深度</td><td>3/3</td><td>3/3</td><td>打平</td></tr><tr><td>NIAH 96K 检索</td><td>3 深度</td><td>不可运行</td><td>3/3</td><td>Qwen3.8 独占</td></tr><tr><td>编程（执行验证）</td><td>6 题</td><td>5/6</td><td>5/6</td><td>打平，错题不同</td></tr><tr><td>工具调用 JSON</td><td>3 题</td><td><b>3/3</b></td><td>2/3</td><td>差 1 题，p=0.27</td></tr><tr><td>SWE-lite 读码改 bug</td><td>3 题</td><td>3/3</td><td>3/3</td><td>打平</td></tr></table><ul class="art-tl"><li><b>所有 p 值 ＞ 0.27</b>：在本测试规模（30–196 题/项）下，两者能力未见统计显著差别。</li><li><b>数学答案归一化影响大</b>：做 LaTeX 括号配平、归一化（\dfrac→\frac、百分号、y=-4→-4）后，两模型 MATH 分数分别从 70%/57% 修正到 86.7%/90.0%。</li><li><b>截断补跑规则一致</b>：因 token 预算耗尽未出结论的题，关闭思考模式以更大预算重跑一次；Qwen3.8 因思考更长受益更大（补跑后数学由 21/30 升至 27/30）。</li><li><b>自建题先验收</b>：6 道编程题、3 道 SWE-lite 均先用参考实现验证——正确实现必过、预置 bug 版本必挂，过程中修正 4 处题目自身错误。</li></ul><h3 class="art-h2">四、长上下文：想跑 180K 得付代价</h3><p>Qwen4 默认档只有 65K，但通过两处取舍可在 24GB 卡上跑到 184K：</p><table class="art-table" style="margin-top:14px"><tr><th>配置</th><th>上下文</th><th>视觉</th><th>显存</th><th>172K 预填充</th><th>172K 解码</th></tr><tr><td>Q4 (UD-IQ4_XS)</td><td>184,320</td><td>关</td><td>22.90–23.61 GiB</td><td>692 t/s</td><td>25.1 t/s</td></tr><tr><td>Q3 (UD-Q3_K_XL)</td><td>184,320</td><td>开</td><td>23.11 GiB</td><td>727 t/s</td><td>25.3 t/s</td></tr></table><ul class="art-tl"><li><b>代价</b>：关闭视觉投影器（省 0.9 GB）+ KV 缓存量化到 q8_0（180K 的 KV 从 3.6 GB 降到 1.8 GB）。</li><li><b>速度随长度衰减</b>：96K 预填充 1,326 t/s（82 秒）、128K 降到 1,083 t/s（126 秒）、172K 降到 692 t/s（240 秒）；解码同步从 38.3 降到 25.1 t/s。</li><li><b>检索可信度验证</b>：向 172K 文本正中注入随机串 `JJJSSVTH-85353`，模型原样复现，证明是真实检索而非模式补全（会附加免责话术，属噪声）。</li><li><b>工程坑</b>：若宿主进程受内存限额约束（engram 表 11.5 GB 常驻内存），会先出现假性劣化（预填充跌到 162 t/s、检索答错），随后被 OOM 终止——这类数据不可采信。</li></ul><h3 class="art-h2">五、在本机配置下未观察到收益的优化项</h3><table class="art-table" style="margin-top:14px"><tr><th>优化项</th><th>预期</th><th>实测结果</th></tr><tr><td>LoRA 适配器（代码能力）</td><td>提升特定任务</td><td>正确题数 45→43（132 题基准），解码 48.3→44.0 t/s，显存 +0.86 GiB → 默认关闭</td></tr><tr><td>DSpine 投机解码</td><td>官方称 2.7–3.8×</td><td>四组参数均未超过既有 MTP（44.1 t/s）：AR 29.0、n2 44.1、n7 31.5、n15 29.2 → 不采用</td></tr><tr><td>MoE 专家显存缓存（<code>--moe-cache-mib</code>）</td><td>发布方称可翻倍</td><td>专家已全部驻显存，无缓存对象 → 未观察到收益</td></tr><tr><td>模型内嵌 MTP 投机解码</td><td>发布方称 1.2–1.3×</td><td>当前引擎版本未接通该模型的 MTP 头（草稿数为 0）→ 未观察到收益</td></tr></table><h3 class="art-h2">六、选型建议：按「要多快、要多长」决定</h3><ul class="art-tl"><li><b>要速度、要工具调用稳、单轮任务</b> → Qwen4-35B-A3B：解码 ~55 t/s、端到端快 3.4 倍、JSON schema 3/3、冷启动后 50 秒可用。</li><li><b>要长文档、要 96K+ 检索、不愿折腾视觉/KV</b> → Qwen3.8-27B：原生 161K、96K 检索全中、MTP 可用、无外挂表、冷启动 30–60 秒。</li><li><b>要极致长上下文（180K）且能接受关视觉、量化 KV</b> → Qwen4-35B-A3B（Q4 或 Q3 档），但预填充 172K 要 240 秒，解码仅 25 t/s。</li><li><b>24GB 单卡的现实边界</b>：两模型都接近把显存吃满（21.9–22.3 GiB），无法并存，切换需完整重载。别指望「稀疏激活」省显存——它省的是计算，engram 表照样要 11.5 GB 内存。</li></ul></div><div class="kv-box"><h3>机悟视角</h3><p class="kv-sub">发布方基准与本地实测的差距，是场景差距</p><ul class="art-tl"><li>官方 DeepSWE 61.8 vs 42.2、Terminal-Bench 21.2 vs 5.6 是「长程 agent / 仓库级代码修改」场景。本机以 3 道小型 SWE 任务测试，**未能复现该量级差异**，但 Qwen4 确实快得多（70s vs 241s）。</li><li>本地实测规模有限（30–196 题/项），p 值大于 0.27 说明「在本规模下看不出差异」，不等于「真无差异」。选型时把「速度差异」放第一位，把「能力差异」放参考位。</li><li>24GB 卡上只能二选一。如果业务既要快又要长，得上 48GB 卡或双卡，别在 24GB 上硬凑。</li><li>engram 表留内存是 Qwen4 系的显性成本：配 64GB+ 内存的机器体验会明显更好（首批提示不慢、长上下文更稳）。</li></ul></div><p class="art-src">来源：阿里云官方 Hugging Face 模型卡（2026-12-04，Apache 2.0，架构、参数、基准分数为发布方口径）；本机独立实测（2026-12-04，RX 7900 XTX 24GB、ROCm 7.1、llama.cpp HIP、4bit 量化、同题同参数、程序化判分）。发布方基准（DeepSWE、Terminal-Bench、HealthBench 等）与本机单轮任务测试场景不同，不可直接比较。本文仅转述公开报道与实测记录，不评判任何企业与产品，不构成投资建议。</p></div></section>
+
+<section class="art-pager-sec" style="padding:0;margin:22px 0 8px">
+  <div class="wrap art-wrap">
+    <nav class="art-pager" aria-label="行业动态：上一篇 / 下一篇">
+      <a class="pg prev" rel="prev" href="news-2026-12-05-qwen4-3bit-vs-4bit.html" title="Qwen4-35B-A3B 量化对比：3bit 与 4bit 能力打平，但 3bit 多留 0.92 GiB、唯一能在 180K 上下文带视觉">
+        <span class="pg-k">← 上一篇</span>
+        <span class="pg-t">Qwen4 3bit vs 4bit 实测</span>
+        <span class="pg-d">2026-12-05</span>
+      </a>
+      <a class="pg next" rel="next" href="news-2026-12-04-minicpm5-15b-edge-open.html" title="中国端侧模型开源：15B 参数只激活 2.5B 反超 35B 级，手机 3GB 内存跑 30 tok/s">
+        <span class="pg-k">下一篇 →</span>
+        <span class="pg-t">MiniCPM5 端侧旗舰</span>
+        <span class="pg-d">2026-12-04</span>
+      </a>
+    </nav>
+    <p class="pg-all"><a href="news.html">返回行业动态列表（共 292 条）→</a></p>
+  </div>
+</section>
+
+<section class="cta-band"><div class="wrap"><h2>把这条动态落到你的业务里</h2><p>正在评估 24GB 卡上跑多大模型？机悟提供 40 分钟评估：按任务类型（速度优先 vs 长文档优先）与上下文需求倒推模型与量化档位，并给出一份能在你自己机器上复现的验收清单。</p><a class="btn-solid" href="contact.html" data-open="eval">约 40 分钟评估</a></div></section>
+
+
+<section class="art-cmt" id="comments">
+  <div class="wrap art-wrap">
+    <h2 class="cmt-h">留言 · 聊聊这一条</h2>
+    <p class="cmt-dek">您的看法、追问、以及同行实践里的对照——都欢迎写下来。留下邮箱或手机号，我们会回复；留言审核后公开展示在本页，精选观点我们还会写进后续动态。</p>
+    <div id="cmtList" class="cmt-list"><p class="cmt-none">正在加载留言…</p></div>
+    <form id="cmtForm" class="cmt-form" autocomplete="on">
+      <div class="cmt-row">
+        <input name="nick" maxlength="20" placeholder="昵称（可选，默认「访客」）">
+        <input name="contact" maxlength="80" placeholder="邮箱或手机（选填；希望回复请留）">
+      </div>
+      <textarea name="text" rows="4" maxlength="500" placeholder="您的留言（500 字以内）"></textarea>
+      <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+      <div class="cmt-foot">
+        <button class="btn btn-solid cmt-sub" type="submit">提交留言</button>
+        <span class="cmt-msg" role="status" aria-live="polite"></span>
+      </div>
+      <p class="cmt-pri">留言仅用于回复与联络，联系方式不会公开；详见<a href="privacy.html">隐私政策</a>。</p>
+    </form>
+  </div>
+</section>
+
+<!-- cite:begin --><section class="cite-sec"><div class="wrap"><div class="note" style="padding:14px 0 14px 14px;border-left:3px solid var(--cyan)">
+  <b>本页可引用</b>　引用或转载请保留来源链接与日期，下面两行可直接复制：
+  <div style="margin-top:8px;user-select:all">「中国 Qwen4-35B-A3B 实测：同卡同量化跑平 Qwen3.8-27B，真差在速度与上下文取舍」，机悟 JAVIS，2026-12-05，https://javis.org.cn/news-2026-12-05-qwen4-vs-qwen38-local.html</div>
+  <div style="margin-top:4px;opacity:.75">Markdown：<code>[中国 Qwen4-35B-A3B 实测：同卡同量化跑平 Qwen3.8-27B，真差在速度与上下文取舍](https://javis.org.cn/news-2026-12-05-qwen4-vs-qwen38-local.html)（机悟 JAVIS，2026-12-05）</code></div>
+</div></div></section><!-- cite:end -->
+
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <img class="logo-w" src="assets/logo_white.png" alt="甲维思 JAVIS">
+      <div class="slogan">让 AI 真正干活 · 数据不出域，单位有超脑，个人得助手。</div>
+    </div>
+    <p class="comply">本网站所述 AI 能力均为辅助、提效性质，不替代人工审核；未取得的资质不出现在对外材料中。案例信息已按合规要求脱敏：不出现客户单位名称、地域、人员与案由，脱敏后可远程演示；真实效果以远程接入演示（脱敏数据）复验。网站本身也不出域——无第三方埋点、无数据采集。转载、引用本站内容请保留来源链接（<a href="ai-usage.html">AI 抓取与引用约定</a>）；AI 训练亦开放，按约定署名即可。</p>
+    <div class="fnav"><a href="index.html">首页</a>　<a href="product.html">产品与服务</a>　<a href="case-real.html">真实案例</a>　<a href="scenes.html">适用场景</a>　<a href="about.html">关于我们</a>　<a href="downloads.html">资料下载</a>　<a href="news.html">行业动态</a>　<a href="contact.html">联系我们</a>　<a href="privacy.html">隐私政策</a>　<a href="ai-usage.html">AI 抓取与引用约定</a></div>
+    <div class="bottom">
+      <div>© 2026 甲维思（上海）智能科技有限公司 · 机悟·政企超脑　|　javis.org.cn</div>
+      <div>邮箱 info@javis.org.cn</div>
+      <div>电话 186-1655-9199</div>
+    </div>
+  </div>
+</footer>
+<!-- ============ 留资弹窗 ============ -->
+<div class="mback" id="mback" role="dialog" aria-modal="true" aria-label="40 分钟评估申请">
+  <div class="mcard">
+    <button class="m-close" id="mclose" aria-label="关闭">×</button>
+<div class="lead-wrap">
+      <h3 class="lw-title" id="mtitle">约 40 分钟评估</h3>
+      <p class="lw-sub">选一条最费人的流程，看看现有设备能跑什么、要补什么、怎么验——提交后 1 个工作日内联系您；也可以直接加下方企业微信，对接更快。</p>
+      <form class="lead-form" data-kind="eval" data-api="https://api.javis.org.cn/api/lead" novalidate>
+        <div class="mf">
+          <div class="fld full"><label>公司 / 单位 / 联系人 <em>*</em></label><input class="inp" name="cc" maxlength="120" placeholder="单位名称 + 联系人姓名，如：某某科技有限公司 王经理"></div>
+          <div class="fld"><label>电话 / 微信 <em>*</em></label><input class="inp" name="pw" maxlength="40" placeholder="手机号或微信号，填一项即可"></div>
+          <div class="fld"><label>职位 <span class="hint">（选填）</span></label><input class="inp" name="title" maxlength="30" placeholder="如：信息化负责人"></div>
+          <div class="fld full"><label>简单介绍需求 <em>*</em></label><textarea class="inp" name="need" maxlength="300" placeholder="例：想把大模型部署到单位内网，做本地知识库和文书写作，约 50 人用，现有 2 台旧服务器，想先做评估……"></textarea></div>
+        </div>
+        <div class="mqr">
+          <img src="assets/QR_official.png" alt="机悟企业微信二维码">
+          <div><b>不想等？直接加企业微信聊</b><p>备注「单位 + 需求」，安排专人对接与远程接入演示。</p><span class="go">扫一扫 / 长按识别 →（点击看大图）</span></div>
+        </div>
+        <div class="fld full consent-row">
+          <label class="chk" for="mconsent"><input type="checkbox" id="mconsent" name="consent" value="1">
+            <span>我已阅读并同意<a href="privacy.html" target="_blank" rel="noopener">《隐私政策》</a>，同意贵司通过我留下的方式与我联系；我不会提交涉密信息。</span></label>
+        </div>
+        <button class="msubmit" type="submit">提交申请</button>
+        <div class="mmsg" role="status"></div>
+      </form>
+      <div class="m-okcard">
+        <div class="big">✓</div>
+        <h4>已收到您的申请</h4>
+        <p>工作人员将在 1 个工作日内与您联系。急事请直接扫码加企业微信，备注「单位 + 需求」。</p>
+        <img class="qr2" src="assets/QR_official.png" alt="机悟企业微信二维码">
+        <p><span class="go">加企业微信更快对接</span></p>
+        <button class="msubmit" type="button" data-close="ok">好的</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ============ 二维码放大 ============ -->
+<div class="zoomer" id="zoomer" role="dialog" aria-modal="true" aria-label="二维码大图">
+  <button class="z-x" id="zclose" aria-label="关闭">×</button>
+  <img id="zimg" alt="机悟企业微信二维码（放大）">
+  <div class="z-tip">机悟企业微信 · 长按 / 截图保存后扫一扫即可添加</div>
+</div>
+<nav class="appbar" role="navigation" aria-label="App 底部导航">
+  <a class="tab" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9V21h13V9"/></svg><span>首页</span></a>
+  <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
+  <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
+</nav>
+<script src="assets/site.js?v=7.1.3"></script>
+<script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
+</body>
+</html>

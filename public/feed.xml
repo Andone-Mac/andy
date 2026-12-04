@@ -6,7 +6,23 @@
     <atom:link href="https://javis.org.cn/feed.xml" rel="self" type="application/rss+xml"/>
     <description>与数据安全、云端 AI 可用性、本地化部署密切相关的重大公开事件与合规解读。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Fri, 04 Dec 2026 10:16:35 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 14:27:10 +0000</lastBuildDate>
+    <item>
+      <title>Qwen4-35B-A3B 量化对比：3bit 与 4bit 能力打平，但 3bit 多留 0.92 GiB、唯一能在 180K 上下文带视觉</title>
+      <link>https://javis.org.cn/news-2026-12-05-qwen4-3bit-vs-4bit.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-05-qwen4-3bit-vs-4bit.html</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
+      <category>本地部署 · 量化对比</category>
+      <description>同一张 RX 7900 XTX 24GB 卡、同引擎、同 184K 上下文、同 KV q8_0，仅换 UD-IQ4_XS 与 UD-Q3_K_XL：9 项能力测试全无显著差异，MMLU 逐题一致率 96.4%，唯一实质分歧 1 道数学题。3bit 显存省 0.92 GiB、预填充快 5%，且是唯一能在 180K 上下文带视觉的档位。</description>
+    </item>
+    <item>
+      <title>中国 Qwen4-35B-A3B 实测：同卡同量化跑平 Qwen3.8-27B，真差在速度与上下文取舍</title>
+      <link>https://javis.org.cn/news-2026-12-05-qwen4-vs-qwen38-local.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-05-qwen4-vs-qwen38-local.html</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
+      <category>本地部署 · 实测对比</category>
+      <description>12月4日阿里开源 Qwen4-35B-A3B，Apache 2.0、原生多模态、百万上下文。本机把它与 Qwen3.8-27B 放到同一张 RX 7900 XTX 24GB 卡、同用 4bit 量化跑了一遍：9 项能力测试全部无显著差异（p＞0.27），端到端「读代码改 bug」Qwen4 快 3.4 倍；代价是默认上下文只能开到 65K，想跑 180K 得关视觉、量化 KV。</description>
+    </item>
     <item>
       <title>中国端侧模型开源：15B 参数只激活 2.5B 反超 35B 级，手机 3GB 内存跑 30 tok/s</title>
       <link>https://javis.org.cn/news-2026-12-04-minicpm5-15b-edge-open.html</link>

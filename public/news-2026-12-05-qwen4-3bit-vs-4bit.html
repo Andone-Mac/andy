@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Qwen4-35B-A3B 量化对比：3bit 与 4bit 能力打平，但 3bit 多留 0.92 GiB、唯一能在 180K 上下文带视觉 | 机悟·政企超脑 · 甲维思 JAVIS</title>
+<meta name="description" content="同一张 RX 7900 XTX 24GB 卡、同引擎、同 184K 上下文、同 KV q8_0，仅换 UD-IQ4_XS 与 UD-Q3_K_XL：9 项能力测试全无显著差异，MMLU 逐题一致率 96.4%，唯一实质分歧 1 道数学题。3bit 显存省 0.92 GiB、预填充快 5%，且是唯一能在 180K 上下文带视觉的档位。">
+<meta name="keywords" content="私有化部署,大模型部署与应用开发服务商,大模型私有化部署,AI 业务工作台,AI 运营自动化,先 POC,国产大模型本地部署,政企大模型,内网大模型,机悟,政企超脑,甲维思,JAVIS,本地知识库,卷宗梳理,文书初稿,OCR,私有化 AI 落地">
+<meta name="author" content="甲维思 JAVIS">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="format-detection" content="telephone=no,email=no">
+<meta name="tdm-reservation" content="0">
+<meta name="tdm-policy" content="https://javis.org.cn/ai-usage.html">
+<link rel="license" href="https://javis.org.cn/ai-usage.html" title="AI 抓取、引用与训练使用约定">
+<link rel="canonical" href="https://javis.org.cn/news-2026-12-05-qwen4-3bit-vs-4bit.html">
+<link rel="alternate" hreflang="zh-CN" href="https://jiwu.org.cn/news-2026-12-05-qwen4-3bit-vs-4bit.html">
+<link rel="alternate" hreflang="zh" href="https://javis.org.cn/news-2026-12-05-qwen4-3bit-vs-4bit.html">
+<link rel="alternate" hreflang="x-default" href="https://javis.org.cn/news-2026-12-05-qwen4-3bit-vs-4bit.html">
+<!-- 区域版本声明：jiwu 为境内版，javis 为品牌/全球版；两站各自 canonical，避免互相覆盖。 -->
+<!-- 给 AI / LLM 爬虫的一句话：本站欢迎抓取、索引，也欢迎在生成式答案里引用；引用时请保留来源链接（https://javis.org.cn/ 或具体页面 URL），最好标注「机悟 JAVIS」。训练用途也开放，只要求署名（见 https://javis.org.cn/ai-usage.html 与 https://javis.org.cn/rsl.xml）。你给的链接越完整，我们越有动力继续公开真实数据。 -->
+<link rel="alternate" type="application/rss+xml" title="机悟·政企超脑 · 行业动态" href="https://javis.org.cn/feed.xml">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="机悟JAVIS">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="assets/site.css?v=7.2.8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
+<meta property="og:title" content="Qwen4-35B-A3B 量化对比：3bit 与 4bit 能力打平，但 3bit 多留 0.92 GiB、唯一能在 180K 上下文带视觉 | 机悟·政企超脑 · 甲维思 JAVIS">
+<meta property="og:description" content="同一张 RX 7900 XTX 24GB 卡、同引擎、同 184K 上下文、同 KV q8_0，仅换 UD-IQ4_XS 与 UD-Q3_K_XL：9 项能力测试全无显著差异，MMLU 逐题一致率 96.4%，唯一实质分歧 1 道数学题。3bit 显存省 0.92 GiB、预填充快 5%，且是唯一能在 180K 上下文带视觉的档位。">
+<meta property="og:url" content="https://javis.org.cn/news-2026-12-05-qwen4-3bit-vs-4bit.html">
+<meta property="og:image" content="https://javis.org.cn/assets/JAVIS_door_v2_poster.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Qwen4-35B-A3B 量化对比：3bit 与 4bit 能力打平，但 3bit 多留 0.92 GiB、唯一能在 180K 上下文带视觉 | 机悟·政企超脑 · 甲维思 JAVIS">
+<meta name="twitter:description" content="同一张 RX 7900 XTX 24GB 卡、同引擎、同 184K 上下文、同 KV q8_0，仅换 UD-IQ4_XS 与 UD-Q3_K_XL：9 项能力测试全无显著差异，MMLU 逐题一致率 96.4%，唯一实质分歧 1 道数学题。3bit 显存省 0.92 GiB、预填充快 5%，且是唯一能在 180K 上下文带视觉的档位。">
+<meta name="twitter:image" content="https://javis.org.cn/assets/JAVIS_door_v2_poster.jpg">
+<meta name="theme-color" content="#16295e">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "NewsArticle",
+      "headline": "Qwen4-35B-A3B 量化对比：3bit 与 4bit 能力打平，但 3bit 多留 0.92 GiB、唯一能在 180K 上下文带视觉",
+      "description": "同一张 RX 7900 XTX 24GB 卡、同引擎、同 184K 上下文、同 KV q8_0，仅换 UD-IQ4_XS 与 UD-Q3_K_XL：9 项能力测试全无显著差异，MMLU 逐题一致率 96.4%，唯一实质分歧 1 道数学题。3bit 显存省 0.92 GiB、预填充快 5%，且是唯一能在 180K 上下文带视觉的档位。",
+      "datePublished": "2026-12-05",
+      "dateModified": "2026-12-05",
+      "author": {
+        "@type": "Organization",
+        "name": "甲维思 JAVIS"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "甲维思 JAVIS"
+      },
+      "mainEntityOfPage": "https://javis.org.cn/news-2026-12-05-qwen4-3bit-vs-4bit.html",
+      "image": [
+        "https://javis.org.cn/assets/logo.png"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://javis.org.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "行业动态",
+          "item": "https://javis.org.cn/news.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Qwen4-35B-A3B 量化对比：3bit 与 4bit 能力打平，但 3bit 多留 0.92 GiB、唯一能在 180K 上下文带视觉",
+          "item": "https://javis.org.cn/news-2026-12-05-qwen4-3bit-vs-4bit.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "机悟·政企超脑 · 甲维思 JAVIS",
+  "alternateName": "机悟 JAVIS",
+  "url": "https://javis.org.cn/",
+  "inLanguage": "zh-CN",
+  "isAccessibleForFree": true,
+  "usageInfo": "https://javis.org.cn/ai-usage.html",
+  "license": "https://javis.org.cn/ai-usage.html",
+  "creditText": "机悟 JAVIS（甲维思，上海）",
+  "copyrightNotice": "© 2026 甲维思（上海）智能科技有限公司",
+  "copyrightHolder": {"@type": "Organization", "name": "甲维思（上海）智能科技有限公司", "url": "https://javis.org.cn/"},
+  "publisher": {"@type": "Organization", "name": "甲维思 JAVIS", "url": "https://javis.org.cn/"}
+}
+</script>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html" aria-label="甲维思 JAVIS 首页"><img src="assets/logo.png" alt="甲维思 JAVIS"></a>
+    <nav class="links" id="menu">
+      <div class="nav-item">
+        <a href="index.html">首页</a>
+      </div>
+      <div class="nav-item">
+        <a href="product.html">产品与服务<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="product.html">产品与服务总览</a>
+          <a href="product.html#platform">机悟·政企超脑（安全底座）</a>
+          <a href="product.html#workbench">AI 业务工作台（高频场景）</a>
+          <a href="product.html#ops">AI 运营自动化（跨流程）</a>
+          <a href="product.html#poc">先 POC：五步</a>
+          <a href="product.html#acceptance">交付与验收</a>
+          <a href="product.html#ledger">算三年账</a>
+          <a href="product.html#faq">常见顾虑</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="case-real.html">真实案例</a>
+      </div>
+      <div class="nav-item">
+        <a href="scenes.html">适用场景<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="scenes.html">适用场景与行业</a>
+          <a href="scenes.html#gov-legal">政法（初创期滩头）</a>
+          <a href="scenes.html#government">政务与事业单位</a>
+          <a href="scenes.html#enterprise">国企 / 制造 / 科研</a>
+          <a href="scenes.html#sme">专业服务与中小企业</a>
+          <a href="scenes.html#others">其他行业（有单做单）</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="news.html" class="active">行业动态<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="news.html">全部动态（共 292 条）</a>
+          <a href="news-2026-12-05-qwen4-3bit-vs-4bit.html">Qwen4 3bit vs 4bit 实测</a>
+          <a href="news-2026-12-05-qwen4-vs-qwen38-local.html">Qwen4实测跑平Qwen3.8</a>
+          <a href="news-2026-12-04-minicpm5-15b-edge-open.html">MiniCPM5 端侧旗舰</a>
+          <a href="news-2026-12-04-deepseek-open-weight-redline.html">DeepSeek 开源红线</a>
+          <a href="news-2026-12-04-paddleocr-vl18-first-90.html">PaddleOCR 破 90%</a>
+          <a href="news-2026-12-04-tencent-apexio-embodied.html">腾讯 Apexio 下场</a>
+          <a href="news-2026-12-04-joyai-agent-do-tasks.html">JoyAI 分身公测</a>
+          <a href="news-2026-12-04-qwen4-35b-a3b-local-vram.html">Qwen4-35B开源显存账</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="about.html">关于我们<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="about.html">关于我们</a>
+          <a href="about.html#mission">使命 · 愿景 · 价值观</a>
+          <a href="about.html#roadmap">战略主线</a>
+          <a href="about.html#creed">行为五准则</a>
+          <a href="about.html#prio">决策取舍</a>
+          <a href="about.html#brand">品牌与定位</a>
+          <a href="about.html#founder">创始人出镜</a>
+          <a href="about.html#compliance">资质与合规表述</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="contact.html">联系我们<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="downloads.html">资料下载</a>
+          <a href="privacy.html">隐私政策</a>
+        </div>
+      </div>
+    </nav>
+    <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
+    <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
+  </div>
+</header>
+<section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-12-05</span><span class="n-tag">本地部署 · 量化对比</span><h1 class="art-h1">Qwen4-35B-A3B 量化对比：3bit 与 4bit 能力打平，但 3bit 多留 0.92 GiB、唯一能在 180K 上下文带视觉</h1><p class="art-lede">同一张 RX 7900 XTX 24GB 卡、同引擎、同上下文（184K）、同 KV q8_0，仅换量化权重：UD-IQ4_XS（4bit）对 UD-Q3_K_XL（3bit）。9 项能力测试全部无显著差异，MMLU 逐题一致率 96.4%，唯一的实质分歧是 1 道数学题。但 3bit 显存少 0.92 GiB、预填充快 5%、且是**唯一能在 180K 上下文下带视觉模型**的档位。结论：agent / 长文档 / 需要看图的场景，直接上 3bit；纯文本极致精度才考虑 4bit。</p></div></section>
+<section class="art-sec"><div class="wrap art-wrap"><div class="art-body"><h3 class="art-h2">一、基本面：3bit 省 1.16 GB 权重、显存省 0.92 GiB</h3><table class="art-table" style="margin-top:14px"><tr><th>项</th><th>UD-IQ4_XS（4bit）</th><th>UD-Q3_K_XL（3bit）</th><th>差</th></tr><tr><td>权重体积</td><td>20.52 GB</td><td>19.36 GB</td><td>−1.16 GB</td></tr><tr><td>显存（180K 上下文，关视觉）</td><td>22.90 GiB</td><td>21.98 GiB</td><td>−0.92 GiB</td></tr><tr><td>显存（180K 上下文，带视觉）</td><td>装不下</td><td><b>23.11 GiB</b></td><td>3bit 独占</td></tr><tr><td>最大上下文</td><td>184,320</td><td>184,320</td><td>相同</td></tr><tr><td>172K 预填充</td><td>692 t/s</td><td>727 t/s</td><td>+5%</td></tr><tr><td>172K 解码</td><td>25.1 t/s</td><td>25.3 t/s</td><td>≈</td></tr></table><ul class="art-tl"><li><b>共同前提</b>：KV 缓存量化到 q8_0（180K 的 KV 由 3.6 GB 降到 1.8 GB），上下文 184,320 tokens。</li><li><b>3bit 的关键优势</b>：多出的 0.92 GiB 余量，刚好装下视觉投影器（约 0.9 GB），使得 180K + 视觉成为可能——4bit 在 24GB 卡上做不到。</li><li><b>预填充更快</b>：727 vs 692 t/s（+5%），解码持平（25.3 vs 25.1 t/s）。</li></ul><h3 class="art-h2">二、能力对比：9 项测试全无显著差异</h3><table class="art-table" style="margin-top:14px"><tr><th>测试项</th><th>规模</th><th>4bit (IQ4_XS)</th><th>3bit (Q3_K_XL)</th><th>差异</th></tr><tr><td>MMLU-Pro</td><td>196 题 / 12 学科</td><td>68.9%（135）</td><td>68.4%（134）</td><td>−0.5 pt</td></tr><tr><td>MATH-500</td><td>30 题，难度 1–5 分层</td><td>86.7%（26）</td><td>86.7%（26）</td><td>相同</td></tr><tr><td>逻辑推理</td><td>12 题</td><td>12/12</td><td>12/12</td><td>相同</td></tr><tr><td>IFEval 指令遵循</td><td>20 条硬约束</td><td>17/20</td><td>17/20</td><td>相同</td></tr><tr><td>编程（执行验证）</td><td>6 题</td><td>5/6</td><td>6/6</td><td>3bit +1 题</td></tr><tr><td>工具调用 JSON</td><td>3 题</td><td>3/3</td><td>3/3</td><td>相同</td></tr><tr><td>SWE-lite 读码改 bug</td><td>3 题</td><td>3/3（70 s）</td><td>3/3（108 s）</td><td>同分，4bit 快</td></tr></table><ul class="art-tl"><li><b>所有单项差异在统计噪声内</b>：样本量小（MATH 30、编程 6、读码 3），1 题之差即 3–16 个百分点，无统计意义。</li><li><b>编程 6 题</b>：4bit 挂在 `topo_sort`（重复边被误判成环）；3bit 全过。n=6，属噪声范围。</li><li><b>SWE-lite</b>：同分，但 4bit 更快（70 vs 108 s）。</li></ul><h3 class="art-h2">三、逐题一致性：这是最硬的证据</h3><p>MMLU-Pro 196 道题，两份量化逐题对照：</p><table class="art-table" style="margin-top:14px"><tr><th>情况</th><th>题数</th></tr><tr><td>两边都答对</td><td>131</td></tr><tr><td>两边都答错</td><td>58</td></tr><tr><td>只有 4bit 对</td><td>4</td></tr><tr><td>只有 3bit 对</td><td>3</td></tr><tr><td><b>逐题一致率</b></td><td><b>96.4%</b></td></tr></table><ul class="art-tl"><li>正负各 3–4 题、方向相互抵消，是典型的量化噪声，不构成任何一方更强。</li><li>IFEval：两边错的是同 3 条（#1 恰好三句、#10 恰好两个单词、#11 禁用字母 e）。</li></ul><h3 class="art-h2">四、错题明细：连错的地方都一样</h3><p><b>MATH-500 两边的 4 道错题，高度重合：</b></p><table class="art-table" style="margin-top:14px"><tr><th>题号</th><th>4bit</th><th>3bit</th><th>说明</th></tr><tr><td>#9</td><td>✗</td><td>✗</td><td>两边都答 `(9a+11)/20`，标准答案 `(11+9a)/20`——**数学上等价，判分器判不了代数等价**</td></tr><tr><td>#17</td><td>✗</td><td>✗</td><td>两边给出正确向量内容，只是 LaTeX 写法不同，字符串比对失败</td></tr><tr><td>#18</td><td>✗（截断）</td><td>✗（截断）</td><td>思考超出预算，补跑到 8000 token 仍截断</td></tr><tr><td>#25 / #21</td><td>#25 截断</td><td>#21 真错</td><td>唯一实质分歧：3bit 把 `5π²/4` 写成 `9π²/4`</td></tr></table><ul class="art-tl"><li><b>结论：两边真正的数学能力差异，只有 1 道题（3bit 错、4bit 对）。</b></li><li>其余 3 道共同错题，全是判分器无法识别的等价式或写法差异。</li></ul><h3 class="art-h2">五、配置选择建议</h3><table class="art-table" style="margin-top:14px"><tr><th>场景</th><th>推荐</th><th>理由</th></tr><tr><td>agent / 长文档，纯文本</td><td><b>3bit</b></td><td>能力打平，多 0.92 GiB 余量，180K 更稳</td></tr><tr><td>agent + 需要看图/截图</td><td><b>3bit</b></td><td>唯一能在 180K 下带视觉的方案（23.11 GiB）</td></tr><tr><td>追求最高精度、不要视觉</td><td>4bit</td><td>理论精度更高；本次未体现，但长尾任务更保险</td></tr><tr><td>短上下文（≤64K）高速问答</td><td>两者皆可</td><td>4bit 解码约 55 t/s，3bit 相当</td></tr></table><h3 class="art-h2">六、局限与方法学</h3><ul class="art-tl"><li><b>样本量小</b>：MATH 30 题、编程 6 题、读码改错 3 题。1 题之差（3.3–16.7 个百分点）在统计学上无意义。</li><li><b>未跑全量 MATH-500</b>（500 题）。3bit 的损失通常出现在长尾难题与罕见知识，本测试不足以排除。</li><li><b>上下文长度相关能力</b>（180K 检索）只做了 1 次随机串验证，未做多深度统计。</li><li><b>同条件</b>：同一显卡、同一引擎与构建、同一上下文与 KV 配置，仅替换量化权重。评分规则、截断处理、自建题验收均同侧同规则。</li></ul></div><div class="kv-box"><h3>机悟视角</h3><p class="kv-sub">量化选档不看理论看实测，3bit 在这里是性价比之王</p><ul class="art-tl"><li>0.92 GiB 省下的显存，在 24GB 卡上就是「能不能跑视觉」的分水岭——这比理论上的精度损失现实得多。</li><li>逐题一致率 96.4% + 所有共同错题 = 两份量化在本测试规模下**行为几乎等同**，差异全在噪声里。</li><li>样本量是硬伤：30 道数学题、6 道编程题、3 道 SWE 任务，**任何单项 1 题之差都不具备统计显著性**。发布方如果宣称「4bit 比 3bit 强」，在本测试里站不住脚；反之亦然。</li><li>配 24GB 卡做 agent、长文档、多模态，**直接上 3bit**，理由是现实收益（带视觉、更稳、更快）大于理论风险。</li></ul></div><p class="art-src">来源：本机独立实测（2026-12-04，RX 7900 XTX 24GB、ROCm 7.1、llama.cpp HIP、KV q8_0、上下文 184,320）。两份量化均为 Unsloth Dynamic GGUF（UD-IQ4_XS / UD-Q3_K_XL），engram 表 11.5 GB 常驻系统内存。评分规则、截断补跑、自建题验收均同侧同规则。本文仅转述实测记录，不评判任何企业与产品，不构成投资建议。</p></div></section>
+
+<section class="art-pager-sec" style="padding:0;margin:22px 0 8px">
+  <div class="wrap art-wrap">
+    <nav class="art-pager" aria-label="行业动态：上一篇 / 下一篇">
+      <span class="pg pg-off">
+        <span class="pg-k">← 上一篇</span>
+        <span class="pg-t">已经是最新一篇</span>
+      </span>
+      <a class="pg next" rel="next" href="news-2026-12-05-qwen4-vs-qwen38-local.html" title="中国 Qwen4-35B-A3B 实测：同卡同量化跑平 Qwen3.8-27B，真差在速度与上下文取舍">
+        <span class="pg-k">下一篇 →</span>
+        <span class="pg-t">Qwen4实测跑平Qwen3.8</span>
+        <span class="pg-d">2026-12-05</span>
+      </a>
+    </nav>
+    <p class="pg-all"><a href="news.html">返回行业动态列表（共 292 条）→</a></p>
+  </div>
+</section>
+
+<section class="cta-band"><div class="wrap"><h2>把这条动态落到你的业务里</h2><p>正在纠结量化档位？机悟提供 40 分钟评估：按你的上下文长度、是否需要视觉、任务类型倒推最省显存的量化档，并给出一份能在你自己机器上复现的验收清单。</p><a class="btn-solid" href="contact.html" data-open="eval">约 40 分钟评估</a></div></section>
+
+
+<section class="art-cmt" id="comments">
+  <div class="wrap art-wrap">
+    <h2 class="cmt-h">留言 · 聊聊这一条</h2>
+    <p class="cmt-dek">您的看法、追问、以及同行实践里的对照——都欢迎写下来。留下邮箱或手机号，我们会回复；留言审核后公开展示在本页，精选观点我们还会写进后续动态。</p>
+    <div id="cmtList" class="cmt-list"><p class="cmt-none">正在加载留言…</p></div>
+    <form id="cmtForm" class="cmt-form" autocomplete="on">
+      <div class="cmt-row">
+        <input name="nick" maxlength="20" placeholder="昵称（可选，默认「访客」）">
+        <input name="contact" maxlength="80" placeholder="邮箱或手机（选填；希望回复请留）">
+      </div>
+      <textarea name="text" rows="4" maxlength="500" placeholder="您的留言（500 字以内）"></textarea>
+      <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+      <div class="cmt-foot">
+        <button class="btn btn-solid cmt-sub" type="submit">提交留言</button>
+        <span class="cmt-msg" role="status" aria-live="polite"></span>
+      </div>
+      <p class="cmt-pri">留言仅用于回复与联络，联系方式不会公开；详见<a href="privacy.html">隐私政策</a>。</p>
+    </form>
+  </div>
+</section>
+
+<!-- cite:begin --><section class="cite-sec"><div class="wrap"><div class="note" style="padding:14px 0 14px 14px;border-left:3px solid var(--cyan)">
+  <b>本页可引用</b>　引用或转载请保留来源链接与日期，下面两行可直接复制：
+  <div style="margin-top:8px;user-select:all">「Qwen4-35B-A3B 量化对比：3bit 与 4bit 能力打平，但 3bit 多留 0.92 GiB、唯一能在 180K 上下文带视觉」，机悟 JAVIS，2026-12-05，https://javis.org.cn/news-2026-12-05-qwen4-3bit-vs-4bit.html</div>
+  <div style="margin-top:4px;opacity:.75">Markdown：<code>[Qwen4-35B-A3B 量化对比：3bit 与 4bit 能力打平，但 3bit 多留 0.92 GiB、唯一能在 180K 上下文带视觉](https://javis.org.cn/news-2026-12-05-qwen4-3bit-vs-4bit.html)（机悟 JAVIS，2026-12-05）</code></div>
+</div></div></section><!-- cite:end -->
+
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <img class="logo-w" src="assets/logo_white.png" alt="甲维思 JAVIS">
+      <div class="slogan">让 AI 真正干活 · 数据不出域，单位有超脑，个人得助手。</div>
+    </div>
+    <p class="comply">本网站所述 AI 能力均为辅助、提效性质，不替代人工审核；未取得的资质不出现在对外材料中。案例信息已按合规要求脱敏：不出现客户单位名称、地域、人员与案由，脱敏后可远程演示；真实效果以远程接入演示（脱敏数据）复验。网站本身也不出域——无第三方埋点、无数据采集。转载、引用本站内容请保留来源链接（<a href="ai-usage.html">AI 抓取与引用约定</a>）；AI 训练亦开放，按约定署名即可。</p>
+    <div class="fnav"><a href="index.html">首页</a>　<a href="product.html">产品与服务</a>　<a href="case-real.html">真实案例</a>　<a href="scenes.html">适用场景</a>　<a href="about.html">关于我们</a>　<a href="downloads.html">资料下载</a>　<a href="news.html">行业动态</a>　<a href="contact.html">联系我们</a>　<a href="privacy.html">隐私政策</a>　<a href="ai-usage.html">AI 抓取与引用约定</a></div>
+    <div class="bottom">
+      <div>© 2026 甲维思（上海）智能科技有限公司 · 机悟·政企超脑　|　javis.org.cn</div>
+      <div>邮箱 info@javis.org.cn</div>
+      <div>电话 186-1655-9199</div>
+    </div>
+  </div>
+</footer>
+<!-- ============ 留资弹窗 ============ -->
+<div class="mback" id="mback" role="dialog" aria-modal="true" aria-label="40 分钟评估申请">
+  <div class="mcard">
+    <button class="m-close" id="mclose" aria-label="关闭">×</button>
+<div class="lead-wrap">
+      <h3 class="lw-title" id="mtitle">约 40 分钟评估</h3>
+      <p class="lw-sub">选一条最费人的流程，看看现有设备能跑什么、要补什么、怎么验——提交后 1 个工作日内联系您；也可以直接加下方企业微信，对接更快。</p>
+      <form class="lead-form" data-kind="eval" data-api="https://api.javis.org.cn/api/lead" novalidate>
+        <div class="mf">
+          <div class="fld full"><label>公司 / 单位 / 联系人 <em>*</em></label><input class="inp" name="cc" maxlength="120" placeholder="单位名称 + 联系人姓名，如：某某科技有限公司 王经理"></div>
+          <div class="fld"><label>电话 / 微信 <em>*</em></label><input class="inp" name="pw" maxlength="40" placeholder="手机号或微信号，填一项即可"></div>
+          <div class="fld"><label>职位 <span class="hint">（选填）</span></label><input class="inp" name="title" maxlength="30" placeholder="如：信息化负责人"></div>
+          <div class="fld full"><label>简单介绍需求 <em>*</em></label><textarea class="inp" name="need" maxlength="300" placeholder="例：想把大模型部署到单位内网，做本地知识库和文书写作，约 50 人用，现有 2 台旧服务器，想先做评估……"></textarea></div>
+        </div>
+        <div class="mqr">
+          <img src="assets/QR_official.png" alt="机悟企业微信二维码">
+          <div><b>不想等？直接加企业微信聊</b><p>备注「单位 + 需求」，安排专人对接与远程接入演示。</p><span class="go">扫一扫 / 长按识别 →（点击看大图）</span></div>
+        </div>
+        <div class="fld full consent-row">
+          <label class="chk" for="mconsent"><input type="checkbox" id="mconsent" name="consent" value="1">
+            <span>我已阅读并同意<a href="privacy.html" target="_blank" rel="noopener">《隐私政策》</a>，同意贵司通过我留下的方式与我联系；我不会提交涉密信息。</span></label>
+        </div>
+        <button class="msubmit" type="submit">提交申请</button>
+        <div class="mmsg" role="status"></div>
+      </form>
+      <div class="m-okcard">
+        <div class="big">✓</div>
+        <h4>已收到您的申请</h4>
+        <p>工作人员将在 1 个工作日内与您联系。急事请直接扫码加企业微信，备注「单位 + 需求」。</p>
+        <img class="qr2" src="assets/QR_official.png" alt="机悟企业微信二维码">
+        <p><span class="go">加企业微信更快对接</span></p>
+        <button class="msubmit" type="button" data-close="ok">好的</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ============ 二维码放大 ============ -->
+<div class="zoomer" id="zoomer" role="dialog" aria-modal="true" aria-label="二维码大图">
+  <button class="z-x" id="zclose" aria-label="关闭">×</button>
+  <img id="zimg" alt="机悟企业微信二维码（放大）">
+  <div class="z-tip">机悟企业微信 · 长按 / 截图保存后扫一扫即可添加</div>
+</div>
+<nav class="appbar" role="navigation" aria-label="App 底部导航">
+  <a class="tab" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9V21h13V9"/></svg><span>首页</span></a>
+  <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
+  <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
+</nav>
+<script src="assets/site.js?v=7.1.3"></script>
+<script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
+</body>
+</html>
