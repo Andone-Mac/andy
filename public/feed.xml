@@ -6,7 +6,15 @@
     <atom:link href="https://javis.org.cn/feed.xml" rel="self" type="application/rss+xml"/>
     <description>与数据安全、云端 AI 可用性、本地化部署密切相关的重大公开事件与合规解读。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sat, 05 Dec 2026 11:28:09 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 12:25:35 +0000</lastBuildDate>
+    <item>
+      <title>16GB 显卡跑 Qwen4-35B-A3B：整模型装不下，分层驻留跑到 92.5 tok/s</title>
+      <link>https://javis.org.cn/news-2026-12-05-qwen4-16g-strata-dual-quant.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-05-qwen4-16g-strata-dual-quant.html</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
+      <category>本地部署 · 量化实测</category>
+      <description>Qwen4-35B-A3B 的 35B 只是主干，加 20B 查表实际 32GB 起。16GB 卡按整模型算装不下，但引擎把 10240 个专家分两级：5120 个进卡 8.12GiB、其余 16.25GiB 留在内存，RTX 5080 单卡跑到 92.5 tok/s、上下文开满 131,072。同卡测 4bit 与 5bit：后者权重多 4.2GB、上下文砍半、速度慢 23%–40%，质量六题测不出差别。</description>
+    </item>
     <item>
       <title>中国 Qwen4-35B-A3B 架构拆解：35B 参数只激活 3B，百万上下文缓存仅 8 GiB，靠五套模块协同压成本</title>
       <link>https://javis.org.cn/news-2026-12-05-qwen4-35b-a3b-architecture.html</link>
