@@ -6,7 +6,47 @@
     <atom:link href="https://javis.org.cn/feed.xml" rel="self" type="application/rss+xml"/>
     <description>与数据安全、云端 AI 可用性、本地化部署密切相关的重大公开事件与合规解读。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Fri, 04 Dec 2026 14:27:10 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 10:21:36 +0000</lastBuildDate>
+    <item>
+      <title>中国三大云厂商把英伟达预算转向国产芯片：腾讯 300 亿元里最多一半改买国产</title>
+      <link>https://javis.org.cn/news-2026-12-05-china-bigtech-ai-budget-domestic-chips.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-05-china-bigtech-ai-budget-domestic-chips.html</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
+      <category>算力 · 国产替代</category>
+      <description>路透社 12 月 2 日报道，腾讯、阿里巴巴、字节跳动正把 2027 年原本投向英伟达芯片与海外算力的预算部分转给国产供应商：腾讯原计划至少 300 亿元租采英伟达相关硬件，考虑把最多一半转向国内；阿里加码平头哥，字节加码自研并继续采购华为与寒武纪。三家均未敲定最终比例，国产产能仍是瓶颈。</description>
+    </item>
+    <item>
+      <title>中国 AI 同事正式进企业通讯录：字节豆包工作全量开放，千余家企业、独立工牌走审批</title>
+      <link>https://javis.org.cn/news-2026-12-05-doubao-ai-colleague-enterprise.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-05-doubao-ai-colleague-enterprise.html</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
+      <category>企业智能体 · 办公协同</category>
+      <description>12 月 3 日，字节跳动豆包工作把「AI 同事」开放给所有飞书企业客户：有独立工牌、部门与直属上级，管理员审批后入职，可在群里接任务、读写文档与多维表格，经授权接入 MES、CRM 查数填单；9 月以来已有康师傅、元气森林、博世中国等千余家企业接入，新开通送 14 天试用。</description>
+    </item>
+    <item>
+      <title>谷歌开源医疗模型 MedGemma 2：26B 单张 80G 卡进院内，E4B 量化后手机离线跑</title>
+      <link>https://javis.org.cn/news-2026-12-05-google-medgemma2-offline-hospital.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-05-google-medgemma2-offline-hospital.html</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
+      <category>开源模型 · 医疗本地部署</category>
+      <description>12 月 3 日 Google Research 发布 MedGemma 2，基于 Gemma 4，新增原生医疗工具调用与可核验引用。26B MoE 每次推理激活 4B，单张 80GB 显卡可跑，面向医院服务器与私有云；E4B 面向手机、平板与笔记本，可完全离线。MedAgentBench 26B 86.3%（同尺寸 Gemma 4 为 81.3%）、MedCalc-Bench 72.8%（66.2%）；权重已在 Hugging Face 开放，官方强调它不是医疗器械。</description>
+    </item>
+    <item>
+      <title>中国开源数学模型公开原始思维链：腾讯 Hy4 幻觉率 9.5%，解出悬置 65 年的几何难题</title>
+      <link>https://javis.org.cn/news-2026-12-05-tencent-hy4-open-math-cot.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-05-tencent-hy4-open-math-cot.html</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
+      <category>开源模型 · 可审计推理</category>
+      <description>12 月 4 日腾讯混元开放 Hy4 权重，公开 140 道开放数学问题评测集 HYM140 中 52 道已解题目的全部原始思维链（含失败记录），并开源多智能体证明系统 HyProver。Hy4 单次通过率 26.4%、平均每题成本 4.81 美元；声称解出的答案中 9.5% 有误，未解出时 95.7% 会主动说明证明尚未完成。</description>
+    </item>
+    <item>
+      <title>微软语音转写降到每小时 0.1 美元：1 小时音频 6 秒转完，65 种语言、说话人错误降 66%</title>
+      <link>https://javis.org.cn/news-2026-12-05-mai-transcribe-25-cost.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-05-mai-transcribe-25-cost.html</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
+      <category>语音转写 · 成本</category>
+      <description>12 月 3 日微软发布 MAI Transcribe 2.5：65 种语言、最多 1 万个自定义关键词、60 种语言词错误率较上代降 23%、FLEURS 64 语言平均词错误率 4.5%、复杂会议说话人归属错误降 66%、1 小时音频不到 6 秒，定价 0.10 美元/小时，已在 Microsoft Foundry、OpenRouter、Microsoft Labs、Vercel 上线。</description>
+    </item>
     <item>
       <title>Qwen4-35B-A3B 量化对比：3bit 与 4bit 能力打平，但 3bit 多留 0.92 GiB、唯一能在 180K 上下文带视觉</title>
       <link>https://javis.org.cn/news-2026-12-05-qwen4-3bit-vs-4bit.html</link>

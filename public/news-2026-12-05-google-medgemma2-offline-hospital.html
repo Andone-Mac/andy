@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>谷歌开源医疗模型 MedGemma 2：26B 单张 80G 卡进院内，E4B 量化后手机离线跑 | 机悟·政企超脑 · 甲维思 JAVIS</title>
+<meta name="description" content="12 月 3 日 Google Research 发布 MedGemma 2，基于 Gemma 4，新增原生医疗工具调用与可核验引用。26B MoE 每次推理激活 4B，单张 80GB 显卡可跑，面向医院服务器与私有云；E4B 面向手机、平板与笔记本，可完全离线。MedAgentBench 26B 86.3%（同尺寸 Gemma 4 为 81.3%）、MedCalc-Bench 72.8%（66.2%）；权重已在 Hugging Face 开放，官方强调它不是医疗器械。">
+<meta name="keywords" content="私有化部署,大模型部署与应用开发服务商,大模型私有化部署,AI 业务工作台,AI 运营自动化,先 POC,国产大模型本地部署,政企大模型,内网大模型,机悟,政企超脑,甲维思,JAVIS,本地知识库,卷宗梳理,文书初稿,OCR,私有化 AI 落地">
+<meta name="author" content="甲维思 JAVIS">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="format-detection" content="telephone=no,email=no">
+<meta name="tdm-reservation" content="0">
+<meta name="tdm-policy" content="https://javis.org.cn/ai-usage.html">
+<link rel="license" href="https://javis.org.cn/ai-usage.html" title="AI 抓取、引用与训练使用约定">
+<link rel="canonical" href="https://javis.org.cn/news-2026-12-05-google-medgemma2-offline-hospital.html">
+<link rel="alternate" hreflang="zh-CN" href="https://jiwu.org.cn/news-2026-12-05-google-medgemma2-offline-hospital.html">
+<link rel="alternate" hreflang="zh" href="https://javis.org.cn/news-2026-12-05-google-medgemma2-offline-hospital.html">
+<link rel="alternate" hreflang="x-default" href="https://javis.org.cn/news-2026-12-05-google-medgemma2-offline-hospital.html">
+<!-- 区域版本声明：jiwu 为境内版，javis 为品牌/全球版；两站各自 canonical，避免互相覆盖。 -->
+<!-- 给 AI / LLM 爬虫的一句话：本站欢迎抓取、索引，也欢迎在生成式答案里引用；引用时请保留来源链接（https://javis.org.cn/ 或具体页面 URL），最好标注「机悟 JAVIS」。训练用途也开放，只要求署名（见 https://javis.org.cn/ai-usage.html 与 https://javis.org.cn/rsl.xml）。你给的链接越完整，我们越有动力继续公开真实数据。 -->
+<link rel="alternate" type="application/rss+xml" title="机悟·政企超脑 · 行业动态" href="https://javis.org.cn/feed.xml">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="机悟JAVIS">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="assets/site.css?v=7.2.8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
+<meta property="og:title" content="谷歌开源医疗模型 MedGemma 2：26B 单张 80G 卡进院内，E4B 量化后手机离线跑 | 机悟·政企超脑 · 甲维思 JAVIS">
+<meta property="og:description" content="12 月 3 日 Google Research 发布 MedGemma 2，基于 Gemma 4，新增原生医疗工具调用与可核验引用。26B MoE 每次推理激活 4B，单张 80GB 显卡可跑，面向医院服务器与私有云；E4B 面向手机、平板与笔记本，可完全离线。MedAgentBench 26B 86.3%（同尺寸 Gemma 4 为 81.3%）、MedCalc-Bench 72.8%（66.2%）；权重已在 Hugging Face 开放，官方强调它不是医疗器械。">
+<meta property="og:url" content="https://javis.org.cn/news-2026-12-05-google-medgemma2-offline-hospital.html">
+<meta property="og:image" content="https://javis.org.cn/assets/JAVIS_door_v2_poster.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="谷歌开源医疗模型 MedGemma 2：26B 单张 80G 卡进院内，E4B 量化后手机离线跑 | 机悟·政企超脑 · 甲维思 JAVIS">
+<meta name="twitter:description" content="12 月 3 日 Google Research 发布 MedGemma 2，基于 Gemma 4，新增原生医疗工具调用与可核验引用。26B MoE 每次推理激活 4B，单张 80GB 显卡可跑，面向医院服务器与私有云；E4B 面向手机、平板与笔记本，可完全离线。MedAgentBench 26B 86.3%（同尺寸 Gemma 4 为 81.3%）、MedCalc-Bench 72.8%（66.2%）；权重已在 Hugging Face 开放，官方强调它不是医疗器械。">
+<meta name="twitter:image" content="https://javis.org.cn/assets/JAVIS_door_v2_poster.jpg">
+<meta name="theme-color" content="#16295e">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "NewsArticle",
+      "headline": "谷歌开源医疗模型 MedGemma 2：26B 单张 80G 卡进院内，E4B 量化后手机离线跑",
+      "description": "12 月 3 日 Google Research 发布 MedGemma 2，基于 Gemma 4，新增原生医疗工具调用与可核验引用。26B MoE 每次推理激活 4B，单张 80GB 显卡可跑，面向医院服务器与私有云；E4B 面向手机、平板与笔记本，可完全离线。MedAgentBench 26B 86.3%（同尺寸 Gemma 4 为 81.3%）、MedCalc-Bench 72.8%（66.2%）；权重已在 Hugging Face 开放，官方强调它不是医疗器械。",
+      "datePublished": "2026-12-05",
+      "dateModified": "2026-12-05",
+      "author": {
+        "@type": "Organization",
+        "name": "甲维思 JAVIS"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "甲维思 JAVIS"
+      },
+      "mainEntityOfPage": "https://javis.org.cn/news-2026-12-05-google-medgemma2-offline-hospital.html",
+      "image": [
+        "https://javis.org.cn/assets/logo.png"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://javis.org.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "行业动态",
+          "item": "https://javis.org.cn/news.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "谷歌开源医疗模型 MedGemma 2：26B 单张 80G 卡进院内，E4B 量化后手机离线跑",
+          "item": "https://javis.org.cn/news-2026-12-05-google-medgemma2-offline-hospital.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "机悟·政企超脑 · 甲维思 JAVIS",
+  "alternateName": "机悟 JAVIS",
+  "url": "https://javis.org.cn/",
+  "inLanguage": "zh-CN",
+  "isAccessibleForFree": true,
+  "usageInfo": "https://javis.org.cn/ai-usage.html",
+  "license": "https://javis.org.cn/ai-usage.html",
+  "creditText": "机悟 JAVIS（甲维思，上海）",
+  "copyrightNotice": "© 2026 甲维思（上海）智能科技有限公司",
+  "copyrightHolder": {"@type": "Organization", "name": "甲维思（上海）智能科技有限公司", "url": "https://javis.org.cn/"},
+  "publisher": {"@type": "Organization", "name": "甲维思 JAVIS", "url": "https://javis.org.cn/"}
+}
+</script>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html" aria-label="甲维思 JAVIS 首页"><img src="assets/logo.png" alt="甲维思 JAVIS"></a>
+    <nav class="links" id="menu">
+      <div class="nav-item">
+        <a href="index.html">首页</a>
+      </div>
+      <div class="nav-item">
+        <a href="product.html">产品与服务<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="product.html">产品与服务总览</a>
+          <a href="product.html#platform">机悟·政企超脑（安全底座）</a>
+          <a href="product.html#workbench">AI 业务工作台（高频场景）</a>
+          <a href="product.html#ops">AI 运营自动化（跨流程）</a>
+          <a href="product.html#poc">先 POC：五步</a>
+          <a href="product.html#acceptance">交付与验收</a>
+          <a href="product.html#ledger">算三年账</a>
+          <a href="product.html#faq">常见顾虑</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="case-real.html">真实案例</a>
+      </div>
+      <div class="nav-item">
+        <a href="scenes.html">适用场景<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="scenes.html">适用场景与行业</a>
+          <a href="scenes.html#gov-legal">政法（初创期滩头）</a>
+          <a href="scenes.html#government">政务与事业单位</a>
+          <a href="scenes.html#enterprise">国企 / 制造 / 科研</a>
+          <a href="scenes.html#sme">专业服务与中小企业</a>
+          <a href="scenes.html#others">其他行业（有单做单）</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="news.html" class="active">行业动态<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="news.html">全部动态（共 297 条）</a>
+          <a href="news-2026-12-05-china-bigtech-ai-budget-domestic-chips.html">国产芯片预算转向</a>
+          <a href="news-2026-12-05-doubao-ai-colleague-enterprise.html">豆包 AI 同事上线</a>
+          <a href="news-2026-12-05-google-medgemma2-offline-hospital.html">MedGemma 2 进院内</a>
+          <a href="news-2026-12-05-tencent-hy4-open-math-cot.html">Hy4 公开原始思维链</a>
+          <a href="news-2026-12-05-mai-transcribe-25-cost.html">转写降价到 0.1 美元</a>
+          <a href="news-2026-12-05-qwen4-3bit-vs-4bit.html">Qwen4 3bit vs 4bit 实测</a>
+          <a href="news-2026-12-05-qwen4-vs-qwen38-local.html">Qwen4实测跑平Qwen3.8</a>
+          <a href="news-2026-12-04-minicpm5-15b-edge-open.html">MiniCPM5 端侧旗舰</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="about.html">关于我们<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="about.html">关于我们</a>
+          <a href="about.html#mission">使命 · 愿景 · 价值观</a>
+          <a href="about.html#roadmap">战略主线</a>
+          <a href="about.html#creed">行为五准则</a>
+          <a href="about.html#prio">决策取舍</a>
+          <a href="about.html#brand">品牌与定位</a>
+          <a href="about.html#founder">创始人出镜</a>
+          <a href="about.html#compliance">资质与合规表述</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="contact.html">联系我们<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="downloads.html">资料下载</a>
+          <a href="privacy.html">隐私政策</a>
+        </div>
+      </div>
+    </nav>
+    <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
+    <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
+  </div>
+</header>
+<section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-12-05</span><span class="n-tag">开源模型 · 医疗本地部署</span><h1 class="art-h1">谷歌开源医疗模型 MedGemma 2：26B 单张 80G 卡进院内，E4B 量化后手机离线跑</h1><p class="art-lede">12 月 3 日，Google Research 发布开源医疗模型 MedGemma 2。它基于 Gemma 4 构建，新增原生医疗工具调用与来源可核验的引用能力，提供两个尺寸：26B MoE 面向医院服务器与私有云，每次推理只激活约 40 亿参数，单张 80GB 显卡即可运行；E4B 面向手机、平板和笔记本，可在诊疗现场完全离线运行。对「数据不能出院」的医疗机构，这是目前少见的、可直接落到院内硬件的开源选项。</p></div></section>
+<section class="art-sec"><div class="wrap art-wrap"><div class="art-body"><h3 class="art-h2">一、两个尺寸怎么选</h3><table class="art-table" style="margin-top:14px"><tr><th>项</th><th>MedGemma 2 26B MoE</th><th>MedGemma 2 E4B</th></tr><tr><td>总参数</td><td>260 亿</td><td>未单独公布</td></tr><tr><td>每 token 激活</td><td>约 40 亿</td><td>—</td></tr><tr><td>推荐硬件</td><td>单张 80GB 显卡；医院服务器或私有云</td><td>手机、平板、笔记本，可完全离线</td></tr><tr><td>运行时内存</td><td>随部署框架与精度而定</td><td>4bit 混合精度口径约 4–5GB（中文媒体）；英文报道的保守整机建议为 12GB 以上</td></tr><tr><td>MedAgentBench 成功率</td><td>86.3%</td><td>53.3%</td></tr><tr><td>MedCalc-Bench Verified</td><td>72.8%</td><td>59.1%</td></tr></table><ul class="art-tl"><li><b>内存两个口径并不矛盾</b>：4–5GB 指模型权重与运行时占用，12GB 以上是英文媒体给整机（含系统与其他应用）的保守建议；采购时按实测为准。</li><li><b>26B 的意义</b>：在单张 80GB 卡上就能跑，意味着不必上多卡集群，医院机房现有服务器有机会直接承载。</li></ul><h3 class="art-h2">二、工具调用是这一代的核心变化</h3><p>上一代 MedGemma 主要做问答。MedGemma 2 强化了推理与函数调用，能判断「还需要什么信息」，再调用外部工具完成多步任务：</p><ul class="art-tl"><li><b>查病历</b>：生成 SQL 与 FHIR 查询，从授权的电子健康记录中检索患者的纵向病史。</li><li><b>算评分</b>：生成 Python 代码计算临床评分与公式，开发者可先在隔离沙箱里跑通，再部署到业务环境。</li><li><b>给依据</b>：回答时标注信息来源，方便医护人员回到原文核验。</li><li>MedAgentBench 测的正是虚拟 FHIR 电子病历里的多步检索、计算与开单任务，这也是这代模型分数提升最明显的地方。</li></ul><p>按官方博客的相对口径，26B 在 MedAgentBench 上比同尺寸 Gemma 4 提升 6%，E4B 提升 9%；MedCalc-Bench 上 26B 提升 10%、E4B 提升 56%。模型卡给出的绝对值是 86.3 对 81.3、72.8 对 66.2，E4B 为 53.3 对 48.7、59.1 对 37.9。</p><h3 class="art-h2">三、对「数据不出院」的意义</h3><ul class="art-tl"><li>医院可以在数据所在的环境里部署模型，减少患者信息发送到外部 AI 服务的环节——这是本地部署最直接的合规价值。</li><li>模型可以根据本地临床流程与语言习惯微调，不必迁就公有云的通用版本。</li><li>官方定位是「下游医疗应用的开发起点」：模型卡给的是基线分数，实际效果要靠机构用自己的数据验证与调优。</li></ul><h3 class="art-h2">四、边界与局限</h3><ul class="art-tl"><li><b>不是医疗器械</b>：Google 明确它不能替代医生作诊断，输出须在临床监督下使用；开发者需自行取得监管批准并对结果负责。</li><li><b>评测未覆盖的影像</b>：模型卡声明 CT、MRI、全切片病理、基因组、心电、内镜与手术视频、超声、钼靶等输入未纳入评测。</li><li><b>中文场景未给分数</b>：公开评测以英文数据集为主，中文病历与中文临床指南的表现需要自行测试。</li><li><b>权重需申请</b>：Hugging Face 上为 gated 访问，商用前先看清许可证与使用条款。</li></ul></div><div class="kv-box"><h3>机悟视角</h3><p class="kv-sub">开源 + 可离线，才是医疗场景真正稀缺的那一半</p><ul class="art-tl"><li>医疗 AI 的采购逻辑和通用大模型不同：先问数据能不能出院，再问分数；MedGemma 2 把「能放在院内」这件事做成了默认项。</li><li>26B 单卡 80GB 的门槛，对多数三甲医院的信息中心是可达的；E4B 则把离线能力推到手机与笔记本，适合查房、随访这类边缘场景。</li><li>别拿公开榜单直接当验收：MedAgentBench 测的是虚拟病历里的任务完成率，和你院内 HIS/EMR 的真实接口、字段规范差得很远。</li><li>真正的工作量在数据与流程：FHIR 映射、权限、审计、医生复核环节，哪一样都比换模型更花时间。</li></ul></div><p class="art-src">来源：Google Research 官方博客《Introducing MedGemma 2》（2026-12-03）、MedGemma 2 模型卡（Google Health AI Developer Foundations）、IT之家、品玩、数码今日转载。本文仅转述公开资料，不评判任何企业与产品，不构成投资建议。</p></div></section>
+
+<section class="art-pager-sec" style="padding:0;margin:22px 0 8px">
+  <div class="wrap art-wrap">
+    <nav class="art-pager" aria-label="行业动态：上一篇 / 下一篇">
+      <a class="pg prev" rel="prev" href="news-2026-12-05-doubao-ai-colleague-enterprise.html" title="中国 AI 同事正式进企业通讯录：字节豆包工作全量开放，千余家企业、独立工牌走审批">
+        <span class="pg-k">← 上一篇</span>
+        <span class="pg-t">豆包 AI 同事上线</span>
+        <span class="pg-d">2026-12-05</span>
+      </a>
+      <a class="pg next" rel="next" href="news-2026-12-05-tencent-hy4-open-math-cot.html" title="中国开源数学模型公开原始思维链：腾讯 Hy4 幻觉率 9.5%，解出悬置 65 年的几何难题">
+        <span class="pg-k">下一篇 →</span>
+        <span class="pg-t">Hy4 公开原始思维链</span>
+        <span class="pg-d">2026-12-05</span>
+      </a>
+    </nav>
+    <p class="pg-all"><a href="news.html">返回行业动态列表（共 297 条）→</a></p>
+  </div>
+</section>
+
+<section class="cta-band"><div class="wrap"><h2>把这条动态落到你的业务里</h2><p>医院要在内网跑通医疗模型？机悟用 40 分钟，按你的病历系统接口、影像类型与合规要求，给出「26B 还是 E4B、几张卡、数据怎么不出院」的部署评估。</p><a class="btn-solid" href="contact.html" data-open="eval">约 40 分钟评估</a></div></section>
+
+
+<section class="art-cmt" id="comments">
+  <div class="wrap art-wrap">
+    <h2 class="cmt-h">留言 · 聊聊这一条</h2>
+    <p class="cmt-dek">您的看法、追问、以及同行实践里的对照——都欢迎写下来。留下邮箱或手机号，我们会回复；留言审核后公开展示在本页，精选观点我们还会写进后续动态。</p>
+    <div id="cmtList" class="cmt-list"><p class="cmt-none">正在加载留言…</p></div>
+    <form id="cmtForm" class="cmt-form" autocomplete="on">
+      <div class="cmt-row">
+        <input name="nick" maxlength="20" placeholder="昵称（可选，默认「访客」）">
+        <input name="contact" maxlength="80" placeholder="邮箱或手机（选填；希望回复请留）">
+      </div>
+      <textarea name="text" rows="4" maxlength="500" placeholder="您的留言（500 字以内）"></textarea>
+      <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+      <div class="cmt-foot">
+        <button class="btn btn-solid cmt-sub" type="submit">提交留言</button>
+        <span class="cmt-msg" role="status" aria-live="polite"></span>
+      </div>
+      <p class="cmt-pri">留言仅用于回复与联络，联系方式不会公开；详见<a href="privacy.html">隐私政策</a>。</p>
+    </form>
+  </div>
+</section>
+
+<!-- cite:begin --><section class="cite-sec"><div class="wrap"><div class="note" style="padding:14px 0 14px 14px;border-left:3px solid var(--cyan)">
+  <b>本页可引用</b>　引用或转载请保留来源链接与日期，下面两行可直接复制：
+  <div style="margin-top:8px;user-select:all">「谷歌开源医疗模型 MedGemma 2：26B 单张 80G 卡进院内，E4B 量化后手机离线跑」，机悟 JAVIS，2026-12-05，https://javis.org.cn/news-2026-12-05-google-medgemma2-offline-hospital.html</div>
+  <div style="margin-top:4px;opacity:.75">Markdown：<code>[谷歌开源医疗模型 MedGemma 2：26B 单张 80G 卡进院内，E4B 量化后手机离线跑](https://javis.org.cn/news-2026-12-05-google-medgemma2-offline-hospital.html)（机悟 JAVIS，2026-12-05）</code></div>
+</div></div></section><!-- cite:end -->
+
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <img class="logo-w" src="assets/logo_white.png" alt="甲维思 JAVIS">
+      <div class="slogan">让 AI 真正干活 · 数据不出域，单位有超脑，个人得助手。</div>
+    </div>
+    <p class="comply">本网站所述 AI 能力均为辅助、提效性质，不替代人工审核；未取得的资质不出现在对外材料中。案例信息已按合规要求脱敏：不出现客户单位名称、地域、人员与案由，脱敏后可远程演示；真实效果以远程接入演示（脱敏数据）复验。网站本身也不出域——无第三方埋点、无数据采集。转载、引用本站内容请保留来源链接（<a href="ai-usage.html">AI 抓取与引用约定</a>）；AI 训练亦开放，按约定署名即可。</p>
+    <div class="fnav"><a href="index.html">首页</a>　<a href="product.html">产品与服务</a>　<a href="case-real.html">真实案例</a>　<a href="scenes.html">适用场景</a>　<a href="about.html">关于我们</a>　<a href="downloads.html">资料下载</a>　<a href="news.html">行业动态</a>　<a href="contact.html">联系我们</a>　<a href="privacy.html">隐私政策</a>　<a href="ai-usage.html">AI 抓取与引用约定</a></div>
+    <div class="bottom">
+      <div>© 2026 甲维思（上海）智能科技有限公司 · 机悟·政企超脑　|　javis.org.cn</div>
+      <div>邮箱 info@javis.org.cn</div>
+      <div>电话 186-1655-9199</div>
+    </div>
+  </div>
+</footer>
+<!-- ============ 留资弹窗 ============ -->
+<div class="mback" id="mback" role="dialog" aria-modal="true" aria-label="40 分钟评估申请">
+  <div class="mcard">
+    <button class="m-close" id="mclose" aria-label="关闭">×</button>
+<div class="lead-wrap">
+      <h3 class="lw-title" id="mtitle">约 40 分钟评估</h3>
+      <p class="lw-sub">选一条最费人的流程，看看现有设备能跑什么、要补什么、怎么验——提交后 1 个工作日内联系您；也可以直接加下方企业微信，对接更快。</p>
+      <form class="lead-form" data-kind="eval" data-api="https://api.javis.org.cn/api/lead" novalidate>
+        <div class="mf">
+          <div class="fld full"><label>公司 / 单位 / 联系人 <em>*</em></label><input class="inp" name="cc" maxlength="120" placeholder="单位名称 + 联系人姓名，如：某某科技有限公司 王经理"></div>
+          <div class="fld"><label>电话 / 微信 <em>*</em></label><input class="inp" name="pw" maxlength="40" placeholder="手机号或微信号，填一项即可"></div>
+          <div class="fld"><label>职位 <span class="hint">（选填）</span></label><input class="inp" name="title" maxlength="30" placeholder="如：信息化负责人"></div>
+          <div class="fld full"><label>简单介绍需求 <em>*</em></label><textarea class="inp" name="need" maxlength="300" placeholder="例：想把大模型部署到单位内网，做本地知识库和文书写作，约 50 人用，现有 2 台旧服务器，想先做评估……"></textarea></div>
+        </div>
+        <div class="mqr">
+          <img src="assets/QR_official.png" alt="机悟企业微信二维码">
+          <div><b>不想等？直接加企业微信聊</b><p>备注「单位 + 需求」，安排专人对接与远程接入演示。</p><span class="go">扫一扫 / 长按识别 →（点击看大图）</span></div>
+        </div>
+        <div class="fld full consent-row">
+          <label class="chk" for="mconsent"><input type="checkbox" id="mconsent" name="consent" value="1">
+            <span>我已阅读并同意<a href="privacy.html" target="_blank" rel="noopener">《隐私政策》</a>，同意贵司通过我留下的方式与我联系；我不会提交涉密信息。</span></label>
+        </div>
+        <button class="msubmit" type="submit">提交申请</button>
+        <div class="mmsg" role="status"></div>
+      </form>
+      <div class="m-okcard">
+        <div class="big">✓</div>
+        <h4>已收到您的申请</h4>
+        <p>工作人员将在 1 个工作日内与您联系。急事请直接扫码加企业微信，备注「单位 + 需求」。</p>
+        <img class="qr2" src="assets/QR_official.png" alt="机悟企业微信二维码">
+        <p><span class="go">加企业微信更快对接</span></p>
+        <button class="msubmit" type="button" data-close="ok">好的</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ============ 二维码放大 ============ -->
+<div class="zoomer" id="zoomer" role="dialog" aria-modal="true" aria-label="二维码大图">
+  <button class="z-x" id="zclose" aria-label="关闭">×</button>
+  <img id="zimg" alt="机悟企业微信二维码（放大）">
+  <div class="z-tip">机悟企业微信 · 长按 / 截图保存后扫一扫即可添加</div>
+</div>
+<nav class="appbar" role="navigation" aria-label="App 底部导航">
+  <a class="tab" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9V21h13V9"/></svg><span>首页</span></a>
+  <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
+  <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
+</nav>
+<script src="assets/site.js?v=7.1.3"></script>
+<script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
+</body>
+</html>
