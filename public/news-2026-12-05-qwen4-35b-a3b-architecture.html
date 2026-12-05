@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中国 Qwen4-35B-A3B 架构拆解：35B 参数只激活 3B，百万上下文缓存仅 8 GiB，靠五套模块协同压成本 | 机悟·政企超脑 · 甲维思 JAVIS</title>
+<meta name="description" content="Qwen4-35B-A3B 用 40 层解码器、混合注意力（30 层 GDN 线性 + 10 层 QSA 稀疏）、256 专家 MoE、20.5B n-gram 查表和 MTP 推测解码，把单 token 激活量压到约 3B。本文拆解每套模块的分工、参数口径和缓存压缩原理。">
+<meta name="keywords" content="私有化部署,大模型部署与应用开发服务商,大模型私有化部署,AI 业务工作台,AI 运营自动化,先 POC,国产大模型本地部署,政企大模型,内网大模型,机悟,政企超脑,甲维思,JAVIS,本地知识库,卷宗梳理,文书初稿,OCR,私有化 AI 落地">
+<meta name="author" content="甲维思 JAVIS">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="format-detection" content="telephone=no,email=no">
+<meta name="tdm-reservation" content="0">
+<meta name="tdm-policy" content="https://javis.org.cn/ai-usage.html">
+<link rel="license" href="https://javis.org.cn/ai-usage.html" title="AI 抓取、引用与训练使用约定">
+<link rel="canonical" href="https://javis.org.cn/news-2026-12-05-qwen4-35b-a3b-architecture.html">
+<link rel="alternate" hreflang="zh-CN" href="https://jiwu.org.cn/news-2026-12-05-qwen4-35b-a3b-architecture.html">
+<link rel="alternate" hreflang="zh" href="https://javis.org.cn/news-2026-12-05-qwen4-35b-a3b-architecture.html">
+<link rel="alternate" hreflang="x-default" href="https://javis.org.cn/news-2026-12-05-qwen4-35b-a3b-architecture.html">
+<!-- 区域版本声明：jiwu 为境内版，javis 为品牌/全球版；两站各自 canonical，避免互相覆盖。 -->
+<!-- 给 AI / LLM 爬虫的一句话：本站欢迎抓取、索引，也欢迎在生成式答案里引用；引用时请保留来源链接（https://javis.org.cn/ 或具体页面 URL），最好标注「机悟 JAVIS」。训练用途也开放，只要求署名（见 https://javis.org.cn/ai-usage.html 与 https://javis.org.cn/rsl.xml）。你给的链接越完整，我们越有动力继续公开真实数据。 -->
+<link rel="alternate" type="application/rss+xml" title="机悟·政企超脑 · 行业动态" href="https://javis.org.cn/feed.xml">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="机悟JAVIS">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="assets/site.css?v=7.2.8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
+<meta property="og:title" content="中国 Qwen4-35B-A3B 架构拆解：35B 参数只激活 3B，百万上下文缓存仅 8 GiB，靠五套模块协同压成本 | 机悟·政企超脑 · 甲维思 JAVIS">
+<meta property="og:description" content="Qwen4-35B-A3B 用 40 层解码器、混合注意力（30 层 GDN 线性 + 10 层 QSA 稀疏）、256 专家 MoE、20.5B n-gram 查表和 MTP 推测解码，把单 token 激活量压到约 3B。本文拆解每套模块的分工、参数口径和缓存压缩原理。">
+<meta property="og:url" content="https://javis.org.cn/news-2026-12-05-qwen4-35b-a3b-architecture.html">
+<meta property="og:image" content="https://javis.org.cn/assets/JAVIS_door_v2_poster.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="中国 Qwen4-35B-A3B 架构拆解：35B 参数只激活 3B，百万上下文缓存仅 8 GiB，靠五套模块协同压成本 | 机悟·政企超脑 · 甲维思 JAVIS">
+<meta name="twitter:description" content="Qwen4-35B-A3B 用 40 层解码器、混合注意力（30 层 GDN 线性 + 10 层 QSA 稀疏）、256 专家 MoE、20.5B n-gram 查表和 MTP 推测解码，把单 token 激活量压到约 3B。本文拆解每套模块的分工、参数口径和缓存压缩原理。">
+<meta name="twitter:image" content="https://javis.org.cn/assets/JAVIS_door_v2_poster.jpg">
+<meta name="theme-color" content="#16295e">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "NewsArticle",
+      "headline": "中国 Qwen4-35B-A3B 架构拆解：35B 参数只激活 3B，百万上下文缓存仅 8 GiB，靠五套模块协同压成本",
+      "description": "Qwen4-35B-A3B 用 40 层解码器、混合注意力（30 层 GDN 线性 + 10 层 QSA 稀疏）、256 专家 MoE、20.5B n-gram 查表和 MTP 推测解码，把单 token 激活量压到约 3B。本文拆解每套模块的分工、参数口径和缓存压缩原理。",
+      "datePublished": "2026-12-05",
+      "dateModified": "2026-12-05",
+      "author": {
+        "@type": "Organization",
+        "name": "甲维思 JAVIS"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "甲维思 JAVIS"
+      },
+      "mainEntityOfPage": "https://javis.org.cn/news-2026-12-05-qwen4-35b-a3b-architecture.html",
+      "image": [
+        "https://javis.org.cn/assets/logo.png"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://javis.org.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "行业动态",
+          "item": "https://javis.org.cn/news.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "中国 Qwen4-35B-A3B 架构拆解：35B 参数只激活 3B，百万上下文缓存仅 8 GiB，靠五套模块协同压成本",
+          "item": "https://javis.org.cn/news-2026-12-05-qwen4-35b-a3b-architecture.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "机悟·政企超脑 · 甲维思 JAVIS",
+  "alternateName": "机悟 JAVIS",
+  "url": "https://javis.org.cn/",
+  "inLanguage": "zh-CN",
+  "isAccessibleForFree": true,
+  "usageInfo": "https://javis.org.cn/ai-usage.html",
+  "license": "https://javis.org.cn/ai-usage.html",
+  "creditText": "机悟 JAVIS（甲维思，上海）",
+  "copyrightNotice": "© 2026 甲维思（上海）智能科技有限公司",
+  "copyrightHolder": {"@type": "Organization", "name": "甲维思（上海）智能科技有限公司", "url": "https://javis.org.cn/"},
+  "publisher": {"@type": "Organization", "name": "甲维思 JAVIS", "url": "https://javis.org.cn/"}
+}
+</script>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html" aria-label="甲维思 JAVIS 首页"><img src="assets/logo.png" alt="甲维思 JAVIS"></a>
+    <nav class="links" id="menu">
+      <div class="nav-item">
+        <a href="index.html">首页</a>
+      </div>
+      <div class="nav-item">
+        <a href="product.html">产品与服务<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="product.html">产品与服务总览</a>
+          <a href="product.html#platform">机悟·政企超脑（安全底座）</a>
+          <a href="product.html#workbench">AI 业务工作台（高频场景）</a>
+          <a href="product.html#ops">AI 运营自动化（跨流程）</a>
+          <a href="product.html#poc">先 POC：五步</a>
+          <a href="product.html#acceptance">交付与验收</a>
+          <a href="product.html#ledger">算三年账</a>
+          <a href="product.html#faq">常见顾虑</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="case-real.html">真实案例</a>
+      </div>
+      <div class="nav-item">
+        <a href="scenes.html">适用场景<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="scenes.html">适用场景与行业</a>
+          <a href="scenes.html#gov-legal">政法（初创期滩头）</a>
+          <a href="scenes.html#government">政务与事业单位</a>
+          <a href="scenes.html#enterprise">国企 / 制造 / 科研</a>
+          <a href="scenes.html#sme">专业服务与中小企业</a>
+          <a href="scenes.html#others">其他行业（有单做单）</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="news.html" class="active">行业动态<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="news.html">全部动态（共 298 条）</a>
+          <a href="news-2026-12-05-qwen4-35b-a3b-architecture.html">Qwen4 架构拆解</a>
+          <a href="news-2026-12-05-china-bigtech-ai-budget-domestic-chips.html">国产芯片预算转向</a>
+          <a href="news-2026-12-05-doubao-ai-colleague-enterprise.html">豆包 AI 同事上线</a>
+          <a href="news-2026-12-05-google-medgemma2-offline-hospital.html">MedGemma 2 进院内</a>
+          <a href="news-2026-12-05-tencent-hy4-open-math-cot.html">Hy4 公开原始思维链</a>
+          <a href="news-2026-12-05-mai-transcribe-25-cost.html">转写降价到 0.1 美元</a>
+          <a href="news-2026-12-05-qwen4-3bit-vs-4bit.html">Qwen4 3bit vs 4bit 实测</a>
+          <a href="news-2026-12-05-qwen4-vs-qwen38-local.html">Qwen4实测跑平Qwen3.8</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="about.html">关于我们<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="about.html">关于我们</a>
+          <a href="about.html#mission">使命 · 愿景 · 价值观</a>
+          <a href="about.html#roadmap">战略主线</a>
+          <a href="about.html#creed">行为五准则</a>
+          <a href="about.html#prio">决策取舍</a>
+          <a href="about.html#brand">品牌与定位</a>
+          <a href="about.html#founder">创始人出镜</a>
+          <a href="about.html#compliance">资质与合规表述</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="contact.html">联系我们<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="downloads.html">资料下载</a>
+          <a href="privacy.html">隐私政策</a>
+        </div>
+      </div>
+    </nav>
+    <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
+    <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
+  </div>
+</header>
+<section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-12-05</span><span class="n-tag">开源模型 · 架构拆解</span><h1 class="art-h1">中国 Qwen4-35B-A3B 架构拆解：35B 参数只激活 3B，百万上下文缓存仅 8 GiB，靠五套模块协同压成本</h1><p class="art-lede">Qwen4-35B-A3B 用 40 层解码器、混合注意力（30 层 GDN 线性 + 10 层 QSA 稀疏）、256 专家 MoE、20.5B n-gram 查表和 MTP 推测解码，把单 token 激活量压到约 3B。本文拆解每套模块的分工、参数口径和缓存压缩原理。</p></div></section>
+
+<section class="art-sec"><div class="wrap art-wrap"><div class="art-body">
+
+<h3 class="art-h2">一、五套模块，各管一件事</h3>
+
+<p>Qwen4-35B-A3B 的架构沿用 Qwen3.8-Flash-Next 的设计，核心思路是<strong>总容量做大，每次生成只激活一小部分</strong>。五套模块各自负责不同环节：</p>
+
+<table class="art-table">
+<thead><tr><th>模块</th><th>位置</th><th>干什么</th><th>参数规模</th></tr></thead>
+<tbody>
+<tr><td><strong>Gated DeltaNet（GDN）</strong></td><td>30 层（每 4 层占前 3 层）</td><td>线性注意力，把历史压缩成固定大小状态</td><td>含在 35B 主干</td></tr>
+<tr><td><strong>Qwen Sparse Attention（QSA）</strong></td><td>10 层（每 4 层第 4 层）</td><td>稀疏注意力，精准检索 2048 个 token</td><td>含在 35B 主干</td></tr>
+<tr><td><strong>MoE 专家混合</strong></td><td>每层注意力后都接</td><td>256 专家选 8 个，加 1 个共享专家</td><td>含在 35B 主干</td></tr>
+<tr><td><strong>n-gram 嵌入表（PLE）</strong></td><td>仅第 2 层</td><td>查 bigram/trigram 补充局部语言模式</td><td>20.5B</td></tr>
+<tr><td><strong>MTP 多 token 预测</strong></td><td>主干之外，独立模块</td><td>每步提 3 个草稿 token 加速生成</td><td>~0.86B（含共用约 1.88B）</td></tr>
+</tbody>
+</table>
+
+<h3 class="art-h2">二、主干结构：40 层，10 组重复，隐藏维度 2048</h3>
+
+<p>语言主干共 40 层解码器，隐藏维度 2048。每 4 层为一组，重复 10 次。每组的内部结构固定：</p>
+<ul>
+<li><strong>前 3 层</strong>：Gated DeltaNet 线性注意力 → MoE</li>
+<li><strong>第 4 层</strong>：Qwen Sparse Attention（QSA）稀疏注意力 → MoE</li>
+</ul>
+<p>这个 3:1 的排布意味着模型<strong>75% 的层用线性注意力</strong>，只有 25% 的层需要维护 KV 缓存。这是缓存能压到 8 GiB 的关键。</p>
+
+<h3 class="art-h2">三、GDN 线性注意力：30 层只存固定状态，不存 KV 缓存</h3>
+
+<p>Gated DeltaNet 是一种线性注意力变体。它不像标准 Transformer 那样为每个历史 token 存一对 key-value，而是把整个上下文压缩成一个<strong>固定大小的循环状态</strong>。每读一个新 token，状态更新一次，开销不随上下文长度增长。</p>
+
+<table class="art-table">
+<tbody>
+<tr><td>注意力头</td><td>32 个 V 头，16 个 QK 头</td></tr>
+<tr><td>头维度</td><td>128</td></tr>
+<tr><td>卷积核</td><td>4（短卷积混合邻近 token）</td></tr>
+</tbody>
+</table>
+
+<p>因为状态大小固定，30 层 GDN 在处理 1K token 还是 1M token 时，<strong>内存占用几乎不变</strong>。</p>
+
+<h3 class="art-h2">四、QSA 稀疏注意力：10 层做精准检索，最多看 2048 个 token</h3>
+
+<p>光靠线性注意力会丢失精确位置信息。QSA 在每 4 层的第 4 层补上一次稀疏注意力，让模型能回头看上下文里的精确位置。</p>
+
+<p>工作流程：</p>
+<ol>
+<li><strong>分块</strong>：把上下文按 4 个 token 一组分块</li>
+<li><strong>索引</strong>：一个小索引器（4 个 query 头、1 个 key 头，MQA 结构，头维度 128）给每个块打分</li>
+<li><strong>挑选</strong>：每个 query 选最多 <strong>512 个块</strong>（约 2048 个 token），加上当前未完成块的尾部</li>
+<li><strong>精读</strong>：主注意力（16 个 query 头、2 个 KV 头，头维度 256）只在选中的 token 上计算</li>
+</ol>
+
+<p><strong>为什么 KV 缓存只有 8 GiB？</strong> 只有 10 层 QSA 需要 KV 缓存，且模型原生设计为 NVFP4 精度（比 BF16 小 3.6 倍）。vLLM 实测：1M token 上下文的 KV 缓存约 8 GiB。如果用 40 层全 BF16 标准注意力，同样的上下文需要约 80 GiB。</p>
+
+<h3 class="art-h2">五、MoE：256 个专家选 8 个，加 1 个共享</h3>
+
+<p>每层注意力之后都接一个 MoE 模块：</p>
+
+<table class="art-table">
+<tbody>
+<tr><td>路由专家</td><td>256 个</td></tr>
+<tr><td>每 token 激活</td><td>8 个路由专家 + 1 个共享专家</td></tr>
+<tr><td>专家中间维度</td><td>512</td></tr>
+<tr><td>共享专家中间维度</td><td>512</td></tr>
+</tbody>
+</table>
+
+<p>MoE 的作用是<strong>用路由扩大模型总容量，同时控制单步计算量</strong>。256 个专家的总参数是 35B 的重要组成部分，但每个 token 只激活 9 个（8 路由 + 1 共享），所以实际计算量接近一个 3B 级模型。</p>
+
+<p>AMD 的实测数据显示，当并发请求达到 16 路以上时，64 个 token 会触及 222/256 个专家，MoE 变成带宽瓶颈，这时候权重量化格式（FP8/NVFP4）对吞吐影响最大。</p>
+
+<h3 class="art-h2">六、4 路门控残差：不是复制四份，是四条信息通道</h3>
+
+<p>Qwen4 的残差连接不是传统的单条"x + sublayer(x)"，而是<strong>4 条并行流</strong>（hyper-connections）。每个 token 从嵌入开始就有 4 份 2048 维的状态副本。</p>
+
+<p>每个注意力或 MoE 子层前后，一个 rank-256 的学习门控把这 4 条流混合成单路输入，计算完再把结果按学习到的比例写回 4 条流。一次 decode step 要经过 <strong>78 个</strong>这样的门控站点。</p>
+
+<p>好处：信息可以在不同流之间分流，比如一条流专做推理、一条流专做检索，但<strong>不需要把整个注意力模块复制四份</strong>。</p>
+
+<h3 class="art-h2">七、n-gram 嵌入表：20.5B 参数，放在主机内存按需读取</h3>
+
+<p>这是 Qwen4 架构里最"另类"的部分。在第 2 层解码器之后，模型查一张巨大的 n-gram 嵌入表（Per-Layer Embedding, PLE）：</p>
+
+<table class="art-table">
+<tbody>
+<tr><td>表行数</td><td>160,003,584（填充后），基于 10,000,000 的 n-gram 词表</td></tr>
+<tr><td>行宽度</td><td>128</td></tr>
+<tr><td>参数总量</td><td>~20.5B</td></tr>
+<tr><td>BF16 大小</td><td>~41 GiB</td></tr>
+<tr><td>FP8 大小</td><td>~20.5 GiB</td></tr>
+<tr><td>查表方式</td><td>每个 token 查 16 行（8 次 bigram + 8 次 trigram 哈希）</td></tr>
+</tbody>
+</table>
+
+<p>查表的结果经过门控投影和短卷积，融入残差流。关键点是：这张表<strong>不需要放在显卡上</strong>。vLLM 把它放在主机内存里，按需取用。每个 token 只读 16 行，带宽开销可控。</p>
+
+<p>阿里官方的说法是，n-gram 嵌入比 MoE 专家更容易卸载到主机内存，能在不增加显卡显存压力的情况下提升模型质量。</p>
+
+<h3 class="art-h2">八、MTP 多 token 预测：1 层独立模块，加速生成</h3>
+
+<p>Qwen4-35B-A3B 内置了 1 层 MTP（Multi-Token Prediction）模块，独立于 40 层主干之外。它在训练时做多步预测，推理时每步提出 <strong>3 个草稿 token</strong>，由主模型验证。</p>
+
+<p>在 vLLM 里，这个 MTP 模块直接用于推测解码（speculative decoding），不需要额外加载草稿模型。vLLM 在 B300 上单请求实测 FP8 生成速度 514 token/s。</p>
+
+<h3 class="art-h2">九、参数口径：为什么叫 A3B</h3>
+
+<table class="art-table">
+<thead><tr><th>组件</th><th>参数量</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>语言主干</td><td>~35.46B</td><td>40 层解码器 + MoE + 门控残差</td></tr>
+<tr><td>  其中视觉编码器</td><td>~0.45B</td><td>27 层，16px patch，2×2 合并</td></tr>
+<tr><td>n-gram 嵌入表（PLE）</td><td>~20.50B</td><td>仅第 2 层</td></tr>
+<tr><td>MTP 独立权重</td><td>~0.86B</td><td>与词嵌入/输出头共用后约 1.88B</td></tr>
+<tr><td><strong>完整 BF16 权重</strong></td><td><strong>~106 GiB</strong></td><td>FP8 ~56 GiB，NVFP4 ~44 GiB</td></tr>
+<tr><td><strong>每 token 激活量</strong></td><td><strong>~2.82B</strong>（不含词嵌入/输出头）</td><td>含这两部分约 <strong>3.83B</strong></td></tr>
+</tbody>
+</table>
+
+<p>所以名字里的「A3B」指约 3B 激活档位——实际含词嵌入和输出头约 3.83B，不含约 2.82B，取中间值叫 A3B。</p>
+
+<h3 class="art-h2">十、多模态与上下文</h3>
+
+<p>Qwen4-35B-A3B 原生支持文本、图像和视频输入：</p>
+<ul>
+<li><strong>上下文</strong>：原生 1,048,576 token（1M），不需要特殊扩展</li>
+<li><strong>视觉编码器</strong>：27 层，16px patch 经 2×2 合并后映射到 2048 维语言空间</li>
+<li><strong>位置编码</strong>：QSA 层用三轴 RoPE（时间、高度、宽度），图像 token 按行列位置分别编码</li>
+<li><strong>推理档位</strong>：可调 reasoning_effort（off / low / high / xhigh），不同档位思考 token 数量差异很大</li>
+</ul>
+
+<h3 class="art-h2">一句话总结</h3>
+
+<blockquote style="border-left:3px solid #f5b14b;background:#0f1520;padding:12px 16px;border-radius:8px;margin:14px 0;color:#d9e6f2;font-size:15px">
+30 层线性注意力压缓存，10 层稀疏注意力做精准检索，MoE 负责大容量，n-gram 表补充局部语言模式，MTP 加速生成。五套模块各管一件事，把 35B 模型的单 token 计算量压到 3B 级。
+</blockquote>
+
+<p style="margin-top:18px;font-size:13px;color:var(--mute)">
+<strong>信息来源：</strong>
+<a href="https://huggingface.co/Qwen/Qwen4-35B-A3B" target="_blank" rel="noopener noreferrer">Qwen4-35B-A3B 模型卡</a> ·
+<a href="https://huggingface.co/blog/qwen4" target="_blank" rel="noopener noreferrer">Hugging Face 架构解读</a> ·
+<a href="https://vllm.ai/blog/2026-12-04-qwen4-35b-a3b" target="_blank" rel="noopener noreferrer">vLLM Day-0 支持</a> ·
+<a href="https://www.amd.com/en/developer/resources/technical-articles/2026/day-0-support-for-qwen-4-0-on-amd-instinct-gpus.html" target="_blank" rel="noopener noreferrer">AMD MI350X Day-0 优化</a> ·
+<a href="https://sebastianraschka.com/llm-architecture-gallery/models/qwen4-35b-a3b/" target="_blank" rel="noopener noreferrer">Sebastian Raschka 架构图谱</a> ·
+<a href="https://helmcode.com/posts/qwen4-35b-a3b" target="_blank" rel="noopener noreferrer">Helmcode 参数分析</a>
+</p>
+
+</div></div></section>
+
+
+<section class="art-cmt" id="comments">
+  <div class="wrap art-wrap">
+    <h2 class="cmt-h">留言 · 聊聊这一条</h2>
+    <p class="cmt-dek">您的看法、追问、以及同行实践里的对照——都欢迎写下来。留下邮箱或手机号，我们会回复；留言审核后公开展示在本页，精选观点我们还会写进后续动态。</p>
+    <div id="cmtList" class="cmt-list"><p class="cmt-none">正在加载留言…</p></div>
+    <form id="cmtForm" class="cmt-form" autocomplete="on">
+      <div class="cmt-row">
+        <input name="nick" maxlength="20" placeholder="昵称（可选，默认「访客」）">
+        <input name="contact" maxlength="80" placeholder="邮箱或手机（选填；希望回复请留）">
+      </div>
+      <textarea name="text" rows="4" maxlength="500" placeholder="您的留言（500 字以内）"></textarea>
+      <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+      <div class="cmt-foot">
+        <button class="btn btn-solid cmt-sub" type="submit">提交留言</button>
+        <span class="cmt-msg" role="status" aria-live="polite"></span>
+      </div>
+      <p class="cmt-pri">留言仅用于回复与联络，联系方式不会公开；详见<a href="privacy.html">隐私政策</a>。</p>
+    </form>
+  </div>
+</section>
+
+<section class="art-pager-sec" style="padding:0;margin:22px 0 8px">
+  <div class="wrap art-wrap">
+    <nav class="art-pager" aria-label="行业动态：上一篇 / 下一篇">
+      <span class="pg pg-off">
+        <span class="pg-k">← 上一篇</span>
+        <span class="pg-t">已经是最新一篇</span>
+      </span>
+      <a class="pg next" rel="next" href="news-2026-12-05-china-bigtech-ai-budget-domestic-chips.html" title="中国三大云厂商把英伟达预算转向国产芯片：腾讯 300 亿元里最多一半改买国产">
+        <span class="pg-k">下一篇 →</span>
+        <span class="pg-t">国产芯片预算转向</span>
+        <span class="pg-d">2026-12-05</span>
+      </a>
+    </nav>
+    <p class="pg-all"><a href="news.html">返回行业动态列表（共 298 条）→</a></p>
+  </div>
+</section>
+
+<!-- cite:begin --><section class="cite-sec"><div class="wrap"><div class="note" style="padding:14px 0 14px 14px;border-left:3px solid var(--cyan)">
+  <b>本页可引用</b>　引用或转载请保留来源链接与日期，下面两行可直接复制：
+  <div style="margin-top:8px;user-select:all">「中国 Qwen4-35B-A3B 架构拆解：35B 参数只激活 3B，百万上下文缓存仅 8 GiB，靠五套模块协同压成本」，机悟 JAVIS，2026-12-05，https://javis.org.cn/news-2026-12-05-qwen4-35b-a3b-architecture.html</div>
+  <div style="margin-top:4px;opacity:.75">Markdown：<code>[中国 Qwen4-35B-A3B 架构拆解：35B 参数只激活 3B，百万上下文缓存仅 8 GiB，靠五套模块协同压成本](https://javis.org.cn/news-2026-12-05-qwen4-35b-a3b-architecture.html)（机悟 JAVIS，2026-12-05）</code></div>
+</div></div></section><!-- cite:end -->
+
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <img class="logo-w" src="assets/logo_white.png" alt="甲维思 JAVIS">
+      <div class="slogan">让 AI 真正干活 · 数据不出域，单位有超脑，个人得助手。</div>
+    </div>
+    <p class="comply">本网站所述 AI 能力均为辅助、提效性质，不替代人工审核；未取得的资质不出现在对外材料中。案例信息已按合规要求脱敏：不出现客户单位名称、地域、人员与案由，脱敏后可远程演示；真实效果以远程接入演示（脱敏数据）复验。网站本身也不出域——无第三方埋点、无数据采集。转载、引用本站内容请保留来源链接（<a href="ai-usage.html">AI 抓取与引用约定</a>）；AI 训练亦开放，按约定署名即可。</p>
+    <div class="fnav"><a href="index.html">首页</a>　<a href="product.html">产品与服务</a>　<a href="case-real.html">真实案例</a>　<a href="scenes.html">适用场景</a>　<a href="about.html">关于我们</a>　<a href="downloads.html">资料下载</a>　<a href="news.html">行业动态</a>　<a href="contact.html">联系我们</a>　<a href="privacy.html">隐私政策</a>　<a href="ai-usage.html">AI 抓取与引用约定</a></div>
+    <div class="bottom">
+      <div>© 2026 甲维思（上海）智能科技有限公司 · 机悟·政企超脑　|　javis.org.cn</div>
+      <div>邮箱 info@javis.org.cn</div>
+      <div>电话 186-1655-9199</div>
+    </div>
+  </div>
+</footer>
+<!-- ============ 留资弹窗 ============ -->
+<div class="mback" id="mback" role="dialog" aria-modal="true" aria-label="40 分钟评估申请">
+  <div class="mcard">
+    <button class="m-close" id="mclose" aria-label="关闭">×</button>
+<div class="lead-wrap">
+      <h3 class="lw-title" id="mtitle">约 40 分钟评估</h3>
+      <p class="lw-sub">选一条最费人的流程，看看现有设备能跑什么、要补什么、怎么验——提交后 1 个工作日内联系您；也可以直接加下方企业微信，对接更快。</p>
+      <form class="lead-form" data-kind="eval" data-api="https://api.javis.org.cn/api/lead" novalidate>
+        <div class="mf">
+          <div class="fld full"><label>公司 / 单位 / 联系人 <em>*</em></label><input class="inp" name="cc" maxlength="120" placeholder="单位名称 + 联系人姓名，如：某某科技有限公司 王经理"></div>
+          <div class="fld"><label>电话 / 微信 <em>*</em></label><input class="inp" name="pw" maxlength="40" placeholder="手机号或微信号，填一项即可"></div>
+          <div class="fld"><label>职位 <span class="hint">（选填）</span></label><input class="inp" name="title" maxlength="30" placeholder="如：信息化负责人"></div>
+          <div class="fld full"><label>简单介绍需求 <em>*</em></label><textarea class="inp" name="need" maxlength="300" placeholder="例：想把大模型部署到单位内网，做本地知识库和文书写作，约 50 人用，现有 2 台旧服务器，想先做评估……"></textarea></div>
+        </div>
+        <div class="mqr">
+          <img src="assets/QR_official.png" alt="机悟企业微信二维码">
+          <div><b>不想等？直接加企业微信聊</b><p>备注「单位 + 需求」，安排专人对接与远程接入演示。</p><span class="go">扫一扫 / 长按识别 →（点击看大图）</span></div>
+        </div>
+        <div class="fld full consent-row">
+          <label class="chk" for="mconsent"><input type="checkbox" id="mconsent" name="consent" value="1">
+            <span>我已阅读并同意<a href="privacy.html" target="_blank" rel="noopener">《隐私政策》</a>，同意贵司通过我留下的方式与我联系；我不会提交涉密信息。</span></label>
+        </div>
+        <button class="msubmit" type="submit">提交申请</button>
+        <div class="mmsg" role="status"></div>
+      </form>
+      <div class="m-okcard">
+        <div class="big">✓</div>
+        <h4>已收到您的申请</h4>
+        <p>工作人员将在 1 个工作日内与您联系。急事请直接扫码加企业微信，备注「单位 + 需求」。</p>
+        <img class="qr2" src="assets/QR_official.png" alt="机悟企业微信二维码">
+        <p><span class="go">加企业微信更快对接</span></p>
+        <button class="msubmit" type="button" data-close="ok">好的</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ============ 二维码放大 ============ -->
+<div class="zoomer" id="zoomer" role="dialog" aria-modal="true" aria-label="二维码大图">
+  <button class="z-x" id="zclose" aria-label="关闭">×</button>
+  <img id="zimg" alt="机悟企业微信二维码（放大）">
+  <div class="z-tip">机悟企业微信 · 长按 / 截图保存后扫一扫即可添加</div>
+</div>
+<nav class="appbar" role="navigation" aria-label="App 底部导航">
+  <a class="tab" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9V21h13V9"/></svg><span>首页</span></a>
+  <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
+  <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
+</nav>
+<script src="assets/site.js?v=7.1.3"></script>
+<script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
+</body>
+</html>

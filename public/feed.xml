@@ -6,7 +6,15 @@
     <atom:link href="https://javis.org.cn/feed.xml" rel="self" type="application/rss+xml"/>
     <description>与数据安全、云端 AI 可用性、本地化部署密切相关的重大公开事件与合规解读。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sat, 05 Dec 2026 10:21:36 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 11:28:09 +0000</lastBuildDate>
+    <item>
+      <title>中国 Qwen4-35B-A3B 架构拆解：35B 参数只激活 3B，百万上下文缓存仅 8 GiB，靠五套模块协同压成本</title>
+      <link>https://javis.org.cn/news-2026-12-05-qwen4-35b-a3b-architecture.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-05-qwen4-35b-a3b-architecture.html</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
+      <category>开源模型 · 架构拆解</category>
+      <description>Qwen4-35B-A3B 用 40 层解码器、混合注意力（30 层 GDN 线性 + 10 层 QSA 稀疏）、256 专家 MoE、20.5B n-gram 查表和 MTP 推测解码，把单 token 激活量压到约 3B。本文拆解每套模块的分工、参数口径和缓存压缩原理。</description>
+    </item>
     <item>
       <title>中国三大云厂商把英伟达预算转向国产芯片：腾讯 300 亿元里最多一半改买国产</title>
       <link>https://javis.org.cn/news-2026-12-05-china-bigtech-ai-budget-domestic-chips.html</link>
