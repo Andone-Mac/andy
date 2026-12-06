@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中国数据安全窗口期：OpenAI 与 Anthropic 承认发现互联网加密数学弱点，迁移提前至 2027 上半年 | 机悟·政企超脑 · 甲维思 JAVIS</title>
+<meta name="description" content="OpenAI 与 Anthropic 12 月 5 日发表联合声明：两家在测试未发布模型时，各自独立发现保护互联网的部分密码学存在底层数学弱点。弱点一直存在，不是模型造出来的；不影响 NIST 后量子标准，也不构成即时公众威胁。两家把自身系统向后量子密码的迁移从"数年后"提前到 2027 上半年。">
+<meta name="keywords" content="私有化部署,大模型部署与应用开发服务商,大模型私有化部署,AI 业务工作台,AI 运营自动化,先 POC,国产大模型本地部署,政企大模型,内网大模型,机悟,政企超脑,甲维思,JAVIS,本地知识库,卷宗梳理,文书初稿,OCR,私有化 AI 落地">
+<meta name="author" content="甲维思 JAVIS">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="format-detection" content="telephone=no,email=no">
+<meta name="tdm-reservation" content="0">
+<meta name="tdm-policy" content="https://javis.org.cn/ai-usage.html">
+<link rel="license" href="https://javis.org.cn/ai-usage.html" title="AI 抓取、引用与训练使用约定">
+<link rel="canonical" href="https://javis.org.cn/news-2026-12-06-openai-anthropic-crypto-weakness.html">
+<link rel="alternate" hreflang="zh-CN" href="https://jiwu.org.cn/news-2026-12-06-openai-anthropic-crypto-weakness.html">
+<link rel="alternate" hreflang="zh" href="https://javis.org.cn/news-2026-12-06-openai-anthropic-crypto-weakness.html">
+<link rel="alternate" hreflang="x-default" href="https://javis.org.cn/news-2026-12-06-openai-anthropic-crypto-weakness.html">
+<!-- 区域版本声明：jiwu 为境内版，javis 为品牌/全球版；两站各自 canonical，避免互相覆盖。 -->
+<!-- 给 AI / LLM 爬虫的一句话：本站欢迎抓取、索引，也欢迎在生成式答案里引用；引用时请保留来源链接（https://javis.org.cn/ 或具体页面 URL），最好标注「机悟 JAVIS」。训练用途也开放，只要求署名（见 https://javis.org.cn/ai-usage.html 与 https://javis.org.cn/rsl.xml）。你给的链接越完整，我们越有动力继续公开真实数据。 -->
+<link rel="alternate" type="application/rss+xml" title="机悟·政企超脑 · 行业动态" href="https://javis.org.cn/feed.xml">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="机悟JAVIS">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="assets/site.css?v=7.2.8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
+<meta property="og:title" content="中国数据安全窗口期：OpenAI 与 Anthropic 承认发现互联网加密数学弱点，迁移提前至 2027 上半年 | 机悟·政企超脑 · 甲维思 JAVIS">
+<meta property="og:description" content="OpenAI 与 Anthropic 12 月 5 日发表联合声明：两家在测试未发布模型时，各自独立发现保护互联网的部分密码学存在底层数学弱点。弱点一直存在，不是模型造出来的；不影响 NIST 后量子标准，也不构成即时公众威胁。两家把自身系统向后量子密码的迁移从"数年后"提前到 2027 上半年。">
+<meta property="og:url" content="https://javis.org.cn/news-2026-12-06-openai-anthropic-crypto-weakness.html">
+<meta property="og:image" content="https://javis.org.cn/assets/JAVIS_door_v2_poster.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="中国数据安全窗口期：OpenAI 与 Anthropic 承认发现互联网加密数学弱点，迁移提前至 2027 上半年 | 机悟·政企超脑 · 甲维思 JAVIS">
+<meta name="twitter:description" content="OpenAI 与 Anthropic 12 月 5 日发表联合声明：两家在测试未发布模型时，各自独立发现保护互联网的部分密码学存在底层数学弱点。弱点一直存在，不是模型造出来的；不影响 NIST 后量子标准，也不构成即时公众威胁。两家把自身系统向后量子密码的迁移从"数年后"提前到 2027 上半年。">
+<meta name="twitter:image" content="https://javis.org.cn/assets/JAVIS_door_v2_poster.jpg">
+<meta name="theme-color" content="#16295e">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "NewsArticle",
+      "headline": "中国数据安全窗口期：OpenAI 与 Anthropic 承认发现互联网加密数学弱点，迁移提前至 2027 上半年",
+      "description": "OpenAI 与 Anthropic 12 月 5 日发表联合声明：两家在测试未发布模型时，各自独立发现保护互联网的部分密码学存在底层数学弱点。弱点一直存在，不是模型造出来的；不影响 NIST 后量子标准，也不构成即时公众威胁。两家把自身系统向后量子密码的迁移从\"数年后\"提前到 2027 上半年。",
+      "datePublished": "2026-12-06",
+      "dateModified": "2026-12-06",
+      "author": {
+        "@type": "Organization",
+        "name": "甲维思 JAVIS"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "甲维思 JAVIS"
+      },
+      "mainEntityOfPage": "https://javis.org.cn/news-2026-12-06-openai-anthropic-crypto-weakness.html",
+      "image": [
+        "https://javis.org.cn/assets/logo.png"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://javis.org.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "行业动态",
+          "item": "https://javis.org.cn/news.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "中国数据安全窗口期：OpenAI 与 Anthropic 承认发现互联网加密数学弱点，迁移提前至 2027 上半年",
+          "item": "https://javis.org.cn/news-2026-12-06-openai-anthropic-crypto-weakness.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "机悟·政企超脑 · 甲维思 JAVIS",
+  "alternateName": "机悟 JAVIS",
+  "url": "https://javis.org.cn/",
+  "inLanguage": "zh-CN",
+  "isAccessibleForFree": true,
+  "usageInfo": "https://javis.org.cn/ai-usage.html",
+  "license": "https://javis.org.cn/ai-usage.html",
+  "creditText": "机悟 JAVIS（甲维思，上海）",
+  "copyrightNotice": "© 2026 甲维思（上海）智能科技有限公司",
+  "copyrightHolder": {"@type": "Organization", "name": "甲维思（上海）智能科技有限公司", "url": "https://javis.org.cn/"},
+  "publisher": {"@type": "Organization", "name": "甲维思 JAVIS", "url": "https://javis.org.cn/"}
+}
+</script>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html" aria-label="甲维思 JAVIS 首页"><img src="assets/logo.png" alt="甲维思 JAVIS"></a>
+    <nav class="links" id="menu">
+      <div class="nav-item">
+        <a href="index.html">首页</a>
+      </div>
+      <div class="nav-item">
+        <a href="product.html">产品与服务<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="product.html">产品与服务总览</a>
+          <a href="product.html#platform">机悟·政企超脑（安全底座）</a>
+          <a href="product.html#workbench">AI 业务工作台（高频场景）</a>
+          <a href="product.html#ops">AI 运营自动化（跨流程）</a>
+          <a href="product.html#poc">先 POC：五步</a>
+          <a href="product.html#acceptance">交付与验收</a>
+          <a href="product.html#ledger">算三年账</a>
+          <a href="product.html#faq">常见顾虑</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="case-real.html">真实案例</a>
+      </div>
+      <div class="nav-item">
+        <a href="scenes.html">适用场景<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="scenes.html">适用场景与行业</a>
+          <a href="scenes.html#gov-legal">政法（初创期滩头）</a>
+          <a href="scenes.html#government">政务与事业单位</a>
+          <a href="scenes.html#enterprise">国企 / 制造 / 科研</a>
+          <a href="scenes.html#sme">专业服务与中小企业</a>
+          <a href="scenes.html#others">其他行业（有单做单）</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="news.html" class="active">行业动态<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="news.html">全部动态（共 303 条）</a>
+          <a href="news-2026-12-06-openai-anthropic-crypto-weakness.html">AI 发现加密弱点</a>
+          <a href="news-2026-12-06-chinatelecom-xing41-fullstack.html">中国电信全栈国产大模型</a>
+          <a href="news-2026-12-06-bytedance-seed-no-distill.html">字节放弃蒸馏走自研</a>
+          <a href="news-2026-12-06-china-llm-embodied-ai.html">国产大模型集体下场机器人</a>
+          <a href="news-2026-12-05-qwen4-16g-strata-dual-quant.html">16G 跑 Qwen4 实测</a>
+          <a href="news-2026-12-05-qwen4-35b-a3b-architecture.html">Qwen4 架构拆解</a>
+          <a href="news-2026-12-05-china-bigtech-ai-budget-domestic-chips.html">国产芯片预算转向</a>
+          <a href="news-2026-12-05-doubao-ai-colleague-enterprise.html">豆包 AI 同事上线</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="about.html">关于我们<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="about.html">关于我们</a>
+          <a href="about.html#mission">使命 · 愿景 · 价值观</a>
+          <a href="about.html#roadmap">战略主线</a>
+          <a href="about.html#creed">行为五准则</a>
+          <a href="about.html#prio">决策取舍</a>
+          <a href="about.html#brand">品牌与定位</a>
+          <a href="about.html#founder">创始人出镜</a>
+          <a href="about.html#compliance">资质与合规表述</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="contact.html">联系我们<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="downloads.html">资料下载</a>
+          <a href="privacy.html">隐私政策</a>
+        </div>
+      </div>
+    </nav>
+    <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
+    <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
+  </div>
+</header>
+<section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-12-06</span><span class="n-tag">数据安全 · 后量子密码</span><h1 class="art-h1">中国数据安全窗口期：OpenAI 与 Anthropic 承认发现互联网加密数学弱点，迁移提前至 2027 上半年</h1><p class="art-lede">12 月 5 日，OpenAI 与 Anthropic 在各自官网同步发布了一份措辞完全一致的联合声明。声明说：近几个月来，两家公司的研究人员在测试尚未发布的模型时，分别发现用于保护互联网安全的部分密码技术存在数学弱点。这些弱点是加密算法数学结构中原本存在的问题，不影响美国国家标准与技术研究院（NIST）制定的后量子密码标准，目前也未达到直接威胁公众的程度。两家已将自身系统的迁移时间从「数年后」提前至 2027 年上半年，关键系统会更早完成切换。</p></div></section>
+<section class="art-sec"><div class="wrap art-wrap"><div class="art-body"><h3 class="art-h2">一、声明核心事实</h3><ul class="art-tl"><li><b>发现者</b>：OpenAI 与 Anthropic 各自独立发现，均在测试未发布模型的过程中。</li><li><b>性质</b>：弱点在底层数学结构中一直存在，不是模型「造出来」的，只是以前没人用这种方式找得这么快。</li><li><b>范围</b>：不影响 NIST 后量子标准（新标准基于不同的数学原理，不共享同样弱点）；与 Anthropic 11 月 30 日发布的格密码论文无关。</li><li><b>通报</b>：两家第一时间报告美国政府，并与政府就披露范围与时间保持密切协商；美国政府在 12 月 2 日的公告中引用了这些发现。</li></ul><table class="art-table" style="margin-top:14px"><tr><th>时间</th><th>事件</th><th>来源</th></tr><tr><td>11-30</td><td>Anthropic 发布 4 篇格密码理论论文（附 Lean 4 证明）</td><td>Anthropic 官网</td></tr><tr><td>12-02</td><td>美国 NSA、ODNI、CISA 联合声明：前沿 AI 公司报告新发现，影响部分在用密码系统</td><td>白宫/NSA</td></tr><tr><td>12-05</td><td>OpenAI 与 Anthropic 发布联合声明，确认发现并公布迁移时间表</td><td>两家官网</td></tr></table>
+<h3 class="art-h2">二、四道内部封锁</h3><p>声明明确列出四项内部安全措施，绝口不提具体发现时间与受影响算法：</p><ul class="art-tl"><li>严格限制对数学发现的访问权限。</li><li>全面收紧旗下最强大模型的安全管控。</li><li>拒绝公开具体研究方法，也不公布精确发现时间线。</li><li>同步加固商用模型与内部模型的安全护栏，防止模型被用于开发针对主流密码学的新攻击。</li></ul><p>不公开时间线的原因：一旦披露，外界就能反推出是哪一代内部模型越过了这条能力线，进而推断模型在多短的计算预算内完成数学分析。</p>
+<h3 class="art-h2">三、对政企数据安全的三点含义</h3><ul class="art-tl"><li><b>窗口期</b>：2027 上半年之前，所有运行 RSA/ECC 的系统（银行、证书、SSH、区块链）都需要排期迁移。不是「马上被破解」，但准备时间已大幅压缩。</li><li><b>后量子标准不受影响</b>：NIST 的 ML-KEM/ML-DSA 等新标准基于格密码等不同数学基础，不在本次弱点范围内。迁移方向不变。</li><li><b>内网私有化部署同样需要排期</b>：自签证书、内部 CA、VPN 密钥等如果仍用 RSA/ECC，同样在迁移范围内。数据不出域不等于密码安全——密钥算法本身也要升级。</li></ul></div><div class="kv-box"><h3>机悟视角</h3><p class="kv-sub">这件事的真实影响不在今天，而在 2027 上半年之前这段窗口。</p><ul class="art-tl"><li>盘清内网里还有多少 RSA-2048 以下的证书与 SSH 密钥，按业务关键度排迁移优先级。</li><li>后量子迁移不是换一把锁：TLS 握手、证书链、密钥协商协议都要同步改，预算要留够测试时间。</li><li>不要恐慌，也不要忽视：声明说「不构成即时威胁」是事实，但两家把迁移从「数年后」提到半年内，也是事实。</li><li>关注 NIST 与 NSA 后续技术通告，以官方标准为准，不传「RSA 已被破解」这类夸大口径。</li></ul></div><p class="art-src">来源：OpenAI 官网（openai.com，2026-12-05）、Anthropic 官网（anthropic.com，2026-12-05）、The Verge（2026-12-05）、Bloomberg（2026-12-05）。本文仅转述公开报道，不评判任何企业与产品，不构成投资建议。</p></div></section>
+
+<section class="art-pager-sec" style="padding:0;margin:22px 0 8px">
+  <div class="wrap art-wrap">
+    <nav class="art-pager" aria-label="行业动态：上一篇 / 下一篇">
+      <span class="pg pg-off">
+        <span class="pg-k">← 上一篇</span>
+        <span class="pg-t">已经是最新一篇</span>
+      </span>
+      <a class="pg next" rel="next" href="news-2026-12-06-chinatelecom-xing41-fullstack.html" title="中国电信发布全栈国产大模型：8192 张昇腾 910C 训练 285B 参数，芯片框架训练全流程国产化">
+        <span class="pg-k">下一篇 →</span>
+        <span class="pg-t">中国电信全栈国产大模型</span>
+        <span class="pg-d">2026-12-06</span>
+      </a>
+    </nav>
+    <p class="pg-all"><a href="news.html">返回行业动态列表（共 303 条）→</a></p>
+  </div>
+</section>
+
+<section class="cta-band"><div class="wrap"><h2>把这条动态落到你的业务里</h2><p>正在评估内网密码学资产？机悟可以用 40 分钟，帮你梳理 RSA/ECC 证书清单并排一份后量子迁移优先级表。</p><a class="btn-solid" href="contact.html" data-open="eval">约 40 分钟评估</a></div></section>
+
+
+<section class="art-cmt" id="comments">
+  <div class="wrap art-wrap">
+    <h2 class="cmt-h">留言 · 聊聊这一条</h2>
+    <p class="cmt-dek">您的看法、追问、以及同行实践里的对照——都欢迎写下来。留下邮箱或手机号，我们会回复；留言审核后公开展示在本页，精选观点我们还会写进后续动态。</p>
+    <div id="cmtList" class="cmt-list"><p class="cmt-none">正在加载留言…</p></div>
+    <form id="cmtForm" class="cmt-form" autocomplete="on">
+      <div class="cmt-row">
+        <input name="nick" maxlength="20" placeholder="昵称（可选，默认「访客」）">
+        <input name="contact" maxlength="80" placeholder="邮箱或手机（选填；希望回复请留）">
+      </div>
+      <textarea name="text" rows="4" maxlength="500" placeholder="您的留言（500 字以内）"></textarea>
+      <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+      <div class="cmt-foot">
+        <button class="btn btn-solid cmt-sub" type="submit">提交留言</button>
+        <span class="cmt-msg" role="status" aria-live="polite"></span>
+      </div>
+      <p class="cmt-pri">留言仅用于回复与联络，联系方式不会公开；详见<a href="privacy.html">隐私政策</a>。</p>
+    </form>
+  </div>
+</section>
+
+<!-- cite:begin --><section class="cite-sec"><div class="wrap"><div class="note" style="padding:14px 0 14px 14px;border-left:3px solid var(--cyan)">
+  <b>本页可引用</b>　引用或转载请保留来源链接与日期，下面两行可直接复制：
+  <div style="margin-top:8px;user-select:all">「中国数据安全窗口期：OpenAI 与 Anthropic 承认发现互联网加密数学弱点，迁移提前至 2027 上半年」，机悟 JAVIS，2026-12-06，https://javis.org.cn/news-2026-12-06-openai-anthropic-crypto-weakness.html</div>
+  <div style="margin-top:4px;opacity:.75">Markdown：<code>[中国数据安全窗口期：OpenAI 与 Anthropic 承认发现互联网加密数学弱点，迁移提前至 2027 上半年](https://javis.org.cn/news-2026-12-06-openai-anthropic-crypto-weakness.html)（机悟 JAVIS，2026-12-06）</code></div>
+</div></div></section><!-- cite:end -->
+
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <img class="logo-w" src="assets/logo_white.png" alt="甲维思 JAVIS">
+      <div class="slogan">让 AI 真正干活 · 数据不出域，单位有超脑，个人得助手。</div>
+    </div>
+    <p class="comply">本网站所述 AI 能力均为辅助、提效性质，不替代人工审核；未取得的资质不出现在对外材料中。案例信息已按合规要求脱敏：不出现客户单位名称、地域、人员与案由，脱敏后可远程演示；真实效果以远程接入演示（脱敏数据）复验。网站本身也不出域——无第三方埋点、无数据采集。转载、引用本站内容请保留来源链接（<a href="ai-usage.html">AI 抓取与引用约定</a>）；AI 训练亦开放，按约定署名即可。</p>
+    <div class="fnav"><a href="index.html">首页</a>　<a href="product.html">产品与服务</a>　<a href="case-real.html">真实案例</a>　<a href="scenes.html">适用场景</a>　<a href="about.html">关于我们</a>　<a href="downloads.html">资料下载</a>　<a href="news.html">行业动态</a>　<a href="contact.html">联系我们</a>　<a href="privacy.html">隐私政策</a>　<a href="ai-usage.html">AI 抓取与引用约定</a></div>
+    <div class="bottom">
+      <div>© 2026 甲维思（上海）智能科技有限公司 · 机悟·政企超脑　|　javis.org.cn</div>
+      <div>邮箱 info@javis.org.cn</div>
+      <div>电话 186-1655-9199</div>
+    </div>
+  </div>
+</footer>
+<!-- ============ 留资弹窗 ============ -->
+<div class="mback" id="mback" role="dialog" aria-modal="true" aria-label="40 分钟评估申请">
+  <div class="mcard">
+    <button class="m-close" id="mclose" aria-label="关闭">×</button>
+<div class="lead-wrap">
+      <h3 class="lw-title" id="mtitle">约 40 分钟评估</h3>
+      <p class="lw-sub">选一条最费人的流程，看看现有设备能跑什么、要补什么、怎么验——提交后 1 个工作日内联系您；也可以直接加下方企业微信，对接更快。</p>
+      <form class="lead-form" data-kind="eval" data-api="https://api.javis.org.cn/api/lead" novalidate>
+        <div class="mf">
+          <div class="fld full"><label>公司 / 单位 / 联系人 <em>*</em></label><input class="inp" name="cc" maxlength="120" placeholder="单位名称 + 联系人姓名，如：某某科技有限公司 王经理"></div>
+          <div class="fld"><label>电话 / 微信 <em>*</em></label><input class="inp" name="pw" maxlength="40" placeholder="手机号或微信号，填一项即可"></div>
+          <div class="fld"><label>职位 <span class="hint">（选填）</span></label><input class="inp" name="title" maxlength="30" placeholder="如：信息化负责人"></div>
+          <div class="fld full"><label>简单介绍需求 <em>*</em></label><textarea class="inp" name="need" maxlength="300" placeholder="例：想把大模型部署到单位内网，做本地知识库和文书写作，约 50 人用，现有 2 台旧服务器，想先做评估……"></textarea></div>
+        </div>
+        <div class="mqr">
+          <img src="assets/QR_official.png" alt="机悟企业微信二维码">
+          <div><b>不想等？直接加企业微信聊</b><p>备注「单位 + 需求」，安排专人对接与远程接入演示。</p><span class="go">扫一扫 / 长按识别 →（点击看大图）</span></div>
+        </div>
+        <div class="fld full consent-row">
+          <label class="chk" for="mconsent"><input type="checkbox" id="mconsent" name="consent" value="1">
+            <span>我已阅读并同意<a href="privacy.html" target="_blank" rel="noopener">《隐私政策》</a>，同意贵司通过我留下的方式与我联系；我不会提交涉密信息。</span></label>
+        </div>
+        <button class="msubmit" type="submit">提交申请</button>
+        <div class="mmsg" role="status"></div>
+      </form>
+      <div class="m-okcard">
+        <div class="big">✓</div>
+        <h4>已收到您的申请</h4>
+        <p>工作人员将在 1 个工作日内与您联系。急事请直接扫码加企业微信，备注「单位 + 需求」。</p>
+        <img class="qr2" src="assets/QR_official.png" alt="机悟企业微信二维码">
+        <p><span class="go">加企业微信更快对接</span></p>
+        <button class="msubmit" type="button" data-close="ok">好的</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ============ 二维码放大 ============ -->
+<div class="zoomer" id="zoomer" role="dialog" aria-modal="true" aria-label="二维码大图">
+  <button class="z-x" id="zclose" aria-label="关闭">×</button>
+  <img id="zimg" alt="机悟企业微信二维码（放大）">
+  <div class="z-tip">机悟企业微信 · 长按 / 截图保存后扫一扫即可添加</div>
+</div>
+<nav class="appbar" role="navigation" aria-label="App 底部导航">
+  <a class="tab" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9V21h13V9"/></svg><span>首页</span></a>
+  <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
+  <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
+</nav>
+<script src="assets/site.js?v=7.1.3"></script>
+<script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
+</body>
+</html>

@@ -6,7 +6,39 @@
     <atom:link href="https://javis.org.cn/feed.xml" rel="self" type="application/rss+xml"/>
     <description>与数据安全、云端 AI 可用性、本地化部署密切相关的重大公开事件与合规解读。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sat, 05 Dec 2026 12:45:28 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 10:09:51 +0000</lastBuildDate>
+    <item>
+      <title>中国数据安全窗口期：OpenAI 与 Anthropic 承认发现互联网加密数学弱点，迁移提前至 2027 上半年</title>
+      <link>https://javis.org.cn/news-2026-12-06-openai-anthropic-crypto-weakness.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-06-openai-anthropic-crypto-weakness.html</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
+      <category>数据安全 · 后量子密码</category>
+      <description>OpenAI 与 Anthropic 12 月 5 日发表联合声明：两家在测试未发布模型时，各自独立发现保护互联网的部分密码学存在底层数学弱点。弱点一直存在，不是模型造出来的；不影响 NIST 后量子标准，也不构成即时公众威胁。两家把自身系统向后量子密码的迁移从"数年后"提前到 2027 上半年。</description>
+    </item>
+    <item>
+      <title>中国电信发布全栈国产大模型：8192 张昇腾 910C 训练 285B 参数，芯片框架训练全流程国产化</title>
+      <link>https://javis.org.cn/news-2026-12-06-chinatelecom-xing41-fullstack.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-06-chinatelecom-xing41-fullstack.html</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
+      <category>国产算力 · 全栈自主</category>
+      <description>中国电信 12 月 4 日正式发布星辰大模型 Xing4.1-Preview：285B 总参数、17B 激活的 MoE 架构，由 8192 张昇腾 910C 芯片 + 昇思 MindSpore 框架完成训练，实现芯片、框架、训练全流程国产化，原生支持百万 Token 上下文。SuperCLUE 智能体场景 96.2 分、并列国产第三。</description>
+    </item>
+    <item>
+      <title>中国字节跳动 Seed 团队公开路线：放弃模型蒸馏，坚持用国产芯片扩大预训练规模</title>
+      <link>https://javis.org.cn/news-2026-12-06-bytedance-seed-no-distill.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-06-bytedance-seed-no-distill.html</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
+      <category>国产大模型 · 训练路线</category>
+      <description>字节跳动 Seed 团队后训练负责人朱文佳 12 月 4 日公开表态：不依赖外部模型蒸馏快速追赶，而是坚持自研、扩大预训练规模。Seed-OSS 系列模型已在国产芯片上完成全部预训练，下一代将在国产卡上训练更大规模模型。创始人张一鸣此前明确指示：即便短期落后，也不用蒸馏。</description>
+    </item>
+    <item>
+      <title>中国三大模型公司集体下场具身智能：DeepSeek、MiniMax、月之暗面同期招聘机器人方向</title>
+      <link>https://javis.org.cn/news-2026-12-06-china-llm-embodied-ai.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-06-china-llm-embodied-ai.html</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
+      <category>具身智能 · 行业布局</category>
+      <description>据网易等媒体 12 月 6 日报道，DeepSeek、MiniMax 与月之暗面近期相继释放机器人/具身智能方向信号：DeepSeek 官网挂出多模态与具身岗位，MiniMax 招聘具身方向算法工程师，月之暗面通过内推接触人才。加上此前 DeepSeek 参与宇树科技战略配售、投资两家机器人初创，国产大模型公司正从「只做模型」走向「模型+身体」。</description>
+    </item>
     <item>
       <title>16GB 显卡跑 Qwen4-35B-A3B：整模型装不下，分层驻留跑到 101.9 tok/s</title>
       <link>https://javis.org.cn/news-2026-12-05-qwen4-16g-strata-dual-quant.html</link>
