@@ -6,7 +6,39 @@
     <atom:link href="https://javis.org.cn/feed.xml" rel="self" type="application/rss+xml"/>
     <description>与数据安全、云端 AI 可用性、本地化部署密切相关的重大公开事件与合规解读。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sun, 06 Dec 2026 10:09:51 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 10:10:35 +0000</lastBuildDate>
+    <item>
+      <title>中国公安部通报 AI 大模型监督检查：超六成企业训练数据环节存在问题，200 余款服务未落实等保</title>
+      <link>https://javis.org.cn/news-2026-12-07-mps-ai-compliance-inspection.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-07-mps-ai-compliance-inspection.html</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <category>合规监管 · 数据安全</category>
+      <description>12月6日，公安部网安局通报2026年对已备案AI大模型及服务的监督检查情况：超六成受检企业在训练数据来源、标注或使用环节存在问题，200余款AI服务未落实网络安全等级保护制度。通报明确"底层模型已备案"不是应用层免责牌。</description>
+    </item>
+    <item>
+      <title>GPT-6.2 Astra 用 5 小时攻破英国"最难"网络安全测试：12 次全成功，人类设计耗时 5 个月</title>
+      <link>https://javis.org.cn/news-2026-12-07-gpt62-astra-cybersecurity-breach.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-07-gpt62-astra-cybersecurity-breach.html</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <category>AI安全 · 网络安全</category>
+      <description>英国AI安全研究所AISI披露，OpenAI的GPT-6.2 Astra仅用5小时18分钟破解人类专家耗时5个月构建的高难度网络安全靶场Zero Energy，12次测试全部成功。NCSC敦促各机构重新评估网络安全风险。</description>
+    </item>
+    <item>
+      <title>中国 MiniMax 发布 3T 级开源旗舰 M4：昇腾 950DT 单芯片吞吐 1,589 tok/s，比英伟达 GB300 大三倍</title>
+      <link>https://javis.org.cn/news-2026-12-07-minimax-m4-3t-domestic-chip.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-07-minimax-m4-3t-domestic-chip.html</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <category>国产芯片 · 大模型部署</category>
+      <description>12月3日，MiniMax发布2.74万亿参数旗舰模型M4，已在华为昇腾950DT和阿里平头哥真武M890超节点上推理部署。950DT的HBM容量和算力分别只有GB300的50%和13%，但M4在其上的吞吐反而高出3倍。</description>
+    </item>
+    <item>
+      <title>中国摩尔线程 MTT S5000 完成 2 万卡交付：国产 GPU 智算集群进入万卡时代</title>
+      <link>https://javis.org.cn/news-2026-12-07-moorethreads-s5000-20k-delivery.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-07-moorethreads-s5000-20k-delivery.html</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <category>国产GPU · 算力基础设施</category>
+      <description>12月6日，摩尔线程公告其全功能GPU产品MTT S5000首次在单体智算集群层面实现2万卡交付，集群已全部完成上架、点亮，后续主要用于大模型训练并可支持推理任务。</description>
+    </item>
     <item>
       <title>中国数据安全窗口期：OpenAI 与 Anthropic 承认发现互联网加密数学弱点，迁移提前至 2027 上半年</title>
       <link>https://javis.org.cn/news-2026-12-06-openai-anthropic-crypto-weakness.html</link>
