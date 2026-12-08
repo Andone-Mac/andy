@@ -6,7 +6,39 @@
     <atom:link href="https://javis.org.cn/feed.xml" rel="self" type="application/rss+xml"/>
     <description>与数据安全、云端 AI 可用性、本地化部署密切相关的重大公开事件与合规解读。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Mon, 07 Dec 2026 10:10:35 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 10:09:18 +0000</lastBuildDate>
+    <item>
+      <title>中国 AI 智能体迎来互通标准：英伟达、微软、OpenAI 组建联盟，知识库与技能可跨平台复用</title>
+      <link>https://javis.org.cn/news-2026-12-08-agent-interoperable-context.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-08-agent-interoperable-context.html</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <category>AI 智能体 · 行业标准</category>
+      <description>OpenAI、英伟达、微软与 Notion 联合发起「可互操作上下文」倡议，承诺在 MCP、AGENTS.md 等现有标准上扩展，让不同 AI 智能体共享技能、插件和知识库。</description>
+    </item>
+    <item>
+      <title>中国 MiniMax 开源 MFlashKV：国产 SSD 替代 HBM 缓存，成本降 99.4%，已适配昇腾 950DT</title>
+      <link>https://javis.org.cn/news-2026-12-08-minimax-mflashkv-ssd-cache.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-08-minimax-mflashkv-ssd-cache.html</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <category>国产算力 · 推理加速</category>
+      <description>MiniMax 开源 M4 模型依赖的高性能加速组件 MFlashKV，实现加速器直接从远端 NVMe SSD 异步读写 KV 缓存。在全国产 SSD 方案下，单位存储成本较全 HBM 方案降低约 99.4%。</description>
+    </item>
+    <item>
+      <title>中国阿里发布 HappyWan 视频模型：单次直出 45 秒、70 组全模态参考，45 秒成片起价 13.5 元</title>
+      <link>https://javis.org.cn/news-2026-12-08-alibaba-happywan-video.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-08-alibaba-happywan-video.html</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <category>AI 视频生成 · 中国模型</category>
+      <description>阿里巴巴发布新一代视频生成大模型 HappyWan，全球首个可一次性生成 45 秒完整视频，单次最多支持 70 组多模态参考素材输入。标准版 480P/720P/1080P 的 API 定价分别为每秒 0.3/0.6/1.2 元。</description>
+    </item>
+    <item>
+      <title>中国阶跃星辰发布 Step 5：600B 参数智能指数全球第一（参数 < 1T），Token 用量比前代降 53%</title>
+      <link>https://javis.org.cn/news-2026-12-08-step5-token-efficiency.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-08-step5-token-efficiency.html</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <category>国产大模型 · Token 效率</category>
+      <description>阶跃星辰发布旗舰基座模型 Step 5 正式版，600B 总参数、27B 激活，在 Artificial Analysis 综合智能指数中以 40 分位居参数低于万亿的模型全球第一。</description>
+    </item>
     <item>
       <title>中国公安部通报 AI 大模型监督检查：超六成企业训练数据环节存在问题，200 余款服务未落实等保</title>
       <link>https://javis.org.cn/news-2026-12-07-mps-ai-compliance-inspection.html</link>
