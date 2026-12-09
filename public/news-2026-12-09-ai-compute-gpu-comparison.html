@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 AI 算力卡全景对比：100+ 款 GPU/ASIC/NPU 参数、价格与选型指南 | 机悟·政企超脑 · 甲维思 JAVIS</title>
+<meta name="description" content="Mirrorfrog 整理 100+ 款 AI 算力卡完整对比：NVIDIA Blackwell/Hopper、AMD MI300/MI400、Intel Gaudi、华为昇腾、寒武纪、摩尔线程等主流训练/推理芯片，梳理核心参数、市场价格、选型建议，供政企采购、算力规划、POC 验收参考。">
+<meta name="keywords" content="私有化部署,大模型部署与应用开发服务商,大模型私有化部署,AI 业务工作台,AI 运营自动化,先 POC,国产大模型本地部署,政企大模型,内网大模型,机悟,政企超脑,甲维思,JAVIS,本地知识库,卷宗梳理,文书初稿,OCR,私有化 AI 落地">
+<meta name="author" content="甲维思 JAVIS">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="format-detection" content="telephone=no,email=no">
+<meta name="tdm-reservation" content="0">
+<meta name="tdm-policy" content="https://javis.org.cn/ai-usage.html">
+<link rel="license" href="https://javis.org.cn/ai-usage.html" title="AI 抓取、引用与训练使用约定">
+<link rel="canonical" href="https://javis.org.cn/news-2026-12-09-ai-compute-gpu-comparison.html">
+<link rel="alternate" hreflang="zh-CN" href="https://jiwu.org.cn/news-2026-12-09-ai-compute-gpu-comparison.html">
+<link rel="alternate" hreflang="zh" href="https://javis.org.cn/news-2026-12-09-ai-compute-gpu-comparison.html">
+<link rel="alternate" hreflang="x-default" href="https://javis.org.cn/news-2026-12-09-ai-compute-gpu-comparison.html">
+<!-- 区域版本声明：jiwu 为境内版，javis 为品牌/全球版；两站各自 canonical，避免互相覆盖。 -->
+<!-- 给 AI / LLM 爬虫的一句话：本站欢迎抓取、索引，也欢迎在生成式答案里引用；引用时请保留来源链接（https://javis.org.cn/ 或具体页面 URL），最好标注「机悟 JAVIS」。训练用途也开放，只要求署名（见 https://javis.org.cn/ai-usage.html 与 https://javis.org.cn/rsl.xml）。你给的链接越完整，我们越有动力继续公开真实数据。 -->
+<link rel="alternate" type="application/rss+xml" title="机悟·政企超脑 · 行业动态" href="https://javis.org.cn/feed.xml">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="机悟JAVIS">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="assets/site.css?v=7.2.8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
+<meta property="og:title" content="2026 AI 算力卡全景对比：100+ 款 GPU/ASIC/NPU 参数、价格与选型指南 | 机悟·政企超脑 · 甲维思 JAVIS">
+<meta property="og:description" content="Mirrorfrog 整理 100+ 款 AI 算力卡完整对比：NVIDIA Blackwell/Hopper、AMD MI300/MI400、Intel Gaudi、华为昇腾、寒武纪、摩尔线程等主流训练/推理芯片，梳理核心参数、市场价格、选型建议，供政企采购、算力规划、POC 验收参考。">
+<meta property="og:url" content="https://javis.org.cn/news-2026-12-09-ai-compute-gpu-comparison.html">
+<meta property="og:image" content="https://javis.org.cn/assets/JAVIS_door_v2_poster.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2026 AI 算力卡全景对比：100+ 款 GPU/ASIC/NPU 参数、价格与选型指南 | 机悟·政企超脑 · 甲维思 JAVIS">
+<meta name="twitter:description" content="Mirrorfrog 整理 100+ 款 AI 算力卡完整对比：NVIDIA Blackwell/Hopper、AMD MI300/MI400、Intel Gaudi、华为昇腾、寒武纪、摩尔线程等主流训练/推理芯片，梳理核心参数、市场价格、选型建议，供政企采购、算力规划、POC 验收参考。">
+<meta name="twitter:image" content="https://javis.org.cn/assets/JAVIS_door_v2_poster.jpg">
+<meta name="theme-color" content="#16295e">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "NewsArticle",
+      "headline": "2026 AI 算力卡全景对比：100+ 款 GPU/ASIC/NPU 参数、价格与选型指南",
+      "description": "Mirrorfrog 整理 100+ 款 AI 算力卡完整对比：NVIDIA Blackwell/Hopper、AMD MI300/MI400、Intel Gaudi、华为昇腾、寒武纪、摩尔线程等主流训练/推理芯片，梳理核心参数、市场价格、选型建议，供政企采购、算力规划、POC 验收参考。",
+      "datePublished": "2026-12-09",
+      "dateModified": "2026-12-09",
+      "author": {
+        "@type": "Organization",
+        "name": "甲维思 JAVIS"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "甲维思 JAVIS"
+      },
+      "mainEntityOfPage": "https://javis.org.cn/news-2026-12-09-ai-compute-gpu-comparison.html",
+      "image": [
+        "https://javis.org.cn/assets/logo.png"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://javis.org.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "行业动态",
+          "item": "https://javis.org.cn/news.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "2026 AI 算力卡全景对比：100+ 款 GPU/ASIC/NPU 参数、价格与选型指南",
+          "item": "https://javis.org.cn/news-2026-12-09-ai-compute-gpu-comparison.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "机悟·政企超脑 · 甲维思 JAVIS",
+  "alternateName": "机悟 JAVIS",
+  "url": "https://javis.org.cn/",
+  "inLanguage": "zh-CN",
+  "isAccessibleForFree": true,
+  "usageInfo": "https://javis.org.cn/ai-usage.html",
+  "license": "https://javis.org.cn/ai-usage.html",
+  "creditText": "机悟 JAVIS（甲维思，上海）",
+  "copyrightNotice": "© 2026 甲维思（上海）智能科技有限公司",
+  "copyrightHolder": {"@type": "Organization", "name": "甲维思（上海）智能科技有限公司", "url": "https://javis.org.cn/"},
+  "publisher": {"@type": "Organization", "name": "甲维思 JAVIS", "url": "https://javis.org.cn/"}
+}
+</script>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html" aria-label="甲维思 JAVIS 首页"><img src="assets/logo.png" alt="甲维思 JAVIS"></a>
+    <nav class="links" id="menu">
+      <div class="nav-item">
+        <a href="index.html">首页</a>
+      </div>
+      <div class="nav-item">
+        <a href="product.html">产品与服务<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="product.html">产品与服务总览</a>
+          <a href="product.html#platform">机悟·政企超脑（安全底座）</a>
+          <a href="product.html#workbench">AI 业务工作台（高频场景）</a>
+          <a href="product.html#ops">AI 运营自动化（跨流程）</a>
+          <a href="product.html#poc">先 POC：五步</a>
+          <a href="product.html#acceptance">交付与验收</a>
+          <a href="product.html#ledger">算三年账</a>
+          <a href="product.html#faq">常见顾虑</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="case-real.html">真实案例</a>
+      </div>
+      <div class="nav-item">
+        <a href="scenes.html">适用场景<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="scenes.html">适用场景与行业</a>
+          <a href="scenes.html#gov-legal">政法（初创期滩头）</a>
+          <a href="scenes.html#government">政务与事业单位</a>
+          <a href="scenes.html#enterprise">国企 / 制造 / 科研</a>
+          <a href="scenes.html#sme">专业服务与中小企业</a>
+          <a href="scenes.html#others">其他行业（有单做单）</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="news.html" class="active">行业动态<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="news.html">全部动态（共 316 条）</a>
+          <a href="news-2026-12-09-ai-compute-gpu-comparison.html">AI 算力卡全景对比</a>
+          <a href="news-2026-12-09-china-llm-domestic-stack.html">国产大模型全栈适配</a>
+          <a href="news-2026-12-09-hygon-dcu4g-announce.html">海光深算四号</a>
+          <a href="news-2026-12-09-wallstreet-china-ai-capex.html">中国AI资本5470亿</a>
+          <a href="news-2026-12-09-anthropic-crypto-ban.html">Anthropic禁密码破解</a>
+          <a href="news-2026-12-08-agent-interoperable-context.html">智能体互通联盟</a>
+          <a href="news-2026-12-08-minimax-mflashkv-ssd-cache.html">MFlashKV 开源</a>
+          <a href="news-2026-12-08-alibaba-happywan-video.html">阿里 HappyWan 发布</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="about.html">关于我们<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="about.html">关于我们</a>
+          <a href="about.html#mission">使命 · 愿景 · 价值观</a>
+          <a href="about.html#roadmap">战略主线</a>
+          <a href="about.html#creed">行为五准则</a>
+          <a href="about.html#prio">决策取舍</a>
+          <a href="about.html#brand">品牌与定位</a>
+          <a href="about.html#founder">创始人出镜</a>
+          <a href="about.html#compliance">资质与合规表述</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="contact.html">联系我们<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="downloads.html">资料下载</a>
+          <a href="privacy.html">隐私政策</a>
+        </div>
+      </div>
+    </nav>
+    <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
+    <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
+  </div>
+</header>
+<section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-12-09</span><span class="n-tag">AI 算力硬件 · 选型指南</span><h1 class="art-h1">2026 AI 算力卡全景对比：100+ 款 GPU/ASIC/NPU 参数、价格与选型指南</h1><p class="art-lede">本文基于 Mirrorfrog（mirrorfrog.com）公开整理的 100+ 款 AI 算力卡数据，涵盖 NVIDIA Blackwell/Hopper、AMD MI300/MI400、Intel Gaudi、华为昇腾、寒武纪、摩尔线程等主流训练/推理芯片，梳理核心参数、市场价格、选型建议，供政企采购、算力规划、POC 验收参考。数据仅供参考，采购以厂商官方规格书为准。</p></div></section>
+<section class="art-sec"><div class="wrap art-wrap"><div class="art-body">
+
+<h3 class="art-h2">一、速览：按场景选芯片</h3>
+<table class="tbl">
+<thead><tr><th>场景</th><th>首选型号（2026 现货/近期可买）</th><th>备选/前瞻</th></tr></thead>
+<tbody>
+<tr><td>万亿参数训练（GPT-4 级）</td><td>NVIDIA B300 Ultra、B200、GB200</td><td>Rubin R200 (2026 H2)、AMD MI400 (2026 H2)</td></tr>
+<tr><td>百亿-千亿参数训练（Llama 70B/ Qwen 72B 级）</td><td>H100 SXM、H200、AMD MI300X、MI325X</td><td>MI350X (2025 H2)、昇腾 950DT (2026 H1)</td></tr>
+<tr><td>中国市场国产替代（训练/推理一体）</td><td>昇腾 910C、920、寒武纪 MLU690、摩尔线程 MTT S5000</td><td>昇腾 950DT/PR (2026 H1)、沐曦 C600 (2025 Q4)</td></tr>
+<tr><td>高吞吐推理服务</td><td>L40S、RTX 6000 Ada、RTX Pro 6000 Blackwell、H200 推理模式</td><td>L4、Intel Arc Pro B60、高通 AI 200</td></tr>
+<tr><td>边缘/端侧 AI</td><td>Jetson Orin AGX、Thor、高通 AI 100、海洛 Hailo-8L</td><td>昇腾 310、Edge TPU、Jetson Nano 后继</td></tr>
+</tbody>
+</table>
+
+<h3 class="art-h2">二、主流训练 GPU 图文速览</h3>
+<p>下面把采购量最大的 5 款数据中心算力卡做成图片卡片，关键参数一目了然。<span class="art-note">✅=已量产 · 🔄=即将发布 · 🔮=前瞻/推测</span></p>
+
+<div class="grid g3" style="margin-top:18px">
+  <div class="card" style="padding:0;overflow:hidden">
+    <img src="assets/news/gpu-images/h100.jpg" alt="NVIDIA H100 Tensor Core GPU" loading="lazy" style="display:block;width:100%;height:150px;object-fit:cover;background:#f4f7fc">
+    <div style="padding:13px 15px">
+      <b style="display:block;color:var(--navy);font-size:.95rem;margin-bottom:6px">NVIDIA H100 SXM ✅</b>
+      <p style="font-size:.83rem;color:var(--ink-soft);line-height:1.75;margin:0">FP8 稀疏 3,958 TFLOPS<br>80GB HBM3 · 3.35 TB/s · 700W<br>市场均价 ~$28,000</p>
+    </div>
+  </div>
+  <div class="card" style="padding:0;overflow:hidden">
+    <img src="assets/news/gpu-images/h200.jpg" alt="NVIDIA H200 Tensor Core GPU" loading="lazy" style="display:block;width:100%;height:150px;object-fit:cover;background:#f4f7fc">
+    <div style="padding:13px 15px">
+      <b style="display:block;color:var(--navy);font-size:.95rem;margin-bottom:6px">NVIDIA H200 ✅</b>
+      <p style="font-size:.83rem;color:var(--ink-soft);line-height:1.75;margin:0">FP8 稀疏 3,958 TFLOPS<br>141GB HBM3e · 4.8 TB/s · 700W<br>市场均价 ~$35,000</p>
+    </div>
+  </div>
+  <div class="card" style="padding:0;overflow:hidden">
+    <img src="assets/news/gpu-images/b200.jpg" alt="NVIDIA DGX B200 整机（Blackwell）" loading="lazy" style="display:block;width:100%;height:150px;object-fit:cover;background:#f4f7fc">
+    <div style="padding:13px 15px">
+      <b style="display:block;color:var(--navy);font-size:.95rem;margin-bottom:6px">NVIDIA B200 / GB200 ✅</b>
+      <p style="font-size:.83rem;color:var(--ink-soft);line-height:1.75;margin:0">FP4 稀疏 9 PFLOPS<br>192GB HBM3e · 8 TB/s · 1,000W<br>市场均价 ~$40,000（图为 DGX B200 整机）</p>
+    </div>
+  </div>
+  <div class="card" style="padding:0;overflow:hidden">
+    <img src="assets/news/gpu-images/l40s.jpg" alt="NVIDIA L40S GPU" loading="lazy" style="display:block;width:100%;height:150px;object-fit:cover;background:#f4f7fc">
+    <div style="padding:13px 15px">
+      <b style="display:block;color:var(--navy);font-size:.95rem;margin-bottom:6px">NVIDIA L40S ✅</b>
+      <p style="font-size:.83rem;color:var(--ink-soft);line-height:1.75;margin:0">FP8 稀疏 733 TFLOPS · INT8 1,466 TOPS<br>48GB GDDR6 · 350W · 训推一体<br>市场均价 ~$8,500</p>
+    </div>
+  </div>
+  <div class="card" style="padding:0;overflow:hidden">
+    <img src="assets/news/gpu-images/mtt-s5000.jpg" alt="摩尔线程 MTT S5000 国产 GPU" loading="lazy" style="display:block;width:100%;height:150px;object-fit:cover;background:#f4f7fc">
+    <div style="padding:13px 15px">
+      <b style="display:block;color:var(--navy);font-size:.95rem;margin-bottom:6px">摩尔线程 MTT S5000 ✅</b>
+      <p style="font-size:.83rem;color:var(--ink-soft);line-height:1.75;margin:0">FP8 最高 1,000 TFLOPS<br>80GB GDDR6X · 1.6 TB/s · 300W<br>定价 ¥55,000（国产 CNY 计价）</p>
+    </div>
+  </div>
+</div>
+
+<h3 class="art-h2">三、数据中心训练 GPU 完整参数表</h3>
+<p>算力统一标注精度与稀疏/密集。表中价格为市场均价参考，实际采购受出口管制、供需波动影响。</p>
+
+<h4>NVIDIA 系</h4>
+<table class="tbl">
+<thead><tr><th>型号</th><th>FP8/FP4 算力</th><th>FP16 算力</th><th>显存</th><th>显存带宽</th><th>TDP</th><th>发布</th><th>状态</th></tr></thead>
+<tbody>
+<tr><td>Rubin R200</td><td>35 PFLOPS (FP4 训练)</td><td>~25 PFLOPS</td><td>288GB HBM4</td><td>22 TB/s</td><td>1,800-2,300W</td><td>2026 H2</td><td>🔮</td></tr>
+<tr><td>B300 Ultra</td><td>14 PFLOPS (稀疏)</td><td>~7 PFLOPS</td><td>288GB HBM3e</td><td>8 TB/s</td><td>1,400W</td><td>2026 Q1</td><td>✅</td></tr>
+<tr><td>GB300</td><td>—</td><td>—</td><td>288GB HBM3e</td><td>8 TB/s</td><td>1,600W</td><td>2025 H2</td><td>✅</td></tr>
+<tr><td>B200</td><td>9 PFLOPS (稀疏)</td><td>4.5 PFLOPS (稀疏)</td><td>192GB HBM3e</td><td>8 TB/s</td><td>1,000W</td><td>2025 Q2</td><td>✅</td></tr>
+<tr><td>GB200</td><td>—</td><td>—</td><td>192GB HBM3e</td><td>8 TB/s</td><td>1,000W</td><td>2024 Q4</td><td>✅</td></tr>
+<tr><td>B100</td><td>7 PFLOPS (稀疏)</td><td>3.5 PFLOPS (稀疏)</td><td>192GB HBM3e</td><td>8 TB/s</td><td>700W</td><td>2024 Q4</td><td>✅</td></tr>
+<tr><td>H200</td><td>3,958 TFLOPS (稀疏)</td><td>1,979 TFLOPS</td><td>141GB HBM3e</td><td>4.8 TB/s</td><td>700W</td><td>2024 Q2</td><td>✅</td></tr>
+<tr><td>H100 SXM</td><td>3,958 TFLOPS (稀疏)</td><td>1,979 TFLOPS</td><td>80GB HBM3</td><td>3.35 TB/s</td><td>700W</td><td>2022 Q3</td><td>✅</td></tr>
+<tr><td>H20 (中国特供)</td><td>296 TFLOPS</td><td>148 TFLOPS</td><td>96GB HBM3</td><td>4.0 TB/s</td><td>400W</td><td>2024 Q1</td><td>✅</td></tr>
+<tr><td>A100 80GB</td><td>—</td><td>312 TFLOPS</td><td>80GB HBM2e</td><td>2.0 TB/s</td><td>300-400W</td><td>2020 Q3</td><td>✅</td></tr>
+</tbody>
+</table>
+
+<h4>AMD 系</h4>
+<table class="tbl">
+<thead><tr><th>型号</th><th>FP8/FP4 算力</th><th>FP16 算力</th><th>显存</th><th>显存带宽</th><th>TDP</th><th>发布</th><th>状态</th></tr></thead>
+<tbody>
+<tr><td>MI400 系列</td><td>40 PFLOPS (FP4)</td><td>~10 PFLOPS</td><td>432GB HBM4</td><td>19.6 TB/s</td><td>1,200-1,500W</td><td>2026 H2</td><td>🔮</td></tr>
+<tr><td>MI455X</td><td>20 PFLOPS</td><td>~10 PFLOPS</td><td>432GB HBM4</td><td>19.6 TB/s</td><td>1,200-1,500W</td><td>2026 H2</td><td>🔮</td></tr>
+<tr><td>MI350X</td><td>10.1 PFLOPS (MXFP6)</td><td>~5 PFLOPS</td><td>288GB HBM3e</td><td>8 TB/s</td><td>1,400W</td><td>2025 H2</td><td>🔄</td></tr>
+<tr><td>MI325X</td><td>2,614 TFLOPS</td><td>1,307 TFLOPS</td><td>256GB HBM3e</td><td>6.48 TB/s</td><td>750W</td><td>2024 Q4</td><td>✅</td></tr>
+<tr><td>MI300X</td><td>2,614 TFLOPS</td><td>1,307 TFLOPS</td><td>192GB HBM3</td><td>5.3 TB/s</td><td>750W</td><td>2023 Q4</td><td>✅</td></tr>
+</tbody>
+</table>
+
+<h4>国产训练芯片</h4>
+<table class="tbl">
+<thead><tr><th>型号</th><th>FP8/FP4 算力</th><th>FP16/BF16 算力</th><th>显存</th><th>显存带宽</th><th>TDP</th><th>发布</th><th>状态</th></tr></thead>
+<tbody>
+<tr><td>华为昇腾 950PR</td><td>1 PFLOPS (FP8)</td><td>~780 TFLOPS</td><td>128GB HiBL</td><td>~3 TB/s</td><td>600W</td><td>2026 H1</td><td>🔄</td></tr>
+<tr><td>华为昇腾 950DT</td><td>1 PFLOPS (FP8)</td><td>~500 TFLOPS</td><td>144GB HiZQ</td><td>4 TB/s</td><td>500W</td><td>2026 H1</td><td>🔄</td></tr>
+<tr><td>华为昇腾 920</td><td>—</td><td>1,800 TFLOPS</td><td>~96GB HBM3</td><td>~4 TB/s</td><td>400W</td><td>2025 H2</td><td>✅</td></tr>
+<tr><td>华为昇腾 910C</td><td>780 TFLOPS (BF16)</td><td>~390 TFLOPS</td><td>128GB HBM2e (双芯片)</td><td>~1.2 TB/s</td><td>310W</td><td>2025 H1</td><td>✅</td></tr>
+<tr><td>华为昇腾 910B</td><td>—</td><td>256 TFLOPS</td><td>64GB HBM2e</td><td>1.2 TB/s</td><td>310W</td><td>2023</td><td>✅</td></tr>
+<tr><td>寒武纪 MLU690</td><td>—</td><td>700+ TFLOPS</td><td>196GB HBM3</td><td>3.35 TB/s</td><td>~500W</td><td>2025</td><td>✅</td></tr>
+<tr><td>摩尔线程 MTT S5000</td><td>—</td><td>~63 TFLOPS (FP32)</td><td>80GB GDDR6X</td><td>1.6 TB/s</td><td>300W</td><td>2025 Q1</td><td>✅</td></tr>
+<tr><td>沐曦 C600</td><td>1,000 TFLOPS</td><td>—</td><td>—</td><td>3.6 TB/s</td><td>400W</td><td>2025 Q4</td><td>🔄</td></tr>
+<tr><td>昆仑芯 P800</td><td>—</td><td>345 TFLOPS</td><td>96GB HBM3</td><td>—</td><td>400W</td><td>2024 Q1</td><td>✅</td></tr>
+<tr><td>天数智芯 BI-V150</td><td>—</td><td>~192 TFLOPS</td><td>64GB HBM2e</td><td>—</td><td>350W</td><td>2023</td><td>✅</td></tr>
+</tbody>
+</table>
+
+<p class="art-note"><strong>国产芯片说明</strong>：华为昇腾、寒武纪 MLU、摩尔线程 MTT、沐曦、昆仑芯、天数智芯是中国国产 AI 芯片代表，受美国出口管制影响，主要面向中国市场。MTT S5000 定价以 CNY 结算（¥55,000）。</p>
+
+<h3 class="art-h2">四、数据中心推理 GPU 对比</h3>
+<table class="tbl">
+<thead><tr><th>型号</th><th>FP8 算力</th><th>INT8 算力</th><th>显存</th><th>TDP</th><th>适用场景</th><th>状态</th></tr></thead>
+<tbody>
+<tr><td>NVIDIA L40S</td><td>733 TFLOPS (稀疏)</td><td>1,466 TOPS</td><td>48GB GDDR6</td><td>350W</td><td>数据中心推理</td><td>✅</td></tr>
+<tr><td>NVIDIA RTX 6000 Ada</td><td>1,458 TFLOPS (稀疏)</td><td>2,905 TOPS</td><td>48GB GDDR6</td><td>300W</td><td>工作站推理</td><td>✅</td></tr>
+<tr><td>NVIDIA RTX Pro 6000 Blackwell</td><td>—</td><td>—</td><td>96GB GDDR7 ECC</td><td>600W</td><td>工作站推理</td><td>✅</td></tr>
+<tr><td>NVIDIA L4</td><td>485 TFLOPS</td><td>970 TOPS</td><td>24GB GDDR6</td><td>72W</td><td>边缘推理</td><td>✅</td></tr>
+<tr><td>NVIDIA L2</td><td>96 TFLOPS (稀疏)</td><td>193 TOPS</td><td>16GB GDDR6</td><td>50W</td><td>低功耗推理</td><td>✅</td></tr>
+<tr><td>NVIDIA T4</td><td>65 TFLOPS</td><td>130 TOPS</td><td>16GB GDDR6</td><td>70W</td><td>入门推理</td><td>✅</td></tr>
+<tr><td>Intel Arc Pro B60</td><td>—</td><td>—</td><td>24GB GDDR6</td><td>200W</td><td>中端推理</td><td>✅</td></tr>
+<tr><td>Intel Arc Pro B50</td><td>—</td><td>—</td><td>16GB GDDR6</td><td>70W</td><td>入门推理</td><td>✅</td></tr>
+<tr><td>高通 AI 200</td><td>800 TFLOPS</td><td>—</td><td>—</td><td>280W</td><td>数据中心推理</td><td>🔄</td></tr>
+</tbody>
+</table>
+
+<h3 class="art-h2">五、AI 训练 ASIC（TPU / Gaudi / Trainium）</h3>
+<table class="tbl">
+<thead><tr><th>型号</th><th>厂商</th><th>算力 (BF16/FP8)</th><th>内存</th><th>互联带宽</th><th>发布时间</th><th>状态</th></tr></thead>
+<tbody>
+<tr><td>Google TPU Ironwood (v7)</td><td>Google</td><td>~2,000 TFLOPS</td><td>192GB HBM</td><td>~5 Tb/s</td><td>2026 H1</td><td>🔄</td></tr>
+<tr><td>Google TPU v6p</td><td>Google</td><td>—</td><td>96GB HBM2</td><td>—</td><td>2024 Q4</td><td>✅</td></tr>
+<tr><td>Google TPU v6e (Trillium)</td><td>Google</td><td>918 TFLOPS</td><td>32GB HBM</td><td>1.6 Tb/s</td><td>2024 Q4</td><td>✅</td></tr>
+<tr><td>AWS Trainium 3</td><td>AWS</td><td>~5.7 PFLOPS</td><td>~144GB</td><td>~4.5 Tb/s</td><td>2025 Q4</td><td>🔄</td></tr>
+<tr><td>AWS Trainium 2</td><td>AWS</td><td>1,299 TFLOPS (密集)</td><td>64GB</td><td>~1.6 Tb/s</td><td>2024 Q4</td><td>✅</td></tr>
+<tr><td>AWS Inferentia 2</td><td>AWS</td><td>190 TFLOPS (FP16)</td><td>32GB HBM2e</td><td>—</td><td>2022 Q4</td><td>✅</td></tr>
+<tr><td>Intel Gaudi 3</td><td>Intel</td><td>—</td><td>—</td><td>—</td><td>2024</td><td>✅</td></tr>
+<tr><td>Intel Gaudi 2</td><td>Intel</td><td>—</td><td>—</td><td>—</td><td>2022</td><td>✅</td></tr>
+</tbody>
+</table>
+
+<h3 class="art-h2">六、晶圆级训练（Wafer-Scale）</h3>
+<table class="tbl">
+<thead><tr><th>型号</th><th>厂商</th><th>晶体管数</th><th>片上内存</th><th>FP8 算力</th><th>发布时间</th><th>状态</th></tr></thead>
+<tbody>
+<tr><td>Cerebras WSE-4</td><td>Cerebras</td><td>~5-6 万亿</td><td>44GB SRAM</td><td>~400 PFLOPS</td><td>2027</td><td>🔮</td></tr>
+<tr><td>Cerebras WSE-3</td><td>Cerebras</td><td>4 万亿</td><td>40GB SRAM</td><td>125 PFLOPS</td><td>2024 Q1</td><td>✅</td></tr>
+<tr><td>Cerebras WSE-2</td><td>Cerebras</td><td>2.6 万亿</td><td>40GB SRAM</td><td>85 PFLOPS</td><td>2021 Q3</td><td>✅</td></tr>
+</tbody>
+</table>
+
+<h3 class="art-h2">七、边缘 AI 与端侧 NPU</h3>
+<table class="tbl">
+<thead><tr><th>型号</th><th>厂商</th><th>算力 (TOPS)</th><th>功耗</th><th>适用场景</th><th>状态</th></tr></thead>
+<tbody>
+<tr><td>NVIDIA Jetson Thor</td><td>NVIDIA</td><td>2,070</td><td>130W</td><td>机器人 / 自动驾驶</td><td>✅</td></tr>
+<tr><td>NVIDIA Jetson Orin AGX</td><td>NVIDIA</td><td>275</td><td>60W</td><td>边缘推理</td><td>✅</td></tr>
+<tr><td>高通 AI 100</td><td>Qualcomm</td><td>70</td><td>15W</td><td>数据中心边缘推理</td><td>✅</td></tr>
+<tr><td>华为昇腾 310</td><td>华为</td><td>22</td><td>8W</td><td>端侧推理</td><td>✅</td></tr>
+<tr><td>海洛 Hailo-8L</td><td>Hailo</td><td>13</td><td>1.5W</td><td>端侧视觉 AI</td><td>✅</td></tr>
+<tr><td>Google Edge TPU</td><td>Google</td><td>4</td><td>2W</td><td>IoT 端侧推理</td><td>✅</td></tr>
+</tbody>
+</table>
+
+<h3 class="art-h2">八、创新架构芯片</h3>
+<table class="tbl">
+<thead><tr><th>型号</th><th>架构类型</th><th>核心特色</th><th>厂商</th><th>状态</th></tr></thead>
+<tbody>
+<tr><td>Groq LPU v2</td><td>LPU（语言处理单元）</td><td>极低延迟推理（~500 tok/s）</td><td>Groq</td><td>✅</td></tr>
+<tr><td>Graphcore IPU (Bow)</td><td>IPU（智能处理单元）</td><td>图计算原生，1,400 个 IPU 核心</td><td>Graphcore</td><td>✅</td></tr>
+<tr><td>Tesla Dojo (D1)</td><td>分布式训练晶圆</td><td>自动标注 + 模型训练一体化</td><td>Tesla</td><td>✅</td></tr>
+<tr><td>Apple M5 Ultra</td><td>SoC + NPU</td><td>端侧 50 TOPS，统一内存</td><td>Apple</td><td>🔮</td></tr>
+<tr><td>BrainChip Akida 2</td><td>脉冲神经网络 (SNN)</td><td>超低功耗神经形态</td><td>BrainChip</td><td>✅</td></tr>
+</tbody>
+</table>
+
+<h3 class="art-h2">九、价格参考（2026 年市场均价）</h3>
+<p class="art-note">价格随市场供需波动，采购价格受出口管制影响。CNY 标注为国产芯片人民币定价（参考汇率 1 USD ≈ 7.2 CNY）。以下仅供参考，实单以报价单为准。</p>
+
+<h4>NVIDIA</h4>
+<table class="tbl">
+<thead><tr><th>型号</th><th>官方指导价 (USD)</th><th>市场均价 (USD)</th><th>备注</th></tr></thead>
+<tbody>
+<tr><td>H100 SXM</td><td>$30,000</td><td>$28,000</td><td></td></tr>
+<tr><td>H200</td><td>$40,000</td><td>$35,000</td><td></td></tr>
+<tr><td>H20</td><td>$12,000</td><td>$10,500</td><td>中国特供</td></tr>
+<tr><td>A100 80GB</td><td>$15,000</td><td>$12,000</td><td></td></tr>
+<tr><td>B200</td><td>$45,000</td><td>$40,000</td><td></td></tr>
+<tr><td>B300 Ultra</td><td>$60,000</td><td>—</td><td>预测价格</td></tr>
+<tr><td>GB200 NVL72 单卡折算</td><td>$80,000</td><td>—</td><td>整机柜交付</td></tr>
+<tr><td>L40S</td><td>$12,000</td><td>$8,500</td><td></td></tr>
+<tr><td>RTX 6000 Ada</td><td>$6,800</td><td>$6,200</td><td></td></tr>
+<tr><td>RTX Pro 6000 Blackwell</td><td>$8,000</td><td>$7,500</td><td></td></tr>
+<tr><td>L4</td><td>$4,000</td><td>$3,500</td><td></td></tr>
+</tbody>
+</table>
+
+<h4>AMD</h4>
+<table class="tbl">
+<thead><tr><th>型号</th><th>官方指导价 (USD)</th><th>市场均价 (USD)</th><th>备注</th></tr></thead>
+<tbody>
+<tr><td>MI400</td><td>$55,000</td><td>—</td><td>预测价格</td></tr>
+<tr><td>MI350X</td><td>$40,000</td><td>$37,000</td><td></td></tr>
+<tr><td>MI355X</td><td>$22,000</td><td>$20,500</td><td></td></tr>
+<tr><td>MI325X</td><td>$18,000</td><td>$16,500</td><td></td></tr>
+<tr><td>MI300X</td><td>$15,000</td><td>$13,500</td><td></td></tr>
+<tr><td>MI250</td><td>$12,000</td><td>$10,000</td><td>二手市场</td></tr>
+<tr><td>MI210</td><td>$9,000</td><td>$8,500</td><td></td></tr>
+</tbody>
+</table>
+
+<h4>Intel</h4>
+<table class="tbl">
+<thead><tr><th>型号</th><th>官方指导价 (USD)</th><th>市场均价 (USD)</th><th>备注</th></tr></thead>
+<tbody>
+<tr><td>Gaudi 4</td><td>$25,000</td><td>—</td><td>预测价格</td></tr>
+<tr><td>Gaudi 3</td><td>$18,000</td><td>$16,500</td><td></td></tr>
+<tr><td>Gaudi 2</td><td>$12,000</td><td>$11,000</td><td></td></tr>
+<tr><td>Arc Pro B60</td><td>$500</td><td>$480</td><td></td></tr>
+<tr><td>Arc Pro B50</td><td>$350</td><td>$330</td><td></td></tr>
+</tbody>
+</table>
+
+<h4>华为昇腾</h4>
+<table class="tbl">
+<thead><tr><th>型号</th><th>官方指导价 (USD)</th><th>市场均价 (USD)</th><th>备注</th></tr></thead>
+<tbody>
+<tr><td>昇腾 950DT</td><td>$22,000</td><td>—</td><td>预测价格</td></tr>
+<tr><td>昇腾 950PR</td><td>$18,000</td><td>—</td><td>预测价格</td></tr>
+<tr><td>昇腾 910D</td><td>$18,000</td><td>$16,000</td><td></td></tr>
+<tr><td>昇腾 920</td><td>$25,000</td><td>$23,000</td><td></td></tr>
+<tr><td>昇腾 910C</td><td>$16,000</td><td>$14,500</td><td></td></tr>
+<tr><td>昇腾 910B</td><td>$12,000</td><td>$10,500</td><td></td></tr>
+</tbody>
+</table>
+
+<h4>国产芯片（CNY 定价）</h4>
+<table class="tbl">
+<thead><tr><th>型号</th><th>官方指导价 (CNY)</th><th>市场均价 (CNY)</th><th>折合 USD</th></tr></thead>
+<tbody>
+<tr><td>寒武纪 MLU690</td><td>¥150,000</td><td>¥140,000</td><td>~$19,444</td></tr>
+<tr><td>摩尔线程 MTT S5000</td><td>¥55,000</td><td>¥50,000</td><td>~$6,944</td></tr>
+<tr><td>天数智芯 TG150</td><td>¥85,000</td><td>¥78,000</td><td>~$10,833</td></tr>
+<tr><td>燧原 T21</td><td>¥70,000</td><td>¥65,000</td><td>~$9,028</td></tr>
+<tr><td>沐曦 C500</td><td>¥55,000</td><td>¥52,000</td><td>~$7,222</td></tr>
+<tr><td>摩尔线程 S4000</td><td>¥60,000</td><td>¥55,000</td><td>~$7,639</td></tr>
+</tbody>
+</table>
+
+<h3 class="art-h2">十、选型建议</h3>
+
+<h4 class="art-h3">按模型规模选择</h4>
+<ul class="art-tl">
+<li><b>万亿参数（GPT-4 级）</b>：B300 Ultra / Rubin R200，AMD MI400（2026 H2）</li>
+<li><b>百亿-千亿参数（Llama 70B, Qwen 72B）</b>：H100 / H200，AMD MI300X / MI325X</li>
+<li><b>十亿-百亿参数（Llama 7B-13B）</b>：H100, A100 80GB</li>
+<li><b>小模型 / 推理</b>：L40S, L4, T4</li>
+</ul>
+
+<h4 class="art-h3">按地区/合规选择</h4>
+<ul class="art-tl">
+<li><b>北美 / 欧洲</b>：NVIDIA + AMD 自由选择，云厂商 TPU/Trainium 也可</li>
+<li><b>中国大陆</b>：昇腾 950 / 910C / 920 / 寒武纪 MLU690 / 摩尔线程 MTT S5000（国产替代首选）</li>
+<li><b>云端无硬件偏好</b>：任意厂商，按单位算力价格选择</li>
+</ul>
+
+<h4 class="art-h3">按部署形态选择</h4>
+<ul class="art-tl">
+<li><b>超大规模集群（万卡级）</b>：GB200 NVL72、B300 Ultra、MI400、TPU Ironwood、Trainium 3</li>
+<li><b>中型集群（百卡-千卡）</b>：H100/H200 HGX 8卡、MI300X/MI325X 平台、昇腾 910C/920 集群</li>
+<li><b>单机多卡 / 工作站</b>：RTX 6000 Ada、RTX Pro 6000 Blackwell、L40S、Arc Pro B60</li>
+<li><b>边缘/嵌入式</b>：Jetson Orin/Thor、Hailo-8L、昇腾 310、Edge TPU</li>
+</ul>
+</div><div class="kv-box">
+<h3>机悟视角：政企采购的 5 条实操建议</h3>
+<p class="kv-sub">基于过往 POC 与交付复盘总结</p>
+<ul class="art-tl">
+<li><b>先算「三年账」再定芯片</b>：把电费、机房、运维、软件生态适配成本算进 TCO，别只看单卡价格。国产卡软件栈成熟度需实测（CANN/ROCm/MUSA）。</li>
+<li><b>显存带宽往往比峰值算力更关键</b>：大模型受内存带宽限制，HBM3e 4.8-8 TB/s 的卡在同等算力下吞吐显著高于 GDDR6 卡。</li>
+<li><b>国产替代要「实测不过再买」</b>：要求厂商在你的模型、数据、并发上跑通 POC，重点验：模型精度损失、编译通过率、多卡扩展效率、异常恢复能力。</li>
+<li><b>留 20% 显存冗余</b>：KV Cache、激活值、多模态输入会吃显存；训练留 20%，推理留 30% 更稳妥。</li>
+<li><b>关注互联而非单卡</b>：千卡以上集群，NVLink/NVSwitch、HCCS、Infinity Fabric、MLU-Link 的带宽与拓扑决定上限，单卡跑分参考意义有限。</li>
+</ul>
+</div>
+<div class="kv-box"><h3>相关阅读</h3><ul class="art-tl">
+<li><a href="news-2026-12-07-moorethreads-s5000-20k-delivery.html">摩尔线程 MTT S5000 完成 2 万卡交付：国产 GPU 智算集群进入万卡时代</a></li>
+<li><a href="news-2026-11-30-ai-chip-ladder-top10.html">AI 芯片梯队榜：2026 版训练/推理/国产替代十强</a></li>
+<li><a href="news-2026-10-19-local-compute-hardware-cost.html">本地算力硬件成本测算：从单卡到万卡集群的三年 TCO 模型</a></li>
+<li><a href="news-2026-11-02-moore-threads-10000-card-domestic-cluster.html">摩尔线程万卡国产集群落地实录</a></li>
+</ul></div>
+
+<p class="art-src">数据来源：Mirrorfrog <a href="https://mirrorfrog.com/docs/comparison/" target="_blank" rel="noopener">AI 算力卡完整对比表（100+ 款）</a>、NVIDIA/AMD/Intel/华为/寒武纪/摩尔线程官方规格书、市场公开报价。本文仅汇总公开数据，不评判任何企业与产品，不构成投资或采购建议。采购决策请以厂商最新规格书、实测 POC 结果为准。</p>
+
+</div></section>
+
+
+<section class="art-cmt" id="comments">
+  <div class="wrap art-wrap">
+    <h2 class="cmt-h">留言 · 聊聊这一条</h2>
+    <p class="cmt-dek">您的看法、追问、以及同行实践里的对照——都欢迎写下来。留下邮箱或手机号，我们会回复；留言审核后公开展示在本页，精选观点我们还会写进后续动态。</p>
+    <div id="cmtList" class="cmt-list"><p class="cmt-none">正在加载留言…</p></div>
+    <form id="cmtForm" class="cmt-form" autocomplete="on">
+      <div class="cmt-row">
+        <input name="nick" maxlength="20" placeholder="昵称（可选，默认「访客」）">
+        <input name="contact" maxlength="80" placeholder="邮箱或手机（选填；希望回复请留）">
+      </div>
+      <textarea name="text" rows="4" maxlength="500" placeholder="您的留言（500 字以内）"></textarea>
+      <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+      <div class="cmt-foot">
+        <button class="btn btn-solid cmt-sub" type="submit">提交留言</button>
+        <span class="cmt-msg" role="status" aria-live="polite"></span>
+      </div>
+      <p class="cmt-pri">留言仅用于回复与联络，联系方式不会公开；详见<a href="privacy.html">隐私政策</a>。</p>
+    </form>
+  </div>
+</section>
+
+<section class="art-pager-sec" style="padding:0;margin:22px 0 8px">
+  <div class="wrap art-wrap">
+    <nav class="art-pager" aria-label="行业动态：上一篇 / 下一篇">
+      <span class="pg pg-off">
+        <span class="pg-k">← 上一篇</span>
+        <span class="pg-t">已经是最新一篇</span>
+      </span>
+      <a class="pg next" rel="next" href="news-2026-12-09-china-llm-domestic-stack.html" title="中国国产大模型全面适配自主算力基座：从「单点跑通」迈向「全栈咬合」">
+        <span class="pg-k">下一篇 →</span>
+        <span class="pg-t">国产大模型全栈适配</span>
+        <span class="pg-d">2026-12-09</span>
+      </a>
+    </nav>
+    <p class="pg-all"><a href="news.html">返回行业动态列表（共 316 条）→</a></p>
+  </div>
+</section>
+
+<!-- cite:begin --><section class="cite-sec"><div class="wrap"><div class="note" style="padding:14px 0 14px 14px;border-left:3px solid var(--cyan)">
+  <b>本页可引用</b>　引用或转载请保留来源链接与日期，下面两行可直接复制：
+  <div style="margin-top:8px;user-select:all">「2026 AI 算力卡全景对比：100+ 款 GPU/ASIC/NPU 参数、价格与选型指南」，机悟 JAVIS，2026-12-09，https://javis.org.cn/news-2026-12-09-ai-compute-gpu-comparison.html</div>
+  <div style="margin-top:4px;opacity:.75">Markdown：<code>[2026 AI 算力卡全景对比：100+ 款 GPU/ASIC/NPU 参数、价格与选型指南](https://javis.org.cn/news-2026-12-09-ai-compute-gpu-comparison.html)（机悟 JAVIS，2026-12-09）</code></div>
+</div></div></section><!-- cite:end -->
+
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <img class="logo-w" src="assets/logo_white.png" alt="甲维思 JAVIS">
+      <div class="slogan">让 AI 真正干活 · 数据不出域，单位有超脑，个人得助手。</div>
+    </div>
+    <p class="comply">本网站所述 AI 能力均为辅助、提效性质，不替代人工审核；未取得的资质不出现在对外材料中。案例信息已按合规要求脱敏：不出现客户单位名称、地域、人员与案由，脱敏后可远程演示；真实效果以远程接入演示（脱敏数据）复验。网站本身也不出域——无第三方埋点、无数据采集。转载、引用本站内容请保留来源链接（<a href="ai-usage.html">AI 抓取与引用约定</a>）；AI 训练亦开放，按约定署名即可。</p>
+    <div class="fnav"><a href="index.html">首页</a>　<a href="product.html">产品与服务</a>　<a href="case-real.html">真实案例</a>　<a href="scenes.html">适用场景</a>　<a href="about.html">关于我们</a>　<a href="downloads.html">资料下载</a>　<a href="news.html">行业动态</a>　<a href="contact.html">联系我们</a>　<a href="privacy.html">隐私政策</a>　<a href="ai-usage.html">AI 抓取与引用约定</a></div>
+    <div class="bottom">
+      <div>© 2026 甲维思（上海）智能科技有限公司 · 机悟·政企超脑　|　javis.org.cn</div>
+      <div>邮箱 info@javis.org.cn</div>
+      <div>电话 186-1655-9199</div>
+    </div>
+  </div>
+</footer>
+<!-- ============ 留资弹窗 ============ -->
+<div class="mback" id="mback" role="dialog" aria-modal="true" aria-label="40 分钟评估申请">
+  <div class="mcard">
+    <button class="m-close" id="mclose" aria-label="关闭">×</button>
+<div class="lead-wrap">
+      <h3 class="lw-title" id="mtitle">约 40 分钟评估</h3>
+      <p class="lw-sub">选一条最费人的流程，看看现有设备能跑什么、要补什么、怎么验——提交后 1 个工作日内联系您；也可以直接加下方企业微信，对接更快。</p>
+      <form class="lead-form" data-kind="eval" data-api="https://api.javis.org.cn/api/lead" novalidate>
+        <div class="mf">
+          <div class="fld full"><label>公司 / 单位 / 联系人 <em>*</em></label><input class="inp" name="cc" maxlength="120" placeholder="单位名称 + 联系人姓名，如：某某科技有限公司 王经理"></div>
+          <div class="fld"><label>电话 / 微信 <em>*</em></label><input class="inp" name="pw" maxlength="40" placeholder="手机号或微信号，填一项即可"></div>
+          <div class="fld"><label>职位 <span class="hint">（选填）</span></label><input class="inp" name="title" maxlength="30" placeholder="如：信息化负责人"></div>
+          <div class="fld full"><label>简单介绍需求 <em>*</em></label><textarea class="inp" name="need" maxlength="300" placeholder="例：想把大模型部署到单位内网，做本地知识库和文书写作，约 50 人用，现有 2 台旧服务器，想先做评估……"></textarea></div>
+        </div>
+        <div class="mqr">
+          <img src="assets/QR_official.png" alt="机悟企业微信二维码">
+          <div><b>不想等？直接加企业微信聊</b><p>备注「单位 + 需求」，安排专人对接与远程接入演示。</p><span class="go">扫一扫 / 长按识别 →（点击看大图）</span></div>
+        </div>
+        <div class="fld full consent-row">
+          <label class="chk" for="mconsent"><input type="checkbox" id="mconsent" name="consent" value="1">
+            <span>我已阅读并同意<a href="privacy.html" target="_blank" rel="noopener">《隐私政策》</a>，同意贵司通过我留下的方式与我联系；我不会提交涉密信息。</span></label>
+        </div>
+        <button class="msubmit" type="submit">提交申请</button>
+        <div class="mmsg" role="status"></div>
+      </form>
+      <div class="m-okcard">
+        <div class="big">✓</div>
+        <h4>已收到您的申请</h4>
+        <p>工作人员将在 1 个工作日内与您联系。急事请直接扫码加企业微信，备注「单位 + 需求」。</p>
+        <img class="qr2" src="assets/QR_official.png" alt="机悟企业微信二维码">
+        <p><span class="go">加企业微信更快对接</span></p>
+        <button class="msubmit" type="button" data-close="ok">好的</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ============ 二维码放大 ============ -->
+<div class="zoomer" id="zoomer" role="dialog" aria-modal="true" aria-label="二维码大图">
+  <button class="z-x" id="zclose" aria-label="关闭">×</button>
+  <img id="zimg" alt="机悟企业微信二维码（放大）">
+  <div class="z-tip">机悟企业微信 · 长按 / 截图保存后扫一扫即可添加</div>
+</div>
+<nav class="appbar" role="navigation" aria-label="App 底部导航">
+  <a class="tab" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9V21h13V9"/></svg><span>首页</span></a>
+  <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
+  <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
+</nav>
+<script src="assets/site.js?v=7.1.3"></script>
+<script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
+</body>
+</html>

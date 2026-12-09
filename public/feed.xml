@@ -6,7 +6,15 @@
     <atom:link href="https://javis.org.cn/feed.xml" rel="self" type="application/rss+xml"/>
     <description>与数据安全、云端 AI 可用性、本地化部署密切相关的重大公开事件与合规解读。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Wed, 09 Dec 2026 10:10:47 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 10:55:29 +0000</lastBuildDate>
+    <item>
+      <title>2026 AI 算力卡全景对比：100+ 款 GPU/ASIC/NPU 参数、价格与选型指南</title>
+      <link>https://javis.org.cn/news-2026-12-09-ai-compute-gpu-comparison.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-09-ai-compute-gpu-comparison.html</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+      <category>AI 算力硬件 · 选型指南</category>
+      <description>Mirrorfrog 整理 100+ 款 AI 算力卡完整对比：NVIDIA Blackwell/Hopper、AMD MI300/MI400、Intel Gaudi、华为昇腾、寒武纪、摩尔线程等主流训练/推理芯片，梳理核心参数、市场价格、选型建议，供政企采购、算力规划、POC 验收参考。</description>
+    </item>
     <item>
       <title>中国国产大模型全面适配自主算力基座：从「单点跑通」迈向「全栈咬合」</title>
       <link>https://javis.org.cn/news-2026-12-09-china-llm-domestic-stack.html</link>
