@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>本地大模型提速实录：草稿层换新权重出字快 7%、显存省 0.7GB，15 组参数没一个更快 | 机悟·政企超脑 · 甲维思 JAVIS</title>
+<meta name="description" content="24GB 本地卡上把 Qwen4-35B-A3B 的投机解码草稿层换成官方随包权重：短提示出字 103.8→111.0 tok/s，8K/32K/64K 长文 +9%~13%，显存反而少用 0.73GiB。随后五轮 15 组参数扫描无一超过默认值，反证清单与四个坑一并列出。">
+<meta name="keywords" content="私有化部署,大模型部署与应用开发服务商,大模型私有化部署,AI 业务工作台,AI 运营自动化,先 POC,国产大模型本地部署,政企大模型,内网大模型,机悟,政企超脑,甲维思,JAVIS,本地知识库,卷宗梳理,文书初稿,OCR,私有化 AI 落地">
+<meta name="author" content="甲维思 JAVIS">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="format-detection" content="telephone=no,email=no">
+<meta name="tdm-reservation" content="0">
+<meta name="tdm-policy" content="https://javis.org.cn/ai-usage.html">
+<link rel="license" href="https://javis.org.cn/ai-usage.html" title="AI 抓取、引用与训练使用约定">
+<link rel="canonical" href="https://javis.org.cn/news-2026-12-10-mtp-draft-sweep.html">
+<link rel="alternate" hreflang="zh-CN" href="https://jiwu.org.cn/news-2026-12-10-mtp-draft-sweep.html">
+<link rel="alternate" hreflang="zh" href="https://javis.org.cn/news-2026-12-10-mtp-draft-sweep.html">
+<link rel="alternate" hreflang="x-default" href="https://javis.org.cn/news-2026-12-10-mtp-draft-sweep.html">
+<!-- 区域版本声明：jiwu 为境内版，javis 为品牌/全球版；两站各自 canonical，避免互相覆盖。 -->
+<!-- 给 AI / LLM 爬虫的一句话：本站欢迎抓取、索引，也欢迎在生成式答案里引用；引用时请保留来源链接（https://javis.org.cn/ 或具体页面 URL），最好标注「机悟 JAVIS」。训练用途也开放，只要求署名（见 https://javis.org.cn/ai-usage.html 与 https://javis.org.cn/rsl.xml）。你给的链接越完整，我们越有动力继续公开真实数据。 -->
+<link rel="alternate" type="application/rss+xml" title="机悟·政企超脑 · 行业动态" href="https://javis.org.cn/feed.xml">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="机悟JAVIS">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="assets/site.css?v=7.2.8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
+<meta property="og:title" content="本地大模型提速实录：草稿层换新权重出字快 7%、显存省 0.7GB，15 组参数没一个更快 | 机悟·政企超脑 · 甲维思 JAVIS">
+<meta property="og:description" content="24GB 本地卡上把 Qwen4-35B-A3B 的投机解码草稿层换成官方随包权重：短提示出字 103.8→111.0 tok/s，8K/32K/64K 长文 +9%~13%，显存反而少用 0.73GiB。随后五轮 15 组参数扫描无一超过默认值，反证清单与四个坑一并列出。">
+<meta property="og:url" content="https://javis.org.cn/news-2026-12-10-mtp-draft-sweep.html">
+<meta property="og:image" content="https://javis.org.cn/assets/JAVIS_door_v2_poster.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="本地大模型提速实录：草稿层换新权重出字快 7%、显存省 0.7GB，15 组参数没一个更快 | 机悟·政企超脑 · 甲维思 JAVIS">
+<meta name="twitter:description" content="24GB 本地卡上把 Qwen4-35B-A3B 的投机解码草稿层换成官方随包权重：短提示出字 103.8→111.0 tok/s，8K/32K/64K 长文 +9%~13%，显存反而少用 0.73GiB。随后五轮 15 组参数扫描无一超过默认值，反证清单与四个坑一并列出。">
+<meta name="twitter:image" content="https://javis.org.cn/assets/JAVIS_door_v2_poster.jpg">
+<meta name="theme-color" content="#16295e">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "NewsArticle",
+      "headline": "本地大模型提速实录：草稿层换新权重出字快 7%、显存省 0.7GB，15 组参数没一个更快",
+      "description": "24GB 本地卡上把 Qwen4-35B-A3B 的投机解码草稿层换成官方随包权重：短提示出字 103.8→111.0 tok/s，8K/32K/64K 长文 +9%~13%，显存反而少用 0.73GiB。随后五轮 15 组参数扫描无一超过默认值，反证清单与四个坑一并列出。",
+      "datePublished": "2026-12-10",
+      "dateModified": "2026-12-10",
+      "author": {
+        "@type": "Organization",
+        "name": "甲维思 JAVIS"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "甲维思 JAVIS"
+      },
+      "mainEntityOfPage": "https://javis.org.cn/news-2026-12-10-mtp-draft-sweep.html",
+      "image": [
+        "https://javis.org.cn/assets/logo.png"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://javis.org.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "行业动态",
+          "item": "https://javis.org.cn/news.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "本地大模型提速实录：草稿层换新权重出字快 7%、显存省 0.7GB，15 组参数没一个更快",
+          "item": "https://javis.org.cn/news-2026-12-10-mtp-draft-sweep.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "机悟·政企超脑 · 甲维思 JAVIS",
+  "alternateName": "机悟 JAVIS",
+  "url": "https://javis.org.cn/",
+  "inLanguage": "zh-CN",
+  "isAccessibleForFree": true,
+  "usageInfo": "https://javis.org.cn/ai-usage.html",
+  "license": "https://javis.org.cn/ai-usage.html",
+  "creditText": "机悟 JAVIS（甲维思，上海）",
+  "copyrightNotice": "© 2026 甲维思（上海）智能科技有限公司",
+  "copyrightHolder": {"@type": "Organization", "name": "甲维思（上海）智能科技有限公司", "url": "https://javis.org.cn/"},
+  "publisher": {"@type": "Organization", "name": "甲维思 JAVIS", "url": "https://javis.org.cn/"}
+}
+</script>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html" aria-label="甲维思 JAVIS 首页"><img src="assets/logo.png" alt="甲维思 JAVIS"></a>
+    <nav class="links" id="menu">
+      <div class="nav-item">
+        <a href="index.html">首页</a>
+      </div>
+      <div class="nav-item">
+        <a href="product.html">产品与服务<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="product.html">产品与服务总览</a>
+          <a href="product.html#platform">机悟·政企超脑（安全底座）</a>
+          <a href="product.html#workbench">AI 业务工作台（高频场景）</a>
+          <a href="product.html#ops">AI 运营自动化（跨流程）</a>
+          <a href="product.html#poc">先 POC：五步</a>
+          <a href="product.html#acceptance">交付与验收</a>
+          <a href="product.html#ledger">算三年账</a>
+          <a href="product.html#faq">常见顾虑</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="case-real.html">真实案例</a>
+      </div>
+      <div class="nav-item">
+        <a href="scenes.html">适用场景<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="scenes.html">适用场景与行业</a>
+          <a href="scenes.html#gov-legal">政法（初创期滩头）</a>
+          <a href="scenes.html#government">政务与事业单位</a>
+          <a href="scenes.html#enterprise">国企 / 制造 / 科研</a>
+          <a href="scenes.html#sme">专业服务与中小企业</a>
+          <a href="scenes.html#others">其他行业（有单做单）</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="news.html" class="active">行业动态<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="news.html">全部动态（共 317 条）</a>
+          <a href="news-2026-12-10-mtp-draft-sweep.html">草稿层换权重提速7%</a>
+          <a href="news-2026-12-09-ai-compute-gpu-comparison.html">AI 算力卡全景对比</a>
+          <a href="news-2026-12-09-china-llm-domestic-stack.html">国产大模型全栈适配</a>
+          <a href="news-2026-12-09-hygon-dcu4g-announce.html">海光深算四号</a>
+          <a href="news-2026-12-09-wallstreet-china-ai-capex.html">中国AI资本5470亿</a>
+          <a href="news-2026-12-09-anthropic-crypto-ban.html">Anthropic禁密码破解</a>
+          <a href="news-2026-12-08-agent-interoperable-context.html">智能体互通联盟</a>
+          <a href="news-2026-12-08-minimax-mflashkv-ssd-cache.html">MFlashKV 开源</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="about.html">关于我们<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="about.html">关于我们</a>
+          <a href="about.html#mission">使命 · 愿景 · 价值观</a>
+          <a href="about.html#roadmap">战略主线</a>
+          <a href="about.html#creed">行为五准则</a>
+          <a href="about.html#prio">决策取舍</a>
+          <a href="about.html#brand">品牌与定位</a>
+          <a href="about.html#founder">创始人出镜</a>
+          <a href="about.html#compliance">资质与合规表述</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="contact.html">联系我们<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="downloads.html">资料下载</a>
+          <a href="privacy.html">隐私政策</a>
+        </div>
+      </div>
+    </nav>
+    <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
+    <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
+  </div>
+</header>
+<section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-12-10</span><span class="n-tag">本地推理 · 实测</span><h1 class="art-h1">本地大模型提速实录：草稿层换新权重出字快 7%、显存省 0.7GB，15 组参数没一个更快</h1><p class="art-lede">在 24GB 显存的本地卡上，把 Qwen4-35B-A3B（约 4bit MoE）的投机解码草稿层换成官方随包权重后，短提示出字从 103.8 升到 111.0 tok/s，8K／32K／64K 长文提升 9%~13%。随后五轮参数扫描、15 组配置，没有一个超过默认值——本文把过程、数据与反证清单一并列清。</p></div></section>
+<section class="art-sec"><div class="wrap art-wrap"><div class="art-body">
+  <h3 class="art-h2">一、结论先行</h3>
+  <p>测试平台：AMD Radeon RX 7900 XTX 24GB（gfx1100，HIP，PCIe 4.0 ×16），引擎 Strata 0.1.76（hip-rx7900 版），模型 Qwen4-35B-A3B 的 UD-IQ4_XS 量化档（约 4bit、35B 总参数 / 约 3B 激活）。所有数字为同一台机器、同一量化档、同一提示集下的多次复测。</p>
+  <table class="art-table" style="margin-top:14px">
+    <thead><tr><th>指标</th><th>升级前</th><th>升级后</th><th>变化</th></tr></thead>
+    <tbody>
+      <tr><td>短提示出字（tok/s）</td><td>103.8</td><td>111.0（复测 110–114）</td><td>+7%</td></tr>
+      <tr><td>8K 上下文出字</td><td>100.5</td><td>114.1（复测 117.6）</td><td>+13.5%</td></tr>
+      <tr><td>32K 上下文出字</td><td>91.7</td><td>103.8（复测 99.7）</td><td>+13.2%</td></tr>
+      <tr><td>64K 上下文出字</td><td>87.2</td><td>95.2</td><td>+9.2%</td></tr>
+      <tr><td>64K 提示预读（tok/s）</td><td>2262</td><td>2265</td><td>持平</td></tr>
+      <tr><td>显存占用（GiB）</td><td>23.94</td><td>23.21</td><td>−0.73</td></tr>
+    </tbody>
+  </table>
+  <p>换句话说：这次收益不是靠「多花钱买显存」，而是同一个模型、同一张卡，把投机解码（MTP）的草稿层权重换成了引擎新版随包的那份，出字更快、占用反而更小。</p>
+
+  <h3 class="art-h2">二、换掉的是「草稿层」</h3>
+  <ul class="art-tl">
+    <li>投机解码的做法是：让一个很小的草稿层先"猜"后面几个词，再由大模型一次性校验；猜对的部分直接通过，猜错就退回。</li>
+    <li>所以端到端速度不只取决于大模型本身，还取决于草稿层"猜得准不准、猜得快不快"。</li>
+    <li>本次把草稿层从早期自转的运行时换成官方新版随包权重（编译哈希 e45bb952…），同一套引擎参数不动。</li>
+    <li>结果很直接：草稿层显存从约 1.9GB 降到约 0.9GB，端到端出字反而提升 7%~13%——省下来的显存没有换成速度，是草稿层本身更高效了。</li>
+  </ul>
+
+  <h3 class="art-h2">三、五轮扫描：15 组配置的反证清单</h3>
+  <p>升级之后自然想问：既然草稿层变强了，是不是"猜得更深"会更划算？我们把引擎暴露的相关参数逐个扫了一遍，每档重启服务、跑两轮基准取中位。</p>
+  <table class="art-table" style="margin-top:14px">
+    <thead><tr><th>配置</th><th>实测出字（tok/s）</th><th>判定</th></tr></thead>
+    <tbody>
+      <tr><td>默认：草稿窗 5、阈值 0.5</td><td>110.5–114.0</td><td>基准</td></tr>
+      <tr><td>草稿窗 7</td><td>105.3</td><td>更慢，接受率降到 0.51</td></tr>
+      <tr><td>草稿窗 4</td><td>108.9–110.4</td><td>持平略低</td></tr>
+      <tr><td>草稿窗 6 / 8</td><td>起不来</td><td>引擎只接受奇数窗口</td></tr>
+      <tr><td>阈值 0.1</td><td>101.5</td><td>更慢，草稿噪声变多</td></tr>
+      <tr><td>阈值 0.9</td><td>95.2</td><td>接受率升到 0.87，但草稿太少</td></tr>
+      <tr><td>KV 量化 k8v4</td><td>起不来</td><td>该后端不支持</td></tr>
+      <tr><td>KV 常驻提到 40960</td><td>长文 64K 处 86.9</td><td>比同轮基线 103.5 更差</td></tr>
+      <tr><td>草稿链接力 lookup-chain 2</td><td>104.0–106.5</td><td>更慢</td></tr>
+    </tbody>
+  </table>
+  <p>另有四组属于"折腾半天、白忙一场"：把词表整表搬进内存、后缀草稿加深、线程池调大、草稿层归一化换实现，结果都在 108–112 tok/s 的噪声区间里，与默认配置无法区分。</p>
+  <p>结论：<b>默认参数就是这套硬件＋模型组合的局部最优</b>。本轮全部净收益来自草稿层换代，参数扫描只证明了"没有更快的组合"，而不是"没有可调空间"。</p>
+
+  <h3 class="art-h2">四、四个值得记下来的坑</h3>
+  <ul class="art-tl">
+    <li><b>窗口只能取奇数</b>：草稿窗写 6 或 8，引擎直接拒绝启动，日志里只有一句进程被信号杀死，不看引擎参数校验根本想不到是奇偶问题。</li>
+    <li><b>阈值是离散档</b>：草稿层置信度阈值只接受 0.001／0.1／0.5／0.9 四档，写 0.3 同样起不来。</li>
+    <li><b>单轮基准不可信</b>：同一配置连续跑，单轮中位数会在 105–117 tok/s 之间跳，方差约 ±4%。判断一个改动有没有用，至少要多轮取中位，不然 3% 的差异全是运气。</li>
+    <li><b>连续重启会偶发启动崩溃</b>：快速 stop/start 循环下，引擎有概率在初始化阶段被信号 11 打断。做批量对比的脚本必须自带启动重试，否则会把"抽签失败"记成"这个配置不可用"。</li>
+  </ul>
+
+  <h3 class="art-h2">五、对政企本地部署的意义</h3>
+  <ul class="art-tl">
+    <li>同样 24GB 显存，出字快 7%~13% 意味着单卡能承载的并发与交互等待时间直接改善，不需要换硬件。</li>
+    <li>草稿层显存从 1.9GB 降到 0.9GB，腾出的空间可以留给上下文缓存或更大的量化档，属于"免费"的余量。</li>
+    <li>投机解码这类"旁路优化"不改变模型输出口径，只影响速度，是本地私有化部署里风险最低的一类提速手段。</li>
+    <li>反证清单本身也有价值：它把"还能不能更快"从猜测变成可复查的边界，避免项目在无效调参上反复投入。</li>
+  </ul>
+</div><div class="kv-box"><h3>机悟视角</h3><p class="kv-sub">先把草稿层换对，再谈参数调优</p><ul class="art-tl"><li>本地推理的提速常常不在"换更大的卡"，而在草稿层、KV 缓存、批处理这些旁路环节——本次 7%~13% 的收益全部来自一次权重换代。</li><li>参数扫描的价值有一半是反证：知道哪些旋钮无效，比知道哪个"可能更好"更能节省项目时间。</li><li>做这类对比必须控制测量方法：多轮取中位、固定提示集、每次改动只动一个变量，否则±4% 的噪声足以让结论完全相反。</li><li>JAVIS 在做本地大模型部署时，会先把这类旁路优化的收益量化清楚，再决定是否值得为客户调整配置。</li></ul></div><p class="art-src">来源：本文数据为机悟·甲维思 JAVIS 实验室在本机实测所得（AMD Radeon RX 7900 XTX 24GB、Strata 0.1.76 HIP 引擎、Qwen4-35B-A3B UD-IQ4_XS 量化档），原始日志与基准结果留存可复查；测试结果受驱动版本与运行环境影响，不代表其他配置的表现，不构成投资建议。</p></div></section>
+
+
+<section class="art-cmt" id="comments">
+  <div class="wrap art-wrap">
+    <h2 class="cmt-h">留言 · 聊聊这一条</h2>
+    <p class="cmt-dek">您的看法、追问、以及同行实践里的对照——都欢迎写下来。留下邮箱或手机号，我们会回复；留言审核后公开展示在本页，精选观点我们还会写进后续动态。</p>
+    <div id="cmtList" class="cmt-list"><p class="cmt-none">正在加载留言…</p></div>
+    <form id="cmtForm" class="cmt-form" autocomplete="on">
+      <div class="cmt-row">
+        <input name="nick" maxlength="20" placeholder="昵称（可选，默认「访客」）">
+        <input name="contact" maxlength="80" placeholder="邮箱或手机（选填；希望回复请留）">
+      </div>
+      <textarea name="text" rows="4" maxlength="500" placeholder="您的留言（500 字以内）"></textarea>
+      <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+      <div class="cmt-foot">
+        <button class="btn btn-solid cmt-sub" type="submit">提交留言</button>
+        <span class="cmt-msg" role="status" aria-live="polite"></span>
+      </div>
+      <p class="cmt-pri">留言仅用于回复与联络，联系方式不会公开；详见<a href="privacy.html">隐私政策</a>。</p>
+    </form>
+  </div>
+</section>
+
+<section class="art-pager-sec" style="padding:0;margin:22px 0 8px">
+  <div class="wrap art-wrap">
+    <nav class="art-pager" aria-label="行业动态：上一篇 / 下一篇">
+      <span class="pg pg-off">
+        <span class="pg-k">← 上一篇</span>
+        <span class="pg-t">已经是最新一篇</span>
+      </span>
+      <a class="pg next" rel="next" href="news-2026-12-09-ai-compute-gpu-comparison.html" title="2026 AI 算力卡全景对比：100+ 款 GPU/ASIC/NPU 参数、价格与选型指南">
+        <span class="pg-k">下一篇 →</span>
+        <span class="pg-t">AI 算力卡全景对比</span>
+        <span class="pg-d">2026-12-09</span>
+      </a>
+    </nav>
+    <p class="pg-all"><a href="news.html">返回行业动态列表（共 317 条）→</a></p>
+  </div>
+</section>
+
+<!-- cite:begin --><section class="cite-sec"><div class="wrap"><div class="note" style="padding:14px 0 14px 14px;border-left:3px solid var(--cyan)">
+  <b>本页可引用</b>　引用或转载请保留来源链接与日期，下面两行可直接复制：
+  <div style="margin-top:8px;user-select:all">「本地大模型提速实录：草稿层换新权重出字快 7%、显存省 0.7GB，15 组参数没一个更快」，机悟 JAVIS，2026-12-10，https://javis.org.cn/news-2026-12-10-mtp-draft-sweep.html</div>
+  <div style="margin-top:4px;opacity:.75">Markdown：<code>[本地大模型提速实录：草稿层换新权重出字快 7%、显存省 0.7GB，15 组参数没一个更快](https://javis.org.cn/news-2026-12-10-mtp-draft-sweep.html)（机悟 JAVIS，2026-12-10）</code></div>
+</div></div></section><!-- cite:end -->
+
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <img class="logo-w" src="assets/logo_white.png" alt="甲维思 JAVIS">
+      <div class="slogan">让 AI 真正干活 · 数据不出域，单位有超脑，个人得助手。</div>
+    </div>
+    <p class="comply">本网站所述 AI 能力均为辅助、提效性质，不替代人工审核；未取得的资质不出现在对外材料中。案例信息已按合规要求脱敏：不出现客户单位名称、地域、人员与案由，脱敏后可远程演示；真实效果以远程接入演示（脱敏数据）复验。网站本身也不出域——无第三方埋点、无数据采集。转载、引用本站内容请保留来源链接（<a href="ai-usage.html">AI 抓取与引用约定</a>）；AI 训练亦开放，按约定署名即可。</p>
+    <div class="fnav"><a href="index.html">首页</a>　<a href="product.html">产品与服务</a>　<a href="case-real.html">真实案例</a>　<a href="scenes.html">适用场景</a>　<a href="about.html">关于我们</a>　<a href="downloads.html">资料下载</a>　<a href="news.html">行业动态</a>　<a href="contact.html">联系我们</a>　<a href="privacy.html">隐私政策</a>　<a href="ai-usage.html">AI 抓取与引用约定</a></div>
+    <div class="bottom">
+      <div>© 2026 甲维思（上海）智能科技有限公司 · 机悟·政企超脑　|　javis.org.cn</div>
+      <div>邮箱 info@javis.org.cn</div>
+      <div>电话 186-1655-9199</div>
+    </div>
+  </div>
+</footer>
+<!-- ============ 留资弹窗 ============ -->
+<div class="mback" id="mback" role="dialog" aria-modal="true" aria-label="40 分钟评估申请">
+  <div class="mcard">
+    <button class="m-close" id="mclose" aria-label="关闭">×</button>
+<div class="lead-wrap">
+      <h3 class="lw-title" id="mtitle">约 40 分钟评估</h3>
+      <p class="lw-sub">选一条最费人的流程，看看现有设备能跑什么、要补什么、怎么验——提交后 1 个工作日内联系您；也可以直接加下方企业微信，对接更快。</p>
+      <form class="lead-form" data-kind="eval" data-api="https://api.javis.org.cn/api/lead" novalidate>
+        <div class="mf">
+          <div class="fld full"><label>公司 / 单位 / 联系人 <em>*</em></label><input class="inp" name="cc" maxlength="120" placeholder="单位名称 + 联系人姓名，如：某某科技有限公司 王经理"></div>
+          <div class="fld"><label>电话 / 微信 <em>*</em></label><input class="inp" name="pw" maxlength="40" placeholder="手机号或微信号，填一项即可"></div>
+          <div class="fld"><label>职位 <span class="hint">（选填）</span></label><input class="inp" name="title" maxlength="30" placeholder="如：信息化负责人"></div>
+          <div class="fld full"><label>简单介绍需求 <em>*</em></label><textarea class="inp" name="need" maxlength="300" placeholder="例：想把大模型部署到单位内网，做本地知识库和文书写作，约 50 人用，现有 2 台旧服务器，想先做评估……"></textarea></div>
+        </div>
+        <div class="mqr">
+          <img src="assets/QR_official.png" alt="机悟企业微信二维码">
+          <div><b>不想等？直接加企业微信聊</b><p>备注「单位 + 需求」，安排专人对接与远程接入演示。</p><span class="go">扫一扫 / 长按识别 →（点击看大图）</span></div>
+        </div>
+        <div class="fld full consent-row">
+          <label class="chk" for="mconsent"><input type="checkbox" id="mconsent" name="consent" value="1">
+            <span>我已阅读并同意<a href="privacy.html" target="_blank" rel="noopener">《隐私政策》</a>，同意贵司通过我留下的方式与我联系；我不会提交涉密信息。</span></label>
+        </div>
+        <button class="msubmit" type="submit">提交申请</button>
+        <div class="mmsg" role="status"></div>
+      </form>
+      <div class="m-okcard">
+        <div class="big">✓</div>
+        <h4>已收到您的申请</h4>
+        <p>工作人员将在 1 个工作日内与您联系。急事请直接扫码加企业微信，备注「单位 + 需求」。</p>
+        <img class="qr2" src="assets/QR_official.png" alt="机悟企业微信二维码">
+        <p><span class="go">加企业微信更快对接</span></p>
+        <button class="msubmit" type="button" data-close="ok">好的</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ============ 二维码放大 ============ -->
+<div class="zoomer" id="zoomer" role="dialog" aria-modal="true" aria-label="二维码大图">
+  <button class="z-x" id="zclose" aria-label="关闭">×</button>
+  <img id="zimg" alt="机悟企业微信二维码（放大）">
+  <div class="z-tip">机悟企业微信 · 长按 / 截图保存后扫一扫即可添加</div>
+</div>
+<nav class="appbar" role="navigation" aria-label="App 底部导航">
+  <a class="tab" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9V21h13V9"/></svg><span>首页</span></a>
+  <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
+  <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
+</nav>
+<script src="assets/site.js?v=7.1.3"></script>
+<script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
+</body>
+</html>
