@@ -6,7 +6,39 @@
     <atom:link href="https://javis.org.cn/feed.xml" rel="self" type="application/rss+xml"/>
     <description>与数据安全、云端 AI 可用性、本地化部署密切相关的重大公开事件与合规解读。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Thu, 10 Dec 2026 10:06:39 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 10:11:29 +0000</lastBuildDate>
+    <item>
+      <title>中国信通院 12 月"方升"大模型基准公布：30 余款模型 132 次评测，国产仅 MiniMax M4 入围综合前十</title>
+      <link>https://javis.org.cn/news-2026-12-10-caict-facttest-dec.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-10-caict-facttest-dec.html</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+      <category>大模型评测 · 国产模型</category>
+      <description>工信部直属单位中国信通院 12 月 9 日发布最新一轮"方升"大模型基准测试结果，对国内外 30 余个大模型或智能体进行了 132 次系统评估。Anthropic Claude Fable 5.2 位居综合能力榜首，MiniMax M4 以 61.5 分成为前十名中唯一国产模型。2026 年大模型综合能力较上年提升超 30%。</description>
+    </item>
+    <item>
+      <title>谷歌 Gemini 智能体全球开放：AI 同事 minis 拥有独立邮箱，Fortune 100 近九成已接入</title>
+      <link>https://javis.org.cn/news-2026-12-10-gemini-agent-minis.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-10-gemini-agent-minis.html</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+      <category>AI 智能体 · 企业服务</category>
+      <description>谷歌面向全球企业开放 Gemini 智能体并推出 AI 同事 minis——拥有独立 Workspace 账号和邮箱，可参与群聊、处理入职与周报等事务。Fortune 100 近 90% 已使用 Gemini，全平台知识工作者席位超 1 亿。</description>
+    </item>
+    <item>
+      <title>博通 Q4 AI 半导体收入 223 亿美元同比增 245%：定制 XPU 正快速抢占英伟达 GPU 份额</title>
+      <link>https://javis.org.cn/news-2026-12-10-broadcom-xpu-223b.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-10-broadcom-xpu-223b.html</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+      <category>AI 算力 · 芯片产业</category>
+      <description>博通 2026 财年 Q4 AI 半导体业务收入 223 亿美元（同比+245%），其中 XPU 定制芯片占 75%、同比增 270%。CEO 陈福阳称已与全部 5 家前沿大模型厂商合作，2027 财年 AI 收入指引上调至 1250 亿美元。</description>
+    </item>
+    <item>
+      <title>中国大模型 API 调用量连续 32 周全球第一：DeepSeek 单款模型周消耗 85.9 万亿 Token</title>
+      <link>https://javis.org.cn/news-2026-12-10-china-llm-32weeks.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-10-china-llm-32weeks.html</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+      <category>大模型生态 · API 市场</category>
+      <description>OpenRouter 最新周报：中国大模型调用量已连续 32 周超过美国。DeepSeek V4.1 Flash 1017 连续七周榜首，单款模型周调用量 85.9 万亿 Token，超过第二至第十名的总和。中国模型占前十名调用量 57.6%。</description>
+    </item>
     <item>
       <title>本地大模型提速实录：草稿层换新权重出字快 7%、显存省 0.7GB，15 组参数没一个更快</title>
       <link>https://javis.org.cn/news-2026-12-10-mtp-draft-sweep.html</link>
