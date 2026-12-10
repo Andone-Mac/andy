@@ -6,7 +6,15 @@
     <atom:link href="https://javis.org.cn/feed.xml" rel="self" type="application/rss+xml"/>
     <description>与数据安全、云端 AI 可用性、本地化部署密切相关的重大公开事件与合规解读。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Thu, 10 Dec 2026 10:11:29 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 14:10:09 +0000</lastBuildDate>
+    <item>
+      <title>DeepSeek 传以 2500 亿美元估值冲刺科创板：2027 年 2 月初递表、较 10 月估值近 3 倍，公司尚未回应</title>
+      <link>https://javis.org.cn/news-2026-12-10-deepseek-ipo-250b.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-10-deepseek-ipo-250b.html</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+      <category>资本动态 · 国产大模型</category>
+      <description>路透 12 月 10 日独家：两位知情人士称 DeepSeek 正寻求以约 2500 亿美元（约合人民币 1.67 万亿元）估值 IPO，计划最晚 2027 年 2 月初提交上海上市申请、争取年中挂牌；若实现约为 10 月估值的近 3 倍。时间表与估值均未定案，公司尚未回应置评。</description>
+    </item>
     <item>
       <title>中国信通院 12 月"方升"大模型基准公布：30 余款模型 132 次评测，国产仅 MiniMax M4 入围综合前十</title>
       <link>https://javis.org.cn/news-2026-12-10-caict-facttest-dec.html</link>
