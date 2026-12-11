@@ -6,7 +6,47 @@
     <atom:link href="https://javis.org.cn/feed.xml" rel="self" type="application/rss+xml"/>
     <description>与数据安全、云端 AI 可用性、本地化部署密切相关的重大公开事件与合规解读。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Thu, 10 Dec 2026 14:10:09 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 10:11:34 +0000</lastBuildDate>
+    <item>
+      <title>中国 Kimi 首款 Flash 模型要用国产芯片跑：主打更便宜更快，K3 曾因算力触顶暂停新用户付费订阅</title>
+      <link>https://javis.org.cn/news-2026-12-11-kimi-flash-domestic-chip.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-11-kimi-flash-domestic-chip.html</guid>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
+      <category>国产大模型 · 芯片适配</category>
+      <description>晚点 LatePost 12 月 10 日独家：月之暗面近期将发布首款 Flash 模型，目前已有体验版，这款模型将能用国产芯片推理。Flash 类模型参数普遍更小，除 5520 亿参数的 DeepSeek V4.1 Flash 外，主流 Flash 多在 2000 亿至 4000 亿之间。K3 发布三天后曾因请求量接近算力集群承载上限，一度暂停新用户付费订阅。</description>
+    </item>
+    <item>
+      <title>中国智谱 1.496 亿元列天津武清「词元工厂」第一中标候选人：区级 MaaS 平台 12 个月建成、运营 5 年</title>
+      <link>https://javis.org.cn/news-2026-12-11-zhipu-wuqing-maas-149m.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-11-zhipu-wuqing-maas-149m.html</guid>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
+      <category>政企落地 · MaaS</category>
+      <description>天津市武清区数据产业发展有限公司「词元工厂 MaaS 平台和应用建设项目」12 月 10 日公示结束，北京智谱华章以 1.496 亿元（14960.5 万元）投标报价位列第一中标候选人。项目建设含区级 MaaS 平台与 AI 教育普惠、AI 科创一体化人才培养、风险减量智能服务三大应用，12 个月内建成、运营期 5 年。</description>
+    </item>
+    <item>
+      <title>英伟达对区域云厂商改「只租不卖」：Vera Rubin 起产权永归英伟达，机器用到退役也不能转售</title>
+      <link>https://javis.org.cn/news-2026-12-11-nvidia-rent-only-vera-rubin.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-11-nvidia-rent-only-vera-rubin.html</guid>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
+      <category>算力供给 · 出口管制</category>
+      <description>黄仁勋 12 月 10 日向美国众议院情报委员会提交的书面证词披露：英伟达将向区域云服务商提供完整一体化计算系统，并在整个使用寿命期保留所有权，首批适用于 Vera Rubin；云商需披露最终用户、接受定期实地检查与软件监控。据《金融时报》，该调整不涉及美国大型科技客户。</description>
+    </item>
+    <item>
+      <title>谷歌语音转写一次能处理 8 小时录音：93 种语言、词级时间戳，1000 分钟约 3.2 美元</title>
+      <link>https://javis.org.cn/news-2026-12-11-gemini-transcribe-8h.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-11-gemini-transcribe-8h.html</guid>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
+      <category>语音 AI · 企业应用</category>
+      <description>谷歌 12 月 10 日发布 Gemini Transcribe 1 与 Gemini Transcribe Live 1：前者面向长音频批量转写，单次最长 8 小时、93 种语言、词级时间戳，15 分钟内音频最多区分 8 位说话人，处理速度比上一代快约 30%，1000 分钟约 3.2 美元；后者面向实时流式与 8 kHz 电话线路，支持 88 种语言。</description>
+    </item>
+    <item>
+      <title>MiniMax 开放内部模型 MIM 小范围内测：只给受信任机构与企业，公开版 M4 反而砍掉前沿能力</title>
+      <link>https://javis.org.cn/news-2026-12-11-minimax-mim-invite.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-11-minimax-mim-invite.html</guid>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
+      <category>大模型安全 · 机构内测</category>
+      <description>MiniMax 12 月 11 日宣布，内部模型 MIM（MiniMax Internal Model）向受信任的机构、企业和研究人员开放小范围内测。公司称研发 M4 时发现模型在前沿研究（如已披露的密码学研究）中出现超出预期的能力，因此采取分级发布：公开版 M4 限制部分前沿能力，MIM 保留部分领域最前沿能力。</description>
+    </item>
     <item>
       <title>DeepSeek 传以 2500 亿美元估值冲刺科创板：2027 年 2 月初递表、较 10 月估值近 3 倍，公司尚未回应</title>
       <link>https://javis.org.cn/news-2026-12-10-deepseek-ipo-250b.html</link>
