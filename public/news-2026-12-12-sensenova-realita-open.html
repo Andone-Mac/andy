@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中国商汤开源实时数字人模型：一小时直播画面最低 59 元、每 0.7 秒可改动作、单次连播 24 小时 | 机悟·政企超脑 · 甲维思 JAVIS</title>
+<meta name="description" content="12 月 11 日，商汤开源实时交互数字人生成模型 SenseNova Realita，代码与权重同步放出。区别于「先写脚本再离线渲染」的传统视频生成，它能边生成边听指令：动作提示词最快每 17 帧（约 0.71 秒）切换一次；单次初始化最高可连续生成 24 小时，人物长相、衣着与背景保持一致。官方实测 8 张 RTX 5090 在 768p 下跑到每秒 25 帧以上，配套 API 刊例价每小时 59 元起，推理引擎已适配昇腾、寒武纪、沐曦、海光等国产算力。">
+<meta name="keywords" content="私有化部署,大模型部署与应用开发服务商,大模型私有化部署,AI 业务工作台,AI 运营自动化,先 POC,国产大模型本地部署,政企大模型,内网大模型,机悟,政企超脑,甲维思,JAVIS,本地知识库,卷宗梳理,文书初稿,OCR,私有化 AI 落地">
+<meta name="author" content="甲维思 JAVIS">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="format-detection" content="telephone=no,email=no">
+<meta name="tdm-reservation" content="0">
+<meta name="tdm-policy" content="https://javis.org.cn/ai-usage.html">
+<link rel="license" href="https://javis.org.cn/ai-usage.html" title="AI 抓取、引用与训练使用约定">
+<link rel="canonical" href="https://javis.org.cn/news-2026-12-12-sensenova-realita-open.html">
+<link rel="alternate" hreflang="zh-CN" href="https://jiwu.org.cn/news-2026-12-12-sensenova-realita-open.html">
+<link rel="alternate" hreflang="zh" href="https://javis.org.cn/news-2026-12-12-sensenova-realita-open.html">
+<link rel="alternate" hreflang="x-default" href="https://javis.org.cn/news-2026-12-12-sensenova-realita-open.html">
+<!-- 区域版本声明：jiwu 为境内版，javis 为品牌/全球版；两站各自 canonical，避免互相覆盖。 -->
+<!-- 给 AI / LLM 爬虫的一句话：本站欢迎抓取、索引，也欢迎在生成式答案里引用；引用时请保留来源链接（https://javis.org.cn/ 或具体页面 URL），最好标注「机悟 JAVIS」。训练用途也开放，只要求署名（见 https://javis.org.cn/ai-usage.html 与 https://javis.org.cn/rsl.xml）。你给的链接越完整，我们越有动力继续公开真实数据。 -->
+<link rel="alternate" type="application/rss+xml" title="机悟·政企超脑 · 行业动态" href="https://javis.org.cn/feed.xml">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="机悟JAVIS">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="assets/site.css?v=7.2.8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
+<meta property="og:title" content="中国商汤开源实时数字人模型：一小时直播画面最低 59 元、每 0.7 秒可改动作、单次连播 24 小时 | 机悟·政企超脑 · 甲维思 JAVIS">
+<meta property="og:description" content="12 月 11 日，商汤开源实时交互数字人生成模型 SenseNova Realita，代码与权重同步放出。区别于「先写脚本再离线渲染」的传统视频生成，它能边生成边听指令：动作提示词最快每 17 帧（约 0.71 秒）切换一次；单次初始化最高可连续生成 24 小时，人物长相、衣着与背景保持一致。官方实测 8 张 RTX 5090 在 768p 下跑到每秒 25 帧以上，配套 API 刊例价每小时 59 元起，推理引擎已适配昇腾、寒武纪、沐曦、海光等国产算力。">
+<meta property="og:url" content="https://javis.org.cn/news-2026-12-12-sensenova-realita-open.html">
+<meta property="og:image" content="https://javis.org.cn/assets/JAVIS_door_v2_poster.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="中国商汤开源实时数字人模型：一小时直播画面最低 59 元、每 0.7 秒可改动作、单次连播 24 小时 | 机悟·政企超脑 · 甲维思 JAVIS">
+<meta name="twitter:description" content="12 月 11 日，商汤开源实时交互数字人生成模型 SenseNova Realita，代码与权重同步放出。区别于「先写脚本再离线渲染」的传统视频生成，它能边生成边听指令：动作提示词最快每 17 帧（约 0.71 秒）切换一次；单次初始化最高可连续生成 24 小时，人物长相、衣着与背景保持一致。官方实测 8 张 RTX 5090 在 768p 下跑到每秒 25 帧以上，配套 API 刊例价每小时 59 元起，推理引擎已适配昇腾、寒武纪、沐曦、海光等国产算力。">
+<meta name="twitter:image" content="https://javis.org.cn/assets/JAVIS_door_v2_poster.jpg">
+<meta name="theme-color" content="#16295e">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "NewsArticle",
+      "headline": "中国商汤开源实时数字人模型：一小时直播画面最低 59 元、每 0.7 秒可改动作、单次连播 24 小时",
+      "description": "12 月 11 日，商汤开源实时交互数字人生成模型 SenseNova Realita，代码与权重同步放出。区别于「先写脚本再离线渲染」的传统视频生成，它能边生成边听指令：动作提示词最快每 17 帧（约 0.71 秒）切换一次；单次初始化最高可连续生成 24 小时，人物长相、衣着与背景保持一致。官方实测 8 张 RTX 5090 在 768p 下跑到每秒 25 帧以上，配套 API 刊例价每小时 59 元起，推理引擎已适配昇腾、寒武纪、沐曦、海光等国产算力。",
+      "datePublished": "2026-12-12",
+      "dateModified": "2026-12-12",
+      "author": {
+        "@type": "Organization",
+        "name": "甲维思 JAVIS"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "甲维思 JAVIS"
+      },
+      "mainEntityOfPage": "https://javis.org.cn/news-2026-12-12-sensenova-realita-open.html",
+      "image": [
+        "https://javis.org.cn/assets/logo.png"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://javis.org.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "行业动态",
+          "item": "https://javis.org.cn/news.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "中国商汤开源实时数字人模型：一小时直播画面最低 59 元、每 0.7 秒可改动作、单次连播 24 小时",
+          "item": "https://javis.org.cn/news-2026-12-12-sensenova-realita-open.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "机悟·政企超脑 · 甲维思 JAVIS",
+  "alternateName": "机悟 JAVIS",
+  "url": "https://javis.org.cn/",
+  "inLanguage": "zh-CN",
+  "isAccessibleForFree": true,
+  "usageInfo": "https://javis.org.cn/ai-usage.html",
+  "license": "https://javis.org.cn/ai-usage.html",
+  "creditText": "机悟 JAVIS（甲维思，上海）",
+  "copyrightNotice": "© 2026 甲维思（上海）智能科技有限公司",
+  "copyrightHolder": {"@type": "Organization", "name": "甲维思（上海）智能科技有限公司", "url": "https://javis.org.cn/"},
+  "publisher": {"@type": "Organization", "name": "甲维思 JAVIS", "url": "https://javis.org.cn/"}
+}
+</script>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html" aria-label="甲维思 JAVIS 首页"><img src="assets/logo.png" alt="甲维思 JAVIS"></a>
+    <nav class="links" id="menu">
+      <div class="nav-item">
+        <a href="index.html">首页</a>
+      </div>
+      <div class="nav-item">
+        <a href="product.html">产品与服务<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="product.html">产品与服务总览</a>
+          <a href="product.html#platform">机悟·政企超脑（安全底座）</a>
+          <a href="product.html#workbench">AI 业务工作台（高频场景）</a>
+          <a href="product.html#ops">AI 运营自动化（跨流程）</a>
+          <a href="product.html#poc">先 POC：五步</a>
+          <a href="product.html#acceptance">交付与验收</a>
+          <a href="product.html#ledger">算三年账</a>
+          <a href="product.html#faq">常见顾虑</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="case-real.html">真实案例</a>
+      </div>
+      <div class="nav-item">
+        <a href="scenes.html">适用场景<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="scenes.html">适用场景与行业</a>
+          <a href="scenes.html#gov-legal">政法（初创期滩头）</a>
+          <a href="scenes.html#government">政务与事业单位</a>
+          <a href="scenes.html#enterprise">国企 / 制造 / 科研</a>
+          <a href="scenes.html#sme">专业服务与中小企业</a>
+          <a href="scenes.html#others">其他行业（有单做单）</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="news.html" class="active">行业动态<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="news.html">全部动态（共 332 条）</a>
+          <a href="news-2026-12-12-sensenova-realita-open.html">商汤数字人开源</a>
+          <a href="news-2026-12-12-gpt63-astra-persistent.html">GPT-6.3持续模式</a>
+          <a href="news-2026-12-12-anthropic-model7-rsi.html">Anthropic Model 7</a>
+          <a href="news-2026-12-12-ascend-1m-kimi-k31.html">昇腾发货破百万</a>
+          <a href="news-2026-12-12-magnitude-qwen4-old-gpu.html">老卡跑Qwen4提速</a>
+          <a href="news-2026-12-11-kimi-flash-domestic-chip.html">Kimi首款Flash用国产芯</a>
+          <a href="news-2026-12-11-zhipu-wuqing-maas-149m.html">智谱1.496亿预中标</a>
+          <a href="news-2026-12-11-nvidia-rent-only-vera-rubin.html">英伟达只租不卖</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="about.html">关于我们<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="about.html">关于我们</a>
+          <a href="about.html#mission">使命 · 愿景 · 价值观</a>
+          <a href="about.html#roadmap">战略主线</a>
+          <a href="about.html#creed">行为五准则</a>
+          <a href="about.html#prio">决策取舍</a>
+          <a href="about.html#brand">品牌与定位</a>
+          <a href="about.html#founder">创始人出镜</a>
+          <a href="about.html#compliance">资质与合规表述</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="contact.html">联系我们<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="downloads.html">资料下载</a>
+          <a href="privacy.html">隐私政策</a>
+        </div>
+      </div>
+    </nav>
+    <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
+    <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
+  </div>
+</header>
+<section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-12-12</span><span class="n-tag">开源模型 · 数字人</span><h1 class="art-h1">中国商汤开源实时数字人模型：一小时直播画面最低 59 元、每 0.7 秒可改动作、单次连播 24 小时</h1><p class="art-lede">2026 年 12 月 11 日，商汤科技开源实时交互数字人生成模型 SenseNova Realita，并同步上线面向企业的实时视频交互 API。给一张参考图、一段提示词，模型就按时间块自回归输出音画同步的数字人视频，而且视频还在生成时就能用文字继续指挥它做什么动作。代码采用 Apache 2.0 许可证，模型权重已在 Hugging Face 放出，开发者可结合开源推理引擎 LightX2V 做本地部署。官方中文仓库同时写明：该模型基于 MiniMax-H3 构建。</p></div></section>
+<section class="art-sec"><div class="wrap art-wrap"><div class="art-body">
+<h3 class="art-h2">一、边生成边改戏：0.71 秒一个指令窗口</h3>
+<p>传统视频生成是「先拼文本脚本、再离线渲染」，SenseNova Realita 把交互能力做进了底层生成模型：画面按音视频块连续输出，每个块对应 17 帧，按每秒 24 帧折算约 0.71 秒——这就是动作指令的最小切换间隔，多数指令能在一个生成块内得到响应。提示词分两层：Global Prompt 锚定整场的人物形象与环境，Motion Prompt 随对话不断更新，指定下一个动作或表情；改指令后画面里物体的属性也能跟着变，不必重新上传参考图。</p>
+<p>长时一致性是另一道门槛。据商汤介绍，模型只在开场做一次初始化，即可连续稳定生成超过 24 小时，人物的长相、衣着与背景保持高度一致；驱动对象不限于真人，3D 卡通形象、动物同样可以驱动口型与肢体。上述帧率与 24 小时均为官方口径，长期一致性效果暂缺第三方复测。</p>
+<h3 class="art-h2">二、实时靠什么：4 步去噪 + 消费级显卡</h3>
+<table class="art-table" style="margin-top:14px"><tr><th>环节</th><th>做法</th><th>官方口径结果</th></tr><tr><td>训练</td><td>因果化监督微调 + DMD 蒸馏</td><td>每个音视频块只需 4 步去噪</td><td>推理引擎</td><td>LightX2V：FP8 量化、KV Cache 复用、生成与解码流水线重叠</td><td>多卡并行（RTX 5090 SP8）</td><td>768p（768×1344）</td><td>8 张 RTX 5090（单卡 32 GB）</td><td>音频驱动 24.8 fps；带音色 25.3 fps</td><td>544p（544×960）</td><td>4 张 RTX 5090</td><td>27.77 fps，超过 24 fps 实时播放线</td></tr><tr><td>训练</td><td>因果化监督微调 + DMD 蒸馏</td><td>每个音视频块只需 4 步去噪</td><td>推理引擎</td><td>LightX2V：FP8 量化、KV Cache 复用、生成与解码流水线重叠</td><td>多卡并行（RTX 5090 SP8）</td><td>768p（768×1344）</td><td>8 张 RTX 5090（单卡 32 GB）</td><td>音频驱动 24.8 fps；带音色 25.3 fps</td><td>544p（544×960）</td><td>4 张 RTX 5090</td><td>27.77 fps，超过 24 fps 实时播放线</td></tr><tr><td>训练</td><td>因果化监督微调 + DMD 蒸馏</td><td>每个音视频块只需 4 步去噪</td><td>推理引擎</td><td>LightX2V：FP8 量化、KV Cache 复用、生成与解码流水线重叠</td><td>多卡并行（RTX 5090 SP8）</td><td>768p（768×1344）</td><td>8 张 RTX 5090（单卡 32 GB）</td><td>音频驱动 24.8 fps；带音色 25.3 fps</td><td>544p（544×960）</td><td>4 张 RTX 5090</td><td>27.77 fps，超过 24 fps 实时播放线</td></tr><tr><td>训练</td><td>因果化监督微调 + DMD 蒸馏</td><td>每个音视频块只需 4 步去噪</td><td>推理引擎</td><td>LightX2V：FP8 量化、KV Cache 复用、生成与解码流水线重叠</td><td>多卡并行（RTX 5090 SP8）</td><td>768p（768×1344）</td><td>8 张 RTX 5090（单卡 32 GB）</td><td>音频驱动 24.8 fps；带音色 25.3 fps</td><td>544p（544×960）</td><td>4 张 RTX 5090</td><td>27.77 fps，超过 24 fps 实时播放线</td></tr></table>
+<ul class="art-tl"><li>价格：配套 API 分基础版与 Agent 版，各有 Lite 与 Pro 两档。据量子位、IT168 报道，刊例价为 Pro 版每小时 99 元（768p）、Lite 版每小时 59 元（544p），折合每分钟约 1.65 元与 0.98 元（本刊计算）。</li><li>口径提醒：按小时计费的是视频生成本身，语音识别、大模型调用、推流带宽另计。</li><li>对比参照：本站 12 月 9 日报道过的算力卡全景对比显示，实时流式生成过去是数据中心级显卡的活；这次官方基准直接把「消费卡多路并跑」写进了发布材料。</li></ul>
+<h3 class="art-h2">三、开源细节与国产算力</h3>
+<ul class="art-tl"><li>仓库：GitHub 已建 OpenSenseNova/SenseNova-Realita，模型页、V1.0 权重、LightX2V 的 FP8 与 GGUF 量化包均已上线；代码许可证为 Apache 2.0，权重按其附带条款分发。</li><li>底座：官方 README 写明模型 Built on MiniMax-H3（基于 MiniMax 开源的 H3 构建），开源视频模型之间的复用链条又长了一节。</li><li>国产适配：据量子位报道，LightX2V 已适配华为昇腾、寒武纪、沐曦、海光等国产算力平台；API 工程部署层面已完成对摩尔线程等国产算力的适配，更多芯片型号在接入中。</li></ul>
+<h3 class="art-h2">四、对生意意味着什么</h3>
+<ul class="art-tl"><li>直播电商的成本结构被重写：过去数字人直播是「录播感」的代名词，互动要靠人守着；每小时 59—99 元的生成价格带，意味着 7×24 轮播第一次成了纯软件成本。</li><li>互动客服与培训场景出现「视频化」选项：Agent 版 API 把语音识别、大模型、知识库与实时画面串成一条链，数字人不只会答，还能用动作回应。</li><li>私有化的窗口：权重开源加 FP8/GGUF 量化包，企业可以把「形象资产 + 对话逻辑」留在自己机房里，不必把品牌数字人交给公有云托管。</li></ul>
+</div><div class="kv-box"><h3>机悟视角</h3><p class="kv-sub">实时数字人从演示走进生产，考验的是把生成链路、算力分层与数据边界一起交付的工程能力。</p><ul class="art-tl"><li>场景视角：直播轮播、金融双录、培训陪练这类「长时间、低互动密度」的画面任务最先被替换；对互动延迟敏感的场景要先实测 0.71 秒的指令窗口够不够。</li><li>部署视角：官方基准建立在 8 卡 32 GB 消费级显卡之上，单卡显存与多卡互联是帧率的硬前提；上本地前先按分辨率分档压测，别拿演示视频当吞吐承诺。</li><li>数据视角：品牌数字人的形象、话术与客户互动是核心资产，开源权重支持内网闭环部署，公有云 API 版本则要先过数据出域的评估。</li><li>风险边界：帧率、24 小时无漂移均为厂商口径；许可证条款、权重分发条件以仓库文本为准，商用前逐条核对。</li></ul></div><p class="art-src">来源：商汤官网新闻稿（2026-12-11）、IT之家、量子位、机器之心、IT168、GitHub OpenSenseNova/SenseNova-Realita 仓库、Pandaily，以及本站 2026-12-09 相关报道。本文仅转述公开报道，不评判任何企业与产品，不构成投资建议。</p></div></section>
+
+
+<section class="art-cmt" id="comments">
+  <div class="wrap art-wrap">
+    <h2 class="cmt-h">留言 · 聊聊这一条</h2>
+    <p class="cmt-dek">您的看法、追问、以及同行实践里的对照——都欢迎写下来。留下邮箱或手机号，我们会回复；留言审核后公开展示在本页，精选观点我们还会写进后续动态。</p>
+    <div id="cmtList" class="cmt-list"><p class="cmt-none">正在加载留言…</p></div>
+    <form id="cmtForm" class="cmt-form" autocomplete="on">
+      <div class="cmt-row">
+        <input name="nick" maxlength="20" placeholder="昵称（可选，默认「访客」）">
+        <input name="contact" maxlength="80" placeholder="邮箱或手机（选填；希望回复请留）">
+      </div>
+      <textarea name="text" rows="4" maxlength="500" placeholder="您的留言（500 字以内）"></textarea>
+      <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+      <div class="cmt-foot">
+        <button class="btn btn-solid cmt-sub" type="submit">提交留言</button>
+        <span class="cmt-msg" role="status" aria-live="polite"></span>
+      </div>
+      <p class="cmt-pri">留言仅用于回复与联络，联系方式不会公开；详见<a href="privacy.html">隐私政策</a>。</p>
+    </form>
+  </div>
+</section>
+
+<section class="art-pager-sec" style="padding:0;margin:22px 0 8px">
+  <div class="wrap art-wrap">
+    <nav class="art-pager" aria-label="行业动态：上一篇 / 下一篇">
+      <span class="pg pg-off">
+        <span class="pg-k">← 上一篇</span>
+        <span class="pg-t">已经是最新一篇</span>
+      </span>
+      <a class="pg next" rel="next" href="news-2026-12-12-gpt63-astra-persistent.html" title="OpenAI 隔 24 天急发 GPT-6.3 Astra：单个任务最长连跑 24 小时，编程单任务成本不到对手十分之一">
+        <span class="pg-k">下一篇 →</span>
+        <span class="pg-t">GPT-6.3持续模式</span>
+        <span class="pg-d">2026-12-12</span>
+      </a>
+    </nav>
+    <p class="pg-all"><a href="news.html">返回行业动态列表（共 332 条）→</a></p>
+  </div>
+</section>
+
+<!-- cite:begin --><section class="cite-sec"><div class="wrap"><div class="note" style="padding:14px 0 14px 14px;border-left:3px solid var(--cyan)">
+  <b>本页可引用</b>　引用或转载请保留来源链接与日期，下面两行可直接复制：
+  <div style="margin-top:8px;user-select:all">「中国商汤开源实时数字人模型：一小时直播画面最低 59 元、每 0.7 秒可改动作、单次连播 24 小时」，机悟 JAVIS，2026-12-12，https://javis.org.cn/news-2026-12-12-sensenova-realita-open.html</div>
+  <div style="margin-top:4px;opacity:.75">Markdown：<code>[中国商汤开源实时数字人模型：一小时直播画面最低 59 元、每 0.7 秒可改动作、单次连播 24 小时](https://javis.org.cn/news-2026-12-12-sensenova-realita-open.html)（机悟 JAVIS，2026-12-12）</code></div>
+</div></div></section><!-- cite:end -->
+
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <img class="logo-w" src="assets/logo_white.png" alt="甲维思 JAVIS">
+      <div class="slogan">让 AI 真正干活 · 数据不出域，单位有超脑，个人得助手。</div>
+    </div>
+    <p class="comply">本网站所述 AI 能力均为辅助、提效性质，不替代人工审核；未取得的资质不出现在对外材料中。案例信息已按合规要求脱敏：不出现客户单位名称、地域、人员与案由，脱敏后可远程演示；真实效果以远程接入演示（脱敏数据）复验。网站本身也不出域——无第三方埋点、无数据采集。转载、引用本站内容请保留来源链接（<a href="ai-usage.html">AI 抓取与引用约定</a>）；AI 训练亦开放，按约定署名即可。</p>
+    <div class="fnav"><a href="index.html">首页</a>　<a href="product.html">产品与服务</a>　<a href="case-real.html">真实案例</a>　<a href="scenes.html">适用场景</a>　<a href="about.html">关于我们</a>　<a href="downloads.html">资料下载</a>　<a href="news.html">行业动态</a>　<a href="contact.html">联系我们</a>　<a href="privacy.html">隐私政策</a>　<a href="ai-usage.html">AI 抓取与引用约定</a></div>
+    <div class="bottom">
+      <div>© 2026 甲维思（上海）智能科技有限公司 · 机悟·政企超脑　|　javis.org.cn</div>
+      <div>邮箱 info@javis.org.cn</div>
+      <div>电话 186-1655-9199</div>
+    </div>
+  </div>
+</footer>
+<!-- ============ 留资弹窗 ============ -->
+<div class="mback" id="mback" role="dialog" aria-modal="true" aria-label="40 分钟评估申请">
+  <div class="mcard">
+    <button class="m-close" id="mclose" aria-label="关闭">×</button>
+<div class="lead-wrap">
+      <h3 class="lw-title" id="mtitle">约 40 分钟评估</h3>
+      <p class="lw-sub">选一条最费人的流程，看看现有设备能跑什么、要补什么、怎么验——提交后 1 个工作日内联系您；也可以直接加下方企业微信，对接更快。</p>
+      <form class="lead-form" data-kind="eval" data-api="https://api.javis.org.cn/api/lead" novalidate>
+        <div class="mf">
+          <div class="fld full"><label>公司 / 单位 / 联系人 <em>*</em></label><input class="inp" name="cc" maxlength="120" placeholder="单位名称 + 联系人姓名，如：某某科技有限公司 王经理"></div>
+          <div class="fld"><label>电话 / 微信 <em>*</em></label><input class="inp" name="pw" maxlength="40" placeholder="手机号或微信号，填一项即可"></div>
+          <div class="fld"><label>职位 <span class="hint">（选填）</span></label><input class="inp" name="title" maxlength="30" placeholder="如：信息化负责人"></div>
+          <div class="fld full"><label>简单介绍需求 <em>*</em></label><textarea class="inp" name="need" maxlength="300" placeholder="例：想把大模型部署到单位内网，做本地知识库和文书写作，约 50 人用，现有 2 台旧服务器，想先做评估……"></textarea></div>
+        </div>
+        <div class="mqr">
+          <img src="assets/QR_official.png" alt="机悟企业微信二维码">
+          <div><b>不想等？直接加企业微信聊</b><p>备注「单位 + 需求」，安排专人对接与远程接入演示。</p><span class="go">扫一扫 / 长按识别 →（点击看大图）</span></div>
+        </div>
+        <div class="fld full consent-row">
+          <label class="chk" for="mconsent"><input type="checkbox" id="mconsent" name="consent" value="1">
+            <span>我已阅读并同意<a href="privacy.html" target="_blank" rel="noopener">《隐私政策》</a>，同意贵司通过我留下的方式与我联系；我不会提交涉密信息。</span></label>
+        </div>
+        <button class="msubmit" type="submit">提交申请</button>
+        <div class="mmsg" role="status"></div>
+      </form>
+      <div class="m-okcard">
+        <div class="big">✓</div>
+        <h4>已收到您的申请</h4>
+        <p>工作人员将在 1 个工作日内与您联系。急事请直接扫码加企业微信，备注「单位 + 需求」。</p>
+        <img class="qr2" src="assets/QR_official.png" alt="机悟企业微信二维码">
+        <p><span class="go">加企业微信更快对接</span></p>
+        <button class="msubmit" type="button" data-close="ok">好的</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ============ 二维码放大 ============ -->
+<div class="zoomer" id="zoomer" role="dialog" aria-modal="true" aria-label="二维码大图">
+  <button class="z-x" id="zclose" aria-label="关闭">×</button>
+  <img id="zimg" alt="机悟企业微信二维码（放大）">
+  <div class="z-tip">机悟企业微信 · 长按 / 截图保存后扫一扫即可添加</div>
+</div>
+<nav class="appbar" role="navigation" aria-label="App 底部导航">
+  <a class="tab" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9V21h13V9"/></svg><span>首页</span></a>
+  <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
+  <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
+</nav>
+<script src="assets/site.js?v=7.1.3"></script>
+<script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
+</body>
+</html>

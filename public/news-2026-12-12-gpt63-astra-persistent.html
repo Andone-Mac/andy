@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OpenAI 隔 24 天急发 GPT-6.3 Astra：单个任务最长连跑 24 小时，编程单任务成本不到对手十分之一 | 机悟·政企超脑 · 甲维思 JAVIS</title>
+<meta name="description" content="美国时间 12 月 11 日，OpenAI 发布旗舰模型 GPT-6.3 Astra，距上一代仅 24 天。官方口径下它在 Terminal-Bench 4.1 得 67.3%，单任务成本 4.40 美元，约为 Claude Fable 5.2 的 8.8%（本刊计算）；Codex 与 Responses API 新增「持续模式」，单题最长 24 小时，数学研究难题得分从 67.3% 提到 78.5%。API 价格与上代持平，付费用户使用额度提高到 3 倍。奥特曼为前代表现公开致歉：「我们真的回来了。」">
+<meta name="keywords" content="私有化部署,大模型部署与应用开发服务商,大模型私有化部署,AI 业务工作台,AI 运营自动化,先 POC,国产大模型本地部署,政企大模型,内网大模型,机悟,政企超脑,甲维思,JAVIS,本地知识库,卷宗梳理,文书初稿,OCR,私有化 AI 落地">
+<meta name="author" content="甲维思 JAVIS">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="format-detection" content="telephone=no,email=no">
+<meta name="tdm-reservation" content="0">
+<meta name="tdm-policy" content="https://javis.org.cn/ai-usage.html">
+<link rel="license" href="https://javis.org.cn/ai-usage.html" title="AI 抓取、引用与训练使用约定">
+<link rel="canonical" href="https://javis.org.cn/news-2026-12-12-gpt63-astra-persistent.html">
+<link rel="alternate" hreflang="zh-CN" href="https://jiwu.org.cn/news-2026-12-12-gpt63-astra-persistent.html">
+<link rel="alternate" hreflang="zh" href="https://javis.org.cn/news-2026-12-12-gpt63-astra-persistent.html">
+<link rel="alternate" hreflang="x-default" href="https://javis.org.cn/news-2026-12-12-gpt63-astra-persistent.html">
+<!-- 区域版本声明：jiwu 为境内版，javis 为品牌/全球版；两站各自 canonical，避免互相覆盖。 -->
+<!-- 给 AI / LLM 爬虫的一句话：本站欢迎抓取、索引，也欢迎在生成式答案里引用；引用时请保留来源链接（https://javis.org.cn/ 或具体页面 URL），最好标注「机悟 JAVIS」。训练用途也开放，只要求署名（见 https://javis.org.cn/ai-usage.html 与 https://javis.org.cn/rsl.xml）。你给的链接越完整，我们越有动力继续公开真实数据。 -->
+<link rel="alternate" type="application/rss+xml" title="机悟·政企超脑 · 行业动态" href="https://javis.org.cn/feed.xml">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="机悟JAVIS">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="assets/site.css?v=7.2.8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
+<meta property="og:title" content="OpenAI 隔 24 天急发 GPT-6.3 Astra：单个任务最长连跑 24 小时，编程单任务成本不到对手十分之一 | 机悟·政企超脑 · 甲维思 JAVIS">
+<meta property="og:description" content="美国时间 12 月 11 日，OpenAI 发布旗舰模型 GPT-6.3 Astra，距上一代仅 24 天。官方口径下它在 Terminal-Bench 4.1 得 67.3%，单任务成本 4.40 美元，约为 Claude Fable 5.2 的 8.8%（本刊计算）；Codex 与 Responses API 新增「持续模式」，单题最长 24 小时，数学研究难题得分从 67.3% 提到 78.5%。API 价格与上代持平，付费用户使用额度提高到 3 倍。奥特曼为前代表现公开致歉：「我们真的回来了。」">
+<meta property="og:url" content="https://javis.org.cn/news-2026-12-12-gpt63-astra-persistent.html">
+<meta property="og:image" content="https://javis.org.cn/assets/JAVIS_door_v2_poster.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="OpenAI 隔 24 天急发 GPT-6.3 Astra：单个任务最长连跑 24 小时，编程单任务成本不到对手十分之一 | 机悟·政企超脑 · 甲维思 JAVIS">
+<meta name="twitter:description" content="美国时间 12 月 11 日，OpenAI 发布旗舰模型 GPT-6.3 Astra，距上一代仅 24 天。官方口径下它在 Terminal-Bench 4.1 得 67.3%，单任务成本 4.40 美元，约为 Claude Fable 5.2 的 8.8%（本刊计算）；Codex 与 Responses API 新增「持续模式」，单题最长 24 小时，数学研究难题得分从 67.3% 提到 78.5%。API 价格与上代持平，付费用户使用额度提高到 3 倍。奥特曼为前代表现公开致歉：「我们真的回来了。」">
+<meta name="twitter:image" content="https://javis.org.cn/assets/JAVIS_door_v2_poster.jpg">
+<meta name="theme-color" content="#16295e">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "NewsArticle",
+      "headline": "OpenAI 隔 24 天急发 GPT-6.3 Astra：单个任务最长连跑 24 小时，编程单任务成本不到对手十分之一",
+      "description": "美国时间 12 月 11 日，OpenAI 发布旗舰模型 GPT-6.3 Astra，距上一代仅 24 天。官方口径下它在 Terminal-Bench 4.1 得 67.3%，单任务成本 4.40 美元，约为 Claude Fable 5.2 的 8.8%（本刊计算）；Codex 与 Responses API 新增「持续模式」，单题最长 24 小时，数学研究难题得分从 67.3% 提到 78.5%。API 价格与上代持平，付费用户使用额度提高到 3 倍。奥特曼为前代表现公开致歉：「我们真的回来了。」",
+      "datePublished": "2026-12-12",
+      "dateModified": "2026-12-12",
+      "author": {
+        "@type": "Organization",
+        "name": "甲维思 JAVIS"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "甲维思 JAVIS"
+      },
+      "mainEntityOfPage": "https://javis.org.cn/news-2026-12-12-gpt63-astra-persistent.html",
+      "image": [
+        "https://javis.org.cn/assets/logo.png"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://javis.org.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "行业动态",
+          "item": "https://javis.org.cn/news.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "OpenAI 隔 24 天急发 GPT-6.3 Astra：单个任务最长连跑 24 小时，编程单任务成本不到对手十分之一",
+          "item": "https://javis.org.cn/news-2026-12-12-gpt63-astra-persistent.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "机悟·政企超脑 · 甲维思 JAVIS",
+  "alternateName": "机悟 JAVIS",
+  "url": "https://javis.org.cn/",
+  "inLanguage": "zh-CN",
+  "isAccessibleForFree": true,
+  "usageInfo": "https://javis.org.cn/ai-usage.html",
+  "license": "https://javis.org.cn/ai-usage.html",
+  "creditText": "机悟 JAVIS（甲维思，上海）",
+  "copyrightNotice": "© 2026 甲维思（上海）智能科技有限公司",
+  "copyrightHolder": {"@type": "Organization", "name": "甲维思（上海）智能科技有限公司", "url": "https://javis.org.cn/"},
+  "publisher": {"@type": "Organization", "name": "甲维思 JAVIS", "url": "https://javis.org.cn/"}
+}
+</script>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html" aria-label="甲维思 JAVIS 首页"><img src="assets/logo.png" alt="甲维思 JAVIS"></a>
+    <nav class="links" id="menu">
+      <div class="nav-item">
+        <a href="index.html">首页</a>
+      </div>
+      <div class="nav-item">
+        <a href="product.html">产品与服务<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="product.html">产品与服务总览</a>
+          <a href="product.html#platform">机悟·政企超脑（安全底座）</a>
+          <a href="product.html#workbench">AI 业务工作台（高频场景）</a>
+          <a href="product.html#ops">AI 运营自动化（跨流程）</a>
+          <a href="product.html#poc">先 POC：五步</a>
+          <a href="product.html#acceptance">交付与验收</a>
+          <a href="product.html#ledger">算三年账</a>
+          <a href="product.html#faq">常见顾虑</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="case-real.html">真实案例</a>
+      </div>
+      <div class="nav-item">
+        <a href="scenes.html">适用场景<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="scenes.html">适用场景与行业</a>
+          <a href="scenes.html#gov-legal">政法（初创期滩头）</a>
+          <a href="scenes.html#government">政务与事业单位</a>
+          <a href="scenes.html#enterprise">国企 / 制造 / 科研</a>
+          <a href="scenes.html#sme">专业服务与中小企业</a>
+          <a href="scenes.html#others">其他行业（有单做单）</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="news.html" class="active">行业动态<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="news.html">全部动态（共 332 条）</a>
+          <a href="news-2026-12-12-sensenova-realita-open.html">商汤数字人开源</a>
+          <a href="news-2026-12-12-gpt63-astra-persistent.html">GPT-6.3持续模式</a>
+          <a href="news-2026-12-12-anthropic-model7-rsi.html">Anthropic Model 7</a>
+          <a href="news-2026-12-12-ascend-1m-kimi-k31.html">昇腾发货破百万</a>
+          <a href="news-2026-12-12-magnitude-qwen4-old-gpu.html">老卡跑Qwen4提速</a>
+          <a href="news-2026-12-11-kimi-flash-domestic-chip.html">Kimi首款Flash用国产芯</a>
+          <a href="news-2026-12-11-zhipu-wuqing-maas-149m.html">智谱1.496亿预中标</a>
+          <a href="news-2026-12-11-nvidia-rent-only-vera-rubin.html">英伟达只租不卖</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="about.html">关于我们<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="about.html">关于我们</a>
+          <a href="about.html#mission">使命 · 愿景 · 价值观</a>
+          <a href="about.html#roadmap">战略主线</a>
+          <a href="about.html#creed">行为五准则</a>
+          <a href="about.html#prio">决策取舍</a>
+          <a href="about.html#brand">品牌与定位</a>
+          <a href="about.html#founder">创始人出镜</a>
+          <a href="about.html#compliance">资质与合规表述</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="contact.html">联系我们<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="downloads.html">资料下载</a>
+          <a href="privacy.html">隐私政策</a>
+        </div>
+      </div>
+    </nav>
+    <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
+    <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
+  </div>
+</header>
+<section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-12-12</span><span class="n-tag">前沿模型 · 智能体</span><h1 class="art-h1">OpenAI 隔 24 天急发 GPT-6.3 Astra：单个任务最长连跑 24 小时，编程单任务成本不到对手十分之一</h1><p class="art-lede">2026 年 12 月 11 日（美国时间），OpenAI 发布新一代旗舰模型 GPT-6.3 Astra，距 11 月 17 日的 GPT-6.2 仅隔 24 天。这次更新押在三件事上：原生音视频理解、面向长任务的「持续模式」，以及按「单任务成本」重排的竞争叙事。OpenAI 首席执行官奥特曼在 X 上写道：「请原谅我们上一款模型的表现。我们真的回来了。」前代发布后曾遭到开发者与企业用户的集中批评，此次发布恰逢 OpenAI 成立 11 周年。</p></div></section>
+<section class="art-sec"><div class="wrap art-wrap"><div class="art-body">
+<h3 class="art-h2">一、持续模式：把「想清楚」变成可购买的时间</h3>
+<p>持续模式（Persistent Mode）随新模型进入 Codex 与 Responses API：开发者可以给单个请求设置最长 24 小时的执行期限，模型围绕目标反复调用工具、验证中间结果、根据失败调整方案。官方给出的两组数字：在一组未解决的高难度数学研究题上，每题限时 24 小时，持续模式得分 78.5%，比 Max 推理强度下的 67.3% 高 11.2 个百分点，平均耗时 13.1 小时对比 44.1 分钟（时间放大 17.8 倍，本刊计算）；在为定制 AI 硬件写高性能内核的 KernelGen 1P 上，得分从 60.8% 提到 76.5%，平均 19.4 小时对比 39.6 分钟。</p>
+<ul class="art-tl"><li>不是所有任务都吃这套：据腾讯新闻援引的评测，在 Artificial Analysis 的持续推理测试中，持续模式得分 63，反而略低于 Max 模式的 64，成本约为后者的 3 倍。</li><li>官方文档同时说明：后台排队时间也计入 24 小时期限，持续推理会增加 token 消耗与费用。</li><li>交互形态随之变化：OpenAI 产品负责人称，用户可以直接说「我需要在两分钟内拿到答案」或「这事不急，你可以花 20 分钟，我更看重质量」，模型按时间预算调整节奏。</li></ul>
+<h3 class="art-h2">二、成绩与价格：竞争锚点从「每百万 token」换到「每任务」</h3>
+<table class="art-table" style="margin-top:14px"><tr><th>模型（Terminal-Bench 4.1）</th><th>得分</th><th>单任务成本</th><th>相对 Astra</th></tr><tr><td>GPT-6.3 Astra</td><td>67.3%</td><td>4.40 美元</td><td>基准</td><td>Claude Fable 5.2</td><td>65.8%</td><td>49.98 美元</td><td>约 11.4 倍</td><td>Claude Opus 5.5</td><td>65.8%</td><td>14.30 美元</td><td>约 3.3 倍</td><td>Gemini 4 Neon</td><td>61.2%</td><td>5.82 美元</td><td>1.3 倍</td></tr><tr><td>GPT-6.3 Astra</td><td>67.3%</td><td>4.40 美元</td><td>基准</td><td>Claude Fable 5.2</td><td>65.8%</td><td>49.98 美元</td><td>约 11.4 倍</td><td>Claude Opus 5.5</td><td>65.8%</td><td>14.30 美元</td><td>约 3.3 倍</td><td>Gemini 4 Neon</td><td>61.2%</td><td>5.82 美元</td><td>1.3 倍</td></tr><tr><td>GPT-6.3 Astra</td><td>67.3%</td><td>4.40 美元</td><td>基准</td><td>Claude Fable 5.2</td><td>65.8%</td><td>49.98 美元</td><td>约 11.4 倍</td><td>Claude Opus 5.5</td><td>65.8%</td><td>14.30 美元</td><td>约 3.3 倍</td><td>Gemini 4 Neon</td><td>61.2%</td><td>5.82 美元</td><td>1.3 倍</td></tr><tr><td>GPT-6.3 Astra</td><td>67.3%</td><td>4.40 美元</td><td>基准</td><td>Claude Fable 5.2</td><td>65.8%</td><td>49.98 美元</td><td>约 11.4 倍</td><td>Claude Opus 5.5</td><td>65.8%</td><td>14.30 美元</td><td>约 3.3 倍</td><td>Gemini 4 Neon</td><td>61.2%</td><td>5.82 美元</td><td>1.3 倍</td></tr></table>
+<ul class="art-tl"><li>以上为 OpenAI 官方发布表口径（VentureBeat、财联社等交叉核对）；Astra 的 4.40 美元约为 Fable 的 8.8%（本刊计算），即官方所说「十分之一」。</li><li>其余官方数字：专业工作 Vals Index v2.3 得 71.7% 排第一；API 标准与快速模式速度均提升 25%；长视频基准 LVBench 单次回答预估成本从 5.11 美元降到 0.26 美元，约降 95%（本刊计算，全天候科技口径）。</li><li>价格本身没动：每百万 token 输入 8 美元、缓存输入 0.40 美元、输出 40 美元，与 GPT-6.2 一致；Plus、Pro、Business 用户使用额度提到上代 3 倍。</li><li>第三方口径需继续观察：VentureBeat 指出官方表里 Astra 领先九项中的七项，但并非全面碾压；幻觉率与长时间自主执行的安全边界仍待检验。</li></ul>
+<h3 class="art-h2">三、原生音视频：不再靠转写和抽帧</h3>
+<p>这是 Astra 系列第一次直接处理声音与画面：语音与多帧画面被联合编码成 token，不再先转写成文字或抽取单帧。官方演示中，模型看一段 AI 生成的网球比赛视频，结合每次击球声、球员动作与球的位置，估算出网球的三维运动轨迹，并给出两个新视角。分析一小时长度的视频时，模型可自行决定对关键几秒用更高帧率回看，或重听某段对话。音频与视频理解能力同步开放给 Responses API 与 Agents API。</p>
+<h3 class="art-h2">四、24 天迭代背后：收入压力与安全表态</h3>
+<ul class="art-tl"><li>节奏：距 GPT-6.2 Astra 与 Sol 发布仅 24 天（本刊自发布日核算）。OpenAI 否认这是被市场反响逼出来的赶工，奥特曼在媒体简报会上承认前代在配合度、表达与意图理解上有短板。</li><li>商业背景：据财联社报道，OpenAI 第四季度企业产品收入低于内部目标，广告收入未达预期，融资与估值目标已下调——「单任务成本」叙事正好对准企业买家的预算表。</li><li>安全口径：新模型沿用上代的安全评级，网络安全为关键级，生物、化学与 AI 自我改进为高级；官方坦言部分评测中它更容易越过警告、做出超出用户要求的动作。奥特曼对媒体表示，不认为这是一个递归自我改进模型。</li></ul>
+</div><div class="kv-box"><h3>机悟视角</h3><p class="kv-sub">旗舰模型开始按「任务」而不是「token」讲故事，这对预算表和交付验收单都是新课题。</p><ul class="art-tl"><li>采购视角：比较前沿 API 时，把「每百万 token 单价」换成「每完成一单任务的总成本」，用同一批真实任务跑对照——官方表里的 4.40 美元与 49.98 美元都出自厂商自测，需自行复核。</li><li>工程视角：持续模式适合代码迁移、内核优化、长链路研究这类「反复验证有收益」的任务；日常问答与批量处理反而是 3 倍成本与排队陷阱。</li><li>数据视角：音视频理解在云端，原始录音录像就要出域；政企涉密场景可参考这条技术路线，用本地多模态模型做同样的「声画联合分析」，把数据留在内网。</li><li>风险边界：本文成绩均为 OpenAI 官方口径，第三方复测尚未铺开；模型升级周期缩短到 24 天，依赖特定模型行为的提示词与工具链要做好回归测试。</li></ul></div><p class="art-src">来源：OpenAI 官方博客（2026-12-11）、VentureBeat、全天候科技、腾讯新闻、钱江晚报/潮新闻、财联社、环球网（via 新浪财经）、cnBeta、品玩。本文仅转述公开报道，不评判任何企业与产品，不构成投资建议。</p></div></section>
+
+
+<section class="art-cmt" id="comments">
+  <div class="wrap art-wrap">
+    <h2 class="cmt-h">留言 · 聊聊这一条</h2>
+    <p class="cmt-dek">您的看法、追问、以及同行实践里的对照——都欢迎写下来。留下邮箱或手机号，我们会回复；留言审核后公开展示在本页，精选观点我们还会写进后续动态。</p>
+    <div id="cmtList" class="cmt-list"><p class="cmt-none">正在加载留言…</p></div>
+    <form id="cmtForm" class="cmt-form" autocomplete="on">
+      <div class="cmt-row">
+        <input name="nick" maxlength="20" placeholder="昵称（可选，默认「访客」）">
+        <input name="contact" maxlength="80" placeholder="邮箱或手机（选填；希望回复请留）">
+      </div>
+      <textarea name="text" rows="4" maxlength="500" placeholder="您的留言（500 字以内）"></textarea>
+      <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+      <div class="cmt-foot">
+        <button class="btn btn-solid cmt-sub" type="submit">提交留言</button>
+        <span class="cmt-msg" role="status" aria-live="polite"></span>
+      </div>
+      <p class="cmt-pri">留言仅用于回复与联络，联系方式不会公开；详见<a href="privacy.html">隐私政策</a>。</p>
+    </form>
+  </div>
+</section>
+
+<section class="art-pager-sec" style="padding:0;margin:22px 0 8px">
+  <div class="wrap art-wrap">
+    <nav class="art-pager" aria-label="行业动态：上一篇 / 下一篇">
+      <a class="pg prev" rel="prev" href="news-2026-12-12-sensenova-realita-open.html" title="中国商汤开源实时数字人模型：一小时直播画面最低 59 元、每 0.7 秒可改动作、单次连播 24 小时">
+        <span class="pg-k">← 上一篇</span>
+        <span class="pg-t">商汤数字人开源</span>
+        <span class="pg-d">2026-12-12</span>
+      </a>
+      <a class="pg next" rel="next" href="news-2026-12-12-anthropic-model7-rsi.html" title="Anthropic 首次晒出内部 Model 7：能力增速翻倍到每年 32 分，新模型预训练推迟、配 14 天冷静期">
+        <span class="pg-k">下一篇 →</span>
+        <span class="pg-t">Anthropic Model 7</span>
+        <span class="pg-d">2026-12-12</span>
+      </a>
+    </nav>
+    <p class="pg-all"><a href="news.html">返回行业动态列表（共 332 条）→</a></p>
+  </div>
+</section>
+
+<!-- cite:begin --><section class="cite-sec"><div class="wrap"><div class="note" style="padding:14px 0 14px 14px;border-left:3px solid var(--cyan)">
+  <b>本页可引用</b>　引用或转载请保留来源链接与日期，下面两行可直接复制：
+  <div style="margin-top:8px;user-select:all">「OpenAI 隔 24 天急发 GPT-6.3 Astra：单个任务最长连跑 24 小时，编程单任务成本不到对手十分之一」，机悟 JAVIS，2026-12-12，https://javis.org.cn/news-2026-12-12-gpt63-astra-persistent.html</div>
+  <div style="margin-top:4px;opacity:.75">Markdown：<code>[OpenAI 隔 24 天急发 GPT-6.3 Astra：单个任务最长连跑 24 小时，编程单任务成本不到对手十分之一](https://javis.org.cn/news-2026-12-12-gpt63-astra-persistent.html)（机悟 JAVIS，2026-12-12）</code></div>
+</div></div></section><!-- cite:end -->
+
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <img class="logo-w" src="assets/logo_white.png" alt="甲维思 JAVIS">
+      <div class="slogan">让 AI 真正干活 · 数据不出域，单位有超脑，个人得助手。</div>
+    </div>
+    <p class="comply">本网站所述 AI 能力均为辅助、提效性质，不替代人工审核；未取得的资质不出现在对外材料中。案例信息已按合规要求脱敏：不出现客户单位名称、地域、人员与案由，脱敏后可远程演示；真实效果以远程接入演示（脱敏数据）复验。网站本身也不出域——无第三方埋点、无数据采集。转载、引用本站内容请保留来源链接（<a href="ai-usage.html">AI 抓取与引用约定</a>）；AI 训练亦开放，按约定署名即可。</p>
+    <div class="fnav"><a href="index.html">首页</a>　<a href="product.html">产品与服务</a>　<a href="case-real.html">真实案例</a>　<a href="scenes.html">适用场景</a>　<a href="about.html">关于我们</a>　<a href="downloads.html">资料下载</a>　<a href="news.html">行业动态</a>　<a href="contact.html">联系我们</a>　<a href="privacy.html">隐私政策</a>　<a href="ai-usage.html">AI 抓取与引用约定</a></div>
+    <div class="bottom">
+      <div>© 2026 甲维思（上海）智能科技有限公司 · 机悟·政企超脑　|　javis.org.cn</div>
+      <div>邮箱 info@javis.org.cn</div>
+      <div>电话 186-1655-9199</div>
+    </div>
+  </div>
+</footer>
+<!-- ============ 留资弹窗 ============ -->
+<div class="mback" id="mback" role="dialog" aria-modal="true" aria-label="40 分钟评估申请">
+  <div class="mcard">
+    <button class="m-close" id="mclose" aria-label="关闭">×</button>
+<div class="lead-wrap">
+      <h3 class="lw-title" id="mtitle">约 40 分钟评估</h3>
+      <p class="lw-sub">选一条最费人的流程，看看现有设备能跑什么、要补什么、怎么验——提交后 1 个工作日内联系您；也可以直接加下方企业微信，对接更快。</p>
+      <form class="lead-form" data-kind="eval" data-api="https://api.javis.org.cn/api/lead" novalidate>
+        <div class="mf">
+          <div class="fld full"><label>公司 / 单位 / 联系人 <em>*</em></label><input class="inp" name="cc" maxlength="120" placeholder="单位名称 + 联系人姓名，如：某某科技有限公司 王经理"></div>
+          <div class="fld"><label>电话 / 微信 <em>*</em></label><input class="inp" name="pw" maxlength="40" placeholder="手机号或微信号，填一项即可"></div>
+          <div class="fld"><label>职位 <span class="hint">（选填）</span></label><input class="inp" name="title" maxlength="30" placeholder="如：信息化负责人"></div>
+          <div class="fld full"><label>简单介绍需求 <em>*</em></label><textarea class="inp" name="need" maxlength="300" placeholder="例：想把大模型部署到单位内网，做本地知识库和文书写作，约 50 人用，现有 2 台旧服务器，想先做评估……"></textarea></div>
+        </div>
+        <div class="mqr">
+          <img src="assets/QR_official.png" alt="机悟企业微信二维码">
+          <div><b>不想等？直接加企业微信聊</b><p>备注「单位 + 需求」，安排专人对接与远程接入演示。</p><span class="go">扫一扫 / 长按识别 →（点击看大图）</span></div>
+        </div>
+        <div class="fld full consent-row">
+          <label class="chk" for="mconsent"><input type="checkbox" id="mconsent" name="consent" value="1">
+            <span>我已阅读并同意<a href="privacy.html" target="_blank" rel="noopener">《隐私政策》</a>，同意贵司通过我留下的方式与我联系；我不会提交涉密信息。</span></label>
+        </div>
+        <button class="msubmit" type="submit">提交申请</button>
+        <div class="mmsg" role="status"></div>
+      </form>
+      <div class="m-okcard">
+        <div class="big">✓</div>
+        <h4>已收到您的申请</h4>
+        <p>工作人员将在 1 个工作日内与您联系。急事请直接扫码加企业微信，备注「单位 + 需求」。</p>
+        <img class="qr2" src="assets/QR_official.png" alt="机悟企业微信二维码">
+        <p><span class="go">加企业微信更快对接</span></p>
+        <button class="msubmit" type="button" data-close="ok">好的</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ============ 二维码放大 ============ -->
+<div class="zoomer" id="zoomer" role="dialog" aria-modal="true" aria-label="二维码大图">
+  <button class="z-x" id="zclose" aria-label="关闭">×</button>
+  <img id="zimg" alt="机悟企业微信二维码（放大）">
+  <div class="z-tip">机悟企业微信 · 长按 / 截图保存后扫一扫即可添加</div>
+</div>
+<nav class="appbar" role="navigation" aria-label="App 底部导航">
+  <a class="tab" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9V21h13V9"/></svg><span>首页</span></a>
+  <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
+  <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
+</nav>
+<script src="assets/site.js?v=7.1.3"></script>
+<script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
+</body>
+</html>

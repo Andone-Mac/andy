@@ -6,7 +6,47 @@
     <atom:link href="https://javis.org.cn/feed.xml" rel="self" type="application/rss+xml"/>
     <description>与数据安全、云端 AI 可用性、本地化部署密切相关的重大公开事件与合规解读。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Fri, 11 Dec 2026 10:11:34 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 10:13:56 +0000</lastBuildDate>
+    <item>
+      <title>中国商汤开源实时数字人模型：一小时直播画面最低 59 元、每 0.7 秒可改动作、单次连播 24 小时</title>
+      <link>https://javis.org.cn/news-2026-12-12-sensenova-realita-open.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-12-sensenova-realita-open.html</guid>
+      <pubDate>Sat, 12 Dec 2026 00:00:00 +0000</pubDate>
+      <category>开源模型 · 数字人</category>
+      <description>12 月 11 日，商汤开源实时交互数字人生成模型 SenseNova Realita，代码与权重同步放出。区别于「先写脚本再离线渲染」的传统视频生成，它能边生成边听指令：动作提示词最快每 17 帧（约 0.71 秒）切换一次；单次初始化最高可连续生成 24 小时，人物长相、衣着与背景保持一致。官方实测 8 张 RTX 5090 在 768p 下跑到每秒 25 帧以上，配套 API 刊例价每小时 59 元起，推理引擎已适配昇腾、寒武纪、沐曦、海光等国产算力。</description>
+    </item>
+    <item>
+      <title>OpenAI 隔 24 天急发 GPT-6.3 Astra：单个任务最长连跑 24 小时，编程单任务成本不到对手十分之一</title>
+      <link>https://javis.org.cn/news-2026-12-12-gpt63-astra-persistent.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-12-gpt63-astra-persistent.html</guid>
+      <pubDate>Sat, 12 Dec 2026 00:00:00 +0000</pubDate>
+      <category>前沿模型 · 智能体</category>
+      <description>美国时间 12 月 11 日，OpenAI 发布旗舰模型 GPT-6.3 Astra，距上一代仅 24 天。官方口径下它在 Terminal-Bench 4.1 得 67.3%，单任务成本 4.40 美元，约为 Claude Fable 5.2 的 8.8%（本刊计算）；Codex 与 Responses API 新增「持续模式」，单题最长 24 小时，数学研究难题得分从 67.3% 提到 78.5%。API 价格与上代持平，付费用户使用额度提高到 3 倍。奥特曼为前代表现公开致歉：「我们真的回来了。」</description>
+    </item>
+    <item>
+      <title>Anthropic 首次晒出内部 Model 7：能力增速翻倍到每年 32 分，新模型预训练推迟、配 14 天冷静期</title>
+      <link>https://javis.org.cn/news-2026-12-12-anthropic-model7-rsi.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-12-anthropic-model7-rsi.html</guid>
+      <pubDate>Sat, 12 Dec 2026 00:00:00 +0000</pubDate>
+      <category>前沿模型 · 安全治理</category>
+      <description>12 月 10 日，Anthropic 一次性发布两份风险报告更新与一篇经济学工作论文，首次披露未公开的内部模型 Model 5/6/7：能力指数 AECI 在 20 天内从 179.99 涨到 186.32，比已上市最强的 Opus 5.5 高约 9 分。公司估算 2025 年 10 月起能力增速翻倍（2.17 倍），并判定 Model 7 越过「关键领域自动化研发」门槛，灾难性风险评级从「低」改为「不确定」——下一代模型预训练推迟到 1 月，超百名工程师转岗安全，新模型先等 14 天再做能力研究。</description>
+    </item>
+    <item>
+      <title>中国昇腾 2026 年发货量突破百万：Kimi 最大开源模型 K3.1 Pro 完成 128 卡超节点训推适配</title>
+      <link>https://javis.org.cn/news-2026-12-12-ascend-1m-kimi-k31.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-12-ascend-1m-kimi-k31.html</guid>
+      <pubDate>Sat, 12 Dec 2026 00:00:00 +0000</pubDate>
+      <category>国产算力 · 训推适配</category>
+      <description>12 月 12 日的 2026 昇腾开源软件大会上，月之暗面企业业务负责人黄震昕透露：Kimi 已与华为昇腾完成 K3.1 Pro 的超节点训推适配与协同优化，包括 0 Day 推理适配，以及 128 卡 Atlas 950 SuperPOD 上的 LoRA 训练微调验证，基于昇腾打通了训练、推理与系统优化的完整链路。K3.1 Pro 拥有 2.8 万亿参数、原生视觉理解与百万 token 上下文。另据华为轮值董事长徐直军此前透露，2026 年昇腾发货量突破百万，超出年初预期。</description>
+    </item>
+    <item>
+      <title>中国 Qwen4 开源模型跑上 2021 年的老显卡：引擎一更新，RTX 3060 每秒 77 词元、5090 冲到 710</title>
+      <link>https://javis.org.cn/news-2026-12-12-magnitude-qwen4-old-gpu.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-12-magnitude-qwen4-old-gpu.html</guid>
+      <pubDate>Sat, 12 Dec 2026 00:00:00 +0000</pubDate>
+      <category>本地推理 · 开源引擎</category>
+      <description>开源本地推理引擎 Magnitude 发布 0.3.20 版，重写核心计算例程并利用 Qwen4-35B-A3B 的混合专家架构做存储分层：4 位量化下，12 GB 显存的 RTX 3060 解码速度从每秒 46 词元提到 77，RTX 3090 从 88 提到 277，RTX 5090 达到 710——五六年前的老卡不用换硬件，靠软件调度就快了近一倍到两倍多。开发者称提速来自削减 GPU 等待 CPU、内存与固态硬盘的时间，并新增多 GPU 支持。</description>
+    </item>
     <item>
       <title>中国 Kimi 首款 Flash 模型要用国产芯片跑：主打更便宜更快，K3 曾因算力触顶暂停新用户付费订阅</title>
       <link>https://javis.org.cn/news-2026-12-11-kimi-flash-domestic-chip.html</link>
