@@ -6,7 +6,47 @@
     <atom:link href="https://javis.org.cn/feed.xml" rel="self" type="application/rss+xml"/>
     <description>与数据安全、云端 AI 可用性、本地化部署密切相关的重大公开事件与合规解读。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sat, 12 Dec 2026 10:13:56 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 13 Dec 2026 10:16:03 +0000</lastBuildDate>
+    <item>
+      <title>中国 AI 合规赶档一周：西安电影制片厂一次登记 4 款、浙江备案累计 139 款，走备案还是登记看一件事</title>
+      <link>https://javis.org.cn/news-2026-12-13-ai-filing-week.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-13-ai-filing-week.html</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 +0000</pubDate>
+      <category>AI 治理 · 合规准入</category>
+      <description>12 月 8—11 日，陕西、浙江、内蒙古三地网信部门接连公告：陕西新增 6 款完成登记的生成式 AI 服务，西安电影制片厂一家占 4 款（「影谱」系列制片、XR、AIGC、影片分析工具）；浙江新增 9 款完成备案、累计 139 款，另新增 2 款登记。公告把两条通道写得很直：自己训练模型对外服务的走备案，直接调用已备案大模型做应用的走登记——本批 6 款陕西服务全部登记过审。</description>
+    </item>
+    <item>
+      <title>中国昇腾晒出生态成绩单：MiniMax 单词元 KV 缓存砍到四分之一、电信星辰训练吞吐加三成，CANN 代码开了 3500 万行</title>
+      <link>https://javis.org.cn/news-2026-12-13-ascend-ecosystem.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-13-ascend-ecosystem.html</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 +0000</pubDate>
+      <category>国产算力 · 软件生态</category>
+      <description>12 月 12 日 2026 昇腾开源软件大会上，MiniMax、中国电信等厂商首次摊开与昇腾的联合优化数字：MiniMax M4 联合创新 MSA2 与 MFlashKV 技术，单 token 所需 KV 容量下降 4 倍，Prefilling、Decoding 吞吐分别提升 4.48 倍与 8 倍；千亿参数星辰 Xing4.1-Preview 深度亲和昇腾超节点设计，训练吞吐提升 15%—30%。华为同步披露：CANN 一年开源 3500 多万行代码，外部贡献占比超 50%。</description>
+    </item>
+    <item>
+      <title>中国 Qwen4 的 35B 模型 8GB 显卡就能本地微调：Unsloth 开放 GGUF 直接训练，底座冻结、只练小适配器</title>
+      <link>https://javis.org.cn/news-2026-12-13-unsloth-gguf-training.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-13-unsloth-gguf-training.html</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 +0000</pubDate>
+      <category>本地训练 · 开源工具</category>
+      <description>开源微调框架 Unsloth 本月更新官方文档，开放对 GGUF 格式模型的本地训练与微调：35B 级混合专家模型 Qwen4-35B-A3B 用 UD-Q4_K_XL 量化包，最低 8GB 显存即可跑通微调，条件是配 32GB 以上内存与 NVMe——装不下的层由调度器自动卸载到内存、再到固态硬盘。底座权重全程冻结打包，只训练小体积 LoRA 适配器，训练结束直接产出 llama.cpp 可加载的 LoRA GGUF。</description>
+    </item>
+    <item>
+      <title>中国上海AI实验室悄悄开源「机器自己练出来」的模型：Sage-Evolve-35B 权重上线，MIT 许可、可自由商用</title>
+      <link>https://javis.org.cn/news-2026-12-13-sage-evolve-35b.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-13-sage-evolve-35b.html</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 +0000</pubDate>
+      <category>开源模型 · 自动后训练</category>
+      <description>12 月 8 日，上海人工智能实验室的 Sage-Evolve-35B 权重分批进入 Hugging Face：一个 359.5 亿参数、每 token 激活约 30 亿的混合专家模型，由自动化后训练框架 Sage Evolve 1.0 在 Qwen3.5-35B-A3B-Base 上演化产出，权重 MIT 许可、框架 Apache 2.0。没有博客、没有新闻稿，技术报告仍标「即将发布」——这次发布真正的产品，是那台会自己诊断短板、造数据、训练、验证的研究闭环。</description>
+    </item>
+    <item>
+      <title>1.16GB 的「全能小钢炮」开源：韩国 Kakao 端侧模型照片语音本机读懂，量化到三分之一、图像成绩只掉 0.4 分</title>
+      <link>https://javis.org.cn/news-2026-12-13-kakao-kanana-ondevice.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-13-kakao-kanana-ondevice.html</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 +0000</pubDate>
+      <category>端侧模型 · 多模态</category>
+      <description>12 月 11 日，韩国 Kakao 在 Hugging Face 开源端侧全模态模型 Kanana-2-o-1.3b：12.9 亿参数语言模型外挂 9870 万参数视觉编码器与 1.22 亿参数音频编码器，能同时理解文本、照片与录音并以文本作答；4-bit 量化版体积 1.16GB、约原始 BF16 版（3.06GB）的三分之一，另配 2.59 亿参数草稿模型加速生成。Kakao 强调照片与语音全程在本机处理、不上传外部服务器，并采用允许满足条件商用的 Kanana 开放许可。</description>
+    </item>
     <item>
       <title>中国商汤开源实时数字人模型：一小时直播画面最低 59 元、每 0.7 秒可改动作、单次连播 24 小时</title>
       <link>https://javis.org.cn/news-2026-12-12-sensenova-realita-open.html</link>

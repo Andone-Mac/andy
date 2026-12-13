@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中国 Qwen4 的 35B 模型 8GB 显卡就能本地微调：Unsloth 开放 GGUF 直接训练，底座冻结、只练小适配器 | 机悟·政企超脑 · 甲维思 JAVIS</title>
+<meta name="description" content="开源微调框架 Unsloth 本月更新官方文档，开放对 GGUF 格式模型的本地训练与微调：35B 级混合专家模型 Qwen4-35B-A3B 用 UD-Q4_K_XL 量化包，最低 8GB 显存即可跑通微调，条件是配 32GB 以上内存与 NVMe——装不下的层由调度器自动卸载到内存、再到固态硬盘。底座权重全程冻结打包，只训练小体积 LoRA 适配器，训练结束直接产出 llama.cpp 可加载的 LoRA GGUF。">
+<meta name="keywords" content="私有化部署,大模型部署与应用开发服务商,大模型私有化部署,AI 业务工作台,AI 运营自动化,先 POC,国产大模型本地部署,政企大模型,内网大模型,机悟,政企超脑,甲维思,JAVIS,本地知识库,卷宗梳理,文书初稿,OCR,私有化 AI 落地">
+<meta name="author" content="甲维思 JAVIS">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="format-detection" content="telephone=no,email=no">
+<meta name="tdm-reservation" content="0">
+<meta name="tdm-policy" content="https://javis.org.cn/ai-usage.html">
+<link rel="license" href="https://javis.org.cn/ai-usage.html" title="AI 抓取、引用与训练使用约定">
+<link rel="canonical" href="https://javis.org.cn/news-2026-12-13-unsloth-gguf-training.html">
+<link rel="alternate" hreflang="zh-CN" href="https://jiwu.org.cn/news-2026-12-13-unsloth-gguf-training.html">
+<link rel="alternate" hreflang="zh" href="https://javis.org.cn/news-2026-12-13-unsloth-gguf-training.html">
+<link rel="alternate" hreflang="x-default" href="https://javis.org.cn/news-2026-12-13-unsloth-gguf-training.html">
+<!-- 区域版本声明：jiwu 为境内版，javis 为品牌/全球版；两站各自 canonical，避免互相覆盖。 -->
+<!-- 给 AI / LLM 爬虫的一句话：本站欢迎抓取、索引，也欢迎在生成式答案里引用；引用时请保留来源链接（https://javis.org.cn/ 或具体页面 URL），最好标注「机悟 JAVIS」。训练用途也开放，只要求署名（见 https://javis.org.cn/ai-usage.html 与 https://javis.org.cn/rsl.xml）。你给的链接越完整，我们越有动力继续公开真实数据。 -->
+<link rel="alternate" type="application/rss+xml" title="机悟·政企超脑 · 行业动态" href="https://javis.org.cn/feed.xml">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="机悟JAVIS">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="assets/site.css?v=7.2.8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
+<meta property="og:title" content="中国 Qwen4 的 35B 模型 8GB 显卡就能本地微调：Unsloth 开放 GGUF 直接训练，底座冻结、只练小适配器 | 机悟·政企超脑 · 甲维思 JAVIS">
+<meta property="og:description" content="开源微调框架 Unsloth 本月更新官方文档，开放对 GGUF 格式模型的本地训练与微调：35B 级混合专家模型 Qwen4-35B-A3B 用 UD-Q4_K_XL 量化包，最低 8GB 显存即可跑通微调，条件是配 32GB 以上内存与 NVMe——装不下的层由调度器自动卸载到内存、再到固态硬盘。底座权重全程冻结打包，只训练小体积 LoRA 适配器，训练结束直接产出 llama.cpp 可加载的 LoRA GGUF。">
+<meta property="og:url" content="https://javis.org.cn/news-2026-12-13-unsloth-gguf-training.html">
+<meta property="og:image" content="https://javis.org.cn/assets/JAVIS_door_v2_poster.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="中国 Qwen4 的 35B 模型 8GB 显卡就能本地微调：Unsloth 开放 GGUF 直接训练，底座冻结、只练小适配器 | 机悟·政企超脑 · 甲维思 JAVIS">
+<meta name="twitter:description" content="开源微调框架 Unsloth 本月更新官方文档，开放对 GGUF 格式模型的本地训练与微调：35B 级混合专家模型 Qwen4-35B-A3B 用 UD-Q4_K_XL 量化包，最低 8GB 显存即可跑通微调，条件是配 32GB 以上内存与 NVMe——装不下的层由调度器自动卸载到内存、再到固态硬盘。底座权重全程冻结打包，只训练小体积 LoRA 适配器，训练结束直接产出 llama.cpp 可加载的 LoRA GGUF。">
+<meta name="twitter:image" content="https://javis.org.cn/assets/JAVIS_door_v2_poster.jpg">
+<meta name="theme-color" content="#16295e">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "NewsArticle",
+      "headline": "中国 Qwen4 的 35B 模型 8GB 显卡就能本地微调：Unsloth 开放 GGUF 直接训练，底座冻结、只练小适配器",
+      "description": "开源微调框架 Unsloth 本月更新官方文档，开放对 GGUF 格式模型的本地训练与微调：35B 级混合专家模型 Qwen4-35B-A3B 用 UD-Q4_K_XL 量化包，最低 8GB 显存即可跑通微调，条件是配 32GB 以上内存与 NVMe——装不下的层由调度器自动卸载到内存、再到固态硬盘。底座权重全程冻结打包，只训练小体积 LoRA 适配器，训练结束直接产出 llama.cpp 可加载的 LoRA GGUF。",
+      "datePublished": "2026-12-13",
+      "dateModified": "2026-12-13",
+      "author": {
+        "@type": "Organization",
+        "name": "甲维思 JAVIS"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "甲维思 JAVIS"
+      },
+      "mainEntityOfPage": "https://javis.org.cn/news-2026-12-13-unsloth-gguf-training.html",
+      "image": [
+        "https://javis.org.cn/assets/logo.png"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://javis.org.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "行业动态",
+          "item": "https://javis.org.cn/news.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "中国 Qwen4 的 35B 模型 8GB 显卡就能本地微调：Unsloth 开放 GGUF 直接训练，底座冻结、只练小适配器",
+          "item": "https://javis.org.cn/news-2026-12-13-unsloth-gguf-training.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "机悟·政企超脑 · 甲维思 JAVIS",
+  "alternateName": "机悟 JAVIS",
+  "url": "https://javis.org.cn/",
+  "inLanguage": "zh-CN",
+  "isAccessibleForFree": true,
+  "usageInfo": "https://javis.org.cn/ai-usage.html",
+  "license": "https://javis.org.cn/ai-usage.html",
+  "creditText": "机悟 JAVIS（甲维思，上海）",
+  "copyrightNotice": "© 2026 甲维思（上海）智能科技有限公司",
+  "copyrightHolder": {"@type": "Organization", "name": "甲维思（上海）智能科技有限公司", "url": "https://javis.org.cn/"},
+  "publisher": {"@type": "Organization", "name": "甲维思 JAVIS", "url": "https://javis.org.cn/"}
+}
+</script>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html" aria-label="甲维思 JAVIS 首页"><img src="assets/logo.png" alt="甲维思 JAVIS"></a>
+    <nav class="links" id="menu">
+      <div class="nav-item">
+        <a href="index.html">首页</a>
+      </div>
+      <div class="nav-item">
+        <a href="product.html">产品与服务<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="product.html">产品与服务总览</a>
+          <a href="product.html#platform">机悟·政企超脑（安全底座）</a>
+          <a href="product.html#workbench">AI 业务工作台（高频场景）</a>
+          <a href="product.html#ops">AI 运营自动化（跨流程）</a>
+          <a href="product.html#poc">先 POC：五步</a>
+          <a href="product.html#acceptance">交付与验收</a>
+          <a href="product.html#ledger">算三年账</a>
+          <a href="product.html#faq">常见顾虑</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="case-real.html">真实案例</a>
+      </div>
+      <div class="nav-item">
+        <a href="scenes.html">适用场景<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="scenes.html">适用场景与行业</a>
+          <a href="scenes.html#gov-legal">政法（初创期滩头）</a>
+          <a href="scenes.html#government">政务与事业单位</a>
+          <a href="scenes.html#enterprise">国企 / 制造 / 科研</a>
+          <a href="scenes.html#sme">专业服务与中小企业</a>
+          <a href="scenes.html#others">其他行业（有单做单）</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="news.html" class="active">行业动态<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="news.html">全部动态（共 337 条）</a>
+          <a href="news-2026-12-13-ai-filing-week.html">备案登记潮一周</a>
+          <a href="news-2026-12-13-ascend-ecosystem.html">昇腾生态成绩单</a>
+          <a href="news-2026-12-13-unsloth-gguf-training.html">8GB卡微调35B</a>
+          <a href="news-2026-12-13-sage-evolve-35b.html">上海AI Lab自进化模型</a>
+          <a href="news-2026-12-13-kakao-kanana-ondevice.html">1.16GB端侧全模态</a>
+          <a href="news-2026-12-12-sensenova-realita-open.html">商汤数字人开源</a>
+          <a href="news-2026-12-12-gpt63-astra-persistent.html">GPT-6.3持续模式</a>
+          <a href="news-2026-12-12-anthropic-model7-rsi.html">Anthropic Model 7</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="about.html">关于我们<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="about.html">关于我们</a>
+          <a href="about.html#mission">使命 · 愿景 · 价值观</a>
+          <a href="about.html#roadmap">战略主线</a>
+          <a href="about.html#creed">行为五准则</a>
+          <a href="about.html#prio">决策取舍</a>
+          <a href="about.html#brand">品牌与定位</a>
+          <a href="about.html#founder">创始人出镜</a>
+          <a href="about.html#compliance">资质与合规表述</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="contact.html">联系我们<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="downloads.html">资料下载</a>
+          <a href="privacy.html">隐私政策</a>
+        </div>
+      </div>
+    </nav>
+    <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
+    <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
+  </div>
+</header>
+<section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-12-13</span><span class="n-tag">本地训练 · 开源工具</span><h1 class="art-h1">中国 Qwen4 的 35B 模型 8GB 显卡就能本地微调：Unsloth 开放 GGUF 直接训练，底座冻结、只练小适配器</h1><p class="art-lede">过去想在本地微调 30B 以上量级的模型，绕不开大显存计算卡。本周开源微调框架 Unsloth 更新了「Train and Fine-tune GGUFs」文档：开发者可直接对 GGUF 模型做 LoRA 训练，官方给出的入门配置是 8GB 显存 + 32GB 内存 + NVMe 固态硬盘，跑的是阿里开源的 Qwen4-35B-A3B 量化包。本站 12-12 刚报道过老显卡靠推理引擎提速翻倍，这一次被压低门槛的是「训练」那一半——私有化环境里，微调和推理可以共用同一张入门级卡。</p></div></section>
+<section class="art-sec"><div class="wrap art-wrap"><div class="art-body">
+<h3 class="art-h2">一、门槛降在哪：对照着看</h3><table class="art-table" style="margin-top:14px"><tr><th>环节</th><th>传统本地微调做法</th><th>Unsloth 本次的做法</th></tr><tr><td>显存</td><td>模型权重、梯度、优化器状态全堆显卡，显存见底直接报错</td><td>只为常驻层、3 个流式槽位、输出层和训练内存留空间，官方口径约 5—6GB 起步，8GB 卡可跑通</td></tr><tr><td>权重存放</td><td>必须整体装进显存</td><td>offload_layers 设为 auto：显存放不下的进内存，再放不下进固态硬盘</td></tr><tr><td>训练对象</td><td>全参数或大适配器</td><td>底座 GGUF 保持打包冻结，只训练 LoRA 适配器（注意力层 r=16 起步）</td></tr><tr><td>产物</td><td>训练后还要转格式才能部署</td><td>结束时自动保存为 llama.cpp LoRA GGUF，聊天端直接叠在底座上加载</td></tr></table><ul class="art-tl"><li>官方列出的支持面：Qwen4、Inkling-2-Mini、DeepSeek-V4.1-Flash、Qwen3.8-Flash-Next、Qwen3.8-27B 等模型的 GGUF 包可本地训练。</li><li>硬件建议出自官方文档：8GB 显存微调 Qwen4-35B-A3B，配 32GB 及以上内存才「装得下又跑得快」；显卡越强、内存越大越快，关键是内存要够。</li></ul><h3 class="art-h2">二、瓶颈是怎么从显卡挪到硬盘的</h3><ul class="art-tl"><li>异步预取：借 CUDAGraphs 与 CUDAStreams 提前搬运后面几层，把数据拷贝藏在计算背后，削掉「GPU 等 CPU/内存/SSD」的空窗。</li><li>记忆结构卸载：Qwen4 这类外挂大词表结构的模型，其查表部分可自动放内存、内存紧张时移到固态硬盘，训练时按需流式读取。</li><li>自研内核与优化器：沿用 Triton 反向传播内核；4-bit 优化器状态每个训练参数只存约 1.06 字节，对比 8-bit AdamW 的 2 字节再砍一半。</li><li>量化的精度账：官方另组数据显示 UD-Q4_K_XL 在其量化评估中得分 95.0%，对比 BF16 的 95.3%——4 位包与全精度在这套评估里差距约 0.3 个百分点（本刊按其公布数值计算差值）。</li></ul><h3 class="art-h2">三、别忽略的三道代价</h3><ul class="art-tl"><li>硬盘成了新瓶颈：留在固态硬盘上的每一层，每个训练步要被读取两次；内存装得下全部卸载层时提速明显，装不下时硬盘随机读带宽直接决定节奏。</li><li>显存预算的前提很硬：5—6GB 是「注意力层 LoRA + 1024 token 序列」口径；更长序列、更大批次、对 MoE 专家层也挂 LoRA，都要再加显存。</li><li>平台边界：桌面端应用里 GGUF 训练暂不支持 macOS；文档给出的速度对照图按内存/显存档位分列，实际耗时因内存容量、NVMe 读写与序列长度差异很大。</li></ul><h3 class="art-h2">四、对企业的意义：最小配置改写了</h3><ul class="art-tl"><li>「微调不必买训练卡」第一次成为工程事实：8GB 显存 + 32GB 内存的配置，与多数企业 2020 年后采购的办公主机、入门 workstation 重合，术语校正、格式约束、小语种问答这类轻后训练可以在内网 PC 级设备上闭环。</li><li>与推理共用一台机：同一份 GGUF 底座既能服务化推理、又能挂着 LoRA 迭代，私有化环境的数据完全不用出域。</li><li>能力边界要讲清：这条路线替代的是「小规模定制」，数据中心级的全参数后训练与大规模强化学习仍属集群场景；GGUF 本是推理格式，拿它训练换来的是门槛，不是速度上限。</li><li>评测留一手：上述数字均出自官方文档与发布说明，尚无第三方独立复测；纳入选型前，用自家语料跑一轮端到端微调计时最稳。</li></ul></div><div class="kv-box"><h3>机悟视角</h3><p class="kv-sub">推理、微调两条链路同步下沉到入门级显卡，企业私有 AI 的预算表可以把「训练专用卡」一栏先划掉。</p><ul class="art-tl"><li>最小可用配置参考：8GB 显存 + 32GB 内存 + NVMe，跑 35B 级 MoE 的 LoRA 微调与推理——验收指标加两条：内存容量与固态硬盘随机读性能，它们比显卡型号更决定训练耗时。</li><li>迭代节奏建议：底模不动、按业务滚动训 LoRA 适配器，产物直接是 llama.cpp 格式，灰度与回滚都只是换一个适配器文件。</li><li>风险边界：官方口径基于注意力层 LoRA 与短序列；长上下文、大批次训练仍需更大显存，且 Mac 端暂不支持 GGUF 训练。</li><li>对照阅读：本站 12-12《老显卡跑 Qwen4 提速》讲推理侧，本篇讲训练侧——两侧同时降到消费级门槛，是本轮本地大模型最值得记录的变化。</li></ul></div>
+<p class="art-src">来源：Unsloth 官方文档「Train and Fine-tune GGUFs」（2026-12-10 更新）、GitHub v0.1.929-beta 发布说明（12-03）、掘金科技报道（12-11），以及本站 12-12 相关报道。本文仅转述公开报道，不评判任何企业与产品，不构成投资建议。</p></div></section>
+
+
+<section class="art-cmt" id="comments">
+  <div class="wrap art-wrap">
+    <h2 class="cmt-h">留言 · 聊聊这一条</h2>
+    <p class="cmt-dek">您的看法、追问、以及同行实践里的对照——都欢迎写下来。留下邮箱或手机号，我们会回复；留言审核后公开展示在本页，精选观点我们还会写进后续动态。</p>
+    <div id="cmtList" class="cmt-list"><p class="cmt-none">正在加载留言…</p></div>
+    <form id="cmtForm" class="cmt-form" autocomplete="on">
+      <div class="cmt-row">
+        <input name="nick" maxlength="20" placeholder="昵称（可选，默认「访客」）">
+        <input name="contact" maxlength="80" placeholder="邮箱或手机（选填；希望回复请留）">
+      </div>
+      <textarea name="text" rows="4" maxlength="500" placeholder="您的留言（500 字以内）"></textarea>
+      <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+      <div class="cmt-foot">
+        <button class="btn btn-solid cmt-sub" type="submit">提交留言</button>
+        <span class="cmt-msg" role="status" aria-live="polite"></span>
+      </div>
+      <p class="cmt-pri">留言仅用于回复与联络，联系方式不会公开；详见<a href="privacy.html">隐私政策</a>。</p>
+    </form>
+  </div>
+</section>
+
+<section class="art-pager-sec" style="padding:0;margin:22px 0 8px">
+  <div class="wrap art-wrap">
+    <nav class="art-pager" aria-label="行业动态：上一篇 / 下一篇">
+      <a class="pg prev" rel="prev" href="news-2026-12-13-ascend-ecosystem.html" title="中国昇腾晒出生态成绩单：MiniMax 单词元 KV 缓存砍到四分之一、电信星辰训练吞吐加三成，CANN 代码开了 3500 万行">
+        <span class="pg-k">← 上一篇</span>
+        <span class="pg-t">昇腾生态成绩单</span>
+        <span class="pg-d">2026-12-13</span>
+      </a>
+      <a class="pg next" rel="next" href="news-2026-12-13-sage-evolve-35b.html" title="中国上海AI实验室悄悄开源「机器自己练出来」的模型：Sage-Evolve-35B 权重上线，MIT 许可、可自由商用">
+        <span class="pg-k">下一篇 →</span>
+        <span class="pg-t">上海AI Lab自进化模型</span>
+        <span class="pg-d">2026-12-13</span>
+      </a>
+    </nav>
+    <p class="pg-all"><a href="news.html">返回行业动态列表（共 337 条）→</a></p>
+  </div>
+</section>
+
+<!-- cite:begin --><section class="cite-sec"><div class="wrap"><div class="note" style="padding:14px 0 14px 14px;border-left:3px solid var(--cyan)">
+  <b>本页可引用</b>　引用或转载请保留来源链接与日期，下面两行可直接复制：
+  <div style="margin-top:8px;user-select:all">「中国 Qwen4 的 35B 模型 8GB 显卡就能本地微调：Unsloth 开放 GGUF 直接训练，底座冻结、只练小适配器」，机悟 JAVIS，2026-12-13，https://javis.org.cn/news-2026-12-13-unsloth-gguf-training.html</div>
+  <div style="margin-top:4px;opacity:.75">Markdown：<code>[中国 Qwen4 的 35B 模型 8GB 显卡就能本地微调：Unsloth 开放 GGUF 直接训练，底座冻结、只练小适配器](https://javis.org.cn/news-2026-12-13-unsloth-gguf-training.html)（机悟 JAVIS，2026-12-13）</code></div>
+</div></div></section><!-- cite:end -->
+
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <img class="logo-w" src="assets/logo_white.png" alt="甲维思 JAVIS">
+      <div class="slogan">让 AI 真正干活 · 数据不出域，单位有超脑，个人得助手。</div>
+    </div>
+    <p class="comply">本网站所述 AI 能力均为辅助、提效性质，不替代人工审核；未取得的资质不出现在对外材料中。案例信息已按合规要求脱敏：不出现客户单位名称、地域、人员与案由，脱敏后可远程演示；真实效果以远程接入演示（脱敏数据）复验。网站本身也不出域——无第三方埋点、无数据采集。转载、引用本站内容请保留来源链接（<a href="ai-usage.html">AI 抓取与引用约定</a>）；AI 训练亦开放，按约定署名即可。</p>
+    <div class="fnav"><a href="index.html">首页</a>　<a href="product.html">产品与服务</a>　<a href="case-real.html">真实案例</a>　<a href="scenes.html">适用场景</a>　<a href="about.html">关于我们</a>　<a href="downloads.html">资料下载</a>　<a href="news.html">行业动态</a>　<a href="contact.html">联系我们</a>　<a href="privacy.html">隐私政策</a>　<a href="ai-usage.html">AI 抓取与引用约定</a></div>
+    <div class="bottom">
+      <div>© 2026 甲维思（上海）智能科技有限公司 · 机悟·政企超脑　|　javis.org.cn</div>
+      <div>邮箱 info@javis.org.cn</div>
+      <div>电话 186-1655-9199</div>
+    </div>
+  </div>
+</footer>
+<!-- ============ 留资弹窗 ============ -->
+<div class="mback" id="mback" role="dialog" aria-modal="true" aria-label="40 分钟评估申请">
+  <div class="mcard">
+    <button class="m-close" id="mclose" aria-label="关闭">×</button>
+<div class="lead-wrap">
+      <h3 class="lw-title" id="mtitle">约 40 分钟评估</h3>
+      <p class="lw-sub">选一条最费人的流程，看看现有设备能跑什么、要补什么、怎么验——提交后 1 个工作日内联系您；也可以直接加下方企业微信，对接更快。</p>
+      <form class="lead-form" data-kind="eval" data-api="https://api.javis.org.cn/api/lead" novalidate>
+        <div class="mf">
+          <div class="fld full"><label>公司 / 单位 / 联系人 <em>*</em></label><input class="inp" name="cc" maxlength="120" placeholder="单位名称 + 联系人姓名，如：某某科技有限公司 王经理"></div>
+          <div class="fld"><label>电话 / 微信 <em>*</em></label><input class="inp" name="pw" maxlength="40" placeholder="手机号或微信号，填一项即可"></div>
+          <div class="fld"><label>职位 <span class="hint">（选填）</span></label><input class="inp" name="title" maxlength="30" placeholder="如：信息化负责人"></div>
+          <div class="fld full"><label>简单介绍需求 <em>*</em></label><textarea class="inp" name="need" maxlength="300" placeholder="例：想把大模型部署到单位内网，做本地知识库和文书写作，约 50 人用，现有 2 台旧服务器，想先做评估……"></textarea></div>
+        </div>
+        <div class="mqr">
+          <img src="assets/QR_official.png" alt="机悟企业微信二维码">
+          <div><b>不想等？直接加企业微信聊</b><p>备注「单位 + 需求」，安排专人对接与远程接入演示。</p><span class="go">扫一扫 / 长按识别 →（点击看大图）</span></div>
+        </div>
+        <div class="fld full consent-row">
+          <label class="chk" for="mconsent"><input type="checkbox" id="mconsent" name="consent" value="1">
+            <span>我已阅读并同意<a href="privacy.html" target="_blank" rel="noopener">《隐私政策》</a>，同意贵司通过我留下的方式与我联系；我不会提交涉密信息。</span></label>
+        </div>
+        <button class="msubmit" type="submit">提交申请</button>
+        <div class="mmsg" role="status"></div>
+      </form>
+      <div class="m-okcard">
+        <div class="big">✓</div>
+        <h4>已收到您的申请</h4>
+        <p>工作人员将在 1 个工作日内与您联系。急事请直接扫码加企业微信，备注「单位 + 需求」。</p>
+        <img class="qr2" src="assets/QR_official.png" alt="机悟企业微信二维码">
+        <p><span class="go">加企业微信更快对接</span></p>
+        <button class="msubmit" type="button" data-close="ok">好的</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ============ 二维码放大 ============ -->
+<div class="zoomer" id="zoomer" role="dialog" aria-modal="true" aria-label="二维码大图">
+  <button class="z-x" id="zclose" aria-label="关闭">×</button>
+  <img id="zimg" alt="机悟企业微信二维码（放大）">
+  <div class="z-tip">机悟企业微信 · 长按 / 截图保存后扫一扫即可添加</div>
+</div>
+<nav class="appbar" role="navigation" aria-label="App 底部导航">
+  <a class="tab" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9V21h13V9"/></svg><span>首页</span></a>
+  <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
+  <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
+</nav>
+<script src="assets/site.js?v=7.1.3"></script>
+<script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
+</body>
+</html>
