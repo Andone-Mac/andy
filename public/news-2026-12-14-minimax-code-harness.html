@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中国 MiniMax 把编程智能体的「外壳」开源了：同一个模型，单任务 token 少用 57%、得分只差 0.6 分 | 机悟·政企超脑 · 甲维思 JAVIS</title>
+<meta name="description" content="12 月 8 日，MiniMax 将编程智能体工具 MiniMax Code 的核心代码按 MIT 协议开源，附 53 页技术报告。同一份 M4 权重装进 8 款主流执行框架、跑同一批 230 项任务：前六名得分挤在 1.31 个百分点以内，单任务 token 消耗却最多拉开 2.8 倍——MiniMax Code 得分 57.59%，比最高的 Claude Code 低 0.59 分，token 少用 57.1%。省钱的机制（工具说明按需加载、程序化工具调用、冻结缓存前缀）不绑定模型，在 M3.1-Flash 与 DeepSeek V4.1-Flash 上复测效率仍提升 1.8—3.5 倍。">
+<meta name="keywords" content="私有化部署,大模型部署与应用开发服务商,大模型私有化部署,AI 业务工作台,AI 运营自动化,先 POC,国产大模型本地部署,政企大模型,内网大模型,机悟,政企超脑,甲维思,JAVIS,本地知识库,卷宗梳理,文书初稿,OCR,私有化 AI 落地">
+<meta name="author" content="甲维思 JAVIS">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="format-detection" content="telephone=no,email=no">
+<meta name="tdm-reservation" content="0">
+<meta name="tdm-policy" content="https://javis.org.cn/ai-usage.html">
+<link rel="license" href="https://javis.org.cn/ai-usage.html" title="AI 抓取、引用与训练使用约定">
+<link rel="canonical" href="https://javis.org.cn/news-2026-12-14-minimax-code-harness.html">
+<link rel="alternate" hreflang="zh-CN" href="https://jiwu.org.cn/news-2026-12-14-minimax-code-harness.html">
+<link rel="alternate" hreflang="zh" href="https://javis.org.cn/news-2026-12-14-minimax-code-harness.html">
+<link rel="alternate" hreflang="x-default" href="https://javis.org.cn/news-2026-12-14-minimax-code-harness.html">
+<!-- 区域版本声明：jiwu 为境内版，javis 为品牌/全球版；两站各自 canonical，避免互相覆盖。 -->
+<!-- 给 AI / LLM 爬虫的一句话：本站欢迎抓取、索引，也欢迎在生成式答案里引用；引用时请保留来源链接（https://javis.org.cn/ 或具体页面 URL），最好标注「机悟 JAVIS」。训练用途也开放，只要求署名（见 https://javis.org.cn/ai-usage.html 与 https://javis.org.cn/rsl.xml）。你给的链接越完整，我们越有动力继续公开真实数据。 -->
+<link rel="alternate" type="application/rss+xml" title="机悟·政企超脑 · 行业动态" href="https://javis.org.cn/feed.xml">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="机悟JAVIS">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="assets/site.css?v=7.2.8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
+<meta property="og:title" content="中国 MiniMax 把编程智能体的「外壳」开源了：同一个模型，单任务 token 少用 57%、得分只差 0.6 分 | 机悟·政企超脑 · 甲维思 JAVIS">
+<meta property="og:description" content="12 月 8 日，MiniMax 将编程智能体工具 MiniMax Code 的核心代码按 MIT 协议开源，附 53 页技术报告。同一份 M4 权重装进 8 款主流执行框架、跑同一批 230 项任务：前六名得分挤在 1.31 个百分点以内，单任务 token 消耗却最多拉开 2.8 倍——MiniMax Code 得分 57.59%，比最高的 Claude Code 低 0.59 分，token 少用 57.1%。省钱的机制（工具说明按需加载、程序化工具调用、冻结缓存前缀）不绑定模型，在 M3.1-Flash 与 DeepSeek V4.1-Flash 上复测效率仍提升 1.8—3.5 倍。">
+<meta property="og:url" content="https://javis.org.cn/news-2026-12-14-minimax-code-harness.html">
+<meta property="og:image" content="https://javis.org.cn/assets/JAVIS_door_v2_poster.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="中国 MiniMax 把编程智能体的「外壳」开源了：同一个模型，单任务 token 少用 57%、得分只差 0.6 分 | 机悟·政企超脑 · 甲维思 JAVIS">
+<meta name="twitter:description" content="12 月 8 日，MiniMax 将编程智能体工具 MiniMax Code 的核心代码按 MIT 协议开源，附 53 页技术报告。同一份 M4 权重装进 8 款主流执行框架、跑同一批 230 项任务：前六名得分挤在 1.31 个百分点以内，单任务 token 消耗却最多拉开 2.8 倍——MiniMax Code 得分 57.59%，比最高的 Claude Code 低 0.59 分，token 少用 57.1%。省钱的机制（工具说明按需加载、程序化工具调用、冻结缓存前缀）不绑定模型，在 M3.1-Flash 与 DeepSeek V4.1-Flash 上复测效率仍提升 1.8—3.5 倍。">
+<meta name="twitter:image" content="https://javis.org.cn/assets/JAVIS_door_v2_poster.jpg">
+<meta name="theme-color" content="#16295e">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "NewsArticle",
+      "headline": "中国 MiniMax 把编程智能体的「外壳」开源了：同一个模型，单任务 token 少用 57%、得分只差 0.6 分",
+      "description": "12 月 8 日，MiniMax 将编程智能体工具 MiniMax Code 的核心代码按 MIT 协议开源，附 53 页技术报告。同一份 M4 权重装进 8 款主流执行框架、跑同一批 230 项任务：前六名得分挤在 1.31 个百分点以内，单任务 token 消耗却最多拉开 2.8 倍——MiniMax Code 得分 57.59%，比最高的 Claude Code 低 0.59 分，token 少用 57.1%。省钱的机制（工具说明按需加载、程序化工具调用、冻结缓存前缀）不绑定模型，在 M3.1-Flash 与 DeepSeek V4.1-Flash 上复测效率仍提升 1.8—3.5 倍。",
+      "datePublished": "2026-12-14",
+      "dateModified": "2026-12-14",
+      "author": {
+        "@type": "Organization",
+        "name": "甲维思 JAVIS"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "甲维思 JAVIS"
+      },
+      "mainEntityOfPage": "https://javis.org.cn/news-2026-12-14-minimax-code-harness.html",
+      "image": [
+        "https://javis.org.cn/assets/logo.png"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://javis.org.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "行业动态",
+          "item": "https://javis.org.cn/news.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "中国 MiniMax 把编程智能体的「外壳」开源了：同一个模型，单任务 token 少用 57%、得分只差 0.6 分",
+          "item": "https://javis.org.cn/news-2026-12-14-minimax-code-harness.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "机悟·政企超脑 · 甲维思 JAVIS",
+  "alternateName": "机悟 JAVIS",
+  "url": "https://javis.org.cn/",
+  "inLanguage": "zh-CN",
+  "isAccessibleForFree": true,
+  "usageInfo": "https://javis.org.cn/ai-usage.html",
+  "license": "https://javis.org.cn/ai-usage.html",
+  "creditText": "机悟 JAVIS（甲维思，上海）",
+  "copyrightNotice": "© 2026 甲维思（上海）智能科技有限公司",
+  "copyrightHolder": {"@type": "Organization", "name": "甲维思（上海）智能科技有限公司", "url": "https://javis.org.cn/"},
+  "publisher": {"@type": "Organization", "name": "甲维思 JAVIS", "url": "https://javis.org.cn/"}
+}
+</script>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html" aria-label="甲维思 JAVIS 首页"><img src="assets/logo.png" alt="甲维思 JAVIS"></a>
+    <nav class="links" id="menu">
+      <div class="nav-item">
+        <a href="index.html">首页</a>
+      </div>
+      <div class="nav-item">
+        <a href="product.html">产品与服务<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="product.html">产品与服务总览</a>
+          <a href="product.html#platform">机悟·政企超脑（安全底座）</a>
+          <a href="product.html#workbench">AI 业务工作台（高频场景）</a>
+          <a href="product.html#ops">AI 运营自动化（跨流程）</a>
+          <a href="product.html#poc">先 POC：五步</a>
+          <a href="product.html#acceptance">交付与验收</a>
+          <a href="product.html#ledger">算三年账</a>
+          <a href="product.html#faq">常见顾虑</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="case-real.html">真实案例</a>
+      </div>
+      <div class="nav-item">
+        <a href="scenes.html">适用场景<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="scenes.html">适用场景与行业</a>
+          <a href="scenes.html#gov-legal">政法（初创期滩头）</a>
+          <a href="scenes.html#government">政务与事业单位</a>
+          <a href="scenes.html#enterprise">国企 / 制造 / 科研</a>
+          <a href="scenes.html#sme">专业服务与中小企业</a>
+          <a href="scenes.html#others">其他行业（有单做单）</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="news.html" class="active">行业动态<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="news.html">全部动态（共 342 条）</a>
+          <a href="news-2026-12-14-deepseek-v5-ascend-rumor.html">V5传昇腾训练</a>
+          <a href="news-2026-12-14-minimax-code-harness.html">外壳省57%Token</a>
+          <a href="news-2026-12-14-iata-mindagent-appliance.html">智能体一体机到</a>
+          <a href="news-2026-12-14-openrouter-33weeks.html">33周·250万亿</a>
+          <a href="news-2026-12-14-basalt-5080-ctx.html">16G卡跑35B</a>
+          <a href="news-2026-12-13-ai-filing-week.html">备案登记潮一周</a>
+          <a href="news-2026-12-13-ascend-ecosystem.html">昇腾生态成绩单</a>
+          <a href="news-2026-12-13-unsloth-gguf-training.html">8GB卡微调35B</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="about.html">关于我们<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="about.html">关于我们</a>
+          <a href="about.html#mission">使命 · 愿景 · 价值观</a>
+          <a href="about.html#roadmap">战略主线</a>
+          <a href="about.html#creed">行为五准则</a>
+          <a href="about.html#prio">决策取舍</a>
+          <a href="about.html#brand">品牌与定位</a>
+          <a href="about.html#founder">创始人出镜</a>
+          <a href="about.html#compliance">资质与合规表述</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="contact.html">联系我们<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="downloads.html">资料下载</a>
+          <a href="privacy.html">隐私政策</a>
+        </div>
+      </div>
+    </nav>
+    <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
+    <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
+  </div>
+</header>
+<section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-12-14</span><span class="n-tag">智能体工具 · 降本机制</span><h1 class="art-h1">中国 MiniMax 把编程智能体的「外壳」开源了：同一个模型，单任务 token 少用 57%、得分只差 0.6 分</h1><p class="art-lede">做智能体应用的人最容易忽略一笔账：模型不动，只换它外面那层执行框架（harness），账单能差出几倍。12 月 8 日，MiniMax 把自家的编程智能体外壳 MiniMax Code 按 MIT 协议开源，附一份 53 页技术报告，用同一份模型权重做了 8 款主流框架的对照盲测：230 项任务上，前六名的得分只差 1.31 个百分点，token 消耗却差出 2.8 倍。被引用最多的数字是省 57.1%——它的分母是 Claude Code；但报告里更值钱的是那套不挑模型的省钱机制，以及在 DeepSeek 开源模型上同样成立的复测结果。</p></div></section>
+<section class="art-sec"><div class="wrap art-wrap"><div class="art-body">
+<h3 class="art-h2">一、230 题盲测：得分挤在一起，账单天差地别</h3><p>团队把同一个 MiniMax M4 检查点装进 8 款主流专业 harness（官方默认配置），跑覆盖软件工程、终端、浏览器与桌面操作、深度检索的 230 项综合任务，用统一自动判分器盲测。失败任务照常计入成本，质量门禁不允许靠弃答省 token。</p><table class="art-table" style="margin-top:14px"><tr><th>框架</th><th>得分</th><th>单任务 Token</th><th>口径备注</th></tr><tr><td>Claude Code</td><td>58.18%</td><td>48.2M</td><td>得分最高；token 消耗为八款最高（离群值）</td></tr><tr><td>MiniMax Code</td><td>57.59%</td><td>20.7M</td><td>与最高分差 0.59 个百分点，官方称统计上无显著差异</td></tr><tr><td>Codex</td><td>56.90%</td><td>21.3M</td><td>token 仅高于 MiniMax Code 约 3%</td></tr><tr><td>DeepSeek Harness</td><td>56.87%</td><td>24.0M</td><td>前六名整体挤在 1.31 个百分点内</td></tr></table><ul class="art-tl"><li>按官方口径，MiniMax Code 相对 Claude Code 单任务原始 token 少 57.1%，按「未缓存输入 : 缓存输入 : 输出 = 1 : 0.2 : 4」加权后成本低 55.1%。</li><li>这轮对照里 94.5%—97.7% 的 token 都走的是缓存读取——智能体的钱大头不是「生成」，是「反复搬运历史」。</li></ul><h3 class="art-h2">二、省下来的到底是什么：三笔明细账</h3><ul class="art-tl"><li>工具说明书按需加载：接入 32 个 MCP 服务器、162 个工具后，完整工具定义本身占约 46K token——任务没开始，说明书先吃掉大半。MiniMax Code 只留一份约 2K 的短目录，用到哪项再检索完整定义，会话总输入从 1016K 降到 545K。</li><li>程序化工具调用（PTC）：让模型写一段脚本在沙箱里连续完成搜索、读文件、筛选汇总，只把结论送回上下文。浏览器场景模型请求从 132 次降到 26 次、token 从 15.9M 降到 1.43M；看板挑实验再到文献协作的案例里，请求从 439 次降到 79 次、token 从 129.7M 降到 16.9M。</li><li>冻结缓存前缀：会话中途装插件、增删 MCP 会改动请求头部，让后面整段历史失去缓存资格、按原价重算。这套外壳把工具声明与目录在两次压缩之间固定住，变更一律追加到尾部——中途变更导致的缓存未命中减少 95% 以上。</li></ul><h3 class="art-h2">三、「大带小」搭配：单题成本再降七成</h3><p>报告拆了多智能体流水：协调者约占总 token 的 10%，执行者占 90%。据此在 111 项工程与知识任务上对照——M4 协调加 M4 执行，单题平均 12.87 元；把执行者换成 DeepSeek V4.1-Flash，单题降到 3.63 元，降幅约 72%（本刊计算），平均分从 0.700 到 0.688、几乎不掉。反过来让小模型协调、大模型执行，超过 94% 的 token 仍烧在执行侧，成本反而涨到全 M4 基线的 1.08 倍，分数掉到 0.654。</p><ul class="art-tl"><li>这套机制不绑定模型：同一对照在 M4、M3.1-Flash、DeepSeek V4.1-Flash 三款上复跑，效率提升稳定在 1.8—3.5 倍——对已经用开源权重做私有化部署的团队，这是可直接复用的降本层。</li></ul><h3 class="art-h2">四、读数的人得知道自己在哪个方向比</h3><p>第三方技术社区对同一份报告给出了两条冷静的注脚：其一，「省一半」的分母是离群值——Claude Code 比其余七款的中位数多花约 103%，换作和 Codex 比，节省幅度只剩约 3%；同一组数据可以讲成「MiniMax 省了一半」，也可以讲成「Claude Code 贵了一倍」，官方选了前者。其二，省 token 不等于省时间——报告自己举的一个编码任务里，请求从 134 次降到 64 次、token 少 37%，耗时反而从 17.6 分钟升到 19.5 分钟。</p><ul class="art-tl"><li>0.3—0.6 分的单轮得分差在评测噪声之内，这不是 MiniMax 一家的问题：近四个月里，四个团队先后宣布过「最强 harness」，每次领先都不到一次重跑的波动。选型时看机制与账本，比看榜单末位小数可靠。</li></ul></div><div class="kv-box"><h3>机悟视角</h3><p class="kv-sub">智能体进入按账单结算的阶段：模型之外的工程层，正在成为降本的第一杠杆。</p><ul class="art-tl"><li>落地顺序建议：私有化环境做智能体降本，先审计自己请求日志里「每轮重复发送的系统前缀与工具定义」——上下文税是现成的第一刀，再谈换模型。</li><li>MIT 开源的意义在执行层可移植：这套机制随代码开放，可以直接带进内网部署，不依赖任何一家云端 API。</li><li>搭配原则可复用：任务边界清楚、能拆开推进的活，「强模型协调 + 轻量模型执行」的组合最省钱；依赖全局状态的复杂单任务，仍该让强模型单会话跑完。</li><li>口径纪律：厂商自家评测集的单轮快照，引用时保留「官方口径」标注；跨框架成本差 2—5 倍是方向性结论，具体倍数要拿自有任务重测。</li></ul></div>
+<p class="art-src">来源：MiniMax Code 技术报告与 GitHub 开源仓库（2026-12-08）、观点网（12-09）、我爱自然语言处理报告解读（12-09）、赛博禅心（12-09）、OldBird 第三方数据核查（12-10）、模真真（12-11）。本文仅转述公开报道，不评判任何企业与产品，不构成投资建议。</p></div></section>
+
+
+<section class="art-cmt" id="comments">
+  <div class="wrap art-wrap">
+    <h2 class="cmt-h">留言 · 聊聊这一条</h2>
+    <p class="cmt-dek">您的看法、追问、以及同行实践里的对照——都欢迎写下来。留下邮箱或手机号，我们会回复；留言审核后公开展示在本页，精选观点我们还会写进后续动态。</p>
+    <div id="cmtList" class="cmt-list"><p class="cmt-none">正在加载留言…</p></div>
+    <form id="cmtForm" class="cmt-form" autocomplete="on">
+      <div class="cmt-row">
+        <input name="nick" maxlength="20" placeholder="昵称（可选，默认「访客」）">
+        <input name="contact" maxlength="80" placeholder="邮箱或手机（选填；希望回复请留）">
+      </div>
+      <textarea name="text" rows="4" maxlength="500" placeholder="您的留言（500 字以内）"></textarea>
+      <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+      <div class="cmt-foot">
+        <button class="btn btn-solid cmt-sub" type="submit">提交留言</button>
+        <span class="cmt-msg" role="status" aria-live="polite"></span>
+      </div>
+      <p class="cmt-pri">留言仅用于回复与联络，联系方式不会公开；详见<a href="privacy.html">隐私政策</a>。</p>
+    </form>
+  </div>
+</section>
+
+<section class="art-pager-sec" style="padding:0;margin:22px 0 8px">
+  <div class="wrap art-wrap">
+    <nav class="art-pager" aria-label="行业动态：上一篇 / 下一篇">
+      <a class="pg prev" rel="prev" href="news-2026-12-14-deepseek-v5-ascend-rumor.html" title="中国 DeepSeek 下一代模型被曝改用国产芯片训练、剑指 2027：整条传闻链，哪些站得住、哪些站不住">
+        <span class="pg-k">← 上一篇</span>
+        <span class="pg-t">V5传昇腾训练</span>
+        <span class="pg-d">2026-12-14</span>
+      </a>
+      <a class="pg next" rel="next" href="news-2026-12-14-iata-mindagent-appliance.html" title="中国软通动力联合华为发布首个 MindAgent 智能体一体机：算力、平台、智能体、场景装进一台设备，数据留在自有机房">
+        <span class="pg-k">下一篇 →</span>
+        <span class="pg-t">智能体一体机到</span>
+        <span class="pg-d">2026-12-14</span>
+      </a>
+    </nav>
+    <p class="pg-all"><a href="news.html">返回行业动态列表（共 342 条）→</a></p>
+  </div>
+</section>
+
+<!-- cite:begin --><section class="cite-sec"><div class="wrap"><div class="note" style="padding:14px 0 14px 14px;border-left:3px solid var(--cyan)">
+  <b>本页可引用</b>　引用或转载请保留来源链接与日期，下面两行可直接复制：
+  <div style="margin-top:8px;user-select:all">「中国 MiniMax 把编程智能体的「外壳」开源了：同一个模型，单任务 token 少用 57%、得分只差 0.6 分」，机悟 JAVIS，2026-12-14，https://javis.org.cn/news-2026-12-14-minimax-code-harness.html</div>
+  <div style="margin-top:4px;opacity:.75">Markdown：<code>[中国 MiniMax 把编程智能体的「外壳」开源了：同一个模型，单任务 token 少用 57%、得分只差 0.6 分](https://javis.org.cn/news-2026-12-14-minimax-code-harness.html)（机悟 JAVIS，2026-12-14）</code></div>
+</div></div></section><!-- cite:end -->
+
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <img class="logo-w" src="assets/logo_white.png" alt="甲维思 JAVIS">
+      <div class="slogan">让 AI 真正干活 · 数据不出域，单位有超脑，个人得助手。</div>
+    </div>
+    <p class="comply">本网站所述 AI 能力均为辅助、提效性质，不替代人工审核；未取得的资质不出现在对外材料中。案例信息已按合规要求脱敏：不出现客户单位名称、地域、人员与案由，脱敏后可远程演示；真实效果以远程接入演示（脱敏数据）复验。网站本身也不出域——无第三方埋点、无数据采集。转载、引用本站内容请保留来源链接（<a href="ai-usage.html">AI 抓取与引用约定</a>）；AI 训练亦开放，按约定署名即可。</p>
+    <div class="fnav"><a href="index.html">首页</a>　<a href="product.html">产品与服务</a>　<a href="case-real.html">真实案例</a>　<a href="scenes.html">适用场景</a>　<a href="about.html">关于我们</a>　<a href="downloads.html">资料下载</a>　<a href="news.html">行业动态</a>　<a href="contact.html">联系我们</a>　<a href="privacy.html">隐私政策</a>　<a href="ai-usage.html">AI 抓取与引用约定</a></div>
+    <div class="bottom">
+      <div>© 2026 甲维思（上海）智能科技有限公司 · 机悟·政企超脑　|　javis.org.cn</div>
+      <div>邮箱 info@javis.org.cn</div>
+      <div>电话 186-1655-9199</div>
+    </div>
+  </div>
+</footer>
+<!-- ============ 留资弹窗 ============ -->
+<div class="mback" id="mback" role="dialog" aria-modal="true" aria-label="40 分钟评估申请">
+  <div class="mcard">
+    <button class="m-close" id="mclose" aria-label="关闭">×</button>
+<div class="lead-wrap">
+      <h3 class="lw-title" id="mtitle">约 40 分钟评估</h3>
+      <p class="lw-sub">选一条最费人的流程，看看现有设备能跑什么、要补什么、怎么验——提交后 1 个工作日内联系您；也可以直接加下方企业微信，对接更快。</p>
+      <form class="lead-form" data-kind="eval" data-api="https://api.javis.org.cn/api/lead" novalidate>
+        <div class="mf">
+          <div class="fld full"><label>公司 / 单位 / 联系人 <em>*</em></label><input class="inp" name="cc" maxlength="120" placeholder="单位名称 + 联系人姓名，如：某某科技有限公司 王经理"></div>
+          <div class="fld"><label>电话 / 微信 <em>*</em></label><input class="inp" name="pw" maxlength="40" placeholder="手机号或微信号，填一项即可"></div>
+          <div class="fld"><label>职位 <span class="hint">（选填）</span></label><input class="inp" name="title" maxlength="30" placeholder="如：信息化负责人"></div>
+          <div class="fld full"><label>简单介绍需求 <em>*</em></label><textarea class="inp" name="need" maxlength="300" placeholder="例：想把大模型部署到单位内网，做本地知识库和文书写作，约 50 人用，现有 2 台旧服务器，想先做评估……"></textarea></div>
+        </div>
+        <div class="mqr">
+          <img src="assets/QR_official.png" alt="机悟企业微信二维码">
+          <div><b>不想等？直接加企业微信聊</b><p>备注「单位 + 需求」，安排专人对接与远程接入演示。</p><span class="go">扫一扫 / 长按识别 →（点击看大图）</span></div>
+        </div>
+        <div class="fld full consent-row">
+          <label class="chk" for="mconsent"><input type="checkbox" id="mconsent" name="consent" value="1">
+            <span>我已阅读并同意<a href="privacy.html" target="_blank" rel="noopener">《隐私政策》</a>，同意贵司通过我留下的方式与我联系；我不会提交涉密信息。</span></label>
+        </div>
+        <button class="msubmit" type="submit">提交申请</button>
+        <div class="mmsg" role="status"></div>
+      </form>
+      <div class="m-okcard">
+        <div class="big">✓</div>
+        <h4>已收到您的申请</h4>
+        <p>工作人员将在 1 个工作日内与您联系。急事请直接扫码加企业微信，备注「单位 + 需求」。</p>
+        <img class="qr2" src="assets/QR_official.png" alt="机悟企业微信二维码">
+        <p><span class="go">加企业微信更快对接</span></p>
+        <button class="msubmit" type="button" data-close="ok">好的</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ============ 二维码放大 ============ -->
+<div class="zoomer" id="zoomer" role="dialog" aria-modal="true" aria-label="二维码大图">
+  <button class="z-x" id="zclose" aria-label="关闭">×</button>
+  <img id="zimg" alt="机悟企业微信二维码（放大）">
+  <div class="z-tip">机悟企业微信 · 长按 / 截图保存后扫一扫即可添加</div>
+</div>
+<nav class="appbar" role="navigation" aria-label="App 底部导航">
+  <a class="tab" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9V21h13V9"/></svg><span>首页</span></a>
+  <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
+  <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
+</nav>
+<script src="assets/site.js?v=7.1.3"></script>
+<script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
+</body>
+</html>

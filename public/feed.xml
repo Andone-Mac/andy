@@ -6,7 +6,39 @@
     <atom:link href="https://javis.org.cn/feed.xml" rel="self" type="application/rss+xml"/>
     <description>与数据安全、云端 AI 可用性、本地化部署密切相关的重大公开事件与合规解读。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Mon, 14 Dec 2026 05:26:20 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 10:13:50 +0000</lastBuildDate>
+    <item>
+      <title>中国 DeepSeek 下一代模型被曝改用国产芯片训练、剑指 2027：整条传闻链，哪些站得住、哪些站不住</title>
+      <link>https://javis.org.cn/news-2026-12-14-deepseek-v5-ascend-rumor.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-14-deepseek-v5-ascend-rumor.html</guid>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
+      <category>国产算力 · 口径核查</category>
+      <description>12 月 14 日中文 AI 日报把「DeepSeek V5 曝 2027 年初发布、或首次原生基于华为昇腾 950 预训练」列为头号趋势。这条说法的主干可追到 11 月 3 日财闻与《科创板日报》的同日报道：V5 计划用昇腾 950 做核心训练算力、最快 2027 年落地，但训练仍在选型阶段——两家一线财经媒体均援引供应链消息源，DeepSeek 与华为都未确认。而 11 月下旬疯传的「V5 跑赢 Opus 5.5」「16 万片昇腾已从零预训练」，前者无任何基准与测试方，后者把彭博报道的乌兰察布推理集群混算成了训练。传闻链里真正扎实的，是另一组有出处的数字：昇腾 950DT 已上市、超节点规模供货在即、DeepSeek 已把生产推理流量放上 950DT。</description>
+    </item>
+    <item>
+      <title>中国 MiniMax 把编程智能体的「外壳」开源了：同一个模型，单任务 token 少用 57%、得分只差 0.6 分</title>
+      <link>https://javis.org.cn/news-2026-12-14-minimax-code-harness.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-14-minimax-code-harness.html</guid>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
+      <category>智能体工具 · 降本机制</category>
+      <description>12 月 8 日，MiniMax 将编程智能体工具 MiniMax Code 的核心代码按 MIT 协议开源，附 53 页技术报告。同一份 M4 权重装进 8 款主流执行框架、跑同一批 230 项任务：前六名得分挤在 1.31 个百分点以内，单任务 token 消耗却最多拉开 2.8 倍——MiniMax Code 得分 57.59%，比最高的 Claude Code 低 0.59 分，token 少用 57.1%。省钱的机制（工具说明按需加载、程序化工具调用、冻结缓存前缀）不绑定模型，在 M3.1-Flash 与 DeepSeek V4.1-Flash 上复测效率仍提升 1.8—3.5 倍。</description>
+    </item>
+    <item>
+      <title>中国软通动力联合华为发布首个 MindAgent 智能体一体机：算力、平台、智能体、场景装进一台设备，数据留在自有机房</title>
+      <link>https://javis.org.cn/news-2026-12-14-iata-mindagent-appliance.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-14-iata-mindagent-appliance.html</guid>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
+      <category>智能体落地 · 一体机</category>
+      <description>12 月 12 日，软通动力在 2026 昇腾开源软件大会上联合华为发布首个基于 MindAgent 的智能体一体机。设备分四层：基于昇腾 950 系列的软通华方 AI 服务器（主力型号 A650E/A650）、基于 openEuler 的软通天鹤 AIOS 加 CANN 开发栈、华为 MindAgent 企业级智能体使能平台（Skill 技能库、连接器、企业级 RAG 知识库），以及面向金融、能源电力、制造、医疗、教科的预置智能体场景。厂商把交付起点定在「小时级部署」，口号是「数据留存于自有机房，AI 能力扎根于自身业务」。</description>
+    </item>
+    <item>
+      <title>中国大模型周调用量连续 33 周压过美国：全球一周烧掉 250 万亿 token，美国模型环比暴涨 62% 在追</title>
+      <link>https://javis.org.cn/news-2026-12-14-openrouter-33weeks.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-14-openrouter-33weeks.html</guid>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
+      <category>模型生态 · 调用量数据</category>
+      <description>每日经济新闻根据 OpenRouter 数据测算：12 月 7 日至 13 日，全球大模型周调用量 250 万亿 token、环比增长 6.38%；中国大模型 130.85 万亿，美国 34.5 万亿但环比大涨 62.28%——中国连续第 33 周超过美国，体量差却从上周的约 6.2 倍收窄到约 3.8 倍（本刊计算）。全球前五中三款中国模型：DeepSeek V4.1 Flash 1017 八周霸榜（83.8 万亿、占全球三分之一），智谱 GLM 5.3 Flash 升至第二（14.7 万亿、+23%）；12 月 9 日才上线的 Meta Muse Ember 1.1 免费版直接冲进第三。</description>
+    </item>
     <item>
       <title>国产 35B 大模型在单张 16GB 卡跑 256K 上下文：RTX 5080 实测预填充约 2 万 token/s</title>
       <link>https://javis.org.cn/news-2026-12-14-basalt-5080-ctx.html</link>
