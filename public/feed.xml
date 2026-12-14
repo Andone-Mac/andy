@@ -6,7 +6,15 @@
     <atom:link href="https://javis.org.cn/feed.xml" rel="self" type="application/rss+xml"/>
     <description>与数据安全、云端 AI 可用性、本地化部署密切相关的重大公开事件与合规解读。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sun, 13 Dec 2026 10:16:03 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 05:26:20 +0000</lastBuildDate>
+    <item>
+      <title>国产 35B 大模型在单张 16GB 卡跑 256K 上下文：RTX 5080 实测预填充约 2 万 token/s</title>
+      <link>https://javis.org.cn/news-2026-12-14-basalt-5080-ctx.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-14-basalt-5080-ctx.html</guid>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
+      <category>本地推理 · 硬件实测</category>
+      <description>一张 16GB 的消费级显卡能跑多大的国产大模型、跑多快？我们在 RTX 5080 上把 Qwen4-35B-A3B（NVFP4 量化、Basalt 引擎、DFlash2 投机解码）从 128K 上下文一路测到 256K：预填充稳定在每秒 1.8 万–2.2 万 token，智能体多轮靠前缀缓存把每轮重算压到 4–5 秒增量，显存全程约 15GB 没涨。也撞到一个诚实边界——单次超 20 万 token 的预填充会触发主机内存保护，上限在内存余量、不在显存。</description>
+    </item>
     <item>
       <title>中国 AI 合规赶档一周：西安电影制片厂一次登记 4 款、浙江备案累计 139 款，走备案还是登记看一件事</title>
       <link>https://javis.org.cn/news-2026-12-13-ai-filing-week.html</link>
