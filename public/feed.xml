@@ -6,7 +6,39 @@
     <atom:link href="https://javis.org.cn/feed.xml" rel="self" type="application/rss+xml"/>
     <description>与数据安全、云端 AI 可用性、本地化部署密切相关的重大公开事件与合规解读。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Tue, 15 Dec 2026 10:10:01 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 10:13:58 +0000</lastBuildDate>
+    <item>
+      <title>中国 DeepSeek 官宣昇腾 950DT 参与训练：权重 MIT 开源、长程分 39 升 61</title>
+      <link>https://javis.org.cn/news-2026-12-15-deepseek-1214-ascend-trained.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-15-deepseek-1214-ascend-trained.html</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+      <category>国产算力 · 模型发布</category>
+      <description>12 月 14 日 DeepSeek 官方更新日志确认：V4.1 Flash 由英伟达 GPU 与华为昇腾 950DT 联合训练，并已迭代至 V4.1-Flash-1214，网页端、App、API 同步切换，调用方式与价格不变，权重以 MIT 许可在 Hugging Face 与魔搭开放下载。这是国产头部大模型第一次在官方公告里写明国产 AI 芯片参与训练环节。模型卡同时披露两个内部评测集：为昇腾 950DT 编写底层算子的 Kernel-Bench 解决率从上一版的 50.0% 升到 65.3%，递归自我改进 Infra-Bench 通过率 48.1%。</description>
+    </item>
+    <item>
+      <title>苹果智能在华落地：千问装进 Siri 与写作工具，国产大模型头一回站上外资厂商的系统级入口</title>
+      <link>https://javis.org.cn/news-2026-12-15-apple-intelligence-qwen.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-15-apple-intelligence-qwen.html</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+      <category>大模型落地 · 终端入口</category>
+      <description>12 月 15 日，苹果随 iOS 27.3、iPadOS 27.3 与 macOS Golden Gate 27.3 正式版推送，首批 Apple 智能核心功能面向中国大陆用户开放，并宣布与阿里巴巴合作：千问大模型进入 Siri、写作工具与视觉智能三个系统级入口。这是国产大模型第一次以外资操作系统内置选项的身份触达亿级终端。苹果同时明确边界：Apple 智能仍以苹果自研生成式模型为基础，千问是用户可自选启用的扩展，且本次不含新一代 Siri AI。</description>
+    </item>
+    <item>
+      <title>马斯克称 1.7 万亿参数模型反超自家 2.5 万亿：参数少约三分之一，1.8T 循环版在训，无外部基准</title>
+      <link>https://javis.org.cn/news-2026-12-15-xai-17t-looped.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-15-xai-17t-looped.html</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+      <category>模型架构 · 传闻标注</category>
+      <description>12 月 14 日，马斯克在 X 上表示 xAI 尚未发布的 1.7 万亿参数模型「是迄今为止最好的模型，明显胜过我们的 2.5 万亿」（Grok 4.8），并预告正在训练的 1.8 万亿参数「循环」版本会更好。按他的说法，参数规模少了约三分之一而表现更强，提升来自架构与训练方法而非堆量。xAI 未发布任何独立基准佐证，两款模型的发布时间、API 可用性与评测分数均未确认——通篇是马斯克自述口径。</description>
+    </item>
+    <item>
+      <title>英伟达的客户与供应商都在找备选：谷歌 TPU 走向外销、AWS 明码 2027，自研算力协议占比达 30%</title>
+      <link>https://javis.org.cn/news-2026-12-15-de-nvidia-asic-wave.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-15-de-nvidia-asic-wave.html</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+      <category>算力格局 · 成本曲线</category>
+      <description>「去英伟达」的讨论正以罕见密度展开：谷歌已首次向客户数据中心交付 TPU 系统并计划引入第三方分销，亚马逊明确 2027 年末对外销售 Trainium，摩根大通统计主要前沿实验室已公布算力协议中自研芯片按电力容量占约 30%、反超英伟达 GPU 的 28%，HBM 供应商 SK 海力士来自英伟达的收入占比一年内从 26.98% 降到 14.79%。英伟达自身则因内控缺陷延期 5 天补发三季报，并把 2028 财年营收增速指引上调至约 75%。</description>
+    </item>
     <item>
       <title>5080 16G显存可以跑512k上下文吗？跑长任务智能体是不是速度依然300+？</title>
       <link>https://javis.org.cn/news-2026-12-15-rtx5080-512k-context.html</link>
