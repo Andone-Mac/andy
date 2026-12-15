@@ -6,7 +6,15 @@
     <atom:link href="https://javis.org.cn/feed.xml" rel="self" type="application/rss+xml"/>
     <description>与数据安全、云端 AI 可用性、本地化部署密切相关的重大公开事件与合规解读。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Mon, 14 Dec 2026 10:13:50 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 10:10:01 +0000</lastBuildDate>
+    <item>
+      <title>5080 16G显存可以跑512k上下文吗？跑长任务智能体是不是速度依然300+？</title>
+      <link>https://javis.org.cn/news-2026-12-15-rtx5080-512k-context.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-15-rtx5080-512k-context.html</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+      <category>本地推理 · 硬件实测</category>
+      <description>12 月 15 日，一台 RTX 5080（16GB）把 Basalt + 国产 Qwen4-35B-A3B（NVFP4）跑到了 512K 上下文：512K 档 2 小时 46 分钟承接 407 个真实智能体请求、生成 142 万 token，最大单条 prompt 262,145——超过旧 256K 顶格。解码中位 248 token/s、P90 349、峰值 659。「速度依然 300+？」的诚实回答：不是稳定 300+，约三成请求破 300。附 172 秒竖版全片，数据全部取自引擎日志一手记录。</description>
+    </item>
     <item>
       <title>中国 DeepSeek 下一代模型被曝改用国产芯片训练、剑指 2027：整条传闻链，哪些站得住、哪些站不住</title>
       <link>https://javis.org.cn/news-2026-12-14-deepseek-v5-ascend-rumor.html</link>
