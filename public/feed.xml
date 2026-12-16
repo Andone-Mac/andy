@@ -6,7 +6,47 @@
     <atom:link href="https://javis.org.cn/feed.xml" rel="self" type="application/rss+xml"/>
     <description>与数据安全、云端 AI 可用性、本地化部署密切相关的重大公开事件与合规解读。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Tue, 15 Dec 2026 10:13:58 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 10:14:34 +0000</lastBuildDate>
+    <item>
+      <title>中国国产算力再得替代窗口：英伟达被曝暂停四款「合规」芯片对华出货，超 350 亿美元订单生变</title>
+      <link>https://javis.org.cn/news-2026-12-16-nvidia-compliant-halt.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-16-nvidia-compliant-halt.html</guid>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+      <category>算力供应 · 出口管制</category>
+      <description>路透社 12 月 15 日两名知情人士称，英伟达已通知中国客户，暂停交付 L20、RTX Pro 5000、RTX Pro 6000D 三款符合美国现行出口管制的 AI 芯片，新开发的 RTX Pro 5500 原定 12 月的小批量出货计划一并取消——合计四款。与此前被出口禁令直接覆盖的 A100/H100 不同，这批产品本身都在「允许卖」的范围内——合规空间内的产品线也在逐级收窄。据路透 10 月报道，仅 RTX Pro 5500 中国客户订单就超过 600 万张，潜在金额超 350 亿美元。</description>
+    </item>
+    <item>
+      <title>字节大模型 ARR 破 500 亿：豆包日均 40 万亿 token，30 美元的淘汰芯片扛视频生成 | FORCE 大会全景</title>
+      <link>https://javis.org.cn/news-2026-12-16-byte-force-arr50b.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-16-byte-force-arr50b.html</guid>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+      <category>企业 AI · 模型发布</category>
+      <description>12 月 16 日火山引擎 FORCE 原动力大会上，字节跳动 CEO 梁汝波首次现场登台并披露一组数字：豆包大模型日均 Token 调用量超 40 万亿、同比增长 6 倍；截至 11 月底字节大模型业务 ARR 突破 500 亿元；豆包工作上线不到 4 个月日活破 1200 万。产品侧同场发布 Seedance 2.6（旗舰+Flash 双版本）、世界模型 Seed-World 1.0 预览、Seed3D 3.0 与 Seed 2.2 turbo，并预告 Seedance 3.0 即将上线。</description>
+    </item>
+    <item>
+      <title>谷歌发布 Gemini Decision 2：决策指数 79 分并列第一，每百万 token 输入 0.10 美元、输出 0 计费</title>
+      <link>https://javis.org.cn/news-2026-12-16-gemini-decision2.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-16-gemini-decision2.html</guid>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+      <category>决策模型 · API 定价</category>
+      <description>谷歌 DeepMind 12 月 15 日在官方博客发布第二代决策模型 Gemini Decision 2：Artificial Analysis 决策指数 79 分并列第一（比一代高 13 分），端到端延迟降到 120–170 毫秒，单份材料最长 256K token，价格与一代一致——每百万输入 token 0.10 美元、输出 0 美元。距离一代发布只有 34 天。据第三方对官方博客的梳理，这一个月里这套接口已跑超 300 亿次判断。</description>
+    </item>
+    <item>
+      <title>国产 GPU 站上具身智能训练主线：天数智芯合入 RLinf 官方代码，2 万步微调零中断、成功率差距缩到 1 个百分点</title>
+      <link>https://javis.org.cn/news-2026-12-16-iluvatar-rlinf-mainline.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-16-iluvatar-rlinf-mainline.html</guid>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+      <category>国产算力 · 具身智能</category>
+      <description>财联社 12 月 16 日消息，天数智芯完成具身智能强化学习框架 RLinf 适配，代码正式合入官方主线：开发者可直接用官方训练示例，在其通用 GPU 上微调 π0.5 模型，无需修改上层模型与算法代码。AI4S 团队两阶段验证显示，单机多卡连续 2 万步监督微调零中断，损失曲线与国际主流 GPU 相关系数 0.99964；跨机 600 步强化学习后训练成功率 89.6%，国际主流方案为 90.6%。</description>
+    </item>
+    <item>
+      <title>国产高端 GPU 深算四号官宣：288GB 显存、7.2TB/s 带宽、支持 FP4 格式，仍处客户送样阶段</title>
+      <link>https://javis.org.cn/news-2026-12-16-hygon-dcu4g-specs.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-16-hygon-dcu4g-specs.html</guid>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+      <category>国产算力 · 芯片发布</category>
+      <description>海光信息 12 月 14 日公告发布新一代 DCU「深算四号（DCU-4G）」及配套超节点设计方案，12 月 15 日在光合组织 2026 人工智能创新大会（HAIC 2026）公布规格：多芯粒架构，288GB 显存、带宽 7.2TB/s，计算单元新增 MXFP4 与 NVFP4 数据格式支持，引入金刚石均热层与复合材料散热片。公告同时写明：产品处于客户送样及生态适配阶段，尚未形成规模化销售收入。</description>
+    </item>
     <item>
       <title>中国 DeepSeek 官宣昇腾 950DT 参与训练：权重 MIT 开源、长程分 39 升 61</title>
       <link>https://javis.org.cn/news-2026-12-15-deepseek-1214-ascend-trained.html</link>
