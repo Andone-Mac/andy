@@ -6,7 +6,47 @@
     <atom:link href="https://javis.org.cn/feed.xml" rel="self" type="application/rss+xml"/>
     <description>与数据安全、云端 AI 可用性、本地化部署密切相关的重大公开事件与合规解读。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Thu, 17 Dec 2026 06:18:35 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 10:13:14 +0000</lastBuildDate>
+    <item>
+      <title>中国国产算力补上解码短板：8 卡昇腾 950DT 跑 DeepSeek-V4.1-Flash，单请求输出最高 1321 token/s，推理镜像整包开放</title>
+      <link>https://javis.org.cn/news-2026-12-17-ascend-950dt-decode-1321.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-17-ascend-950dt-decode-1321.html</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <category>国产算力 · 推理工程</category>
+      <description>12 月 16 日，华为昇腾官方宣布清程极智联合昇腾发布基于昇腾 950DT 的 DeepSeek 超高速推理方案：一台 8 卡 950DT 服务器上部署 DeepSeek-V4.1-Flash，单用户单请求文本生成输出最高 1321 token/s，智能体任务 AgentX 测试平均 843 token/s，清程极智称刷新国内算力运行数千亿参数模型的单请求生成速度纪录。方案用低精度无损分解「以算换存」、八卡权重轮换与四类融合算子攻解码瓶颈，二进制镜像已在 GitHub 开放复现。</description>
+    </item>
+    <item>
+      <title>中国腾讯发布混元图像 3.5：一张 2K 图 0.2 元，透明图、组图直出，内部盲测综合能力比上一代提升超 30%</title>
+      <link>https://javis.org.cn/news-2026-12-17-tencent-hy-image-35.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-17-tencent-hy-image-35.html</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <category>国产模型 · AIGC 成本</category>
+      <description>12 月 17 日上午，腾讯混元发布支持 Agentic 创作的专业图像生成模型 Hy Image 3.5（混元图像 3.5）：新增透明图直出、组图生成、视觉指代三项能力，最高 2K 分辨率、单次最多 5 张参考图、支持多轮连续编辑；腾讯云 API 定价 0.20 元/张且仅对输出收费，官方称是同梯队能力模型中定价最低。腾讯内部盲测显示其综合能力较上一代 preview 提升超过 30%。</description>
+    </item>
+    <item>
+      <title>美国四州检察长把 AI 巨头告上联邦法院：不证明安全就暂停训练发布，DeepSeek、阿里、月之暗面首次成被告</title>
+      <link>https://javis.org.cn/news-2026-12-17-us-4ag-ai-lawsuit.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-17-us-4ag-ai-lawsuit.html</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <category>监管合规 · AI 治理</category>
+      <description>12 月 16 日，美国罗德岛、肯塔基、新墨西哥、新罕布什尔四州检察长在罗德岛联邦地区法院对一批 AI 公司提起联邦诉讼，要求法院下令：在经独立验证证明合理安全之前，暂停训练和发布「高风险 AI」，并申请加急初步禁令、指定法院批准的独立监督员。被告除 OpenAI、Anthropic、谷歌/Alphabet、Meta、SpaceX（含其 AI 业务）外，DeepSeek、阿里巴巴、月之暗面、Z.ai 四家中国公司首次出现在美国州级诉讼被告名单中。诉讼明确不索要罚款、不限制普通商业 AI。</description>
+    </item>
+    <item>
+      <title>前沿安全模型开始「白名单」准入：谷歌发布 Gemini Titanium，Chrome 代码库验证漏洞发现量 5 倍于竞品</title>
+      <link>https://javis.org.cn/news-2026-12-17-gemini-titanium-gated.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-17-gemini-titanium-gated.html</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <category>AI 安全 · 垂域模型</category>
+      <description>12 月 16 日，谷歌 DeepMind 发布网络安全专用模型 Gemini Titanium：官方称在 Chromium 多进程代码库中验证漏洞发现量为同级竞品的 5 倍，含 140 个此前未知漏洞；SEC-bench Pro 漏洞发现 92.2%、CWE-Bench v2 补丁 76.9%、SRE-Bench 逆向 99.2%；5 位外部研究员试用 48 小时报告 100 多个互联网关键系统零日漏洞。模型不做公开发布，仅向经审查的关键基础设施运营方、盟国政府与认证安全机构开放——「最强防御能力换钥匙发放」成了新的产品形态。</description>
+    </item>
+    <item>
+      <title>Meta 发布 Muse Video 2：一条提示词出 30 秒带声多镜头短片，API 每秒 0.08 美元，一条 30 秒约 2.4 美元</title>
+      <link>https://javis.org.cn/news-2026-12-17-meta-muse-video-2.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-17-meta-muse-video-2.html</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <category>AI 视频 · 运营自动化</category>
+      <description>12 月 16 日，Meta 发布 Muse Video 2 与 Muse Image 2：单条提示词可生成多镜头叙事视频，单段最长 30 秒、4-30 秒连续时长、720p、六种画幅，画面原生同步对白与音效；支持用参考图/视频/音频锁定角色与音色，可从上一段末帧续写、用自然语言只改指定时刻。官方定价表 muse-video-2.0 输入与输出均为每秒 0.08 美元；LMArena 文本转视频 1595 分登顶。已同步进 Meta AI、Instagram、Edits、WhatsApp，并上线 Meta Model API、OpenRouter 与 Runway。</description>
+    </item>
     <item>
       <title>国产 35B 模型 256K 上下文实测：KV 池砍掉 40%，长文预填充涨到 2.4 万 token/s，vision 关了</title>
       <link>https://javis.org.cn/news-2026-12-17-rtx5080-kv-nvfp4.html</link>
