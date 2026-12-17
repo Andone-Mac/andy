@@ -6,7 +6,15 @@
     <atom:link href="https://javis.org.cn/feed.xml" rel="self" type="application/rss+xml"/>
     <description>与数据安全、云端 AI 可用性、本地化部署密切相关的重大公开事件与合规解读。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Wed, 16 Dec 2026 10:14:34 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 06:18:35 +0000</lastBuildDate>
+    <item>
+      <title>国产 35B 模型 256K 上下文实测：KV 池砍掉 40%，长文预填充涨到 2.4 万 token/s，vision 关了</title>
+      <link>https://javis.org.cn/news-2026-12-17-rtx5080-kv-nvfp4.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-17-rtx5080-kv-nvfp4.html</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <category>本地推理 · 硬件实测</category>
+      <description>12 月 17 日，同一台 RTX 5080 16G、同一档 256K 上下文，把 KV 量化从 int8 换成 NVFP4、并关掉 vision：KV 池从 3.0 GiB 降到 1.8 GiB（−40%），整卡显存仍是 15,029 MiB；长上下文预填充 2.26–2.42 万 token/s，13:00–13:43 真实流量 63 个请求、22.0 万 token，解码中位 312.8 token/s、P90 377.7。代价写清楚：vision 关了，不再收图片。附 45 秒竖版全片。</description>
+    </item>
     <item>
       <title>中国国产算力再得替代窗口：英伟达被曝暂停四款「合规」芯片对华出货，超 350 亿美元订单生变</title>
       <link>https://javis.org.cn/news-2026-12-16-nvidia-compliant-halt.html</link>

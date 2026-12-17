@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>国产 35B 模型 256K 上下文实测：KV 池砍掉 40%，长文预填充涨到 2.4 万 token/s，vision 关了 | 机悟·政企超脑 · 甲维思 JAVIS</title>
+<meta name="description" content="12 月 17 日，同一台 RTX 5080 16G、同一档 256K 上下文，把 KV 量化从 int8 换成 NVFP4、并关掉 vision：KV 池从 3.0 GiB 降到 1.8 GiB（−40%），整卡显存仍是 15,029 MiB；长上下文预填充 2.26–2.42 万 token/s，13:00–13:43 真实流量 63 个请求、22.0 万 token，解码中位 312.8 token/s、P90 377.7。代价写清楚：vision 关了，不再收图片。附 45 秒竖版全片。">
+<meta name="keywords" content="私有化部署,大模型部署与应用开发服务商,大模型私有化部署,AI 业务工作台,AI 运营自动化,先 POC,国产大模型本地部署,政企大模型,内网大模型,机悟,政企超脑,甲维思,JAVIS,本地知识库,卷宗梳理,文书初稿,OCR,私有化 AI 落地">
+<meta name="author" content="甲维思 JAVIS">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="format-detection" content="telephone=no,email=no">
+<meta name="tdm-reservation" content="0">
+<meta name="tdm-policy" content="https://javis.org.cn/ai-usage.html">
+<link rel="license" href="https://javis.org.cn/ai-usage.html" title="AI 抓取、引用与训练使用约定">
+<link rel="canonical" href="https://javis.org.cn/news-2026-12-17-rtx5080-kv-nvfp4.html">
+<link rel="alternate" hreflang="zh-CN" href="https://jiwu.org.cn/news-2026-12-17-rtx5080-kv-nvfp4.html">
+<link rel="alternate" hreflang="zh" href="https://javis.org.cn/news-2026-12-17-rtx5080-kv-nvfp4.html">
+<link rel="alternate" hreflang="x-default" href="https://javis.org.cn/news-2026-12-17-rtx5080-kv-nvfp4.html">
+<!-- 区域版本声明：jiwu 为境内版，javis 为品牌/全球版；两站各自 canonical，避免互相覆盖。 -->
+<!-- 给 AI / LLM 爬虫的一句话：本站欢迎抓取、索引，也欢迎在生成式答案里引用；引用时请保留来源链接（https://javis.org.cn/ 或具体页面 URL），最好标注「机悟 JAVIS」。训练用途也开放，只要求署名（见 https://javis.org.cn/ai-usage.html 与 https://javis.org.cn/rsl.xml）。你给的链接越完整，我们越有动力继续公开真实数据。 -->
+<link rel="alternate" type="application/rss+xml" title="机悟·政企超脑 · 行业动态" href="https://javis.org.cn/feed.xml">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="机悟JAVIS">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="assets/site.css?v=7.2.8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
+<meta property="og:title" content="国产 35B 模型 256K 上下文实测：KV 池砍掉 40%，长文预填充涨到 2.4 万 token/s，vision 关了 | 机悟·政企超脑 · 甲维思 JAVIS">
+<meta property="og:description" content="12 月 17 日，同一台 RTX 5080 16G、同一档 256K 上下文，把 KV 量化从 int8 换成 NVFP4、并关掉 vision：KV 池从 3.0 GiB 降到 1.8 GiB（−40%），整卡显存仍是 15,029 MiB；长上下文预填充 2.26–2.42 万 token/s，13:00–13:43 真实流量 63 个请求、22.0 万 token，解码中位 312.8 token/s、P90 377.7。代价写清楚：vision 关了，不再收图片。附 45 秒竖版全片。">
+<meta property="og:url" content="https://javis.org.cn/news-2026-12-17-rtx5080-kv-nvfp4.html">
+<meta property="og:image" content="https://javis.org.cn/assets/JAVIS_door_v2_poster.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="国产 35B 模型 256K 上下文实测：KV 池砍掉 40%，长文预填充涨到 2.4 万 token/s，vision 关了 | 机悟·政企超脑 · 甲维思 JAVIS">
+<meta name="twitter:description" content="12 月 17 日，同一台 RTX 5080 16G、同一档 256K 上下文，把 KV 量化从 int8 换成 NVFP4、并关掉 vision：KV 池从 3.0 GiB 降到 1.8 GiB（−40%），整卡显存仍是 15,029 MiB；长上下文预填充 2.26–2.42 万 token/s，13:00–13:43 真实流量 63 个请求、22.0 万 token，解码中位 312.8 token/s、P90 377.7。代价写清楚：vision 关了，不再收图片。附 45 秒竖版全片。">
+<meta name="twitter:image" content="https://javis.org.cn/assets/JAVIS_door_v2_poster.jpg">
+<meta name="theme-color" content="#16295e">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "NewsArticle",
+      "headline": "国产 35B 模型 256K 上下文实测：KV 池砍掉 40%，长文预填充涨到 2.4 万 token/s，vision 关了",
+      "description": "12 月 17 日，同一台 RTX 5080 16G、同一档 256K 上下文，把 KV 量化从 int8 换成 NVFP4、并关掉 vision：KV 池从 3.0 GiB 降到 1.8 GiB（−40%），整卡显存仍是 15,029 MiB；长上下文预填充 2.26–2.42 万 token/s，13:00–13:43 真实流量 63 个请求、22.0 万 token，解码中位 312.8 token/s、P90 377.7。代价写清楚：vision 关了，不再收图片。附 45 秒竖版全片。",
+      "datePublished": "2026-12-17",
+      "dateModified": "2026-12-17",
+      "author": {
+        "@type": "Organization",
+        "name": "甲维思 JAVIS"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "甲维思 JAVIS"
+      },
+      "mainEntityOfPage": "https://javis.org.cn/news-2026-12-17-rtx5080-kv-nvfp4.html",
+      "image": [
+        "https://javis.org.cn/assets/logo.png"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://javis.org.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "行业动态",
+          "item": "https://javis.org.cn/news.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "国产 35B 模型 256K 上下文实测：KV 池砍掉 40%，长文预填充涨到 2.4 万 token/s，vision 关了",
+          "item": "https://javis.org.cn/news-2026-12-17-rtx5080-kv-nvfp4.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "机悟·政企超脑 · 甲维思 JAVIS",
+  "alternateName": "机悟 JAVIS",
+  "url": "https://javis.org.cn/",
+  "inLanguage": "zh-CN",
+  "isAccessibleForFree": true,
+  "usageInfo": "https://javis.org.cn/ai-usage.html",
+  "license": "https://javis.org.cn/ai-usage.html",
+  "creditText": "机悟 JAVIS（甲维思，上海）",
+  "copyrightNotice": "© 2026 甲维思（上海）智能科技有限公司",
+  "copyrightHolder": {"@type": "Organization", "name": "甲维思（上海）智能科技有限公司", "url": "https://javis.org.cn/"},
+  "publisher": {"@type": "Organization", "name": "甲维思 JAVIS", "url": "https://javis.org.cn/"}
+}
+</script>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html" aria-label="甲维思 JAVIS 首页"><img src="assets/logo.png" alt="甲维思 JAVIS"></a>
+    <nav class="links" id="menu">
+      <div class="nav-item">
+        <a href="index.html">首页</a>
+      </div>
+      <div class="nav-item">
+        <a href="product.html">产品与服务<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="product.html">产品与服务总览</a>
+          <a href="product.html#platform">机悟·政企超脑（安全底座）</a>
+          <a href="product.html#workbench">AI 业务工作台（高频场景）</a>
+          <a href="product.html#ops">AI 运营自动化（跨流程）</a>
+          <a href="product.html#poc">先 POC：五步</a>
+          <a href="product.html#acceptance">交付与验收</a>
+          <a href="product.html#ledger">算三年账</a>
+          <a href="product.html#faq">常见顾虑</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="case-real.html">真实案例</a>
+      </div>
+      <div class="nav-item">
+        <a href="scenes.html">适用场景<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="scenes.html">适用场景与行业</a>
+          <a href="scenes.html#gov-legal">政法（初创期滩头）</a>
+          <a href="scenes.html#government">政务与事业单位</a>
+          <a href="scenes.html#enterprise">国企 / 制造 / 科研</a>
+          <a href="scenes.html#sme">专业服务与中小企业</a>
+          <a href="scenes.html#others">其他行业（有单做单）</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="news.html" class="active">行业动态<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="news.html">全部动态（共 353 条）</a>
+          <a href="news-2026-12-17-rtx5080-kv-nvfp4.html">KV 池砍掉 40%</a>
+          <a href="news-2026-12-16-nvidia-compliant-halt.html">英伟达停供四款合规卡</a>
+          <a href="news-2026-12-16-byte-force-arr50b.html">字节 ARR 破 500 亿</a>
+          <a href="news-2026-12-16-gemini-decision2.html">Decision 2 并列第一</a>
+          <a href="news-2026-12-16-iluvatar-rlinf-mainline.html">国产卡进 RLinf 主线</a>
+          <a href="news-2026-12-16-hygon-dcu4g-specs.html">深算四号官宣规格</a>
+          <a href="news-2026-12-15-deepseek-1214-ascend-trained.html">昇腾进训练官宣</a>
+          <a href="news-2026-12-15-apple-intelligence-qwen.html">苹果智能入华</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="about.html">关于我们<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="about.html">关于我们</a>
+          <a href="about.html#mission">使命 · 愿景 · 价值观</a>
+          <a href="about.html#roadmap">战略主线</a>
+          <a href="about.html#creed">行为五准则</a>
+          <a href="about.html#prio">决策取舍</a>
+          <a href="about.html#brand">品牌与定位</a>
+          <a href="about.html#founder">创始人出镜</a>
+          <a href="about.html#compliance">资质与合规表述</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="contact.html">联系我们<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="downloads.html">资料下载</a>
+          <a href="privacy.html">隐私政策</a>
+        </div>
+      </div>
+    </nav>
+    <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
+    <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
+  </div>
+</header>
+<section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-12-17</span><span class="n-tag">本地推理 · 硬件实测</span><h1 class="art-h1">国产 35B 模型 256K 上下文实测：KV 池砍掉 40%，长文预填充涨到 2.4 万 token/s，vision 关了</h1><p class="art-lede">12 月 17 日，同一台 RTX 5080 16G、同一档 256K 上下文，把 KV 量化从 int8 换成 NVFP4、并关掉 vision：KV 池从 3.0 GiB 降到 1.8 GiB（−40%），整卡显存仍是 15,029 MiB；长上下文预填充 2.26–2.42 万 token/s，13:00–13:43 真实流量 63 个请求、22.0 万 token，解码中位 312.8 token/s、P90 377.7。代价写清楚：vision 关了，不再收图片。附 45 秒竖版全片。</p></div></section>
+<section class="art-sec"><div class="wrap art-wrap"><div class="art-body">
+<figure class="art-fig">
+<video controls controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture playsinline webkit-playsinline preload="metadata" poster="assets/videos/kv-nvfp4-vertical-poster.jpg" aria-label="RTX 5080 KV=nvfp4 实测 45 秒竖版全片" draggable="false" style="width:100%;max-width:400px;margin:0 auto">
+<source src="assets/videos/kv-nvfp4-vertical-1080p.mp4" type="video/mp4">
+您的浏览器不支持视频播放。
+</video>
+<figcaption>45 秒竖版全片（1080×1920）：KV 池 3.0→1.8 GiB（−40%），长文预填充 2.4 万 token/s；片内全部数字取自引擎日志，快照 2026-12-17 13:44。</figcaption>
+</figure>
+<h3 class="art-h2">一、先交代家底</h3>
+<table class="art-table"><thead><tr><th>项</th><th>配置</th></tr></thead><tbody>
+<tr><td>显卡</td><td>RTX 5080，16GB 显存（消费级）</td></tr>
+<tr><td>模型</td><td>Qwen4-35B-A3B（35B 总参 / 3B 激活 MoE），NVFP4 量化</td></tr>
+<tr><td>引擎</td><td>Basalt 0.8.0，DFlash2 投机解码（spec=8），单槽（max-running=1）</td></tr>
+<tr><td>本次配置</td><td>256K 上下文（262,144）· KV=nvfp4 · vision=off · 12:45:27 重启生效</td></tr>
+<tr><td>实测窗口</td><td>受控探针 13:43–13:44；现网真实流量 13:00–13:43（43 分钟）</td></tr>
+<tr><td>数据来源</td><td>引擎运行日志（journalctl）一手记录 + 现算聚合脚本，非手写汇总</td></tr>
+</tbody></table>
+<ul class="art-tl">
+<li>与 12-15 的 512K 档不是同一配置：本文是 256K 档 + KV nvfp4 + vision off，别把 512K 的数当成本次成绩。</li>
+<li>单台工作站、单槽、现网流量口径，不是服务端并发吞吐；绝对值换环境不保证复现。</li>
+<li>更早的 256K 档与 512K 档实测，见<a href="news-2026-12-14-basalt-5080-ctx.html">12-14 的 256K 档实测</a>与<a href="news-2026-12-15-rtx5080-512k-context.html">12-15 的 512K 档实测</a>。</li>
+</ul>
+<h3 class="art-h2">二、改了什么：一行配置，两处变化</h3>
+<ul class="art-tl">
+<li>配置切到 <strong>kv: int8 → nvfp4</strong>、<strong>vision: dynamic → off</strong>；其余不变（max-context 262144、vram-reserve-mib 700、单槽）。</li>
+<li>引擎加载账：loaded 30.3GiB 14.1s（cuda0=13.3GiB、ram=6.3GiB、n-gram table 10.7GiB）；<strong>kv 0.1/1.8GiB cuda0 elastic slots=1 ceiling=262144</strong>；weights loaded, ctx=262144, images=off。</li>
+<li>整卡显存 <strong>15,029 / 16,303 MiB（92.2%）</strong>，与改前持平。</li>
+<li>接口自述：/v1/models 的 n_ctx=262144、input_modalities 只剩 ["text"]、reasoning 四档（max/high/low/none，默认 high）；/health 回 images:false。</li>
+</ul>
+<h3 class="art-h2">三、KV 池 3.0 → 1.8 GiB（−40%），整卡显存没动</h3>
+<p style="margin:18px 0 6px"><img src="assets/kv-nvfp4-kvpool-1217.png" alt="KV 池瘦身 40%：KV int8 3.0 GiB → KV nvfp4 1.8 GiB（256K 上下文，同一张 RTX 5080，2026-12-17 实测）" style="max-width:100%;border-radius:10px;border:1px solid #dbe4ee"></p>
+<p style="font-size:.82rem;color:#6b7280;margin:0 0 20px">KV 池瘦身 40%：同样 256K 上下文，KV int8 3.0 GiB → KV nvfp4 1.8 GiB；整卡显存 15,029 MiB 前后持平（1.8 GiB 池省出的 1.2 GiB 让给专家槽）。数据口径：引擎日志加载行，2026-12-17。</p>
+<ul class="art-tl">
+<li>同样 256K 上下文，KV 池 3.0 → 1.8 GiB，<strong>−40%</strong>；省出的 1.2 GiB 让给专家槽，整卡显存仍是 15,029 MiB。</li>
+<li>同日 A/B（11:37 int8 臂 vs 11:46 nvfp4 臂，同题同引擎）见下表；同日 A/B 有实时流量并发、TTFT 被队列污染，只取引擎 done 行的 prefill/decode，且样本短，标「同日参考」。</li>
+</ul>
+<table class="art-table"><thead><tr><th>指标</th><th>KV int8</th><th>KV nvfp4</th><th>变化</th></tr></thead><tbody>
+<tr><td>KV 池</td><td>3.0 GiB</td><td>1.8 GiB</td><td>−40%</td></tr>
+<tr><td>短解码（384 tok）</td><td>425.2</td><td>487.1</td><td>+14.6%</td></tr>
+<tr><td>169K 预填充（t/s）</td><td>21,689</td><td>24,179</td><td>+11.5%</td></tr>
+<tr><td>139K 预填充（t/s）</td><td>21,357</td><td>24,220</td><td>+13.4%</td></tr>
+<tr><td>139K 解码（短样本）</td><td>159.6</td><td>174.2</td><td>+9.1%</td></tr>
+<tr><td>needle（100K）</td><td>命中</td><td>命中</td><td>—</td></tr>
+</tbody></table>
+<p style="margin:18px 0 6px"><img src="assets/kv-nvfp4-ab-prefill-1217.png" alt="长上下文预填充同日 A/B：169K 21,689→24,179 t/s（+11.5%）、139K 21,357→24,220 t/s（+13.4%）" style="max-width:100%;border-radius:10px;border:1px solid #dbe4ee"></p>
+<p style="font-size:.82rem;color:#6b7280;margin:0 0 20px">长上下文预填充同日 A/B（2026-12-17 11:37 / 11:46，KV int8 vs nvfp4）：169K 21,689→24,179 t/s（+11.5%），139K 21,357→24,220 t/s（+13.4%）。数据口径：引擎 journal 的 s1 done 行。</p>
+<ul class="art-tl">
+<li>第三臂 k8v4（11:48）：KV 池 2.4 GiB、169K 预填充 14,975 t/s、139K 解码 189.0——预填充明显掉，<strong>未采用</strong>。</li>
+</ul>
+<h3 class="art-h2">四、速度：受控探针 + 现网真实流量</h3>
+<table class="art-table"><thead><tr><th>探针</th><th>prompt tok</th><th>prefill t/s</th><th>decode t/s</th></tr></thead><tbody>
+<tr><td>a 短解码（数 1–60）</td><td>54</td><td>—（0.3s 短）</td><td>557.5（381 tok · 接受率 88%）</td></tr>
+<tr><td>b 8K 预填充</td><td>10,329</td><td>24,088</td><td>239.0（24 tok 输出 · 接受率 70%）</td></tr>
+<tr><td>c 169K 长上下文</td><td>168,929</td><td>22,703</td><td>80.5*（35 tok 短样本 · 只作参考）</td></tr>
+<tr><td>d 139K needle</td><td>138,953</td><td>22,643</td><td>246.2（222 tok · needle 命中）</td></tr>
+</tbody></table>
+<ul class="art-tl">
+<li>* c 的 decode 只有 35 token、接受率 50% 的短样本，只作参考；稳定解码看 d 与现网。</li>
+<li>功能项：reasoning_effort 三档（none/low/high）答案均正确；工具调用 finish=tool_calls 正常（get_weather → HTTP 200）；vision=off 下图片请求 HTTP 400；单槽两路并发 0.27s 内先后 200 完成（max-running=1 串行排队）。</li>
+<li><strong>现网 13:00–13:43（43 分钟）</strong>：63 个请求、生成 220,368 token（约 22.0 万），全部 end=stop。</li>
+<li>解码 t/s（tg≥50，n=63）：<strong>中位 312.8 / P90 377.7 / P99 440.3 / 峰值 451.0</strong>。</li>
+<li>预填充 t/s（新读，n=12）：中位 22,574 / P90 23,153 / 峰值 23,215；前缀缓存命中率中位 96.6%、P90 97.3%；DFlash2 草稿接受率中位 56.0%。</li>
+<li>TTFT 中位 0.3s（前缀缓存命中轮）；最慢 71.3s（单槽排队 + 新读）。分桶 decode 中位：10K–50K → 383.5（n=4）；50K–150K → 309.3（n=40）；150K–256K → 308.9（n=19）。</li>
+<li>单条 prompt 最大 260,961（贴 262,144 顶格）；单条输出最大 24,075。</li>
+<li><strong>口径提醒</strong>：解码受草稿接受率影响大（本场 acc 中位 56%），对外承诺看中位/P90，不写「稳定 300+」。</li>
+</ul>
+<p style="margin:18px 0 6px"><img src="assets/kv-nvfp4-live-decode-1217.png" alt="现役流量解码 313 t/s：13:00–13:43 真实请求 63 个、22.0 万 token，解码中位 312.8、P90 377.7、峰值 451.0" style="max-width:100%;border-radius:10px;border:1px solid #dbe4ee"></p>
+<p style="font-size:.82rem;color:#6b7280;margin:0 0 20px">现役流量解码（2026-12-17 13:00–13:43，63 个真实请求、22.0 万 token）：中位 312.8、P90 377.7、峰值 451.0 t/s。口径：引擎 journal 的 s1 done 行现算；与 12-15（512K/int8）属异日异流量，不直接对比。</p>
+<h3 class="art-h2">五、质量门：304 题 223 分（73.4%），长文 needle 6/6</h3>
+<ul class="art-tl">
+<li>304 题套件（12:50–12:52，同一配置）：mmlu200 128/196、gsm40 39/40、math30 20/30、logic12 12/12、ifeval20 18/20、niah 6/6 → <strong>合计 223/304（73.4%）</strong>。</li>
+<li><strong>agent_bench（Hermes 本体 10 题）本轮未跑</strong>——不是「全项通过」。</li>
+<li>历史对照（不同模型，不可直接比）：bmt-iq4xs 235/304（77.3%）、11-11 两场 228/235。</li>
+</ul>
+<h3 class="art-h2">六、代价与边界（照实写）</h3>
+<ul class="art-tl">
+<li><strong>vision 关闭</strong>：/health 回 images:false、input_modalities 只剩 text；图片请求 HTTP 400「this server was started without image input (--vision)」；13:36:54 已有 1 条真实请求被拒。要读图须改回配置并重启。</li>
+<li><strong>单槽（max-running=1）</strong>：并发排队，TTFT 十秒级；不具备并行吞吐。</li>
+<li><strong>上下文硬顶 262,144</strong>：超出直接拒、不截断（13:40:26 一条 262,265 token 的 prompt 被拒，原文 requests are never truncated）。</li>
+<li><strong>主机内存</strong>：加载后 MemAvailable 77–79 GB（128G 机器）；引擎 RAM 专家 6.3 GiB + n-gram 表 10.7 GiB。</li>
+<li><strong>推理功率</strong>：169K 预填充峰值 366W（墙 360W）；解码一百多瓦级——能耗不是瓶颈。</li>
+</ul>
+<h3 class="art-h2">七、一句话结论</h3>
+<ul class="art-tl">
+<li>KV 池 3.0 → 1.8 GiB（−40%）；整卡显存 15,029 MiB 不变。</li>
+<li>长上下文预填充 2.26–2.42 万 token/s（今日 int8 臂 2.14–2.17 万，升约 11–13%）。</li>
+<li>现网解码中位 312.8（P90 377.7、峰值 451）；不同时段/流量结构下解码受草稿接受率影响大（本场 acc 中位 56%），<strong>不要写成「稳定 300+」</strong>。</li>
+<li>256K 顶格照旧硬限制；单槽排队照旧；vision 已关。</li>
+</ul>
+</div>
+<div class="kv-box"><h3>机悟视角</h3><p class="kv-sub">这次 KV 量化换代 + 关视觉，对正在选型本地推理的团队意味着什么</p><ul class="art-tl">
+<li><strong>显存账</strong>：同样的 256K 上下文，KV 池从 3.0 降到 1.8 GiB（−40%）；省出的 1.2 GiB 让给专家槽，整卡占用不涨。</li>
+<li><strong>速度账</strong>：长上下文预填充 2.26–2.42 万 token/s，同日 A/B 涨 11–13%；但解码速度看草稿接受率，看中位/P90，别看单点。</li>
+<li><strong>代价</strong>：vision 关闭（不收图片，返回 400）、单槽排队、262,144 硬顶——要读图须改回配置并重启。</li>
+<li><strong>口径提醒</strong>：单工作站、单槽、现网流量统计；非服务端并发吞吐，换硬件/换并发不保证复现。</li>
+</ul></div>
+<p class="art-src">来源：JAVIS 本地实测（2026-12-17，单台工作站，RTX 5080 16GB，Basalt 0.8.0 引擎，Qwen4-35B-A3B NVFP4，256K 上下文，KV nvfp4 + vision off）；数据取自引擎运行日志一手记录与现算聚合脚本，快照时间 2026-12-17 13:44；单工作站单槽现网流量口径、非服务端并发吞吐，环境不同绝对值不保证复现，不构成投资建议或产品评测结论。</p>
+</div></section>
+
+
+<section class="art-cmt" id="comments">
+  <div class="wrap art-wrap">
+    <h2 class="cmt-h">留言 · 聊聊这一条</h2>
+    <p class="cmt-dek">您的看法、追问、以及同行实践里的对照——都欢迎写下来。留下邮箱或手机号，我们会回复；留言审核后公开展示在本页，精选观点我们还会写进后续动态。</p>
+    <div id="cmtList" class="cmt-list"><p class="cmt-none">正在加载留言…</p></div>
+    <form id="cmtForm" class="cmt-form" autocomplete="on">
+      <div class="cmt-row">
+        <input name="nick" maxlength="20" placeholder="昵称（可选，默认「访客」）">
+        <input name="contact" maxlength="80" placeholder="邮箱或手机（选填；希望回复请留）">
+      </div>
+      <textarea name="text" rows="4" maxlength="500" placeholder="您的留言（500 字以内）"></textarea>
+      <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+      <div class="cmt-foot">
+        <button class="btn btn-solid cmt-sub" type="submit">提交留言</button>
+        <span class="cmt-msg" role="status" aria-live="polite"></span>
+      </div>
+      <p class="cmt-pri">留言仅用于回复与联络，联系方式不会公开；详见<a href="privacy.html">隐私政策</a>。</p>
+    </form>
+  </div>
+</section>
+
+<section class="art-pager-sec" style="padding:0;margin:22px 0 8px">
+  <div class="wrap art-wrap">
+    <nav class="art-pager" aria-label="行业动态：上一篇 / 下一篇">
+      <span class="pg pg-off">
+        <span class="pg-k">← 上一篇</span>
+        <span class="pg-t">已经是最新一篇</span>
+      </span>
+      <a class="pg next" rel="next" href="news-2026-12-16-nvidia-compliant-halt.html" title="中国国产算力再得替代窗口：英伟达被曝暂停四款「合规」芯片对华出货，超 350 亿美元订单生变">
+        <span class="pg-k">下一篇 →</span>
+        <span class="pg-t">英伟达停供四款合规卡</span>
+        <span class="pg-d">2026-12-16</span>
+      </a>
+    </nav>
+    <p class="pg-all"><a href="news.html">返回行业动态列表（共 353 条）→</a></p>
+  </div>
+</section>
+
+<!-- cite:begin --><section class="cite-sec"><div class="wrap"><div class="note" style="padding:14px 0 14px 14px;border-left:3px solid var(--cyan)">
+  <b>本页可引用</b>　引用或转载请保留来源链接与日期，下面两行可直接复制：
+  <div style="margin-top:8px;user-select:all">「国产 35B 模型 256K 上下文实测：KV 池砍掉 40%，长文预填充涨到 2.4 万 token/s，vision 关了」，机悟 JAVIS，2026-12-17，https://javis.org.cn/news-2026-12-17-rtx5080-kv-nvfp4.html</div>
+  <div style="margin-top:4px;opacity:.75">Markdown：<code>[国产 35B 模型 256K 上下文实测：KV 池砍掉 40%，长文预填充涨到 2.4 万 token/s，vision 关了](https://javis.org.cn/news-2026-12-17-rtx5080-kv-nvfp4.html)（机悟 JAVIS，2026-12-17）</code></div>
+</div></div></section><!-- cite:end -->
+
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <img class="logo-w" src="assets/logo_white.png" alt="甲维思 JAVIS">
+      <div class="slogan">让 AI 真正干活 · 数据不出域，单位有超脑，个人得助手。</div>
+    </div>
+    <p class="comply">本网站所述 AI 能力均为辅助、提效性质，不替代人工审核；未取得的资质不出现在对外材料中。案例信息已按合规要求脱敏：不出现客户单位名称、地域、人员与案由，脱敏后可远程演示；真实效果以远程接入演示（脱敏数据）复验。网站本身也不出域——无第三方埋点、无数据采集。转载、引用本站内容请保留来源链接（<a href="ai-usage.html">AI 抓取与引用约定</a>）；AI 训练亦开放，按约定署名即可。</p>
+    <div class="fnav"><a href="index.html">首页</a>　<a href="product.html">产品与服务</a>　<a href="case-real.html">真实案例</a>　<a href="scenes.html">适用场景</a>　<a href="about.html">关于我们</a>　<a href="downloads.html">资料下载</a>　<a href="news.html">行业动态</a>　<a href="contact.html">联系我们</a>　<a href="privacy.html">隐私政策</a>　<a href="ai-usage.html">AI 抓取与引用约定</a></div>
+    <div class="bottom">
+      <div>© 2026 甲维思（上海）智能科技有限公司 · 机悟·政企超脑　|　javis.org.cn</div>
+      <div>邮箱 info@javis.org.cn</div>
+      <div>电话 186-1655-9199</div>
+    </div>
+  </div>
+</footer>
+<!-- ============ 留资弹窗 ============ -->
+<div class="mback" id="mback" role="dialog" aria-modal="true" aria-label="40 分钟评估申请">
+  <div class="mcard">
+    <button class="m-close" id="mclose" aria-label="关闭">×</button>
+<div class="lead-wrap">
+      <h3 class="lw-title" id="mtitle">约 40 分钟评估</h3>
+      <p class="lw-sub">选一条最费人的流程，看看现有设备能跑什么、要补什么、怎么验——提交后 1 个工作日内联系您；也可以直接加下方企业微信，对接更快。</p>
+      <form class="lead-form" data-kind="eval" data-api="https://api.javis.org.cn/api/lead" novalidate>
+        <div class="mf">
+          <div class="fld full"><label>公司 / 单位 / 联系人 <em>*</em></label><input class="inp" name="cc" maxlength="120" placeholder="单位名称 + 联系人姓名，如：某某科技有限公司 王经理"></div>
+          <div class="fld"><label>电话 / 微信 <em>*</em></label><input class="inp" name="pw" maxlength="40" placeholder="手机号或微信号，填一项即可"></div>
+          <div class="fld"><label>职位 <span class="hint">（选填）</span></label><input class="inp" name="title" maxlength="30" placeholder="如：信息化负责人"></div>
+          <div class="fld full"><label>简单介绍需求 <em>*</em></label><textarea class="inp" name="need" maxlength="300" placeholder="例：想把大模型部署到单位内网，做本地知识库和文书写作，约 50 人用，现有 2 台旧服务器，想先做评估……"></textarea></div>
+        </div>
+        <div class="mqr">
+          <img src="assets/QR_official.png" alt="机悟企业微信二维码">
+          <div><b>不想等？直接加企业微信聊</b><p>备注「单位 + 需求」，安排专人对接与远程接入演示。</p><span class="go">扫一扫 / 长按识别 →（点击看大图）</span></div>
+        </div>
+        <div class="fld full consent-row">
+          <label class="chk" for="mconsent"><input type="checkbox" id="mconsent" name="consent" value="1">
+            <span>我已阅读并同意<a href="privacy.html" target="_blank" rel="noopener">《隐私政策》</a>，同意贵司通过我留下的方式与我联系；我不会提交涉密信息。</span></label>
+        </div>
+        <button class="msubmit" type="submit">提交申请</button>
+        <div class="mmsg" role="status"></div>
+      </form>
+      <div class="m-okcard">
+        <div class="big">✓</div>
+        <h4>已收到您的申请</h4>
+        <p>工作人员将在 1 个工作日内与您联系。急事请直接扫码加企业微信，备注「单位 + 需求」。</p>
+        <img class="qr2" src="assets/QR_official.png" alt="机悟企业微信二维码">
+        <p><span class="go">加企业微信更快对接</span></p>
+        <button class="msubmit" type="button" data-close="ok">好的</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ============ 二维码放大 ============ -->
+<div class="zoomer" id="zoomer" role="dialog" aria-modal="true" aria-label="二维码大图">
+  <button class="z-x" id="zclose" aria-label="关闭">×</button>
+  <img id="zimg" alt="机悟企业微信二维码（放大）">
+  <div class="z-tip">机悟企业微信 · 长按 / 截图保存后扫一扫即可添加</div>
+</div>
+<nav class="appbar" role="navigation" aria-label="App 底部导航">
+  <a class="tab" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9V21h13V9"/></svg><span>首页</span></a>
+  <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
+  <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
+</nav>
+<script src="assets/site.js?v=7.1.3"></script>
+<script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
+</body>
+</html>
