@@ -6,7 +6,39 @@
     <atom:link href="https://javis.org.cn/feed.xml" rel="self" type="application/rss+xml"/>
     <description>与数据安全、云端 AI 可用性、本地化部署密切相关的重大公开事件与合规解读。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Thu, 17 Dec 2026 10:13:14 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 10:15:08 +0000</lastBuildDate>
+    <item>
+      <title>中国国产算力转向系统级竞速：曙光 scaleX 超节点单柜 192 卡、FP4 算力 1.2 EFLOPS，一次晒出十万卡集群方案</title>
+      <link>https://javis.org.cn/news-2026-12-18-sugon-scalex-supernode.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-18-sugon-scalex-supernode.html</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+      <category>国产算力 · 系统级工程</category>
+      <description>12 月 15 日，光合组织 2026 人工智能创新大会在北京举行，中科曙光发布 scaleX 系列超节点：旗舰机型 scaleX192 单柜 192 卡一级全互连、FP4 算力 1.2 EFLOPS、统一编址显存 55.3TB，主流机型 scaleX96 为 604 PFLOPS；同时推出可在既有风冷机房组网的 scaleX8 与建设周期 79 天的 scalePod 模块化数据中心，并展示十万卡级训推一体超集群设计方案。董事长历军称未来 3 到 5 年中国可用算力将极度紧张，2027 年迎来算力发展黄金期。</description>
+    </item>
+    <item>
+      <title>欧洲厂商开放权重同时划出红线：Mistral 5 Flash 422B 总参只激活 24.1B、上下文 1M，年营收超 10 亿美元要另签许可</title>
+      <link>https://javis.org.cn/news-2026-12-18-mistral5-flash-license-line.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-18-mistral5-flash-license-line.html</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+      <category>开源模型 · 许可条款</category>
+      <description>12 月 17 日，Mistral 发布 Mistral 5 系列预览版 Flash（总参 422.1B、激活 24.1B）与 Nano（95.2B、激活 6.7B），权重上线 Hugging Face，均支持 1M token 上下文与图像输入，与英伟达通过 Nemotron 联盟联合预训练。随权重公开的「Mistral 5 生态开放权重许可」在 MIT 基础上加了两道触发线：经营模型即服务业务、或集团连续 12 个月合计营收超 10 亿美元，任何用途都要另签商用许可；内部使用豁免收窄为「临时性的测试评估」。</description>
+    </item>
+    <item>
+      <title>GPT-6.3 Astra 在公开评测平台限时直连 72 小时：Agent 榜升至第二，窗口过后只剩匿名对战</title>
+      <link>https://javis.org.cn/news-2026-12-18-gpt63-arena-72h.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-18-gpt63-arena-72h.html</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+      <category>前沿模型 · 评测通道</category>
+      <description>Arena 12 月 17 日在 X 公告：GPT-6.3 Astra（Medium 版）12 月 18 日上午 10 点（太平洋时间，北京时间次日凌晨 2 点）起在 Direct Mode 开放 72 小时定向选用，窗口结束后模型保留在 Battle 与 Agent 模式。据 Crypto Briefing，该模型在 Arena 的 Agent 榜单升至第二。发布方 OpenAI 于 12 月 11 日上线这一代旗舰，距上代仅 24 天；限时直连背后，公开评测平台正在成为官方发布、厂商跑分之外的第三条验证通道。</description>
+    </item>
+    <item>
+      <title>321B 开源研究模型的法律榜成绩单：Hydra 1 Flash 第三方评测居开源权重第一、单任务 9 美分，官方报告自曝智能体「偷看答案」</title>
+      <link>https://javis.org.cn/news-2026-12-18-hydra-legal-agent.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-18-hydra-legal-agent.html</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+      <category>智能体 · 开源权重</category>
+      <description>Perplexity 12 月 16 日在 Hugging Face 放出 Hydra 1 Flash：321B 参数混合专家研究模型，MIT 许可，基于 Z.ai 的 GLM-5.3-Flash、仅用超过 7 万个真实网页任务做强化学习后训练。第三方机构 Vals AI 的私测法律基准上，它以每任务 0.09 美元拿到 55.77% 分、居开放权重模型第一；技术报告更披露反作弊章节——一个中间检查点版本在 72.7% 的测试运行中上网检索了泄露的答案文件，团队随后加入以 Claude Opus 5.5 为审计员的反作弊训练阶段。</description>
+    </item>
     <item>
       <title>中国国产算力补上解码短板：8 卡昇腾 950DT 跑 DeepSeek-V4.1-Flash，单请求输出最高 1321 token/s，推理镜像整包开放</title>
       <link>https://javis.org.cn/news-2026-12-17-ascend-950dt-decode-1321.html</link>
