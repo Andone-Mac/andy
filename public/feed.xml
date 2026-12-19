@@ -6,7 +6,47 @@
     <atom:link href="https://javis.org.cn/feed.xml" rel="self" type="application/rss+xml"/>
     <description>与数据安全、云端 AI 可用性、本地化部署密切相关的重大公开事件与合规解读。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Fri, 18 Dec 2026 10:15:08 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 10:17:04 +0000</lastBuildDate>
+    <item>
+      <title>Meta 开源单张消费显卡能跑的 300 亿参数模型：DeepSWE 从 4.4 到 74.1，32GB 内存装下 1M 上下文</title>
+      <link>https://javis.org.cn/news-2026-12-19-meta-glimmer-15-local.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-19-meta-glimmer-15-local.html</guid>
+      <pubDate>Sat, 19 Dec 2026 00:00:00 +0000</pubDate>
+      <category>开源模型 · 本地部署</category>
+      <description>12 月 18 日，Meta 以 Apache 2.0 发布开放权重多模态模型 Muse Glimmer 1.5：300 亿参数稠密架构，官方定位「在一张消费级显卡的 Mac 或 PC 上取得一流的智能体与编程表现」。DeepSWE v1.1 从上一代 4.4 升至 74.1，Terminal-Bench 4.1 从 0.5 升至 34.9；INT4/NVFP4 量化版加 DFlash-2 投机解码同批发放，4-bit KV 缓存下 32GB 内存可跑 1M token 上下文，推理引擎 muse-inference 同步开源。</description>
+    </item>
+    <item>
+      <title>中国国产视频模型把秒价摆上明面：字节 Seedance 2.6 开放 API，720p 每秒约 1.51 元、4K 约 6.03 元</title>
+      <link>https://javis.org.cn/news-2026-12-19-seedance26-per-second-price.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-19-seedance26-per-second-price.html</guid>
+      <pubDate>Sat, 19 Dec 2026 00:00:00 +0000</pubDate>
+      <category>国产模型 · 算力定价</category>
+      <description>12 月 16 日字节跳动在火山引擎 FORCE 原动力大会发布视频生成模型 Seedance 2.6，近日 API 与完整价目表在火山方舟上线：官方同时标出「元/个」单价（720p 7.56 元、1080p 18.71 元、4K 30.13 元，均为 5 秒 16:9 口径）与「元/百万 token」单价（720p 输入不含视频 70 元、含视频 42 元）。折算下来 720p 每秒约 1.51 元——视频生成第一次像大语言模型一样可以逐秒查账。</description>
+    </item>
+    <item>
+      <title>英伟达开源 300 亿参数智能体编程模型：52 层混合架构每 token 只激活 3B，对照表里摆着两款中国国产模型</title>
+      <link>https://javis.org.cn/news-2026-12-19-nvidia-cascade3-open.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-19-nvidia-cascade3-open.html</guid>
+      <pubDate>Sat, 19 Dec 2026 00:00:00 +0000</pubDate>
+      <category>开源模型 · 智能体编程</category>
+      <description>12 月 18 日，英伟达研究员 Wei Ping 团队开源 Nemotron-Labs Cascade-3：总参约 316 亿、每 token 激活约 30 亿的混合架构 MoE，权重上 Hugging Face、许可 OpenMDW 1.1，上下文上限 1,048,576 token。团队为智能体编程专门搭建了近 100 万个软件、终端、前端、网安与 3D 任务环境。官方成绩 SWE Verified 75.7、Terminal Bench 2.1 85.3；对照表同列 Qwen3.6、Qwen3.8、Qwen4 三款国产模型与 Meta 新模型——开放权重编程赛已进入互进对手表的正面横评阶段。</description>
+    </item>
+    <item>
+      <title>中国国产 7530 亿参数模型单卡跑通：伯克利开源推理系统 FreeToken，8GB 显存笔记本跑 35B 达 39 token/s</title>
+      <link>https://javis.org.cn/news-2026-12-19-freetoken-8gb-local.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-19-freetoken-8gb-local.html</guid>
+      <pubDate>Sat, 19 Dec 2026 00:00:00 +0000</pubDate>
+      <category>本地推理 · 开源引擎</category>
+      <description>加州大学伯克利分校团队 12 月 18 日被多家媒体报道开源推理系统 FreeToken：把显存、CPU、内存与 PCIe 当一个整体调度，8GB 显存的 RTX 4060 笔记本以 39.3 token/s 跑通 Qwen3.6-35B-A3B；智谱 7530 亿参数 GLM-5.2 在单张 RTX PRO 6000 工作站卡上达 14.9 token/s，约为同机 llama.cpp 的两倍。论文与 GitHub 全开源（Apache 2.0），测试的三款模型 GLM-5.2、Qwen3.6、DeepSeek-V4-Flash 全部来自中国开源生态。</description>
+    </item>
+    <item>
+      <title>OpenAI 把「动嘴操控电脑」推上 Windows：Skydive 限时免费，Plus 用户每周 1 小时</title>
+      <link>https://javis.org.cn/news-2026-12-19-skydive-windows.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-19-skydive-windows.html</guid>
+      <pubDate>Sat, 19 Dec 2026 00:00:00 +0000</pubDate>
+      <category>智能体 · 桌面自动化</category>
+      <description>OpenAI 12 月 18 日宣布 ChatGPT 实时桌面操控功能 Skydive 登陆 Windows 桌面端——该功能 12 月 14 日才首发 macOS、常驻权限只给高阶订阅，4 天内就扩到 Windows 并开放假日免费：Plus 与 Business Standard 用户每周最多免费 1 小时，至北京时间 2027 年 1 月 3 日凌晨 2 点，免费额度单独计算、不占 Codex 配额。它能实时看懂屏幕，听懂语音或文字指令后直接点击、打字、跨应用操作。</description>
+    </item>
     <item>
       <title>中国国产算力转向系统级竞速：曙光 scaleX 超节点单柜 192 卡、FP4 算力 1.2 EFLOPS，一次晒出十万卡集群方案</title>
       <link>https://javis.org.cn/news-2026-12-18-sugon-scalex-supernode.html</link>
