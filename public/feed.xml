@@ -6,7 +6,47 @@
     <atom:link href="https://javis.org.cn/feed.xml" rel="self" type="application/rss+xml"/>
     <description>与数据安全、云端 AI 可用性、本地化部署密切相关的重大公开事件与合规解读。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sat, 19 Dec 2026 10:17:04 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 10:13:57 +0000</lastBuildDate>
+    <item>
+      <title>中国国产端侧芯片要跑 6000 亿参数大模型：地平线征程 7P 发布，典型模型性能提升 5 倍、视觉延时降至 1/50</title>
+      <link>https://javis.org.cn/news-2026-12-20-horizon-j7p-600b-edge.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-20-horizon-j7p-600b-edge.html</guid>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
+      <category>国产算力 · 端侧推理</category>
+      <description>12 月 18 日地平线技术生态大会上，CEO 余凯发布新一代旗舰智驾芯片征程 7P：国内首个「物理 AI 原生」计算架构 BPU 黎曼首搭，官方称典型模型性能提升 5 倍、感知信息量提升 16 倍、视觉链路延时降至原来的 1/50，可支持 5000 亿至 6000 亿参数的端侧模型，2027 年推向市场。值得注意的是官方未披露峰值算力 TOPS——这一代芯片讲的故事不是堆算力，而是让大模型真正装进设备里。</description>
+    </item>
+    <item>
+      <title>Anthropic 封死「用 Claude 研究大模型」的路：自家研究模型例外，杨立昆喊话、HF CEO 公开反对</title>
+      <link>https://javis.org.cn/news-2026-12-20-anthropic-pretrain-ban.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-20-anthropic-pretrain-ban.html</guid>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
+      <category>模型生态 · 合规规则</category>
+      <description>12 月 18 日，Anthropic 联合创始人兼负责任扩展官 McCandlish 发文：从下一代 Opus 模型起，将拦截利用 Claude 开展大模型「预训练」研究，涉及训练数据、架构、优化器与规模扩展；公开版 Claude 在该领域的能力上限被刻意压住「不再显著超越 Opus 5.5」，而 Anthropic 内部研究模型不受限制。这条例外条款引爆上市以来最大规模的开发者抗议：杨立昆造词「declaude」、Hugging Face CEO 德朗格称其让世界更不安全、马斯克批评误伤过大。</description>
+    </item>
+    <item>
+      <title>谷歌没开发布会就把便宜档换了：Gemini Helium 上线，输入每百万 token 1.5 美元持平，官方称输出少写四成</title>
+      <link>https://javis.org.cn/news-2026-12-20-gemini-helium-silent-swap.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-20-gemini-helium-silent-swap.html</guid>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
+      <category>API 定价 · 大模型应用</category>
+      <description>12 月 18 日，谷歌在无发布会、无预告的情况下把 Gemini 网页端模型菜单里的 Hydrogen 换成了 Gemini Helium：仍主打便宜高频，输入 1.5 美元/百万 token、输出 7.5 美元不变，上下文 1M。官方口径称默认思考档即可拿到上一代最高档的智能分数，且输出 token 少 40% 以上；长文档关系追踪 GraphWalks 从 58.5% 升至 86.8%。多数成绩出自谷歌自述，第三方 AutomationBench 仅排第三——按量付费的账确实可能变轻，但先拿自己的任务跑一轮对照。</description>
+    </item>
+    <item>
+      <title>英伟达把「AI 操控电脑」的安全层开源了：NOCA 五道控制放在模型之外，Apache 2.0</title>
+      <link>https://javis.org.cn/news-2026-12-20-nvidia-noca-open-agent.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-20-nvidia-noca-open-agent.html</guid>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
+      <category>智能体 · 桌面自动化</category>
+      <description>英伟达研究团队 12 月 16 日以 Apache 2.0 开源 NOCA（NVIDIA-Labs Open Computer Agent），并于 12 月 18 日发布《五道控制让电脑操作智能体不越权》研究文章：模型只负责提案，权限最小化、动作前界面校验、防重复执行、审批绑定具体调用、完成声明可追溯证据——五道安全控制全部由模型之外的确定性运行时执行。仓库附 55 页白皮书，智能体跑在 OpenShell 沙箱里，目标机上桌面/浏览器/终端三个控制器各走认证 HTTPS。对正在上 RPA 和智能体运维的团队，这是少见的可抄作业的「安全边界参考架构」。</description>
+    </item>
+    <item>
+      <title>中国团队让现成视觉模型「看懂」360 度全景只花 1.5 GPU 小时：武大多机构开源 360°-JEPA，登上 Hugging Face 论文日榜第一</title>
+      <link>https://javis.org.cn/news-2026-12-20-360jepa-wuhan-open.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-20-360jepa-wuhan-open.html</guid>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
+      <category>开源模型 · 计算机视觉</category>
+      <description>武汉大学、中关村学院、华中科技大学等多机构团队提出 360°-JEPA（arXiv:2612.22573）：不做人工标注、不改模型结构，仅用「沿对齐物理射线的潜在预测」一个目标函数，让未经修改的视觉编码器在 8.5 万张全景图上适配 360 度几何——一遍训练约 1.5 GPU 小时，推理成本零增加，16 个主流骨干里 15 个获得提升。代码 MIT 许可开源、权重上 Hugging Face，论文 12 月 16 日登顶 HF Daily Papers。全景相机、机器人环视、安防多目场景的视觉改造成本被压到小时级。</description>
+    </item>
     <item>
       <title>Meta 开源单张消费显卡能跑的 300 亿参数模型：DeepSWE 从 4.4 到 74.1，32GB 内存装下 1M 上下文</title>
       <link>https://javis.org.cn/news-2026-12-19-meta-glimmer-15-local.html</link>
