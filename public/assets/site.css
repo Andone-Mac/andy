@@ -525,3 +525,22 @@ ul.aud li b{color:var(--navy);font-weight:700}
 /* 场景卡标题直链详情页分区 */
 .card b.t a{color:inherit;text-decoration:none;border-bottom:2px solid rgba(34,167,221,.45);padding-bottom:2px;transition:border-color .15s}
 .card b.t a:hover{border-bottom-color:var(--cyan)}
+
+/* =====================================================================
+   v7.2.9 全站表格可读性（2026-12-21）：列分隔 + 单元格留白 + 斑马纹 + 表头底线
+   覆盖 .tbl / .art-table（裸表，切片页无 thead）/ .art-table.is-fixed 三族；
+   手机端 .tbl 为逐行堆叠卡片式，本节末尾专门重置，不影响既有规则
+   ===================================================================== */
+/* ① 纵向列分隔线：列与列之间细竖线，解决「列分不开」；.tbl 深藏蓝表头用白色半透明线，浅色表头与表体用灰蓝 */
+.tbl th:not(:first-child),.tbl td:not(:first-child),
+.art-table th:not(:first-child),.art-table td:not(:first-child){border-left:1px solid #e6ebf4}
+.tbl thead th:not(:first-child){border-left:1px solid rgba(255,255,255,.16)}
+/* ② 裸 .art-table 单元格留白：此前 th 仅有底色规则、td 无任何 padding（UA 默认约 1px），现统一 11×14；is-fixed 自有更高优先级规则不受影响 */
+.art-table th,.art-table td{padding:11px 14px}
+/* ③ 行扫描与表头分隔：.tbl 斑马纹（与 is-fixed 同色调）；art-table 表头行底线（切片页无 thead，用 tr:first-child 两种结构都覆盖） */
+.tbl tbody tr:nth-child(even){background:#fafcff}
+.art-table tr:first-child th{border-bottom:1px solid var(--line)}
+/* ④ 手机端：.tbl 已切换为逐行堆叠卡片（display:block），去掉列竖线防止左边缘漏线（选择器与①同级、居后必胜） */
+@media(max-width:640px){
+  .tbl th:not(:first-child),.tbl td:not(:first-child){border-left:none}
+}
