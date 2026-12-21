@@ -544,3 +544,17 @@ ul.aud li b{color:var(--navy);font-weight:700}
 @media(max-width:640px){
   .tbl th:not(:first-child),.tbl td:not(:first-child){border-left:none}
 }
+
+/* =====================================================================
+   v7.2.10 表格行距收紧 + 智能列宽（2026-12-21）：
+   ① 行距：垂直留白 11→7（.tbl 13→8；is-fixed 10→8），line-height 统一收拢到 1.55/1.6
+   ② 字号：文章裸表 16px→.9rem，与 .tbl / is-fixed 视觉统一
+   ③ 列宽：site.js smartCols 按真实文字宽度写 colgroup（table.js-cols），
+          短列(标签/数字)收内容宽、长文列按 sqrt(自然宽) 权重分余量；no-JS 回退 auto 布局
+   ===================================================================== */
+.art-table{font-size:.9rem}
+.art-table th,.art-table td{padding:7px 12px;line-height:1.55}
+.art-wide .art-table.is-fixed th,.art-wide .art-table.is-fixed td{padding:8px 14px;line-height:1.6}
+.tbl th,.tbl td{padding:8px 14px}
+table.js-cols{table-layout:fixed}
+table.js-cols th,table.js-cols td{overflow-wrap:anywhere;word-break:normal}

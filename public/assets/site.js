@@ -438,3 +438,120 @@
       .catch(function () { btn.disabled = false; msg.textContent = '网络不通，稍后再试'; });
   });
 })();
+
+  /* ================= 表格列宽自适应（v7.2.10） =================
+     按内容量给列分配宽度：短列(标签/数字)收到内容自然宽，长文列按 sqrt(自然宽) 权重分剩余；
+     跳过 is-fixed(手工列宽) / colspan 表 / 手机端 .tbl 堆叠态；no-JS 回退浏览器 auto 布局 */
+  (function () {
+    var ms = null;
+    function initMs() {
+      ms = document.createElement('span');
+      ms.setAttribute('aria-hidden', 'true');
+      ms.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden;white-space:nowrap;pointer-events:none';
+      document.body.appendChild(ms);
+    }
+    function measure(text, f) {
+      ms.style.fontFamily = f.family; ms.style.fontSize = f.size; ms.style.fontWeight = f.weight;
+      ms.style.fontStyle = f.style; ms.style.letterSpacing = f.ls;
+      ms.textContent = text;
+      return ms.getBoundingClientRect().width;
+    }
+    function fontOf(el) {
+      var cs = getComputedStyle(el);
+      return { family: cs.fontFamily, size: cs.fontSize, weight: cs.fontWeight, style: cs.fontStyle, ls: cs.letterSpacing };
+    }
+    function balance(t) {
+      if (t.classList.contains('is-fixed')) return;
+      if (t.querySelector('colgroup:not([data-sc])')) return;
+      if (getComputedStyle(t).display !== 'table') return;
+      var old = t.querySelector('colgroup[data-sc]'); if (old) old.parentNode.removeChild(old);
+      var rows = t.rows, i, j, k;
+      if (rows.length < 2) return;
+      var n = rows[0].cells.length;
+      if (n < 2 || n > 9) return;
+      for (i = 0; i < rows.length; i++) if (rows[i].cells.length !== n) return;
+      var W = t.clientWidth; if (W < 120) return;
+      var nat = [], mn = [];
+      for (i = 0; i < n; i++) { nat.push(0); mn.push(0); }
+      for (i = 0; i < rows.length; i++) {
+        var cells = rows[i].cells;
+        for (j = 0; j < n; j++) {
+          var cell = cells[j], cs = getComputedStyle(cell);
+          var pad = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0)
+                  + (parseFloat(cs.borderLeftWidth) || 0) + (parseFloat(cs.borderRightWidth) || 0) + 1;
+          var lines = ((cell.innerText || cell.textContent || '') + '').replace(/\u00a0/g, ' ').split('\n');
+          var f = null, line, w;
+          for (k = 0; k < lines.length; k++) {
+            line = lines[k].replace(/\s+/g, ' ').trim();
+            if (!line) continue;
+            if (!f) f = fontOf(cell);
+            w = measure(line, f) + pad;
+            if (w > nat[j]) nat[j] = w;
+            var segs = line.match(/[A-Za-z0-9_.,%+\-\/×·:;=()\[\]{}@#&*?!'"<>|~`$^]+|[\u2e80-\u9fff\u3000-\u303f\uff00-\uffef]/g) || [];
+            for (var s = 0; s < segs.length; s++) {
+              w = measure(segs[s], f) + pad;
+              if (w > mn[j]) mn[j] = w;
+            }
+          }
+          if (!nat[j]) { f = f || fontOf(cell); nat[j] = measure('国', f) + pad; if (nat[j] > mn[j]) mn[j] = nat[j]; }
+        }
+      }
+      var share = W / n, natSum = 0, rigidSum = 0, rigid = [], flex = [];
+      for (i = 0; i < n; i++) natSum += nat[i];
+      var widths = new Array(n);
+      if (!natSum) return;
+      if (natSum <= W) {
+        /* 所有列单行都放得下：按自然宽等比撑满（不把任何一列拉成空壳） */
+        for (i = 0; i < n; i++) widths[i] = W * nat[i] / natSum;
+      } else {
+        for (i = 0; i < n; i++) {
+          if (nat[i] <= share * 1.02) { rigid.push(i); rigidSum += nat[i]; } else flex.push(i);
+        }
+        if (!flex.length) {
+          for (i = 0; i < n; i++) widths[i] = W * nat[i] / natSum;
+        } else {
+          for (i = 0; i < rigid.length; i++) widths[rigid[i]] = nat[rigid[i]];
+          var rem = W - rigidSum, alloc = {}, pool = flex.slice(), guard = 0;
+          while (pool.length && guard++ < 6) {
+            var wsum = 0, next = [];
+            for (i = 0; i < pool.length; i++) wsum += Math.sqrt(nat[pool[i]]);
+            for (i = 0; i < pool.length; i++) {
+              var ci = pool[i], a = rem * Math.sqrt(nat[ci]) / wsum;
+              if (a < mn[ci]) { alloc[ci] = mn[ci]; rem -= mn[ci]; } else next.push(ci);
+            }
+            if (next.length === pool.length) {
+              for (i = 0; i < next.length; i++) alloc[next[i]] = rem * Math.sqrt(nat[next[i]]) / wsum;
+              pool = []; break;
+            }
+            pool = next;
+          }
+          for (i = 0; i < flex.length; i++) {
+            j = flex[i];
+            widths[j] = (alloc[j] != null) ? alloc[j] : mn[j];
+          }
+        }
+      }
+      var sum = 0; for (i = 0; i < n; i++) sum += widths[i];
+      if (!(sum > 0) || sum > W * 1.03) return;
+      var cg = document.createElement('colgroup'); cg.setAttribute('data-sc', '1');
+      for (i = 0; i < n; i++) {
+        var col = document.createElement('col');
+        col.style.width = (widths[i] / sum * 100).toFixed(2) + '%';
+        cg.appendChild(col);
+      }
+      t.insertBefore(cg, t.firstChild);
+      t.classList.add('js-cols');
+    }
+    function run() {
+      if (!ms) initMs();
+      var ts = document.querySelectorAll('table.art-table, table.tbl');
+      for (var i = 0; i < ts.length; i++) { try { balance(ts[i]); } catch (e) { window.__scErr = (window.__scErr || '') + (e && e.message) + ' @' + ts[i].className + '; '; } }
+    }
+    var timer = null;
+    function schedule() { clearTimeout(timer); timer = setTimeout(run, 180); }
+    function start() { run(); setTimeout(run, 500); }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+    else start();
+    addEventListener('load', schedule);
+    addEventListener('resize', schedule);
+  })();

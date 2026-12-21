@@ -25,7 +25,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="机悟JAVIS">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="assets/site.css?v=7.2.9">
+<link rel="stylesheet" href="assets/site.css?v=7.2.10">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
 <meta property="og:title" content="OpenAI 隔 24 天急发 GPT-6.3 Astra：单个任务最长连跑 24 小时，编程单任务成本不到对手十分之一 | 机悟·政企超脑 · 甲维思 JAVIS">
@@ -188,7 +188,7 @@
 <p>持续模式（Persistent Mode）随新模型进入 Codex 与 Responses API：开发者可以给单个请求设置最长 24 小时的执行期限，模型围绕目标反复调用工具、验证中间结果、根据失败调整方案。官方给出的两组数字：在一组未解决的高难度数学研究题上，每题限时 24 小时，持续模式得分 78.5%，比 Max 推理强度下的 67.3% 高 11.2 个百分点，平均耗时 13.1 小时对比 44.1 分钟（时间放大 17.8 倍，本刊计算）；在为定制 AI 硬件写高性能内核的 KernelGen 1P 上，得分从 60.8% 提到 76.5%，平均 19.4 小时对比 39.6 分钟。</p>
 <ul class="art-tl"><li>不是所有任务都吃这套：据腾讯新闻援引的评测，在 Artificial Analysis 的持续推理测试中，持续模式得分 63，反而略低于 Max 模式的 64，成本约为后者的 3 倍。</li><li>官方文档同时说明：后台排队时间也计入 24 小时期限，持续推理会增加 token 消耗与费用。</li><li>交互形态随之变化：OpenAI 产品负责人称，用户可以直接说「我需要在两分钟内拿到答案」或「这事不急，你可以花 20 分钟，我更看重质量」，模型按时间预算调整节奏。</li></ul>
 <h3 class="art-h2">二、成绩与价格：竞争锚点从「每百万 token」换到「每任务」</h3>
-<table class="art-table" style="margin-top:14px"><tr><th>模型（Terminal-Bench 4.1）</th><th>得分</th><th>单任务成本</th><th>相对 Astra</th></tr><tr><td>GPT-6.3 Astra</td><td>67.3%</td><td>4.40 美元</td><td>基准</td><td>Claude Fable 5.2</td><td>65.8%</td><td>49.98 美元</td><td>约 11.4 倍</td><td>Claude Opus 5.5</td><td>65.8%</td><td>14.30 美元</td><td>约 3.3 倍</td><td>Gemini 4 Neon</td><td>61.2%</td><td>5.82 美元</td><td>1.3 倍</td></tr><tr><td>GPT-6.3 Astra</td><td>67.3%</td><td>4.40 美元</td><td>基准</td><td>Claude Fable 5.2</td><td>65.8%</td><td>49.98 美元</td><td>约 11.4 倍</td><td>Claude Opus 5.5</td><td>65.8%</td><td>14.30 美元</td><td>约 3.3 倍</td><td>Gemini 4 Neon</td><td>61.2%</td><td>5.82 美元</td><td>1.3 倍</td></tr><tr><td>GPT-6.3 Astra</td><td>67.3%</td><td>4.40 美元</td><td>基准</td><td>Claude Fable 5.2</td><td>65.8%</td><td>49.98 美元</td><td>约 11.4 倍</td><td>Claude Opus 5.5</td><td>65.8%</td><td>14.30 美元</td><td>约 3.3 倍</td><td>Gemini 4 Neon</td><td>61.2%</td><td>5.82 美元</td><td>1.3 倍</td></tr><tr><td>GPT-6.3 Astra</td><td>67.3%</td><td>4.40 美元</td><td>基准</td><td>Claude Fable 5.2</td><td>65.8%</td><td>49.98 美元</td><td>约 11.4 倍</td><td>Claude Opus 5.5</td><td>65.8%</td><td>14.30 美元</td><td>约 3.3 倍</td><td>Gemini 4 Neon</td><td>61.2%</td><td>5.82 美元</td><td>1.3 倍</td></tr></table>
+<table class="art-table" style="margin-top:14px"><tr><th>模型（Terminal-Bench 4.1）</th><th>得分</th><th>单任务成本</th><th>相对 Astra</th></tr><tr><td>GPT-6.3 Astra</td><td>67.3%</td><td>4.40 美元</td><td>基准</td></tr><tr><td>Claude Fable 5.2</td><td>65.8%</td><td>49.98 美元</td><td>约 11.4 倍</td></tr><tr><td>Claude Opus 5.5</td><td>65.8%</td><td>14.30 美元</td><td>约 3.3 倍</td></tr><tr><td>Gemini 4 Neon</td><td>61.2%</td><td>5.82 美元</td><td>1.3 倍</td></tr></table>
 <ul class="art-tl"><li>以上为 OpenAI 官方发布表口径（VentureBeat、财联社等交叉核对）；Astra 的 4.40 美元约为 Fable 的 8.8%（本刊计算），即官方所说「十分之一」。</li><li>其余官方数字：专业工作 Vals Index v2.3 得 71.7% 排第一；API 标准与快速模式速度均提升 25%；长视频基准 LVBench 单次回答预估成本从 5.11 美元降到 0.26 美元，约降 95%（本刊计算，全天候科技口径）。</li><li>价格本身没动：每百万 token 输入 8 美元、缓存输入 0.40 美元、输出 40 美元，与 GPT-6.2 一致；Plus、Pro、Business 用户使用额度提到上代 3 倍。</li><li>第三方口径需继续观察：VentureBeat 指出官方表里 Astra 领先九项中的七项，但并非全面碾压；幻觉率与长时间自主执行的安全边界仍待检验。</li></ul>
 <h3 class="art-h2">三、原生音视频：不再靠转写和抽帧</h3>
 <p>这是 Astra 系列第一次直接处理声音与画面：语音与多帧画面被联合编码成 token，不再先转写成文字或抽取单帧。官方演示中，模型看一段 AI 生成的网球比赛视频，结合每次击球声、球员动作与球的位置，估算出网球的三维运动轨迹，并给出两个新视角。分析一小时长度的视频时，模型可自行决定对关键几秒用更高帧率回看，或重听某段对话。音频与视频理解能力同步开放给 Responses API 与 Agents API。</p>
@@ -304,7 +304,7 @@
   <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
   <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
 </nav>
-<script src="assets/site.js?v=7.1.3"></script>
+<script src="assets/site.js?v=7.1.4"></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
 </body>
 </html>

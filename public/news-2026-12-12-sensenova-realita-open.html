@@ -25,7 +25,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="机悟JAVIS">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="assets/site.css?v=7.2.9">
+<link rel="stylesheet" href="assets/site.css?v=7.2.10">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
 <meta property="og:title" content="中国商汤开源实时数字人模型：一小时直播画面最低 59 元、每 0.7 秒可改动作、单次连播 24 小时 | 机悟·政企超脑 · 甲维思 JAVIS">
@@ -188,7 +188,7 @@
 <p>传统视频生成是「先拼文本脚本、再离线渲染」，SenseNova Realita 把交互能力做进了底层生成模型：画面按音视频块连续输出，每个块对应 17 帧，按每秒 24 帧折算约 0.71 秒——这就是动作指令的最小切换间隔，多数指令能在一个生成块内得到响应。提示词分两层：Global Prompt 锚定整场的人物形象与环境，Motion Prompt 随对话不断更新，指定下一个动作或表情；改指令后画面里物体的属性也能跟着变，不必重新上传参考图。</p>
 <p>长时一致性是另一道门槛。据商汤介绍，模型只在开场做一次初始化，即可连续稳定生成超过 24 小时，人物的长相、衣着与背景保持高度一致；驱动对象不限于真人，3D 卡通形象、动物同样可以驱动口型与肢体。上述帧率与 24 小时均为官方口径，长期一致性效果暂缺第三方复测。</p>
 <h3 class="art-h2">二、实时靠什么：4 步去噪 + 消费级显卡</h3>
-<table class="art-table" style="margin-top:14px"><tr><th>环节</th><th>做法</th><th>官方口径结果</th></tr><tr><td>训练</td><td>因果化监督微调 + DMD 蒸馏</td><td>每个音视频块只需 4 步去噪</td><td>推理引擎</td><td>LightX2V：FP8 量化、KV Cache 复用、生成与解码流水线重叠</td><td>多卡并行（RTX 5090 SP8）</td><td>768p（768×1344）</td><td>8 张 RTX 5090（单卡 32 GB）</td><td>音频驱动 24.8 fps；带音色 25.3 fps</td><td>544p（544×960）</td><td>4 张 RTX 5090</td><td>27.77 fps，超过 24 fps 实时播放线</td></tr><tr><td>训练</td><td>因果化监督微调 + DMD 蒸馏</td><td>每个音视频块只需 4 步去噪</td><td>推理引擎</td><td>LightX2V：FP8 量化、KV Cache 复用、生成与解码流水线重叠</td><td>多卡并行（RTX 5090 SP8）</td><td>768p（768×1344）</td><td>8 张 RTX 5090（单卡 32 GB）</td><td>音频驱动 24.8 fps；带音色 25.3 fps</td><td>544p（544×960）</td><td>4 张 RTX 5090</td><td>27.77 fps，超过 24 fps 实时播放线</td></tr><tr><td>训练</td><td>因果化监督微调 + DMD 蒸馏</td><td>每个音视频块只需 4 步去噪</td><td>推理引擎</td><td>LightX2V：FP8 量化、KV Cache 复用、生成与解码流水线重叠</td><td>多卡并行（RTX 5090 SP8）</td><td>768p（768×1344）</td><td>8 张 RTX 5090（单卡 32 GB）</td><td>音频驱动 24.8 fps；带音色 25.3 fps</td><td>544p（544×960）</td><td>4 张 RTX 5090</td><td>27.77 fps，超过 24 fps 实时播放线</td></tr><tr><td>训练</td><td>因果化监督微调 + DMD 蒸馏</td><td>每个音视频块只需 4 步去噪</td><td>推理引擎</td><td>LightX2V：FP8 量化、KV Cache 复用、生成与解码流水线重叠</td><td>多卡并行（RTX 5090 SP8）</td><td>768p（768×1344）</td><td>8 张 RTX 5090（单卡 32 GB）</td><td>音频驱动 24.8 fps；带音色 25.3 fps</td><td>544p（544×960）</td><td>4 张 RTX 5090</td><td>27.77 fps，超过 24 fps 实时播放线</td></tr></table>
+<table class="art-table" style="margin-top:14px"><tr><th>环节</th><th>做法</th><th>官方口径结果</th></tr><tr><td>训练</td><td>因果化监督微调 + DMD 蒸馏</td><td>每个音视频块只需 4 步去噪</td></tr><tr><td>推理引擎</td><td>LightX2V：FP8 量化、KV Cache 复用、生成与解码流水线重叠</td><td>多卡并行（RTX 5090 SP8）</td></tr><tr><td>768p（768×1344）</td><td>8 张 RTX 5090（单卡 32 GB）</td><td>音频驱动 24.8 fps；带音色 25.3 fps</td></tr><tr><td>544p（544×960）</td><td>4 张 RTX 5090</td><td>27.77 fps，超过 24 fps 实时播放线</td></tr></table>
 <ul class="art-tl"><li>价格：配套 API 分基础版与 Agent 版，各有 Lite 与 Pro 两档。据量子位、IT168 报道，刊例价为 Pro 版每小时 99 元（768p）、Lite 版每小时 59 元（544p），折合每分钟约 1.65 元与 0.98 元（本刊计算）。</li><li>口径提醒：按小时计费的是视频生成本身，语音识别、大模型调用、推流带宽另计。</li><li>对比参照：本站 12 月 9 日报道过的算力卡全景对比显示，实时流式生成过去是数据中心级显卡的活；这次官方基准直接把「消费卡多路并跑」写进了发布材料。</li></ul>
 <h3 class="art-h2">三、开源细节与国产算力</h3>
 <ul class="art-tl"><li>仓库：GitHub 已建 OpenSenseNova/SenseNova-Realita，模型页、V1.0 权重、LightX2V 的 FP8 与 GGUF 量化包均已上线；代码许可证为 Apache 2.0，权重按其附带条款分发。</li><li>底座：官方 README 写明模型 Built on MiniMax-H3（基于 MiniMax 开源的 H3 构建），开源视频模型之间的复用链条又长了一节。</li><li>国产适配：据量子位报道，LightX2V 已适配华为昇腾、寒武纪、沐曦、海光等国产算力平台；API 工程部署层面已完成对摩尔线程等国产算力的适配，更多芯片型号在接入中。</li></ul>
@@ -304,7 +304,7 @@
   <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
   <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
 </nav>
-<script src="assets/site.js?v=7.1.3"></script>
+<script src="assets/site.js?v=7.1.4"></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
 </body>
 </html>
