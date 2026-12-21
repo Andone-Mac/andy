@@ -6,7 +6,15 @@
     <atom:link href="https://javis.org.cn/feed.xml" rel="self" type="application/rss+xml"/>
     <description>与数据安全、云端 AI 可用性、本地化部署密切相关的重大公开事件与合规解读。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sun, 20 Dec 2026 10:13:57 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 06:47:51 +0000</lastBuildDate>
+    <item>
+      <title>桌面双卡跑 3 个本地 AI：256K 长文解码每秒 312.8 词元、写诗每秒 59–63 词元、5 秒视频渲染 136 秒</title>
+      <link>https://javis.org.cn/news-2026-12-21-desktop-tri-engine-local-ai.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-21-desktop-tri-engine-local-ai.html</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
+      <category>本地实测 · 双卡部署</category>
+      <description>12 月 21 日，JAVIS 在一台 UOS 工作站（RTX 5080 16G + RX 7900 XTX 24G 双卡）上实测三个本地 AI 引擎：Qwen4-35B-A3B（NVFP4）读 256K 长文，解码中位每秒 312.8 词元；Muse-Glimmer-1.5-30B 标准版（Q4_K+DFlash）写诗，暖稳态每秒 59–63 词元、可收图；MiniMax-H3 视频产线 4 步蒸馏渲染 5 秒片 136.0 秒、原生立体声。全部本地自部署，数字取自引擎日志与服务端执行时长。</description>
+    </item>
     <item>
       <title>中国国产端侧芯片要跑 6000 亿参数大模型：地平线征程 7P 发布，典型模型性能提升 5 倍、视觉延时降至 1/50</title>
       <link>https://javis.org.cn/news-2026-12-20-horizon-j7p-600b-edge.html</link>
