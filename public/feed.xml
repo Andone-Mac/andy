@@ -6,7 +6,47 @@
     <atom:link href="https://javis.org.cn/feed.xml" rel="self" type="application/rss+xml"/>
     <description>与数据安全、云端 AI 可用性、本地化部署密切相关的重大公开事件与合规解读。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Mon, 21 Dec 2026 08:07:30 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 10:19:02 +0000</lastBuildDate>
+    <item>
+      <title>DeepSeek 网安模型曝「持证上岗」：企业需 1000 万实缴资本、10 万保证金，思维链全程加密</title>
+      <link>https://javis.org.cn/news-2026-12-21-deepseek-security-gated.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-21-deepseek-security-gated.html</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
+      <category>安全合规 · 模型准入</category>
+      <description>12 月 19 日网传 DeepSeek 安全模型 deepseek-flash-security 申请须知：企业申请原则上需实缴注册资本不低于 1000 万元、过审缴 10 万元保证金、单账号至多 50 个 API Key、5000 并发上限，思维链全程加密。DeepSeek 未发正式公告，本文仅转述公开报道。</description>
+    </item>
+    <item>
+      <title>中国运营商再下 31.78 亿元超节点大单：中国移动第二批集采揭晓，烽火旗下长江计算中标液冷产品</title>
+      <link>https://javis.org.cn/news-2026-12-21-mobile-3178-supernode.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-21-mobile-3178-supernode.html</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
+      <category>国产算力 · 运营商集采</category>
+      <description>中国移动 2026 至 2027 年新一代人工智能超节点设备（第二批）集采中标结果公布：烽火通信旗下长江计算中标，金额约 31.78 亿元（含税），中标产品为 AccelerPoD 530G 液冷超节点，适用于运营商、政务、金融、互联网等场景。</description>
+    </item>
+    <item>
+      <title>国产模型新档被曝已部署：Kimi K3.2 Flash 保留 100 万上下文，此前传闻能用国产芯片推理</title>
+      <link>https://javis.org.cn/news-2026-12-21-kimi-k32-flash-leak.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-21-kimi-k32-flash-leak.html</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
+      <category>国产模型 · 传闻核验</category>
+      <description>IT之家 12 月 19 日援引爆料称，月之暗面首款 Flash 级模型 Kimi K3.2 Flash 已部署、进入早期测试，据称保留 100 万 token 完整上下文并具备视觉、视频处理与推理能力；晚点此前曾爆料该 Flash 模型能用国产芯片推理。相关消息均未获官方证实。</description>
+    </item>
+    <item>
+      <title>350 亿参数装进 16GB：三值开源模型 Pack of Pups 瘦身 6.9 倍，智能体成绩保留 96%</title>
+      <link>https://javis.org.cn/news-2026-12-21-pack-of-pups-ternary.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-21-pack-of-pups-ternary.html</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
+      <category>本地推理 · 开源量化</category>
+      <description>Loyal AI 开源 350 亿参数三值混合专家模型 Pack of Pups：整包 16.05GB，较 16 位表示的 111.04GB 缩小 6.9 倍；每 token 活跃参数约 30 亿，SSD 流式加载下活跃参数仅占约 3.4GB 内存，官方称保留原模型智能体任务成绩 96%，权重 Apache 2.0 可商用。</description>
+    </item>
+    <item>
+      <title>中国高校开源 2300 万参数机器人模型：天大 Roll-JEPA 单张 5090 两小时训成，40 任务成功率 96.7%</title>
+      <link>https://javis.org.cn/news-2026-12-21-tju-roll-jepa-open.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-21-tju-roll-jepa-open.html</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
+      <category>具身智能 · 高校开源</category>
+      <description>天津大学团队 12 月 15 日开源 Roll-JEPA：面向机器人操作策略的三值级小模型路线，推理路径仅 1988 万参数，单张 RTX 5090 训练约 2 小时，在仿真基准 LIBERO 的 40 个任务上联合训练，最佳检查点 2000 次评测成功率 96.70%。成绩为仿真基准，非真机。</description>
+    </item>
     <item>
       <title>桌面双卡跑 3 个本地 AI：256K 长文解码每秒 312.8 词元、写诗每秒 59–63 词元、5 秒视频渲染 136 秒</title>
       <link>https://javis.org.cn/news-2026-12-21-desktop-tri-engine-local-ai.html</link>

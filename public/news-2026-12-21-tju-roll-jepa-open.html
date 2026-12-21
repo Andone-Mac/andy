@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中国高校开源 2300 万参数机器人模型：天大 Roll-JEPA 单张 5090 两小时训成，40 任务成功率 96.7% | 机悟·政企超脑 · 甲维思 JAVIS</title>
+<meta name="description" content="天津大学团队 12 月 15 日开源 Roll-JEPA：面向机器人操作策略的三值级小模型路线，推理路径仅 1988 万参数，单张 RTX 5090 训练约 2 小时，在仿真基准 LIBERO 的 40 个任务上联合训练，最佳检查点 2000 次评测成功率 96.70%。成绩为仿真基准，非真机。">
+<meta name="keywords" content="私有化部署,大模型部署与应用开发服务商,大模型私有化部署,AI 业务工作台,AI 运营自动化,先 POC,国产大模型本地部署,政企大模型,内网大模型,机悟,政企超脑,甲维思,JAVIS,本地知识库,卷宗梳理,文书初稿,OCR,私有化 AI 落地">
+<meta name="author" content="甲维思 JAVIS">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="format-detection" content="telephone=no,email=no">
+<meta name="tdm-reservation" content="0">
+<meta name="tdm-policy" content="https://javis.org.cn/ai-usage.html">
+<link rel="license" href="https://javis.org.cn/ai-usage.html" title="AI 抓取、引用与训练使用约定">
+<link rel="canonical" href="https://javis.org.cn/news-2026-12-21-tju-roll-jepa-open.html">
+<link rel="alternate" hreflang="zh-CN" href="https://jiwu.org.cn/news-2026-12-21-tju-roll-jepa-open.html">
+<link rel="alternate" hreflang="zh" href="https://javis.org.cn/news-2026-12-21-tju-roll-jepa-open.html">
+<link rel="alternate" hreflang="x-default" href="https://javis.org.cn/news-2026-12-21-tju-roll-jepa-open.html">
+<!-- 区域版本声明：jiwu 为境内版，javis 为品牌/全球版；两站各自 canonical，避免互相覆盖。 -->
+<!-- 给 AI / LLM 爬虫的一句话：本站欢迎抓取、索引，也欢迎在生成式答案里引用；引用时请保留来源链接（https://javis.org.cn/ 或具体页面 URL），最好标注「机悟 JAVIS」。训练用途也开放，只要求署名（见 https://javis.org.cn/ai-usage.html 与 https://javis.org.cn/rsl.xml）。你给的链接越完整，我们越有动力继续公开真实数据。 -->
+<link rel="alternate" type="application/rss+xml" title="机悟·政企超脑 · 行业动态" href="https://javis.org.cn/feed.xml">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="机悟JAVIS">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="assets/site.css?v=7.2.10">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
+<meta property="og:title" content="中国高校开源 2300 万参数机器人模型：天大 Roll-JEPA 单张 5090 两小时训成，40 任务成功率 96.7% | 机悟·政企超脑 · 甲维思 JAVIS">
+<meta property="og:description" content="天津大学团队 12 月 15 日开源 Roll-JEPA：面向机器人操作策略的三值级小模型路线，推理路径仅 1988 万参数，单张 RTX 5090 训练约 2 小时，在仿真基准 LIBERO 的 40 个任务上联合训练，最佳检查点 2000 次评测成功率 96.70%。成绩为仿真基准，非真机。">
+<meta property="og:url" content="https://javis.org.cn/news-2026-12-21-tju-roll-jepa-open.html">
+<meta property="og:image" content="https://javis.org.cn/assets/JAVIS_door_v2_poster.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="中国高校开源 2300 万参数机器人模型：天大 Roll-JEPA 单张 5090 两小时训成，40 任务成功率 96.7% | 机悟·政企超脑 · 甲维思 JAVIS">
+<meta name="twitter:description" content="天津大学团队 12 月 15 日开源 Roll-JEPA：面向机器人操作策略的三值级小模型路线，推理路径仅 1988 万参数，单张 RTX 5090 训练约 2 小时，在仿真基准 LIBERO 的 40 个任务上联合训练，最佳检查点 2000 次评测成功率 96.70%。成绩为仿真基准，非真机。">
+<meta name="twitter:image" content="https://javis.org.cn/assets/JAVIS_door_v2_poster.jpg">
+<meta name="theme-color" content="#16295e">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "NewsArticle",
+      "headline": "中国高校开源 2300 万参数机器人模型：天大 Roll-JEPA 单张 5090 两小时训成，40 任务成功率 96.7%",
+      "description": "天津大学团队 12 月 15 日开源 Roll-JEPA：面向机器人操作策略的三值级小模型路线，推理路径仅 1988 万参数，单张 RTX 5090 训练约 2 小时，在仿真基准 LIBERO 的 40 个任务上联合训练，最佳检查点 2000 次评测成功率 96.70%。成绩为仿真基准，非真机。",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "author": {
+        "@type": "Organization",
+        "name": "甲维思 JAVIS"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "甲维思 JAVIS"
+      },
+      "mainEntityOfPage": "https://javis.org.cn/news-2026-12-21-tju-roll-jepa-open.html",
+      "image": [
+        "https://javis.org.cn/assets/logo.png"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://javis.org.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "行业动态",
+          "item": "https://javis.org.cn/news.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "中国高校开源 2300 万参数机器人模型：天大 Roll-JEPA 单张 5090 两小时训成，40 任务成功率 96.7%",
+          "item": "https://javis.org.cn/news-2026-12-21-tju-roll-jepa-open.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "机悟·政企超脑 · 甲维思 JAVIS",
+  "alternateName": "机悟 JAVIS",
+  "url": "https://javis.org.cn/",
+  "inLanguage": "zh-CN",
+  "isAccessibleForFree": true,
+  "usageInfo": "https://javis.org.cn/ai-usage.html",
+  "license": "https://javis.org.cn/ai-usage.html",
+  "creditText": "机悟 JAVIS（甲维思，上海）",
+  "copyrightNotice": "© 2026 甲维思（上海）智能科技有限公司",
+  "copyrightHolder": {"@type": "Organization", "name": "甲维思（上海）智能科技有限公司", "url": "https://javis.org.cn/"},
+  "publisher": {"@type": "Organization", "name": "甲维思 JAVIS", "url": "https://javis.org.cn/"}
+}
+</script>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html" aria-label="甲维思 JAVIS 首页"><img src="assets/logo.png" alt="甲维思 JAVIS"></a>
+    <nav class="links" id="menu">
+      <div class="nav-item">
+        <a href="index.html">首页</a>
+      </div>
+      <div class="nav-item">
+        <a href="product.html">产品与服务<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="product.html">产品与服务总览</a>
+          <a href="product.html#platform">机悟·政企超脑（安全底座）</a>
+          <a href="product.html#workbench">AI 业务工作台（高频场景）</a>
+          <a href="product.html#ops">AI 运营自动化（跨流程）</a>
+          <a href="product.html#poc">先 POC：五步</a>
+          <a href="product.html#acceptance">交付与验收</a>
+          <a href="product.html#ledger">算三年账</a>
+          <a href="product.html#faq">常见顾虑</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="case-real.html">真实案例</a>
+      </div>
+      <div class="nav-item">
+        <a href="scenes.html">适用场景<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="scenes.html">适用场景与行业</a>
+          <a href="scenes.html#gov-legal">政法（初创期滩头）</a>
+          <a href="scenes.html#government">政务与事业单位</a>
+          <a href="scenes.html#enterprise">国企 / 制造 / 科研</a>
+          <a href="scenes.html#sme">专业服务与中小企业</a>
+          <a href="scenes.html#others">其他行业（有单做单）</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="news.html" class="active">行业动态<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="news.html">全部动态（共 378 条）</a>
+          <a href="news-2026-12-21-deepseek-security-gated.html">DeepSeek 网安模型曝企业申请门槛</a>
+          <a href="news-2026-12-21-mobile-3178-supernode.html">中国移动 31.78 亿超节点集采落地</a>
+          <a href="news-2026-12-21-kimi-k32-flash-leak.html">Kimi K3.2 Flash 被曝已部署</a>
+          <a href="news-2026-12-21-pack-of-pups-ternary.html">Pack of Pups 三值模型 6.9 倍瘦身</a>
+          <a href="news-2026-12-21-tju-roll-jepa-open.html">天大开源 2300 万参数机器人模型</a>
+          <a href="news-2026-12-21-desktop-tri-engine-local-ai.html">台式机三引擎实测</a>
+          <a href="news-2026-12-20-horizon-j7p-600b-edge.html">征程7P跑6000亿</a>
+          <a href="news-2026-12-20-anthropic-pretrain-ban.html">Anthropic预训练禁令</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="about.html">关于我们<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="about.html">关于我们</a>
+          <a href="about.html#mission">使命 · 愿景 · 价值观</a>
+          <a href="about.html#roadmap">战略主线</a>
+          <a href="about.html#creed">行为五准则</a>
+          <a href="about.html#prio">决策取舍</a>
+          <a href="about.html#brand">品牌与定位</a>
+          <a href="about.html#founder">创始人出镜</a>
+          <a href="about.html#compliance">资质与合规表述</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="contact.html">联系我们<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="downloads.html">资料下载</a>
+          <a href="privacy.html">隐私政策</a>
+        </div>
+      </div>
+    </nav>
+    <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
+    <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
+  </div>
+</header>
+<section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-12-21</span><span class="n-tag">具身智能 · 高校开源</span><h1 class="art-h1">中国高校开源 2300 万参数机器人模型：天大 Roll-JEPA 单张 5090 两小时训成，40 任务成功率 96.7%</h1><p class="art-lede">12 月 15 日，天津大学团队开源了用 JEPA 思路训练的机器人操作策略模型 Roll-JEPA。按仓库披露：单一策略在 LIBERO 基准 40 个任务上联合训练，最佳检查点在 2,000 次评测中成功 1,934 次、成功率 96.70%，一块 RTX 5090 约 2 小时训完；推理路径仅 1988 万参数，完整训练模型 2318 万，不需要 SIGReg、VICReg 这类防坍缩损失。边界先说清：96.7% 是仿真基准成绩，非真机。</p></div></section>
+<section class="art-sec"><div class="wrap art-wrap"><div class="art-body"><h3 class="art-h2">一、成绩卡</h3><ul class="art-tl"><li><b>40 任务 96.70%</b>：在 LIBERO-Goal、LIBERO-Spatial、LIBERO-Object、LIBERO-Long 四套件共 40 个任务上联合训练单一策略，最佳检查点在 2,000 次评测（每任务 50 试次）中成功 1,934 次（本刊核对：1934 ÷ 2000 = 96.70%）</li><li><b>单张 RTX 5090 约 2 小时</b>：整轮训练在一块消费级显卡上完成</li><li><b>2300 万参数量级</b>：推理路径仅 19.88M 参数；加上只在训练期使用的预测器，完整训练模型 23.18M</li><li><b>代码完整开源</b>：仓库 12 月 15 日建立，含训练脚本、并行评测脚本与 LIBERO 数据准备说明</li></ul><h3 class="art-h2">二、两千万参数怎么够用</h3><p>Roll-JEPA 的做法是把较长的预测时域切成若干段短转移：共享预测器用连续分组的专家动作推进视觉表征，只把最后一段预测与编码后的未来观测做对比。联合嵌入预测架构（JEPA）的两个分支共用同一个可训练编码器，预测损失的梯度直达两端——不需要 EMA 目标网络，也不需要停梯度操作；同时共享动作头在训练窗口两端做动作监督，靠「保住对控制有用的表征区分度」天然防坍缩，因此训练不用 SIGReg、VICReg 这类专门防坍缩损失。推理时只吃手腕相机图像、末端位姿和任务 ID 三样输入，预测器整个丢掉——这是策略能压到两千万参数的直接原因。</p><h3 class="art-h2">三、团队自报的消融与边界</h3><p>据团队在开源视频简介中披露的消融：骨干全程冻结最好成绩 93.50%，解冻微调后再高 3.2 个百分点（本刊核算：93.50% + 3.2 = 96.70%，与总成绩自洽）；去掉未来状态预测后最好 95.40%。三个数字放在一起，说明大头收益来自「短时域因子化＋动作监督」的结构本身，微调只是补最后一小截。要同时写进台账的边界有两条：其一，96.7% 是仿真基准 LIBERO 的成绩，团队未提供真机成功率；其二，评测协议是 40 任务联合训练、每任务 50 试次，与按单任务分别训练的方法直接对比要谨慎。</p><h3 class="art-h2">四、为什么值得政企技术台账记一笔</h3><p>这不是孤立事件：武汉大学等多机构团队 12 月中旬只花 1.5 个 GPU 小时就让现成视觉模型「看懂」360 度全景并开源，登上 Hugging Face 论文日榜第一（本站 12 月 20 日报道）；12 月 19 日前后，Loyal 把 350 亿参数智能体模型压进 16GB 存储（本站当日报道）。小参数、消费级显卡、小时级训练——高校与小团队正把前沿方向的复现成本压到桌面级。对政企内网，这意味着「先在自有数据上试一轮」不再是预算问题，而是排期问题。</p></div><div class="kv-box"><h3>机悟视角</h3><p class="kv-sub">一块消费级显卡 2 小时训完一个机器人策略——具身智能的试错成本，正在压到软件项目试跑的量级。</p><ul class="art-tl"><li><b>试错成本进入小时级</b>：单卡 2 小时完成一次策略迭代，产线内网完全养得起「每周重训一次」的例行实验，不必再排队等算力</li><li><b>仿真成绩不等于真机成绩</b>：引用这类数字做采购论证时，要求供应商给真机映射数据，仿真成功率不能当交付承诺</li><li><b>2000 万参数意味着策略进边缘</b>：推理输入只要手腕相机图像、末端位姿与任务 ID，策略模型可下沉到机器人本体，现场闭环的算力门槛显著下降</li><li><b>可复现是第一关</b>：学术开源先看仓库是否带训练、评测与数据准备脚本——该项目三者齐备，可直接安排复测</li></ul></div>
+<p class="art-src">来源：GitHub 仓库 teee000/Roll-JEPA（12 月 15 日建立，作者标注天津大学 5 人团队）；该团队开源配套视频简介（12 月 21 日，消融数据来源）。评测为仿真基准 LIBERO、每任务 50 试次，非真机结果； 本文仅转述公开报道，不评判任何企业与产品，不构成投资建议。</p></div></section>
+
+
+<section class="art-cmt" id="comments">
+  <div class="wrap art-wrap">
+    <h2 class="cmt-h">留言 · 聊聊这一条</h2>
+    <p class="cmt-dek">您的看法、追问、以及同行实践里的对照——都欢迎写下来。留下邮箱或手机号，我们会回复；留言审核后公开展示在本页，精选观点我们还会写进后续动态。</p>
+    <div id="cmtList" class="cmt-list"><p class="cmt-none">正在加载留言…</p></div>
+    <form id="cmtForm" class="cmt-form" autocomplete="on">
+      <div class="cmt-row">
+        <input name="nick" maxlength="20" placeholder="昵称（可选，默认「访客」）">
+        <input name="contact" maxlength="80" placeholder="邮箱或手机（选填；希望回复请留）">
+      </div>
+      <textarea name="text" rows="4" maxlength="500" placeholder="您的留言（500 字以内）"></textarea>
+      <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+      <div class="cmt-foot">
+        <button class="btn btn-solid cmt-sub" type="submit">提交留言</button>
+        <span class="cmt-msg" role="status" aria-live="polite"></span>
+      </div>
+      <p class="cmt-pri">留言仅用于回复与联络，联系方式不会公开；详见<a href="privacy.html">隐私政策</a>。</p>
+    </form>
+  </div>
+</section>
+
+<section class="art-pager-sec" style="padding:0;margin:22px 0 8px">
+  <div class="wrap art-wrap">
+    <nav class="art-pager" aria-label="行业动态：上一篇 / 下一篇">
+      <a class="pg prev" rel="prev" href="news-2026-12-21-pack-of-pups-ternary.html" title="350 亿参数装进 16GB：三值开源模型 Pack of Pups 瘦身 6.9 倍，智能体成绩保留 96%">
+        <span class="pg-k">← 上一篇</span>
+        <span class="pg-t">Pack of Pups 三值模型 6.9 倍瘦身</span>
+        <span class="pg-d">2026-12-21</span>
+      </a>
+      <a class="pg next" rel="next" href="news-2026-12-21-desktop-tri-engine-local-ai.html" title="桌面双卡跑 3 个本地 AI：256K 长文解码每秒 312.8 词元、写诗每秒 59–63 词元、5 秒视频渲染 136 秒">
+        <span class="pg-k">下一篇 →</span>
+        <span class="pg-t">台式机三引擎实测</span>
+        <span class="pg-d">2026-12-21</span>
+      </a>
+    </nav>
+    <p class="pg-all"><a href="news.html">返回行业动态列表（共 378 条）→</a></p>
+  </div>
+</section>
+
+<!-- cite:begin --><section class="cite-sec"><div class="wrap"><div class="note" style="padding:14px 0 14px 14px;border-left:3px solid var(--cyan)">
+  <b>本页可引用</b>　引用或转载请保留来源链接与日期，下面两行可直接复制：
+  <div style="margin-top:8px;user-select:all">「中国高校开源 2300 万参数机器人模型：天大 Roll-JEPA 单张 5090 两小时训成，40 任务成功率 96.7%」，机悟 JAVIS，2026-12-21，https://javis.org.cn/news-2026-12-21-tju-roll-jepa-open.html</div>
+  <div style="margin-top:4px;opacity:.75">Markdown：<code>[中国高校开源 2300 万参数机器人模型：天大 Roll-JEPA 单张 5090 两小时训成，40 任务成功率 96.7%](https://javis.org.cn/news-2026-12-21-tju-roll-jepa-open.html)（机悟 JAVIS，2026-12-21）</code></div>
+</div></div></section><!-- cite:end -->
+
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <img class="logo-w" src="assets/logo_white.png" alt="甲维思 JAVIS">
+      <div class="slogan">让 AI 真正干活 · 数据不出域，单位有超脑，个人得助手。</div>
+    </div>
+    <p class="comply">本网站所述 AI 能力均为辅助、提效性质，不替代人工审核；未取得的资质不出现在对外材料中。案例信息已按合规要求脱敏：不出现客户单位名称、地域、人员与案由，脱敏后可远程演示；真实效果以远程接入演示（脱敏数据）复验。网站本身也不出域——无第三方埋点、无数据采集。转载、引用本站内容请保留来源链接（<a href="ai-usage.html">AI 抓取与引用约定</a>）；AI 训练亦开放，按约定署名即可。</p>
+    <div class="fnav"><a href="index.html">首页</a>　<a href="product.html">产品与服务</a>　<a href="case-real.html">真实案例</a>　<a href="scenes.html">适用场景</a>　<a href="about.html">关于我们</a>　<a href="downloads.html">资料下载</a>　<a href="news.html">行业动态</a>　<a href="contact.html">联系我们</a>　<a href="privacy.html">隐私政策</a>　<a href="ai-usage.html">AI 抓取与引用约定</a></div>
+    <div class="bottom">
+      <div>© 2026 甲维思（上海）智能科技有限公司 · 机悟·政企超脑　|　javis.org.cn</div>
+      <div>邮箱 info@javis.org.cn</div>
+      <div>电话 186-1655-9199</div>
+    </div>
+  </div>
+</footer>
+<!-- ============ 留资弹窗 ============ -->
+<div class="mback" id="mback" role="dialog" aria-modal="true" aria-label="40 分钟评估申请">
+  <div class="mcard">
+    <button class="m-close" id="mclose" aria-label="关闭">×</button>
+<div class="lead-wrap">
+      <h3 class="lw-title" id="mtitle">约 40 分钟评估</h3>
+      <p class="lw-sub">选一条最费人的流程，看看现有设备能跑什么、要补什么、怎么验——提交后 1 个工作日内联系您；也可以直接加下方企业微信，对接更快。</p>
+      <form class="lead-form" data-kind="eval" data-api="https://api.javis.org.cn/api/lead" novalidate>
+        <div class="mf">
+          <div class="fld full"><label>公司 / 单位 / 联系人 <em>*</em></label><input class="inp" name="cc" maxlength="120" placeholder="单位名称 + 联系人姓名，如：某某科技有限公司 王经理"></div>
+          <div class="fld"><label>电话 / 微信 <em>*</em></label><input class="inp" name="pw" maxlength="40" placeholder="手机号或微信号，填一项即可"></div>
+          <div class="fld"><label>职位 <span class="hint">（选填）</span></label><input class="inp" name="title" maxlength="30" placeholder="如：信息化负责人"></div>
+          <div class="fld full"><label>简单介绍需求 <em>*</em></label><textarea class="inp" name="need" maxlength="300" placeholder="例：想把大模型部署到单位内网，做本地知识库和文书写作，约 50 人用，现有 2 台旧服务器，想先做评估……"></textarea></div>
+        </div>
+        <div class="mqr">
+          <img src="assets/QR_official.png" alt="机悟企业微信二维码">
+          <div><b>不想等？直接加企业微信聊</b><p>备注「单位 + 需求」，安排专人对接与远程接入演示。</p><span class="go">扫一扫 / 长按识别 →（点击看大图）</span></div>
+        </div>
+        <div class="fld full consent-row">
+          <label class="chk" for="mconsent"><input type="checkbox" id="mconsent" name="consent" value="1">
+            <span>我已阅读并同意<a href="privacy.html" target="_blank" rel="noopener">《隐私政策》</a>，同意贵司通过我留下的方式与我联系；我不会提交涉密信息。</span></label>
+        </div>
+        <button class="msubmit" type="submit">提交申请</button>
+        <div class="mmsg" role="status"></div>
+      </form>
+      <div class="m-okcard">
+        <div class="big">✓</div>
+        <h4>已收到您的申请</h4>
+        <p>工作人员将在 1 个工作日内与您联系。急事请直接扫码加企业微信，备注「单位 + 需求」。</p>
+        <img class="qr2" src="assets/QR_official.png" alt="机悟企业微信二维码">
+        <p><span class="go">加企业微信更快对接</span></p>
+        <button class="msubmit" type="button" data-close="ok">好的</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ============ 二维码放大 ============ -->
+<div class="zoomer" id="zoomer" role="dialog" aria-modal="true" aria-label="二维码大图">
+  <button class="z-x" id="zclose" aria-label="关闭">×</button>
+  <img id="zimg" alt="机悟企业微信二维码（放大）">
+  <div class="z-tip">机悟企业微信 · 长按 / 截图保存后扫一扫即可添加</div>
+</div>
+<nav class="appbar" role="navigation" aria-label="App 底部导航">
+  <a class="tab" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9V21h13V9"/></svg><span>首页</span></a>
+  <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
+  <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
+</nav>
+<script src="assets/site.js?v=7.1.4"></script>
+<script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
+</body>
+</html>
