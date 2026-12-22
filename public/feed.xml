@@ -6,7 +6,15 @@
     <atom:link href="https://javis.org.cn/feed.xml" rel="self" type="application/rss+xml"/>
     <description>与数据安全、云端 AI 可用性、本地化部署密切相关的重大公开事件与合规解读。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Tue, 22 Dec 2026 10:16:20 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 13:38:32 +0000</lastBuildDate>
+    <item>
+      <title>Meta Muse-Glimmer 1.5 对国产 Qwen4 35B 本地实测：榜单差 7 分，同题下场没复现</title>
+      <link>https://javis.org.cn/news-2026-12-22-muse-vs-qwen4-local-eval.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-22-muse-vs-qwen4-local-eval.html</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
+      <category>本地实测 · 双卡部署</category>
+      <description>Artificial Analysis v5.1（12/18、20 快照）给 Muse Glimmer 1.5（xhigh）31 分、Qwen4 35B A3B（xhigh）24 分，相差 7 分。JAVIS 本地双卡同题实测：8 阶段题集加 15 道真工具 agent 题，两边最高思考档、程序化判分——7 分差在日常题上没有复现，只有指令跟随一项差异显著；Muse 慢而守格式，Qwen4 快且省 token。两侧量化/引擎/显卡不同，非同条件对照。</description>
+    </item>
     <item>
       <title>月之暗面 K3.2 Flash 正式发布：100 万上下文、输入 2 元/百万，权重数周内开放</title>
       <link>https://javis.org.cn/news-2026-12-22-kimi-k32-flash-official.html</link>
