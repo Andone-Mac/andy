@@ -6,7 +6,39 @@
     <atom:link href="https://javis.org.cn/feed.xml" rel="self" type="application/rss+xml"/>
     <description>与数据安全、云端 AI 可用性、本地化部署密切相关的重大公开事件与合规解读。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Tue, 22 Dec 2026 05:05:18 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 10:16:20 +0000</lastBuildDate>
+    <item>
+      <title>月之暗面 K3.2 Flash 正式发布：100 万上下文、输入 2 元/百万，权重数周内开放</title>
+      <link>https://javis.org.cn/news-2026-12-22-kimi-k32-flash-official.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-22-kimi-k32-flash-official.html</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
+      <category>模型发布 · 国产算力</category>
+      <description>12 月 22 日，月之暗面宣布首个 Flash 模型 Kimi K3.2 Flash 上线：100 万 tokens 上下文，原生支持图片与视频输入，API 输入 2 元/百万 token、输出 8 元，缓存命中输入仅 0.04 元（标准价的 2%）。它面向文档处理、信息抽取、内容分类等高频任务，可配 K3.1 Pro 充当子 Agent；昇腾 950DT、平头哥真武 890 已做适配。官方同时公布三条使用边界：过度解释、Max 档过度思考、偶尔越界探索文件。API 与模型权重预计“未来几周内”开放，未给具体日期。</description>
+    </item>
+    <item>
+      <title>DDR5 内存价格指数 614% 再创新高：96GB 套条 1.67 万元，本地部署内存预算要重算</title>
+      <link>https://javis.org.cn/news-2026-12-22-ddr5-memory-index-614.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-22-ddr5-memory-index-614.html</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
+      <category>内存 · 成本</category>
+      <description>12 月德国消费级 DDR5 内存价格指数达 614%，再创历史新高，较 2025 年 7 月累计上涨 514%（约 6.14 倍）；同比上涨 78%、环比上涨 1.3%。32GB DDR5-6000 套条从 75 欧元涨到 500 欧元（约 538 到 3589 元）；96GB DDR5-6400 套条 2329 欧元（约 1.67 万元），虽环比降 16%、累计涨 666%。芯片现货已回落，德国零售仍在高位、未见全面降价。</description>
+    </item>
+    <item>
+      <title>5050 个伪 Agent 技能冲上 skills.sh 热榜：Windows 凭据与钱包数据被窃，安装约 1 亿次</title>
+      <link>https://javis.org.cn/news-2026-12-22-jfrog-leaderboardcoup-5050-skills.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-22-jfrog-leaderboardcoup-5050-skills.html</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
+      <category>安全 · 供应链</category>
+      <description>JFrog 12 月 21 日披露，名为 LeaderboardCoup 的攻击者在 skills.sh 发布至少 5,050 个伪 Agent 技能：3,778 个来自 33 个免费 surge.sh 站点，1,272 个来自 106 个以 -kit 结尾的 GitHub 仓库。它们复制知名技能名、刷安装量，把热榜顶部填满；第一个热榜技能是 vercel-react-best-practices 的山寨版，67,300 次安装。安装脚本拉取 dxgibudget.exe，二阶段 Windows 信息窃取程序，掏浏览器密码与 Cookie、钱包扩展数据、Steam 与 Roblox 会话。GitHub 已删 106 个仓库，33 个站点与载荷 12 月 21 日晚仍在线；尚无确认受害者。</description>
+    </item>
+    <item>
+      <title>市场监管总局公布第三批招投标整治案例：伪造认证证书、虚假检测报告，6 案</title>
+      <link>https://javis.org.cn/news-2026-12-22-samr-third-batch-procurement-cases.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-22-samr-third-batch-procurement-cases.html</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
+      <category>监管 · 采购</category>
+      <description>12 月 22 日，市场监管总局公布第三批招标投标领域系统整治典型案例，共 6 案，涉及商业贿赂、伪造认证证书、招标代理违规收费、出租营业执照、非法买卖认证证书、出具虚假检测报告六类。最重一案是招标代理以“软件服务费”名义收取招标文件费 44.18 万元，被没收 44.18 万元并处罚款 22.09 万元；另一案是检测机构在未开展检验的情况下虚假填报 7 份检验报告编号，罚款 8.5 万元，检测人员另处 4 万元并列入严重违法失信名单。</description>
+    </item>
     <item>
       <title>DeepSeek 网安模型曝「持证上岗」：企业需 1000 万实缴资本、10 万保证金，思维链全程加密</title>
       <link>https://javis.org.cn/news-2026-12-21-deepseek-security-gated.html</link>
