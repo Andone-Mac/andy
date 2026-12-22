@@ -6,7 +6,7 @@
     <atom:link href="https://javis.org.cn/feed.xml" rel="self" type="application/rss+xml"/>
     <description>与数据安全、云端 AI 可用性、本地化部署密切相关的重大公开事件与合规解读。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Tue, 22 Dec 2026 13:38:32 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 13:56:48 +0000</lastBuildDate>
     <item>
       <title>Meta Muse-Glimmer 1.5 对国产 Qwen4 35B 本地实测：榜单差 7 分，同题下场没复现</title>
       <link>https://javis.org.cn/news-2026-12-22-muse-vs-qwen4-local-eval.html</link>
