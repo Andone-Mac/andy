@@ -6,7 +6,39 @@
     <atom:link href="https://javis.org.cn/feed.xml" rel="self" type="application/rss+xml"/>
     <description>与数据安全、云端 AI 可用性、本地化部署密切相关的重大公开事件与合规解读。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Tue, 22 Dec 2026 13:56:48 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 10:24:53 +0000</lastBuildDate>
+    <item>
+      <title>Anthropic 对外限速对内放行：下一代 Opus 起拦截预训练，下一轮大预训练至少推迟六周</title>
+      <link>https://javis.org.cn/news-2026-12-23-anthropic-pretraining-gate.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-23-anthropic-pretraining-gate.html</guid>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
+      <category>监管 · 模型准入</category>
+      <description>12 月 21 日，Anthropic 联合创始人兼负责任扩展官 Sam McCandlish 宣布：从下一代 Opus 模型起，拦截外部用户用 Claude 做大语言模型预训练，范围包括预训练数据、分词器、架构、优化算法与扩大训练规模的方法；触发后自动切回旧版。Anthropic 自己的研究模型不受限制。下一轮大预训练至少推迟六周，新前沿模型在用于能力研发前试行 14 天等待期。马斯克、LeCun 等批评；当日股价涨 12.78% 至 155.07 美元，市值首破 2 万亿美元。</description>
+    </item>
+    <item>
+      <title>4.7 分钟攻进网页应用、23 美分：DeepSeek V4.1 Flash 在 CyberWarBench 得 33.43，13 款前沿模型拒参</title>
+      <link>https://javis.org.cn/news-2026-12-23-deepseek-cyberwarbench.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-23-deepseek-cyberwarbench.html</guid>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
+      <category>安全 · 开放权重</category>
+      <description>Thoughtful Lab 的 CyberWarBench 用 8 个场景、17 个流行的开源应用与 73 个人工植入的漏洞，测试 AI 攻击者从外部进入企业网络。465 次成功进入的运行中，中位数 4.7 分钟、最快 19 秒；DeepSeek V4.1 Flash 1214 得 33.43 分，Alibaba Qwen4 Max 28.22；最便宜的一次 23 美分，五次合计 2.54 美元。13 款前沿模型（含 OpenAI 与 Anthropic）拒绝参评；开放权重模型的防守均分约 38，前沿模型约 63。评估方有利益相关方，TNW 称未独立复核。</description>
+    </item>
+    <item>
+      <title>一个 4B 权重配四档算力：NVIDIA Dory2.0 让 AIME25 从 74.8 到 94.6、SWE-bench 验证 47.1 到 65.5</title>
+      <link>https://javis.org.cn/news-2026-12-23-nvidia-dory2-0-4b-looped.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-23-nvidia-dory2-0-4b-looped.html</guid>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
+      <category>本地推理 · 算力成本</category>
+      <description>12 月 22 日，NVIDIA 开源 Nemotron-Labs Dory2.0 4B：一个 4B 稠密混合模型，按请求在 1 至 4 档循环之间切换，同一权重对应不同算力预算。1 档 AIME25 74.8、SWE-bench Verified 47.1；4 档分别为 94.6 与 65.5。1 档成本等同标准 4B，4 档每 token 额外跑 24 层但参数不增加；自投机解码可在 batch 1 下提升约 1.7 倍解码速度。</description>
+    </item>
+    <item>
+      <title>27B 开放权重专读文档：FineRich-27B 把表格还原成 HTML，262K 位置下可放进自有机器</title>
+      <link>https://javis.org.cn/news-2026-12-23-finerich-27b-open-weights.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-23-finerich-27b-open-weights.html</guid>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
+      <category>开放权重 · 文档理解</category>
+      <description>inclusionAI 的 FineRich-27B 于 12 月 21 日出现在 Hugging Face，官方没有发布公告：27B 视觉语言模型，读图表、收据、发票、合同与网页，给出带证据定位的答案，并能把表格还原成 HTML。第三方解读给出 27,356,728,560 参数、BF16 约 54.7GB（12 shard）、262,144 位置与 64 层；FRBench 2,190 例覆盖 6 类图形 × 5 任务 × 3 级细节。对政企：扫描件与截图里的文档信息可进内网处理，OCR 与解析不出域。</description>
+    </item>
     <item>
       <title>Meta Muse-Glimmer 1.5 对国产 Qwen4 35B 本地实测：榜单差 7 分，同题下场没复现</title>
       <link>https://javis.org.cn/news-2026-12-22-muse-vs-qwen4-local-eval.html</link>
