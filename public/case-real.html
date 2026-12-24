@@ -103,6 +103,7 @@
         <div class="nav-sub">
           <a href="product.html">产品与服务总览</a>
           <a href="product.html#platform">机悟·政企超脑（安全底座）</a>
+          <a href="training.html">行业级模型微调/专训（行业语料）</a>
           <a href="product.html#workbench">AI 业务工作台（高频场景）</a>
           <a href="product.html#ops">AI 运营自动化（跨流程）</a>
           <a href="product.html#poc">先 POC：五步</a>
@@ -228,7 +229,7 @@
     <div><b>36<em> 场</em></b><span>录像 AI 评议（中位 8.6 分钟）</span></div>
     <div><b>90.7<em> %</em></b><span>问答法条校验通过率</span></div>
   </div>
-  <p class="lead" style="margin-top:26px">运维：70 次每日备份成功（131 GB）· 13,449 次健康检查、189 次自动重启 · AI 相关数据约 57 GB。单机：27B 模型、218K 上下文、31.9 GB 显存 100% GPU，全程离线。</p>
+  <p class="lead" style="margin-top:26px">运维：70 次每日备份成功（131 GB）· 13,449 次健康检查、189 次自动重启 · AI 相关数据约 57 GB。单机：27B 模型、218K 上下文、100% GPU 驻留，全程离线。</p>
   <p class="lead" style="margin-top:12px">另有 37 道业务真题的 POC 验收：有效作答 37/37、应拒答 4/4 全部拒答。同一套系统也跑着 JAVIS 自己：77 篇行业动态、15,343 条线索、24 套成片。</p>
   <p class="note">下文按知识库、问答、录像评议、转写与文书、单机极限、运维六节给出逐项明细与复核方式。文中「篇」指文档数，不是页数；「片段」是检索命中的最小单位。</p>
   </div>
@@ -276,6 +277,7 @@
     </tbody>
   </table>
   <p class="note">两条口径：① 文档 ≠ 片段，一篇按 300–800 字切成平均 39.8 片；② 累计入库 ≠ 现有存量，旧版废止后不计入。另有 778 条 doc_failed 事件（多为扫描件无文本层），与上表 1,155 篇次失败属不同计数口径：前者按事件计、后者按每次运行的失败累计；OCR 回补在做。</p>
+  <p class="note">这套法律文件库与 RAG 库，也是法律方向模型微调/专训的语料基础：经治理后可作为训练语料，全程在内网完成——见 <a href="training.html">行业级模型微调/专训</a>。</p>
   </div>
 </section>
 
@@ -387,18 +389,17 @@
 <section id="perf">
   <div class="wrap">
     <div class="kicker">PERF · 单机极限</div>
-    <h2>27B、218K、31.9 GB：一台机器跑满，全程离线。</h2>
+    <h2>27B、218K：一台机器跑满，全程离线。</h2>
     <p class="lead">这些数字解释了一个常见疑问：同样问一句话，为什么有时 5 秒、有时 100 秒。</p>
 <table class="tbl" style="margin-top:22px">
     <thead><tr><th style="width:22%">配置</th><th style="width:34%">规格</th><th>与 AI 的关系</th></tr></thead>
     <tbody>
-      <tr><td>CPU</td><td>i7-12700KF，12 核 20 线程</td><td>分词、入库、语音转写（int8）、文档解析</td></tr>
-      <tr><td>内存</td><td>62 GiB</td><td>常驻 28—35 GiB，未出现交换抖动</td></tr>
-      <tr><td>GPU</td><td>单卡 31.9 GiB（gfx1201）</td><td>全部大模型推理；稳态占用 28.8 GiB（90.5%）</td></tr>
+      <tr><td>设备形态</td><td>一台现有桌面级设备（非服务器集群）</td><td>分词、入库、语音转写、文档解析与全部大模型推理同机完成</td></tr>
       <tr><td>系统</td><td>UOS Desktop 25 专业版</td><td>国产化环境，全程离线运行</td></tr>
-      <tr><td>模型</td><td>27.3B / Q4_K_M / 218,000 上下文</td><td>K/V 均 q8_0 量化，100% GPU 驻留，无 CPU 卸载</td></tr>
+      <tr><td>模型</td><td>27B 级开源模型 · 218,000 上下文 · 量化部署</td><td>100% GPU 驻留，无 CPU 卸载</td></tr>
     </tbody>
   </table>
+  <p class="note">具体硬件配置（处理器、显卡、内存的型号与容量）属于商业秘密，不对外披露；我们承诺的是同等形态下的性能与验收口径。您的设备能跑到什么程度，约一次评估现场实测。</p>
   <table class="tbl" style="margin-top:22px">
     <thead><tr><th style="width:40%">逐任务吞吐（10-19 至 10-24，251 个实质任务）</th><th style="width:24%">数值</th><th>说明</th></tr></thead>
     <tbody>
@@ -409,7 +410,7 @@
       <tr><td>单任务最大上下文</td><td>163,221 token</td><td>接近 218K 上限，长文档评议场景</td></tr>
     </tbody>
   </table>
-  <p class="note">MTP 投机解码：累计生成草稿 26,965 个、接受 19,017 个，首位接受率 70.5%（位置 0/1/2 分别为 70.5% / 50.8% / 38.8%），平均接受长度 2.60 token/步。这是不换硬件提升生成速度的主要手段，但要扣掉草稿验证开销，<b>不能按 2.6 倍理解</b>。稳态显存结构（主模型约 18 GB + 嵌入模型约 3.5 GB）决定这台机器不宜同时跑第二个 27B 级模型——「跑重活前先卸载模型」的运维惯例就是这么来的。</p>
+  <p class="note">MTP 投机解码：累计生成草稿 26,965 个、接受 19,017 个，首位接受率 70.5%（位置 0/1/2 分别为 70.5% / 50.8% / 38.8%），平均接受长度 2.60 token/步。这是不换硬件提升生成速度的主要手段，但要扣掉草稿验证开销，<b>不能按 2.6 倍理解</b>。显存稳态占用已高，这台机器不宜同时跑第二个 27B 级模型——「跑重活前先卸载模型」的运维惯例就是这么来的。</p>
   </div>
 </section>
 
@@ -434,14 +435,14 @@
       <tr><td>健康检查</td><td class="win">13,449 次</td><td>36 天，含手动触发，通过率 98.6%</td></tr>
       <tr><td>自动重启</td><td>189 次</td><td>全部发生在 9 月调优期，10 月为 0</td></tr>
       <tr><td>备份运行 / 正常结束</td><td>73 / 70 次</td><td>整批完成率 95.9%，8 个周槽不自动删除</td></tr>
-      <tr><td>备份总量 / 单周最大</td><td>131 GB / 24 GB</td><td>按 ISO 周分槽，存 1.8 TB 独立盘</td></tr>
+      <tr><td>备份总量 / 单周最大</td><td>131 GB / 24 GB</td><td>按 ISO 周分槽，存独立备份盘</td></tr>
       <tr><td>AI 相关数据</td><td>约 57 GB</td><td>模型 38 G · 语音嵌入 7 G · 向量 4.2 G · 语料 4.0 G · 业务库 1.4 G</td></tr>
     </tbody>
   </table>
   <table class="tbl" style="margin-top:22px">
     <thead><tr><th style="width:14%">时间</th><th style="width:22%">现象</th><th style="width:28%">原因</th><th>处置</th></tr></thead>
     <tbody>
-      <tr><td>09 上旬</td><td>模型输出乱码 / NaN</td><td>Vulkan 协同矩阵与混合 GDN 模型不兼容</td><td>设 GGML_VK_DISABLE_COOPMAT=1，固化配置</td></tr>
+      <tr><td>09 上旬</td><td>模型输出乱码 / NaN</td><td>推理后端新计算路径与特定模型结构不兼容</td><td>关闭不兼容计算路径并固化配置，回归验证通过</td></tr>
       <tr><td>09-18 起</td><td>问答长时间无响应（非崩溃）</td><td>218K 上下文全量重算，KV 缓存失效</td><td>部署看护定时器 + 会话侧重置，不改服务</td></tr>
       <tr><td>09 下旬</td><td>备份连续报 rename 失败</td><td>嵌入式 SQLite 运行中被原子替换</td><td>改 sqlite3 .backup 快照后同步，此后清零</td></tr>
       <tr><td>10-10</td><td>评议 JSON 解析失败 4 次</td><td>长文本评分输出被截断或格式漂移</td><td>增加修复与重试（修复 1 次），失败如实标记</td></tr>
@@ -514,7 +515,7 @@
       <div class="slogan">让 AI 真正干活 · 数据不出域，单位有超脑，个人得助手。</div>
     </div>
     <p class="comply">本网站所述 AI 能力均为辅助、提效性质，不替代人工审核；未取得的资质不出现在对外材料中。案例信息已按合规要求脱敏：不出现客户单位名称、地域、人员与案由，脱敏后可远程演示；真实效果以远程接入演示（脱敏数据）复验。网站本身也不出域——无第三方埋点、无数据采集。转载、引用本站内容请保留来源链接（<a href="ai-usage.html">AI 抓取与引用约定</a>）；AI 训练亦开放，按约定署名即可。</p>
-    <div class="fnav"><a href="index.html">首页</a>　<a href="product.html">产品与服务</a>　<a href="case-real.html">真实案例</a>　<a href="scenes.html">适用场景</a>　<a href="about.html">关于我们</a>　<a href="downloads.html">资料下载</a>　<a href="news.html">行业动态</a>　<a href="contact.html">联系我们</a>　<a href="privacy.html">隐私政策</a>　<a href="ai-usage.html">AI 抓取与引用约定</a></div>
+    <div class="fnav"><a href="index.html">首页</a>　<a href="product.html">产品与服务</a>　<a href="training.html">模型微调/专训</a>　<a href="case-real.html">真实案例</a>　<a href="scenes.html">适用场景</a>　<a href="about.html">关于我们</a>　<a href="downloads.html">资料下载</a>　<a href="news.html">行业动态</a>　<a href="contact.html">联系我们</a>　<a href="privacy.html">隐私政策</a>　<a href="ai-usage.html">AI 抓取与引用约定</a></div>
     <div class="bottom">
       <div>© 2026 甲维思（上海）智能科技有限公司 · 机悟·政企超脑　|　javis.org.cn</div>
       <div>邮箱 info@javis.org.cn</div>

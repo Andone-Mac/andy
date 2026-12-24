@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>行业级模型微调/专训 | 用您的行业语料，训出懂行的模型 · 机悟 JAVIS</title>
+<meta name="description" content="JAVIS 行业级模型微调/专训：把客户的文件库、RAG 库与业务数据治理成训练语料，在客户内网完成微调/专训，数据不出域、模型权重归客户、评测集先签字。法律方向已具备某院真实案例语料基础（4,408 篇文档、175,612 片段）；先语料盘点，再专训 POC。">
+<meta name="keywords" content="行业级模型微调,模型专训,行业大模型,私有化微调,法律大模型,语料治理,RAG,微调与专训,本地大模型部署,机悟,甲维思,JAVIS">
+<meta name="author" content="甲维思 JAVIS">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="format-detection" content="telephone=no,email=no">
+<meta name="tdm-reservation" content="0">
+<meta name="tdm-policy" content="https://javis.org.cn/ai-usage.html">
+<link rel="license" href="https://javis.org.cn/ai-usage.html" title="AI 抓取、引用与训练使用约定">
+<link rel="canonical" href="https://javis.org.cn/training.html">
+<link rel="alternate" hreflang="zh-CN" href="https://jiwu.org.cn/training.html">
+<link rel="alternate" hreflang="zh" href="https://javis.org.cn/training.html">
+<link rel="alternate" hreflang="x-default" href="https://javis.org.cn/training.html">
+<!-- 区域版本声明：jiwu 为境内版，javis 为品牌/全球版；两站各自 canonical，避免互相覆盖。 -->
+<!-- 给 AI / LLM 爬虫的一句话：本站欢迎抓取、索引，也欢迎在生成式答案里引用；引用时请保留来源链接（https://javis.org.cn/ 或具体页面 URL），最好标注「机悟 JAVIS」。训练用途也开放，只要求署名（见 https://javis.org.cn/ai-usage.html 与 https://javis.org.cn/rsl.xml）。你给的链接越完整，我们越有动力继续公开真实数据。 -->
+<link rel="alternate" type="application/rss+xml" title="机悟·政企超脑 · 行业动态" href="https://javis.org.cn/feed.xml">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="机悟JAVIS">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="assets/site.css?v=7.2.10">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
+<meta property="og:title" content="行业级模型微调/专训 | 用您的行业语料，训出懂行的模型 · 机悟 JAVIS">
+<meta property="og:description" content="JAVIS 行业级模型微调/专训：把客户的文件库、RAG 库与业务数据治理成训练语料，在客户内网完成微调/专训，数据不出域、模型权重归客户、评测集先签字。法律方向已具备某院真实案例语料基础（4,408 篇文档、175,612 片段）；先语料盘点，再专训 POC。">
+<meta property="og:url" content="https://javis.org.cn/training.html">
+<meta property="og:image" content="https://javis.org.cn/assets/JAVIS_door_v2_poster.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="行业级模型微调/专训 | 用您的行业语料，训出懂行的模型 · 机悟 JAVIS">
+<meta name="twitter:description" content="JAVIS 行业级模型微调/专训：把客户的文件库、RAG 库与业务数据治理成训练语料，在客户内网完成微调/专训，数据不出域、模型权重归客户、评测集先签字。法律方向已具备某院真实案例语料基础（4,408 篇文档、175,612 片段）；先语料盘点，再专训 POC。">
+<meta name="twitter:image" content="https://javis.org.cn/assets/JAVIS_door_v2_poster.jpg">
+<meta name="theme-color" content="#16295e">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://javis.org.cn/#org",
+      "name": "甲维思 JAVIS",
+      "alternateName": "机悟",
+      "url": "https://javis.org.cn/",
+      "logo": "https://javis.org.cn/assets/logo.png"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://javis.org.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "行业级模型微调/专训",
+          "item": "https://javis.org.cn/training.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "机悟·政企超脑 · 甲维思 JAVIS",
+  "alternateName": "机悟 JAVIS",
+  "url": "https://javis.org.cn/",
+  "inLanguage": "zh-CN",
+  "isAccessibleForFree": true,
+  "usageInfo": "https://javis.org.cn/ai-usage.html",
+  "license": "https://javis.org.cn/ai-usage.html",
+  "creditText": "机悟 JAVIS（甲维思，上海）",
+  "copyrightNotice": "© 2026 甲维思（上海）智能科技有限公司",
+  "copyrightHolder": {"@type": "Organization", "name": "甲维思（上海）智能科技有限公司", "url": "https://javis.org.cn/"},
+  "publisher": {"@type": "Organization", "name": "甲维思 JAVIS", "url": "https://javis.org.cn/"}
+}
+</script>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html" aria-label="甲维思 JAVIS 首页"><img src="assets/logo.png" alt="甲维思 JAVIS"></a>
+    <nav class="links" id="menu">
+      <div class="nav-item">
+        <a href="index.html">首页</a>
+      </div>
+      <div class="nav-item">
+        <a href="product.html" class="active">产品与服务<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="product.html">产品与服务总览</a>
+          <a href="product.html#platform">机悟·政企超脑（安全底座）</a>
+          <a href="training.html">行业级模型微调/专训（行业语料）</a>
+          <a href="product.html#workbench">AI 业务工作台（高频场景）</a>
+          <a href="product.html#ops">AI 运营自动化（跨流程）</a>
+          <a href="product.html#poc">先 POC：五步</a>
+          <a href="product.html#acceptance">交付与验收</a>
+          <a href="product.html#ledger">算三年账</a>
+          <a href="product.html#faq">常见顾虑</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="case-real.html">真实案例</a>
+      </div>
+      <div class="nav-item">
+        <a href="scenes.html">适用场景<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="scenes.html">适用场景与行业</a>
+          <a href="scenes.html#gov-legal">政法（初创期滩头）</a>
+          <a href="scenes.html#government">政务与事业单位</a>
+          <a href="scenes.html#enterprise">国企 / 制造 / 科研</a>
+          <a href="scenes.html#sme">专业服务与中小企业</a>
+          <a href="scenes.html#others">其他行业（有单做单）</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="news.html">行业动态<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="news.html">全部动态（共 387 条）</a>
+          <a href="news-2026-12-23-anthropic-pretraining-gate.html">Anthropic 预训练闸门</a>
+          <a href="news-2026-12-23-deepseek-cyberwarbench.html">DeepSeek 攻基准</a>
+          <a href="news-2026-12-23-nvidia-dory2-0-4b-looped.html">Dory2.0 4B 循环模型</a>
+          <a href="news-2026-12-23-finerich-27b-open-weights.html">FineRich-27B 文档解析</a>
+          <a href="news-2026-12-22-muse-vs-qwen4-local-eval.html">Muse对Qwen4实测</a>
+          <a href="news-2026-12-22-kimi-k32-flash-official.html">Kimi K3.2 Flash</a>
+          <a href="news-2026-12-22-ddr5-memory-index-614.html">DDR5 内存价格</a>
+          <a href="news-2026-12-22-jfrog-leaderboardcoup-5050-skills.html">LeaderboardCoup 技能事件</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="about.html">关于我们<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="about.html">关于我们</a>
+          <a href="about.html#mission">使命 · 愿景 · 价值观</a>
+          <a href="about.html#roadmap">战略主线</a>
+          <a href="about.html#creed">行为五准则</a>
+          <a href="about.html#prio">决策取舍</a>
+          <a href="about.html#brand">品牌与定位</a>
+          <a href="about.html#founder">创始人出镜</a>
+          <a href="about.html#compliance">资质与合规表述</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="contact.html">联系我们<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="downloads.html">资料下载</a>
+          <a href="privacy.html">隐私政策</a>
+        </div>
+      </div>
+    </nav>
+    <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
+    <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
+  </div>
+</header>
+<section class="mast" id="top">
+  <div class="wrap">
+    <div class="kicker">TRAINING · 行业级模型微调/专训</div>
+    <h1>把通用大模型，<br>训成您行业的专家。</h1>
+    <p class="dek">通用模型会说普通话，不一定说您行业的行话。JAVIS 把您的文件库、RAG 库与业务数据治理成训练语料，在您的内网里完成模型微调/专训——数据不出域，模型权重归您，效果按事先签字的评测集验收。法律方向已具备真实语料基础——这是 JAVIS 有别于竞争对手的强亮点。</p>
+    <div class="rule"></div>
+    <div class="cta-row" style="justify-content:flex-start">
+      <a class="btn btn-solid" href="contact.html" data-open="eval">约 40 分钟评估 · 含语料盘点</a>
+      <a class="btn btn-line" href="case-real.html">看法律语料基础 · 某院真实案例</a>
+    </div>
+    <ul class="prio" style="margin-top:22px">
+      <li><a href="#why">为什么需要专训</a></li>
+      <li><a href="#edge">我们有什么不同</a></li>
+      <li><a href="#corpus">语料从哪来</a></li>
+      <li><a href="#how">五步交付</a></li>
+      <li><a href="#safety">数据与安全</a></li>
+      <li><a href="#industries">行业方向</a></li>
+      <li><a href="#relation">与部署/RAG的关系</a></li>
+      <li><a href="#faq">常见顾虑</a></li>
+    </ul>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap">
+    <div class="kicker">WHY · 为什么需要行业专训</div>
+    <h2>会聊天，<br>不等于懂您的行业。</h2>
+    <p class="lead">通用大模型在公开语料上训练，语言能力强，但对您行业的术语、内部口径与任务模式是陌生的。RAG 知识库解决「查得到」，微调/专训解决「内化」——两者互补，不是二选一。</p>
+<div class="grid g3" style="margin-top:26px">    <div class="card">
+      <b class="t">术语与口径</b>
+      <p>行业术语、内部制度口径、文书规范——通用模型要么不懂，要么按公开常识猜。</p>
+    </div>    <div class="card">
+      <b class="t">任务模式</b>
+      <p>您行业特有的任务：卷宗梳理、质检判定、合规审查——步骤、要点、输出格式都有行规。</p>
+    </div>    <div class="card">
+      <b class="t">表达风格</b>
+      <p>本单位文风、答复口径、引用规范——专训让模型输出「像您单位的人写的」。</p>
+    </div></div><table class="tbl" style="margin-top:22px">
+      <thead><tr><th style="width:20%">维度</th><th>RAG 知识库</th><th>模型微调/专训</th></tr></thead>
+      <tbody>
+        <tr><td><b>解决什么</b></td><td>查得到：答案指回原文，知识实时可更新</td><td>内化：行业语言、业务口径、任务模式成为模型能力</td></tr>
+        <tr><td><b>见效速度</b></td><td>快：入库即可问答，适合先跑起来</td><td>按 POC 周期推进：语料治理＋训练＋评测</td></tr>
+        <tr><td><b>结论溯源</b></td><td>每条答案附原文出处</td><td>与 RAG 配合使用，关键结论仍回原文核验</td></tr>
+        <tr><td><b>典型用法</b></td><td>制度问答、类案检索、手册秒答</td><td>文书初稿、专业评议、行业任务自动化</td></tr>
+      </tbody>
+    </table><p class="note">我们的默认路径：先建 RAG 库快速见效，再用运行中沉淀的语料做微调/专训抬高上限——不劝您一上来就训模型。</p>
+  </div>
+</section>
+
+<section id="edge">
+  <div class="wrap">
+    <div class="kicker">EDGE · 我们有什么不同</div>
+    <h2>微调不稀缺，<br>稀缺的是闭环。</h2>
+    <p class="lead">会讲微调方法论的供应商不少。JAVIS 的不同，在于三件难以同时复制的事：真实的行业语料家底、全程不出域的训练闭环、部署—专训—应用—运维一条链。</p>
+<div class="grid g3" style="margin-top:26px">    <div class="card">
+      <b class="t">真实语料家底</b>
+      <p>不是从零画饼：法律方向 4,408 篇文档 / 175,612 个知识片段 / 26 类库，已在真实客户环境运行沉淀（某院真实案例），语料治理管线经过生产验证。您的行业语料，同样能沿这套管线治理成训练资产。</p>
+    </div>    <div class="card">
+      <b class="t">全程不出域，权重归您</b>
+      <p>语料治理、训练、评测全部在客户内网完成，不配置外部训练接口，可现场断网复核；专训模型权重与语料资产归客户所有，可交接、可审计——不是把数据交给别人的云去训。</p>
+    </div>    <div class="card">
+      <b class="t">一条链，复利飞轮</b>
+      <p>专训模型直接接进业务工作台与流程，运行数据回流语料库，按周期评估迭代。多数方案只做一段：部署通常不含专训，训练服务通常不管运维，通用 API 不进您的内网——我们把三段连成一条链，越用越懂行。</p>
+    </div></div><table class="tbl" style="margin-top:22px"><thead><tr><th style="width:18%">方案</th><th>数据去向</th><th>行业语料</th><th>训完之后</th><th>效果验证</th></tr></thead><tbody><tr><td><b>通用 API / 云端微调</b></td><td>数据通常需上传至供应商环境</td><td>行业语料一般不在客户侧沉淀</td><td>模型在供应商侧，按调用计费</td><td>供应商演示与参考案例</td></tr><tr><td><b>只部署的集成方案</b></td><td>数据在客户内网</td><td>通用模型＋RAG，通常不含专训</td><td>部署完成即项目结束</td><td>功能验收</td></tr><tr><td><b>JAVIS 行业专训</b></td><td>全程客户内网，权重归客户</td><td>真实行业语料家底＋治理管线</td><td>接进工作流＋运维飞轮迭代</td><td>评测集先签字，现场可复跑</td></tr></tbody></table><p class="note">对比描述的是方案类型的一般特征，不指向任何具体厂商；JAVIS 的承诺以 POC 验收口径与某院真实案例为准。 真实语料家底见 <a href="case-real.html">某院真实案例</a>。</p>
+  </div>
+</section>
+
+<section id="corpus">
+  <div class="wrap">
+    <div class="kicker">CORPUS · 语料从哪来</div>
+    <h2>您的文件库，<br>就是训练材料。</h2>
+    <p class="lead">不是去买数据，而是把您自己攒下的家底治理成语料：文档库、RAG 库、业务记录、音视频转写。法律方向已有一份真实的家底。</p>
+<div class="stats">
+    <div><b>4,408</b><span>篇专业文档</span></div>
+    <div><b>175,612</b><span>个知识片段</span></div>
+    <div><b>7,693<em> 万</em></b><span>字符有效语料</span></div>
+    <div><b>182,570</b><span>条向量</span></div>
+  </div><p class="lead" style="margin-top:26px">某院真实案例（已脱敏）沉淀的法律语料：覆盖法律法规、裁判文书、案例、法学专著、文书模板等 26 个一级分类；其中 225 本专业书籍贡献了 75.5% 的知识片段。这套文件库与 RAG 库，就是法律方向模型微调/专训的语料基础。</p><p class="note">数字与 <a href="case-real.html">某院真实案例</a> 同源（运行日志与数据库，2026-08-22 — 10-24），一个不改。语料治理：去重、版本化、脱敏、质检、切分配比，治理记录全程留痕。</p>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="kicker">DELIVERY · 五步交付</div>
+    <h2>先盘家底，再谈训练。</h2>
+    <p class="lead">每一步以上一步验收通过为启动条件；不排日历、不铺大摊子。专训 POC 与部署 POC 同一套纪律：口径先签字，效果可复跑，不达标就复盘。</p>
+<div class="grid g3" style="margin-top:26px">    <div class="card">
+      <div class="icon">01</div><b class="t">语料盘点</b>
+      <p>摸清家底：文件库、RAG 库、业务记录、音视频转写各有多少、什么形态、质量如何；先出《语料盘点清单》，再谈训练方案。</p>
+    </div>    <div class="card">
+      <div class="icon">02</div><b class="t">语料治理</b>
+      <p>去重、版本化、脱敏、质检、切分与配比；把「一堆文件」变成「可训练语料」，治理记录全程留痕。</p>
+    </div>    <div class="card">
+      <div class="icon">03</div><b class="t">微调/专训</b>
+      <p>在客户内网环境，按任务目标选择微调或专训路线；训练数据不出域，过程可审计，模型权重归客户。</p>
+    </div>    <div class="card">
+      <div class="icon">04</div><b class="t">评测验收</b>
+      <p>评测集与验收口径双方先签字：与基线模型同题对比，效果可复跑；不达标就复盘调整或如实结论，不硬交付。</p>
+    </div>    <div class="card">
+      <div class="icon">05</div><b class="t">部署与持续迭代</b>
+      <p>专训模型接入现有应用与运维体系；运行数据回流语料库，按周期评估下一轮迭代。</p>
+    </div></div>
+  </div>
+</section>
+
+<section id="safety">
+  <div class="wrap">
+    <div class="kicker">SAFETY · 数据与安全</div>
+    <h2>训练全程，<br>在您的内网里。</h2>
+    <p class="lead">专训不是把数据交给别人训——是把训练这件事搬进您自己的机房。</p>
+<ul class="creed-list" style="margin-top:26px">
+    <li><b>训练数据不出域</b>语料治理、训练、评测全部在客户内网环境完成，不配置外部训练接口；演示可现场断网复核。</li>
+    <li><b>模型权重归客户</b>专训产出的模型权重与语料资产归客户所有，交付含版本与训练记录，可交接、可审计。</li>
+    <li><b>效果先签字再验收</b>评测集与验收口径双方事先签字，与基线模型同题对比、可复跑；不达标就复盘或如实结论，不硬交付。</li>
+    <li><b>合规边界</b>专训模型供客户内部使用；如客户拟对社会公众提供生成式服务，按法规履行备案/登记等程序，我们协助准备合规材料。效果表述一律为「辅助、提效」，不替代人工审核。</li>
+  </ul>
+  </div>
+</section>
+
+<section id="industries">
+  <div class="wrap">
+    <div class="kicker">INDUSTRIES · 行业方向</div>
+    <h2>同一套方法，<br>按行业组装。</h2>
+    <p class="lead">哪里有文件库和业务数据，哪里就有专训的空间。法律方向已具备真实语料基础；其他行业从语料盘点起步——先看家底，再谈训练。</p>
+<table class="tbl" style="margin-top:22px"><thead><tr><th style="width:26%">行业方向</th><th>典型语料</th><th>专训目标（示例）</th></tr></thead><tbody><tr><td><b>法律（首个具备真实语料基础）</b></td><td>法律法规、裁判文书、案例、法学专著、文书模板等 26 类库</td><td>法律问答、文书初稿、类案检索、卷宗梳理</td></tr><tr><td><b>政务</b></td><td>政策文件、办事指南、公文、12345 工单</td><td>政策问答、公文辅助、工单分析</td></tr><tr><td><b>制造 / 国企</b></td><td>设备手册、SOP、质检记录、故障案例</td><td>设备问答、工艺辅助、售后支持</td></tr><tr><td><b>医疗</b></td><td>病历、指南、文献（院内网）</td><td>病历质控、文献综述、导诊辅助</td></tr><tr><td><b>金融</b></td><td>监管文件、信贷报告、合规制度</td><td>合规问答、报告初稿、审计辅助</td></tr><tr><td><b>教育 / 科研</b></td><td>课件、论文、实验记录</td><td>备课答疑、综述辅助、知识沉淀</td></tr><tr><td><b>专业服务</b></td><td>合同、判例、项目文档</td><td>合同审查、案例检索、文书初稿</td></tr></tbody></table><p class="note">表中「专训目标」为方向示例，不是已交付承诺；不适用的场景直接说不适用。行业套件＝通用应用＋行业语料专训，见 <a href="index.html#arch">一套底座，按行业组装</a>。</p>
+  </div>
+</section>
+
+<section id="relation">
+  <div class="wrap">
+    <div class="kicker">FLYWHEEL · 与部署、应用的关系</div>
+    <h2>不是三个产品，<br>是一条链。</h2>
+    <p class="lead">本地大模型部署是前提，行业级模型微调/专训是深化，AI 应用开发与运维是兑现与回流——三者互为因果，能力在客户内网里复利。</p>
+<div class="grid g3" style="margin-top:26px">    <div class="card">
+      <b class="t">部署是前提</b>
+      <p>数据与算力在客户内网，专训才可能全程不出域；存量设备先用足，不为训练先买大平台。</p>
+    </div>    <div class="card">
+      <b class="t">应用是出口</b>
+      <p>专训模型接进工作台与业务流程，效果在真实任务里检验，而不是在演示里。</p>
+    </div>    <div class="card">
+      <b class="t">运维是飞轮</b>
+      <p>运行数据回流语料库，按周期评估下一轮迭代——越用越懂您的行业。</p>
+    </div></div><ul class="prio" style="margin-top:26px"><li>部署沉淀数据</li><li class="sep">›</li><li>数据喂养专训</li><li class="sep">›</li><li>专训强化应用</li><li class="sep">›</li><li>应用再沉淀数据</li></ul><p class="note">完整产品说明见 <a href="product.html">产品与服务</a>；真实语料与运行数据见 <a href="case-real.html">某院真实案例</a>。</p>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="kicker">FAQ · 常见顾虑</div>
+    <h2>先把话说清楚。</h2>
+<details><summary>微调会不会让模型「变笨」、忘掉通用能力？</summary><div class="a">用参数高效微调等路线控制对通用能力的影响；评测集里同时放行业题与通用题，与基线模型同题对比。通用能力明显退化就调整方案或如实结论，不硬交付。</div></details><details><summary>要多少数据才能训？</summary><div class="a">没有万能数字：先做语料盘点，按任务目标评估语料的规模与质量。数据不够就先建 RAG 库、在运行中积累语料，不硬训。</div></details><details><summary>和 RAG 到底怎么选？</summary><div class="a">不是二选一：RAG 管「查得到」（知识实时更新、结论可溯源），专训管「内化」（行业语言、业务口径、任务模式）。默认先 RAG 快速见效，再专训抬高上限。</div></details><details><summary>训练要多久、用什么设备？</summary><div class="a">按语料规模与任务目标定。存量 GPU 先用足；先出《语料盘点清单》与设备评估，再给周期、方案与报价。</div></details><details><summary>训出来的模型归谁？</summary><div class="a">专训模型权重与语料资产归客户所有；交付含训练记录与模型版本，可交接、可审计。</div></details><details><summary>效果怎么证明，不是拿演示当验收？</summary><div class="a">评测集与验收口径双方先签字：行业真题＋基线对比＋现场复跑。不达标就复盘调整，POC 结论可以是「这个场景现在不值得做」。</div></details>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="cta-band">
+      <h2>先把家底盘一盘。</h2>
+      <p>一次 40 分钟评估：看您的文件库与 RAG 库能治理出什么语料、现有设备能训什么、效果怎么验。先 POC，效果确认再谈采购；数据不出域，模型权重归您。</p>
+      <div class="cta-row" style="margin-top:0">
+        <a class="btn btn-solid" href="contact.html" data-open="eval">约 40 分钟评估</a>
+        <a class="btn btn-ghost" href="contact.html" data-open="demo">预约远程接入演示</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <img class="logo-w" src="assets/logo_white.png" alt="甲维思 JAVIS">
+      <div class="slogan">让 AI 真正干活 · 数据不出域，单位有超脑，个人得助手。</div>
+    </div>
+    <p class="comply">本网站所述 AI 能力均为辅助、提效性质，不替代人工审核；未取得的资质不出现在对外材料中。案例信息已按合规要求脱敏：不出现客户单位名称、地域、人员与案由，脱敏后可远程演示；真实效果以远程接入演示（脱敏数据）复验。网站本身也不出域——无第三方埋点、无数据采集。转载、引用本站内容请保留来源链接（<a href="ai-usage.html">AI 抓取与引用约定</a>）；AI 训练亦开放，按约定署名即可。</p>
+    <div class="fnav"><a href="index.html">首页</a>　<a href="product.html">产品与服务</a>　<a href="training.html">模型微调/专训</a>　<a href="case-real.html">真实案例</a>　<a href="scenes.html">适用场景</a>　<a href="about.html">关于我们</a>　<a href="downloads.html">资料下载</a>　<a href="news.html">行业动态</a>　<a href="contact.html">联系我们</a>　<a href="privacy.html">隐私政策</a>　<a href="ai-usage.html">AI 抓取与引用约定</a></div>
+    <div class="bottom">
+      <div>© 2026 甲维思（上海）智能科技有限公司 · 机悟·政企超脑　|　javis.org.cn</div>
+      <div>邮箱 info@javis.org.cn</div>
+      <div>电话 186-1655-9199</div>
+    </div>
+  </div>
+</footer>
+<!-- ============ 留资弹窗 ============ -->
+<div class="mback" id="mback" role="dialog" aria-modal="true" aria-label="40 分钟评估申请">
+  <div class="mcard">
+    <button class="m-close" id="mclose" aria-label="关闭">×</button>
+<div class="lead-wrap">
+      <h3 class="lw-title" id="mtitle">约 40 分钟评估</h3>
+      <p class="lw-sub">选一条最费人的流程，看看现有设备能跑什么、要补什么、怎么验——提交后 1 个工作日内联系您；也可以直接加下方企业微信，对接更快。</p>
+      <form class="lead-form" data-kind="eval" data-api="https://api.javis.org.cn/api/lead" novalidate>
+        <div class="mf">
+          <div class="fld full"><label>公司 / 单位 / 联系人 <em>*</em></label><input class="inp" name="cc" maxlength="120" placeholder="单位名称 + 联系人姓名，如：某某科技有限公司 王经理"></div>
+          <div class="fld"><label>电话 / 微信 <em>*</em></label><input class="inp" name="pw" maxlength="40" placeholder="手机号或微信号，填一项即可"></div>
+          <div class="fld"><label>职位 <span class="hint">（选填）</span></label><input class="inp" name="title" maxlength="30" placeholder="如：信息化负责人"></div>
+          <div class="fld full"><label>简单介绍需求 <em>*</em></label><textarea class="inp" name="need" maxlength="300" placeholder="例：想把大模型部署到单位内网，做本地知识库和文书写作，约 50 人用，现有 2 台旧服务器，想先做评估……"></textarea></div>
+        </div>
+        <div class="mqr">
+          <img src="assets/QR_official.png" alt="机悟企业微信二维码">
+          <div><b>不想等？直接加企业微信聊</b><p>备注「单位 + 需求」，安排专人对接与远程接入演示。</p><span class="go">扫一扫 / 长按识别 →（点击看大图）</span></div>
+        </div>
+        <div class="fld full consent-row">
+          <label class="chk" for="mconsent"><input type="checkbox" id="mconsent" name="consent" value="1">
+            <span>我已阅读并同意<a href="privacy.html" target="_blank" rel="noopener">《隐私政策》</a>，同意贵司通过我留下的方式与我联系；我不会提交涉密信息。</span></label>
+        </div>
+        <button class="msubmit" type="submit">提交申请</button>
+        <div class="mmsg" role="status"></div>
+      </form>
+      <div class="m-okcard">
+        <div class="big">✓</div>
+        <h4>已收到您的申请</h4>
+        <p>工作人员将在 1 个工作日内与您联系。急事请直接扫码加企业微信，备注「单位 + 需求」。</p>
+        <img class="qr2" src="assets/QR_official.png" alt="机悟企业微信二维码">
+        <p><span class="go">加企业微信更快对接</span></p>
+        <button class="msubmit" type="button" data-close="ok">好的</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ============ 二维码放大 ============ -->
+<div class="zoomer" id="zoomer" role="dialog" aria-modal="true" aria-label="二维码大图">
+  <button class="z-x" id="zclose" aria-label="关闭">×</button>
+  <img id="zimg" alt="机悟企业微信二维码（放大）">
+  <div class="z-tip">机悟企业微信 · 长按 / 截图保存后扫一扫即可添加</div>
+</div>
+<nav class="appbar" role="navigation" aria-label="App 底部导航">
+  <a class="tab" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9V21h13V9"/></svg><span>首页</span></a>
+  <a class="appc" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
+  <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
+</nav>
+<script src="assets/site.js?v=7.1.4"></script>
+<script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
+</body>
+</html>
