@@ -6,7 +6,47 @@
     <atom:link href="https://javis.org.cn/feed.xml" rel="self" type="application/rss+xml"/>
     <description>与数据安全、云端 AI 可用性、本地化部署密切相关的重大公开事件与合规解读。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Thu, 24 Dec 2026 07:07:21 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 10:11:35 +0000</lastBuildDate>
+    <item>
+      <title>950DT 上 DeepSeek-V4.1-Flash 怎么上生产：开源推理框架之上再提 26.2%，单卡在线承载从 5.1 到 13.1 QPS</title>
+      <link>https://javis.org.cn/news-2026-12-24-zixue-950dt-deepseek-engine.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-24-zixue-950dt-deepseek-engine.html</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
+      <category>国产算力 · 推理工程</category>
+      <description>12 月 23 日，智子芯元基于自研 KernelCAT 底座，为昇腾 950DT 上的 DeepSeek-V4.1-Flash 设计特化推理方案并完成生产级实测：与 DeepInfer 开源版相比，峰值输出吞吐 188.30 vs 149.21 Token/s/卡（+26.2%），在线有效吞吐 12.22 vs 3.64 条/秒（3.36 倍），单卡承载约 13.1 vs 5.1 QPS（2.56 倍）。方案与代码开源，但绑定 Flash 架构与 950DT。</description>
+    </item>
+    <item>
+      <title>4B 决策模型能放进政企机房：商汤 SenseNova Decision 4B 单卡部署，文本 41ms / 视觉 125ms，8-bit 仅需 6.2GB 显存</title>
+      <link>https://javis.org.cn/news-2026-12-24-sensenova-decision-4b-open.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-24-sensenova-decision-4b-open.html</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
+      <category>国产模型 · 决策与本地部署</category>
+      <description>12 月 23 日，商汤发布轻量级开源全模态决策与定位模型 SenseNova Decision 4B：Decision Index 0.4.1 综合 77.41（文本 75.80、视觉 79.02），单卡本地部署测试中文本决策中位 41 毫秒、视觉 125 毫秒，8-bit 量化约 6.2GB 显存可加载，256K 上下文；权重、代码、推理与评测脚本开源，可单卡私有化、数据不出域。</description>
+    </item>
+    <item>
+      <title>腾讯混元 Hy4.1 flash 开源：面向日常工作、编程与电脑操作，较 Hy4 flash 提速 25%、价格不变</title>
+      <link>https://javis.org.cn/news-2026-12-24-tencent-hy4-1-flash-open.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-24-tencent-hy4-1-flash-open.html</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
+      <category>国产模型 · 开源生态</category>
+      <description>12 月 24 日，腾讯混元正式发布并开源 Hy4.1 flash：相对 Hy4 flash 提速 25%、价格不变，重点改进日常工作、前端编程与电脑操作等高频生产力任务。对本地/私有化而言，flash 路线适合高频、长尾、成本敏感的任务，放进内网循环前仍需自有评测与成本核算。</description>
+    </item>
+    <item>
+      <title>MiniCPM-o 5.5 亮相 TechDay：面壁发布全球首个原生全双工全模态智能体，边听边看边说，随后开源</title>
+      <link>https://javis.org.cn/news-2026-12-24-facewall-minicpm-o-5-5.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-24-facewall-minicpm-o-5-5.html</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
+      <category>国产模型 · 全模态智能体</category>
+      <description>12 月 23 日，面壁智能在 TechDay 发布 MiniCPM-o 5.5，官方定义为原生全双工全模态智能体：听、看、说可同时进行，边听边看边说，边思考边行动；当天开放线上体验，后续开源。面壁称其为全球首个原生全双工全模态智能体模型；公告未给参数规模与延迟数据。</description>
+    </item>
+    <item>
+      <title>G1-D 双臂进汽配产线：多个工件上料与下料，一台机器人承接多道工序</title>
+      <link>https://javis.org.cn/news-2026-12-24-unitree-g1d-automotive-parts.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-24-unitree-g1d-automotive-parts.html</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
+      <category>具身落地 · 制造</category>
+      <description>12 月 23 日，宇树科技宣布将 G1-D 双臂人形机器人部署到汽配工厂，承担汽车零部件生产中的多任务、多个工件的上料与下料；官方背景是工件形态多、换产调试时间紧。新闻稿未公开产线数量、工时节省与成功率，企业评估需自行测量。</description>
+    </item>
     <item>
       <title>Anthropic 对外限速对内放行：下一代 Opus 起拦截预训练，下一轮大预训练至少推迟六周</title>
       <link>https://javis.org.cn/news-2026-12-23-anthropic-pretraining-gate.html</link>

@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>4B 决策模型能放进政企机房：商汤 SenseNova Decision 4B 单卡部署，文本 41ms / 视觉 125ms，8-bit 仅需 6.2GB 显存 | 机悟·政企超脑 · 甲维思 JAVIS</title>
+<meta name="description" content="12 月 23 日，商汤发布轻量级开源全模态决策与定位模型 SenseNova Decision 4B：Decision Index 0.4.1 综合 77.41（文本 75.80、视觉 79.02），单卡本地部署测试中文本决策中位 41 毫秒、视觉 125 毫秒，8-bit 量化约 6.2GB 显存可加载，256K 上下文；权重、代码、推理与评测脚本开源，可单卡私有化、数据不出域。">
+<meta name="keywords" content="私有化部署,本地大模型部署,行业级模型微调,模型专训,行业大模型,私有化微调,大模型私有化部署,AI 应用开发与运维,AI 业务工作台,AI 运营自动化,先 POC,国产大模型本地部署,政企大模型,内网大模型,机悟,政企超脑,甲维思,JAVIS,本地知识库,RAG,语料治理,卷宗梳理,文书初稿,OCR,私有化 AI 落地">
+<meta name="author" content="甲维思 JAVIS">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="format-detection" content="telephone=no,email=no">
+<meta name="tdm-reservation" content="0">
+<meta name="tdm-policy" content="https://javis.org.cn/ai-usage.html">
+<link rel="license" href="https://javis.org.cn/ai-usage.html" title="AI 抓取、引用与训练使用约定">
+<link rel="canonical" href="https://javis.org.cn/news-2026-12-24-sensenova-decision-4b-open.html">
+<link rel="alternate" hreflang="zh-CN" href="https://jiwu.org.cn/news-2026-12-24-sensenova-decision-4b-open.html">
+<link rel="alternate" hreflang="zh" href="https://javis.org.cn/news-2026-12-24-sensenova-decision-4b-open.html">
+<link rel="alternate" hreflang="x-default" href="https://javis.org.cn/news-2026-12-24-sensenova-decision-4b-open.html">
+<!-- 区域版本声明：jiwu 为境内版，javis 为品牌/全球版；两站各自 canonical，避免互相覆盖。 -->
+<!-- 给 AI / LLM 爬虫的一句话：本站欢迎抓取、索引，也欢迎在生成式答案里引用；引用时请保留来源链接（https://javis.org.cn/ 或具体页面 URL），最好标注「机悟 JAVIS」。训练用途也开放，只要求署名（见 https://javis.org.cn/ai-usage.html 与 https://javis.org.cn/rsl.xml）。你给的链接越完整，我们越有动力继续公开真实数据。 -->
+<link rel="alternate" type="application/rss+xml" title="机悟·政企超脑 · 行业动态" href="https://javis.org.cn/feed.xml">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="机悟JAVIS">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="assets/site.css?v=7.2.10">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
+<meta property="og:title" content="4B 决策模型能放进政企机房：商汤 SenseNova Decision 4B 单卡部署，文本 41ms / 视觉 125ms，8-bit 仅需 6.2GB 显存 | 机悟·政企超脑 · 甲维思 JAVIS">
+<meta property="og:description" content="12 月 23 日，商汤发布轻量级开源全模态决策与定位模型 SenseNova Decision 4B：Decision Index 0.4.1 综合 77.41（文本 75.80、视觉 79.02），单卡本地部署测试中文本决策中位 41 毫秒、视觉 125 毫秒，8-bit 量化约 6.2GB 显存可加载，256K 上下文；权重、代码、推理与评测脚本开源，可单卡私有化、数据不出域。">
+<meta property="og:url" content="https://javis.org.cn/news-2026-12-24-sensenova-decision-4b-open.html">
+<meta property="og:image" content="https://javis.org.cn/assets/JAVIS_door_v2_poster.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="4B 决策模型能放进政企机房：商汤 SenseNova Decision 4B 单卡部署，文本 41ms / 视觉 125ms，8-bit 仅需 6.2GB 显存 | 机悟·政企超脑 · 甲维思 JAVIS">
+<meta name="twitter:description" content="12 月 23 日，商汤发布轻量级开源全模态决策与定位模型 SenseNova Decision 4B：Decision Index 0.4.1 综合 77.41（文本 75.80、视觉 79.02），单卡本地部署测试中文本决策中位 41 毫秒、视觉 125 毫秒，8-bit 量化约 6.2GB 显存可加载，256K 上下文；权重、代码、推理与评测脚本开源，可单卡私有化、数据不出域。">
+<meta name="twitter:image" content="https://javis.org.cn/assets/JAVIS_door_v2_poster.jpg">
+<meta name="theme-color" content="#16295e">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "NewsArticle",
+      "headline": "4B 决策模型能放进政企机房：商汤 SenseNova Decision 4B 单卡部署，文本 41ms / 视觉 125ms，8-bit 仅需 6.2GB 显存",
+      "description": "12 月 23 日，商汤发布轻量级开源全模态决策与定位模型 SenseNova Decision 4B：Decision Index 0.4.1 综合 77.41（文本 75.80、视觉 79.02），单卡本地部署测试中文本决策中位 41 毫秒、视觉 125 毫秒，8-bit 量化约 6.2GB 显存可加载，256K 上下文；权重、代码、推理与评测脚本开源，可单卡私有化、数据不出域。",
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Organization",
+        "name": "甲维思 JAVIS"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "甲维思 JAVIS"
+      },
+      "mainEntityOfPage": "https://javis.org.cn/news-2026-12-24-sensenova-decision-4b-open.html",
+      "image": [
+        "https://javis.org.cn/assets/logo.png"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://javis.org.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "行业动态",
+          "item": "https://javis.org.cn/news.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "4B 决策模型能放进政企机房：商汤 SenseNova Decision 4B 单卡部署，文本 41ms / 视觉 125ms，8-bit 仅需 6.2GB 显存",
+          "item": "https://javis.org.cn/news-2026-12-24-sensenova-decision-4b-open.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "机悟·政企超脑 · 甲维思 JAVIS",
+  "alternateName": "机悟 JAVIS",
+  "url": "https://javis.org.cn/",
+  "inLanguage": "zh-CN",
+  "isAccessibleForFree": true,
+  "usageInfo": "https://javis.org.cn/ai-usage.html",
+  "license": "https://javis.org.cn/ai-usage.html",
+  "creditText": "机悟 JAVIS（甲维思，上海）",
+  "copyrightNotice": "© 2026 甲维思（上海）智能科技有限公司",
+  "copyrightHolder": {"@type": "Organization", "name": "甲维思（上海）智能科技有限公司", "url": "https://javis.org.cn/"},
+  "publisher": {"@type": "Organization", "name": "甲维思 JAVIS", "url": "https://javis.org.cn/"}
+}
+</script>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html" aria-label="甲维思 JAVIS 首页"><img src="assets/logo.png" alt="甲维思 JAVIS"></a>
+    <nav class="links" id="menu">
+      <div class="nav-item">
+        <a href="index.html">首页</a>
+      </div>
+      <div class="nav-item">
+        <a href="product.html">产品与服务<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="product.html">产品与服务总览</a>
+          <a href="product.html#platform">机悟·政企超脑（安全底座）</a>
+          <a href="training.html">行业级模型微调/专训（行业语料）</a>
+          <a href="product.html#workbench">AI 业务工作台（高频场景）</a>
+          <a href="product.html#ops">AI 运营自动化（跨流程）</a>
+          <a href="product.html#poc">先 POC：五步</a>
+          <a href="product.html#acceptance">交付与验收</a>
+          <a href="product.html#ledger">算三年账</a>
+          <a href="product.html#faq">常见顾虑</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="case-real.html">真实案例</a>
+      </div>
+      <div class="nav-item">
+        <a href="scenes.html">适用场景<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="scenes.html">适用场景与行业</a>
+          <a href="scenes.html#gov-legal">政法（初创期滩头）</a>
+          <a href="scenes.html#government">政务与事业单位</a>
+          <a href="scenes.html#enterprise">国企 / 制造 / 科研</a>
+          <a href="scenes.html#sme">专业服务与中小企业</a>
+          <a href="scenes.html#others">其他行业（有单做单）</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="news.html" class="active">行业动态<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="news.html">全部动态（共 392 条）</a>
+          <a href="news-2026-12-24-zixue-950dt-deepseek-engine.html">智子芯元 950DT 推理</a>
+          <a href="news-2026-12-24-sensenova-decision-4b-open.html">SenseNova Decision 4B</a>
+          <a href="news-2026-12-24-tencent-hy4-1-flash-open.html">混元 Hy4.1 flash 开源</a>
+          <a href="news-2026-12-24-facewall-minicpm-o-5-5.html">MiniCPM-o 5.5 全双工</a>
+          <a href="news-2026-12-24-unitree-g1d-automotive-parts.html">G1-D 汽配产线</a>
+          <a href="news-2026-12-23-anthropic-pretraining-gate.html">Anthropic 预训练闸门</a>
+          <a href="news-2026-12-23-deepseek-cyberwarbench.html">DeepSeek 攻基准</a>
+          <a href="news-2026-12-23-nvidia-dory2-0-4b-looped.html">Dory2.0 4B 循环模型</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="about.html">关于我们<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="about.html">关于我们</a>
+          <a href="about.html#mission">使命 · 愿景 · 价值观</a>
+          <a href="about.html#roadmap">战略主线</a>
+          <a href="about.html#creed">行为五准则</a>
+          <a href="about.html#prio">决策取舍</a>
+          <a href="about.html#brand">品牌与定位</a>
+          <a href="about.html#founder">创始人出镜</a>
+          <a href="about.html#compliance">资质与合规表述</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="contact.html">联系我们<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="downloads.html">资料下载</a>
+          <a href="privacy.html">隐私政策</a>
+        </div>
+      </div>
+    </nav>
+    <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
+    <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
+  </div>
+</header>
+<section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-12-24</span><span class="n-tag">国产模型 · 决策与本地部署</span><h1 class="art-h1">4B 决策模型能放进政企机房：商汤 SenseNova Decision 4B 单卡部署，文本 41ms / 视觉 125ms，8-bit 仅需 6.2GB 显存</h1><p class="art-lede">12 月 23 日，商汤科技发布轻量级开源全模态决策与定位模型商汤日日新 SenseNova Decision 4B。它不走「生成长篇再判断」的路子，而是用专用决策读出头直接输出候选概率、用定位分支回归图像坐标与时间区间。在 Decision Index 0.4.1 评测中综合得分 77.41；单卡本地部署测试中，文本决策中位 41 毫秒、视觉 125 毫秒，8-bit 量化版约 6.2GB 显存即可加载，支持最长 256K 上下文。</p></div></section><section class="art-sec"><div class="wrap art-wrap"><div class="art-body"><h3 class="art-h2">一、先看四个数字</h3>
+<p>4B 模型的卖点通常被讲成「更快、更便宜」，但企业真正要的是：判断是否可靠、能否放进本机、代价是多少。这四个数字分别对应准确性（评测得分）、时延（中位耗时）、显存（量化后的加载成本）与上下文（能处理的输入长度）。</p>
+<table class="art-table" style="margin-top:14px"><tr><th>项目</th><th>数值</th><th>口径</th></tr>
+        <tbody>
+          <tr><td>Decision Index 0.4.1 综合得分</td><td>77.41</td><td>公开评测（含复现脚本）</td></tr>
+          <tr><td>文本 / 视觉决策得分</td><td>75.80 / 79.02</td><td>同评测拆分</td></tr>
+          <tr><td>文本决策中位耗时</td><td>41 毫秒</td><td>单卡本地部署测试</td></tr>
+          <tr><td>视觉决策中位耗时</td><td>125 毫秒</td><td>单卡本地部署测试</td></tr>
+          <tr><td>8-bit 量化显存</td><td>约 6.2GB</td><td>可加载峰值，非运行常驻</td></tr>
+          <tr><td>最大上下文</td><td>256K</td><td>官方说明</td></tr>
+        </tbody>
+      </table>
+<ul class="art-tl">
+        <li><b>得分</b>：77.41 来自 Decision Index 0.4.1，文本 75.80、视觉 79.02；四维度（工具与自动化 90.15、检索与分类 77.28、语言理解 77.60、知识与推理 65.30）均领先参与对比的国际主流闭源决策模型——这是厂商公开评测，引用时署名。</li>
+        <li><b>时延</b>：41 / 125 毫秒是中位数，不是 P95；高并发下尾延迟可能明显更高，采购前要测自己的并发。</li>
+        <li><b>显存</b>：6.2GB 是 8-bit 量化版的加载需求，Windows/显存碎片、框架开销会让实际占用更高。</li>
+        <li><b>上下文</b>：256K 是声明上限，实际可用长度与精度表现要在自有数据上验证。</li>
+      </ul>
+<h3 class="art-h2">二、为什么不用「生成长篇再判断」</h3>
+<p>常规大模型做分类/定位，常走自回归生成：先写出推理与结论，再让读者读。SenseNova Decision 4B 改为单步多模态决策架构——专用决策读出头直接输出候选概率分布，定位分支直接回归图像坐标与视频时间区间，无需自回归解码。因此降低推理延迟与显存开销，也让「置信度」变成模型直接给的概率分布，而不是生成文本里的主观表述。</p>
+<ul class="art-tl">
+        <li><b>输出是分布</b>：可直接接自动放行 / 拦截 / 转人工复核的决策流程，阈值可设、可审计；</li>
+        <li><b>定位与时间</b>：坐标与视频时间区间由专门分支回归，不靠语言描述，适合视频与图像检测类任务；</li>
+        <li><b>校准</b>：文本/视觉期望校准误差（ECE）分别为 2.28% / 2.64%，用于判断「置信度是否可信」；</li>
+        <li><b>代价</b>：4B 空间有限，开放语义分类与目标检测为主，复杂多步推理不建议指望。</li>
+      </ul>
+<h3 class="art-h2">三、部署：6.2GB 决定硬件下限</h3>
+<p>商汤同步开源 16-bit 与 8-bit 量化版本并支持一键部署；在模型精度基本持平的前提下，8-bit 版仅需约 6.2GB 显存即可加载，可在 Mac mini 系列、RTX 3060 8GB 以上等消费级显卡上本地部署与运行。</p>
+<table class="art-table" style="margin-top:14px"><tr><th>量化</th><th>显存（加载）</th><th>可运行设备（官方示例）</th></tr>
+        <tbody>
+          <tr><td>8-bit</td><td>约 6.2GB</td><td>Mac mini 系列；RTX 3060 8GB 及以上消费级显卡</td></tr>
+          <tr><td>16-bit</td><td>高于 8-bit 版（具体以模型卡为准）</td><td>同上，需更大显存</td></tr>
+        </tbody>
+      </table>
+<ul class="art-tl">
+        <li><b>权重与代码全开源</b>：4B 全量权重、代码仓库、推理代码与官方评测复现脚本一并公开（GitHub OpenSenseNova/SenseNova-Decision，另有 HF 与 GGUF 入口），可单卡私有化部署，数据全程不出域；</li>
+        <li><b>一键部署</b>：量化版本与推理脚本已打包，减少自行踩坑；</li>
+        <li><b>别把 6.2GB 当常驻</b>：加载与运行、其他服务占用要一起算机盘/显存。</li>
+      </ul>
+<h3 class="art-h2">四、能用在哪、怎么接业务流程</h3>
+<p>适合「判断类」高频任务：文档/图像分类、目标检测与定位、视频时间区间定位、以及需要置信度的人工复核分流。不适合需要长程多步推理与复杂内容生成的任务。</p>
+<ul class="art-tl">
+        <li><b>先定决策类型</b>：分类、定位、还是操作指令，三者输出与评测方式不同；</li>
+        <li><b>把置信度接进流程</b>：设自动放行/拦截/转人工阈值，保留人工复核与审计痕迹；</li>
+        <li><b>用自己数据验证</b>：公开评测的 77.41 不能代替本行领域准确率，先小批量灰度；</li>
+        <li><b>量化要在业务上验证</b>：8-bit 省显存但可能掉精度，需按任务看混淆矩阵与校准。</li>
+      </ul></div><div class="kv-box"><h3>机悟视角</h3><p class="kv-sub">四条选型与接入要点，4B 不是「小而万能」：</p><ul class="art-tl"><li><b>任务先分类</b>：判断类任务才用决策模型，生成类任务别硬套；</li><li><b>置信度即流程</b>：没有阈值与复核路径，概率只是漂亮数字；</li><li><b>显存是硬约束</b>：6.2GB 决定能不能上现有设备，先盘清显存；</li><li><b>评测要可复跑</b>：脚本与数据一并拿到，公开榜单只作参考。</li></ul></div><p class="art-src">来源：商汤科技 2026-12-23 发布 SenseNova Decision 4B（轻量级开源全模态决策与定位模型，16-bit/8-bit 量化版与推理/评测脚本开源）；IT之家 2026-12-23 报道，数字为官方评测与单卡本地部署测试口径（Decision Index 0.4.1）。 本稿仅转述公开报道，不评判任何企业与产品，不构成投资建议。</p></div></section>
+
+
+<section class="art-cmt" id="comments">
+  <div class="wrap art-wrap">
+    <h2 class="cmt-h">留言 · 聊聊这一条</h2>
+    <p class="cmt-dek">您的看法、追问、以及同行实践里的对照——都欢迎写下来。留下邮箱或手机号，我们会回复；留言审核后公开展示在本页，精选观点我们还会写进后续动态。</p>
+    <div id="cmtList" class="cmt-list"><p class="cmt-none">正在加载留言…</p></div>
+    <form id="cmtForm" class="cmt-form" autocomplete="on">
+      <div class="cmt-row">
+        <input name="nick" maxlength="20" placeholder="昵称（可选，默认「访客」）">
+        <input name="contact" maxlength="80" placeholder="邮箱或手机（选填；希望回复请留）">
+      </div>
+      <textarea name="text" rows="4" maxlength="500" placeholder="您的留言（500 字以内）"></textarea>
+      <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+      <div class="cmt-foot">
+        <button class="btn btn-solid cmt-sub" type="submit">提交留言</button>
+        <span class="cmt-msg" role="status" aria-live="polite"></span>
+      </div>
+      <p class="cmt-pri">留言仅用于回复与联络，联系方式不会公开；详见<a href="privacy.html">隐私政策</a>。</p>
+    </form>
+  </div>
+</section>
+
+<section class="art-pager-sec" style="padding:0;margin:22px 0 8px">
+  <div class="wrap art-wrap">
+    <nav class="art-pager" aria-label="行业动态：上一篇 / 下一篇">
+      <a class="pg prev" rel="prev" href="news-2026-12-24-zixue-950dt-deepseek-engine.html" title="950DT 上 DeepSeek-V4.1-Flash 怎么上生产：开源推理框架之上再提 26.2%，单卡在线承载从 5.1 到 13.1 QPS">
+        <span class="pg-k">← 上一篇</span>
+        <span class="pg-t">智子芯元 950DT 推理</span>
+        <span class="pg-d">2026-12-24</span>
+      </a>
+      <a class="pg next" rel="next" href="news-2026-12-24-tencent-hy4-1-flash-open.html" title="腾讯混元 Hy4.1 flash 开源：面向日常工作、编程与电脑操作，较 Hy4 flash 提速 25%、价格不变">
+        <span class="pg-k">下一篇 →</span>
+        <span class="pg-t">混元 Hy4.1 flash 开源</span>
+        <span class="pg-d">2026-12-24</span>
+      </a>
+    </nav>
+    <p class="pg-all"><a href="news.html">返回行业动态列表（共 392 条）→</a></p>
+  </div>
+</section>
+
+<!-- cite:begin --><section class="cite-sec"><div class="wrap"><div class="note" style="padding:14px 0 14px 14px;border-left:3px solid var(--cyan)">
+  <b>本页可引用</b>　引用或转载请保留来源链接与日期，下面两行可直接复制：
+  <div style="margin-top:8px;user-select:all">「4B 决策模型能放进政企机房：商汤 SenseNova Decision 4B 单卡部署，文本 41ms / 视觉 125ms，8-bit 仅需 6.2GB 显存」，机悟 JAVIS，2026-12-24，https://javis.org.cn/news-2026-12-24-sensenova-decision-4b-open.html</div>
+  <div style="margin-top:4px;opacity:.75">Markdown：<code>[4B 决策模型能放进政企机房：商汤 SenseNova Decision 4B 单卡部署，文本 41ms / 视觉 125ms，8-bit 仅需 6.2GB 显存](https://javis.org.cn/news-2026-12-24-sensenova-decision-4b-open.html)（机悟 JAVIS，2026-12-24）</code></div>
+</div></div></section><!-- cite:end -->
+
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <img class="logo-w" src="assets/logo_white.png" alt="甲维思 JAVIS">
+      <div class="slogan">让 AI 真正干活 · 数据不出域，单位有超脑，个人得助手。</div>
+    </div>
+    <p class="comply">本网站所述 AI 能力均为辅助、提效性质，不替代人工审核；未取得的资质不出现在对外材料中。案例信息已按合规要求脱敏：不出现客户单位名称、地域、人员与案由，脱敏后可远程演示；真实效果以远程接入演示（脱敏数据）复验。网站本身也不出域——无第三方埋点、无数据采集。转载、引用本站内容请保留来源链接（<a href="ai-usage.html">AI 抓取与引用约定</a>）；AI 训练亦开放，按约定署名即可。</p>
+    <div class="fnav"><a href="index.html">首页</a>　<a href="product.html">产品与服务</a>　<a href="training.html">模型微调/专训</a>　<a href="case-real.html">真实案例</a>　<a href="scenes.html">适用场景</a>　<a href="about.html">关于我们</a>　<a href="downloads.html">资料下载</a>　<a href="news.html">行业动态</a>　<a href="contact.html">联系我们</a>　<a href="privacy.html">隐私政策</a>　<a href="ai-usage.html">AI 抓取与引用约定</a></div>
+    <div class="bottom">
+      <div>© 2026 甲维思（上海）智能科技有限公司 · 机悟·政企超脑　|　javis.org.cn</div>
+      <div>邮箱 info@javis.org.cn</div>
+      <div>电话 186-1655-9199</div>
+    </div>
+  </div>
+</footer>
+<!-- ============ 留资弹窗 ============ -->
+<div class="mback" id="mback" role="dialog" aria-modal="true" aria-label="40 分钟评估申请">
+  <div class="mcard">
+    <button class="m-close" id="mclose" aria-label="关闭">×</button>
+<div class="lead-wrap">
+      <h3 class="lw-title" id="mtitle">约 40 分钟评估</h3>
+      <p class="lw-sub">选一条最费人的流程，看看现有设备能跑什么、要补什么、怎么验——提交后 1 个工作日内联系您；也可以直接加下方企业微信，对接更快。</p>
+      <form class="lead-form" data-kind="eval" data-api="https://api.javis.org.cn/api/lead" novalidate>
+        <div class="mf">
+          <div class="fld full"><label>公司 / 单位 / 联系人 <em>*</em></label><input class="inp" name="cc" maxlength="120" placeholder="单位名称 + 联系人姓名，如：某某科技有限公司 王经理"></div>
+          <div class="fld"><label>电话 / 微信 <em>*</em></label><input class="inp" name="pw" maxlength="40" placeholder="手机号或微信号，填一项即可"></div>
+          <div class="fld"><label>职位 <span class="hint">（选填）</span></label><input class="inp" name="title" maxlength="30" placeholder="如：信息化负责人"></div>
+          <div class="fld full"><label>简单介绍需求 <em>*</em></label><textarea class="inp" name="need" maxlength="300" placeholder="例：想把大模型部署到单位内网，做本地知识库和文书写作，约 50 人用，现有 2 台旧服务器，想先做评估……"></textarea></div>
+        </div>
+        <div class="mqr">
+          <img src="assets/QR_official.png" alt="机悟企业微信二维码">
+          <div><b>不想等？直接加企业微信聊</b><p>备注「单位 + 需求」，安排专人对接与远程接入演示。</p><span class="go">扫一扫 / 长按识别 →（点击看大图）</span></div>
+        </div>
+        <div class="fld full consent-row">
+          <label class="chk" for="mconsent"><input type="checkbox" id="mconsent" name="consent" value="1">
+            <span>我已阅读并同意<a href="privacy.html" target="_blank" rel="noopener">《隐私政策》</a>，同意贵司通过我留下的方式与我联系；我不会提交涉密信息。</span></label>
+        </div>
+        <button class="msubmit" type="submit">提交申请</button>
+        <div class="mmsg" role="status"></div>
+      </form>
+      <div class="m-okcard">
+        <div class="big">✓</div>
+        <h4>已收到您的申请</h4>
+        <p>工作人员将在 1 个工作日内与您联系。急事请直接扫码加企业微信，备注「单位 + 需求」。</p>
+        <img class="qr2" src="assets/QR_official.png" alt="机悟企业微信二维码">
+        <p><span class="go">加企业微信更快对接</span></p>
+        <button class="msubmit" type="button" data-close="ok">好的</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ============ 二维码放大 ============ -->
+<div class="zoomer" id="zoomer" role="dialog" aria-modal="true" aria-label="二维码大图">
+  <button class="z-x" id="zclose" aria-label="关闭">×</button>
+  <img id="zimg" alt="机悟企业微信二维码（放大）">
+  <div class="z-tip">机悟企业微信 · 长按 / 截图保存后扫一扫即可添加</div>
+</div>
+<nav class="appbar" role="navigation" aria-label="App 底部导航">
+  <a class="tab" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9V21h13V9"/></svg><span>首页</span></a>
+  <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
+  <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
+</nav>
+<script src="assets/site.js?v=7.1.4"></script>
+<script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
+</body>
+</html>
