@@ -6,7 +6,39 @@
     <atom:link href="https://javis.org.cn/feed.xml" rel="self" type="application/rss+xml"/>
     <description>与数据安全、云端 AI 可用性、本地化部署密切相关的重大公开事件与合规解读。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Thu, 24 Dec 2026 10:11:35 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 10:16:54 +0000</lastBuildDate>
+    <item>
+      <title>754B 开放权重进机房：智谱 GLM-5.4 首款 Loop Transformer，1M 上下文，智能对标 2-3T 级</title>
+      <link>https://javis.org.cn/news-2026-12-25-glm54-754b-open.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-25-glm54-754b-open.html</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
+      <category>国产模型 · 开放权重</category>
+      <description>12 月 23 日，智谱把总参数 754B 的 GLM-5.4 权重放到 Hugging Face 与 ModelScope：这是智谱第一代采用 Loop Transformer 架构的旗舰，智能水平对标 2-3T 级模型，原生多模态，1M 上下文。权重开放之后，“能不能进自己机房”从 API 额度问题，变成显存、带宽与量化路线的问题。</description>
+    </item>
+    <item>
+      <title>不改权重也能 100 毫秒操电脑：CMU FlashCUA 让 Qwen4-35B 实时操作，单卡 B300 胜 SkyDive 130%</title>
+      <link>https://javis.org.cn/news-2026-12-25-cmu-flashcua-100ms.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-25-cmu-flashcua-100ms.html</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
+      <category>AI 自动化 · 计算机使用</category>
+      <description>CMU 发布开源栈 FlashCUA：不训练、不改权重，用一张 NVIDIA B300 把开源 Qwen4-35B 变成端到端约 100 毫秒的电脑操作智能体，最高比 OpenAI SkyDive 快 130%，任务成功率 75.8%。它把“开源视觉模型 + 实时控制”拼到可用的速度，成本与适用边界要一项项验。</description>
+    </item>
+    <item>
+      <title>Agent 工作台 0.4 版：DeepSeek Harness 补上辅助模型、CUA 暂停态与三源 MCP 导入，迁移有三处要改</title>
+      <link>https://javis.org.cn/news-2026-12-25-deepseek-harness-040-alpha.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-25-deepseek-harness-040-alpha.html</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
+      <category>AI 运营自动化 · 工作台</category>
+      <description>2026-12-23 发布的 dsh-v0.4.0-alpha.1（预发布版）给 Agent 工作台新增按任务选模型的辅助模型配置、多本地工作区，CUA 支持相对鼠标位移与等待审批/评审时的暂停态，MCP 导入补上 Kimi Code、ZCode、Antigravity 三源；同时有 Cordis 键名分隔符、事件监听与 Session/Agent 接口等迁移项。</description>
+    </item>
+    <item>
+      <title>61B 语音模型进 vLLM-Omni：ZONOS3-Small 首日支持，单张 H100 80GB 能跑什么</title>
+      <link>https://javis.org.cn/news-2026-12-25-vllm-omni-zonos3-small.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-25-vllm-omni-zonos3-small.html</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
+      <category>本地推理 · 语音</category>
+      <description>Zyphra 的 ZONOS3-Small（Apache 2.0，61B，2026-12-22 发布）已在 vLLM-Omni 拿到首日支持：TTS、语音克隆、转写与音频对话走 OpenAI 兼容的 /v1/audio/speech 与 /v1/chat/completions；官方给出的 serving 配方是 1×H100 80GB（INT8 MoE）或 2×H100 80GB（BF16）。</description>
+    </item>
     <item>
       <title>950DT 上 DeepSeek-V4.1-Flash 怎么上生产：开源推理框架之上再提 26.2%，单卡在线承载从 5.1 到 13.1 QPS</title>
       <link>https://javis.org.cn/news-2026-12-24-zixue-950dt-deepseek-engine.html</link>
