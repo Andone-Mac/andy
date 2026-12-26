@@ -219,7 +219,7 @@
     var v = q('video', film), dots = q('#filmDots'), playBtn = q('.play', film);
     if (!v) return;
     var BASE = (window.JAVIS_MEDIA_BASE || 'assets/videos/');   // 视频托管前缀：首页模板注入，默认站内路径
-    var LAND = ['hero126_1080p.mp4'];   // 2026-10-24：站内只保留这一支品牌片（2:06，V2 母版 1920×1080 全画幅，带音轨）
+    var LAND = ['hero126_1080p.mp4', 'bts_1080p.mp4'];   // hero126=品牌片2:06；bts=幕后花絮「屏前精彩屏后辛苦」3:47(2026-12-26)；横版轮播,播完自动接下一支
     var PORT = ['hero126_p2.mp4'];    // 竖版（1080×2400，手机实际比例）：原画 2.39 满宽 + 同帧模糊填充，cover 下两侧不裁
     var i = 0, mode = null, timer = null, soundOn = false;
     var pre = document.createElement('video');
@@ -307,6 +307,21 @@
       if (document.hidden) { try { v.pause(); } catch (e) { } }
       else if (v.paused && !film.classList.contains('needs-tap')) v.play().catch(function () { });
     });
+    /* 触摸滑动切换影片：横滑=切支(左滑下一支/右滑上一支)，竖滑=正常滚动不拦截；圆点仍可点 */
+    var swX = 0, swY = 0, swOn = false;
+    film.addEventListener('touchstart', function (e) {
+      if (e.touches.length !== 1) { swOn = false; return; }
+      swX = e.touches[0].clientX; swY = e.touches[0].clientY; swOn = true;
+    }, { passive: true });
+    film.addEventListener('touchend', function (e) {
+      if (!swOn) return; swOn = false;
+      if (list().length < 2) return;
+      var t = e.changedTouches[0];
+      var dx = t.clientX - swX, dy = t.clientY - swY;
+      if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy)) return;
+      film.classList.remove('needs-tap');
+      play(dx < 0 ? i + 1 : i - 1);
+    }, { passive: true });
     mode = isPortrait();
     window.addEventListener('resize', function () {
       var m = isPortrait(); if (m === mode) return; mode = m;
