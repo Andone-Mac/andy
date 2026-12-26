@@ -6,7 +6,39 @@
     <atom:link href="https://javis.org.cn/feed.xml" rel="self" type="application/rss+xml"/>
     <description>与数据安全、云端 AI 可用性、本地化部署密切相关的重大公开事件与合规解读。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sat, 26 Dec 2026 04:50:24 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 10:15:05 +0000</lastBuildDate>
+    <item>
+      <title>560B 总参数、25B 激活：蚂蚁 Ling-3.3-flash 开源，1M 上下文与幻觉率降 40% 同台</title>
+      <link>https://javis.org.cn/news-2026-12-26-ant-ling33-flash-25b-active.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-26-ant-ling33-flash-25b-active.html</guid>
+      <pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate>
+      <category>国产模型 · 开放权重</category>
+      <description>蚂蚁百灵发布并开源 Ling-3.3-flash：560B 总参数、25B 激活的原生多模态 MoE，100 万词元上下文；AA 智能指数 30 升 41，幻觉率 34.7% 降到 20.8%，权重与平头哥真武适配同步放出。</description>
+    </item>
+    <item>
+      <title>2 元进 / 8 元出 / 0.04 元命中缓存：Kimi K3.2 Flash 输出价降 88%，1M 上下文与 950DT 适配同台</title>
+      <link>https://javis.org.cn/news-2026-12-26-kimi-k32-flash-8-88pct.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-26-kimi-k32-flash-8-88pct.html</guid>
+      <pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate>
+      <category>价格 · 国产芯片</category>
+      <description>月之暗面发布首款 Flash 模型 Kimi K3.2 Flash：1M 上下文，原生图/视频输入，API 2/8/0.04 元每百万 token，输出价比 K3.1 Pro 低约 88%；公告称已在昇腾 950DT 与真武 890 完成优化适配。</description>
+    </item>
+    <item>
+      <title>8B 开源后追上 33B：日本 LLM-jp-4.2-8b-thinking 综合 55.45 → 67.14，训练数据一并公开</title>
+      <link>https://javis.org.cn/news-2026-12-26-llm-jp-4-2-8b-thinking-6714.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-26-llm-jp-4-2-8b-thinking-6714.html</guid>
+      <pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate>
+      <category>开源 · 后训练</category>
+      <description>日本国立信息学研究所 LLMC 发布 LLM-jp-4.2 系列首款 8B 模型：约 86 亿参数，5 领域全面超越 4.1 的 8B，综合 55.45 → 67.14，并超过自家 33B 的 65.16。</description>
+    </item>
+    <item>
+      <title>89.9 万小时跨物种神经数据，压缩 115:1：智源 BrainToken 开源，60 项评测 42 项领先</title>
+      <link>https://javis.org.cn/news-2026-12-26-braintoken-neural-encoder.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-26-braintoken-neural-encoder.html</guid>
+      <pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate>
+      <category>数据 · 开放平台</category>
+      <description>北京智源发布并开源跨物种多模态神经数据统一编码器 BrainToken：覆盖约 1,000 数据集、8.6 万个体、630 万神经元与 89.9 万小时记录；2.16GB 压到 19.16MB（约 115:1），60 项评测 42 项领先。</description>
+    </item>
     <item>
       <title>754B 开放权重进机房：智谱 GLM-5.4 首款 Loop Transformer，1M 上下文，智能对标 2-3T 级</title>
       <link>https://javis.org.cn/news-2026-12-25-glm54-754b-open.html</link>
