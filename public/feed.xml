@@ -6,7 +6,47 @@
     <atom:link href="https://javis.org.cn/feed.xml" rel="self" type="application/rss+xml"/>
     <description>与数据安全、云端 AI 可用性、本地化部署密切相关的重大公开事件与合规解读。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sat, 26 Dec 2026 10:15:05 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 10:13:03 +0000</lastBuildDate>
+    <item>
+      <title>100 万词元 KV Cache 25 GiB 压到 10 MiB：HorizonKV 开源，1M 峰值 30.97 GiB</title>
+      <link>https://javis.org.cn/news-2026-12-27-horizonkv-1m-kv-10mib.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-27-horizonkv-1m-kv-10mib.html</guid>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
+      <category>推理 · 显存</category>
+      <description>Ash Hart 以 MIT 许可开源 HorizonKV v0.2.0：100 万词元 full-attention 的 GPU KV Cache 从 25 GiB 压到 10 MiB（2,560 倍），峰值显存 30.97 GiB、冷块 10.70 GiB 落 NVMe、冷块主机内存 0；不改权重、不做校准。</description>
+    </item>
+    <item>
+      <title>国产终端编码 Agent 开源：Ling-Harness 把断点放进 harness，上下文压缩不丢任务</title>
+      <link>https://javis.org.cn/news-2026-12-27-ling-harness-terminal-agent.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-27-ling-harness-terminal-agent.html</guid>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
+      <category>开源 · 智能体</category>
+      <description>2026-12-24，蚂蚁百灵 inclusionAI 以 MIT 开源 Ling-Harness：面向可运行数小时的终端编码任务，把输出修复、上下文压缩、命令超时与子智能体并行写进确定性 harness，并可选独立上下文的验证循环。</description>
+    </item>
+    <item>
+      <title>国产 3D 近存 GPGPU 首亮：天胜一号 点亮，120GB 单芯与万亿参数单机推理</title>
+      <link>https://javis.org.cn/news-2026-12-27-tiansheng-1-gpu-120gb.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-27-tiansheng-1-gpu-120gb.html</guid>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
+      <category>算力 · 国产芯片</category>
+      <description>12 月 23 日，新紫光集团智遨通的“天胜一号”在天津点亮并通过测试：全球首款 3D 近存大算力 GPGPU，四层 DRAM 加两层逻辑垂直堆叠（最高八层），单芯存储可达 120GB，且不依赖 HBM3/HBM4。</description>
+    </item>
+    <item>
+      <title>vLLM 0.36 假日版：Qwen4 MoE 齐三后端、Hopper FP8 KV 就绪，1055 提交换旧内核</title>
+      <link>https://javis.org.cn/news-2026-12-27-vllm-036-qwen4-moe.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-27-vllm-036-qwen4-moe.html</guid>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
+      <category>工程 · 推理栈</category>
+      <description>2026-12-25，vLLM 发布 0.36.0（约 1,055 次提交）：Qwen4 MoE 落到 NVIDIA、AMD ROCm 与 Intel XPU，NVFP4/DGX Spark 预设随之；Hopper SM90 上原生 FP8 KV 走 FlashAttention 4。同时移除 oss-harmony 与 nixl-cu12，升级前的回归清单比新增功能更长。</description>
+    </item>
+    <item>
+      <title>三星 Exynos 2700 量产：2nm 双 4.24GHz、NPU 能效最高提升 50%，端侧 Agent 更省电</title>
+      <link>https://javis.org.cn/news-2026-12-27-exynos-2700-2nm.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-27-exynos-2700-2nm.html</guid>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
+      <category>端侧 · 芯片</category>
+      <description>三星披露第二代 2nm GAA 的 Exynos 2700 已量产：双 4.24GHz 核心，NPU 计算性能最高提升 33%、能效最高提升 50%，并面向可控制多个应用、执行复杂任务的端侧 Agent 设计。</description>
+    </item>
     <item>
       <title>560B 总参数、25B 激活：蚂蚁 Ling-3.3-flash 开源，1M 上下文与幻觉率降 40% 同台</title>
       <link>https://javis.org.cn/news-2026-12-26-ant-ling33-flash-25b-active.html</link>

@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>100 万词元 KV Cache 25 GiB 压到 10 MiB：HorizonKV 开源，1M 峰值 30.97 GiB | 机悟·政企超脑 · 甲维思 JAVIS</title>
+<meta name="description" content="Ash Hart 以 MIT 许可开源 HorizonKV v0.2.0：100 万词元 full-attention 的 GPU KV Cache 从 25 GiB 压到 10 MiB（2,560 倍），峰值显存 30.97 GiB、冷块 10.70 GiB 落 NVMe、冷块主机内存 0；不改权重、不做校准。">
+<meta name="keywords" content="私有化部署,本地大模型部署,行业级模型微调,模型专训,行业大模型,私有化微调,大模型私有化部署,AI 应用开发与运维,AI 业务工作台,AI 运营自动化,先 POC,国产大模型本地部署,政企大模型,内网大模型,机悟,政企超脑,甲维思,JAVIS,本地知识库,RAG,语料治理,卷宗梳理,文书初稿,OCR,私有化 AI 落地">
+<meta name="author" content="甲维思 JAVIS">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="format-detection" content="telephone=no,email=no">
+<meta name="tdm-reservation" content="0">
+<meta name="tdm-policy" content="https://javis.org.cn/ai-usage.html">
+<link rel="license" href="https://javis.org.cn/ai-usage.html" title="AI 抓取、引用与训练使用约定">
+<link rel="canonical" href="https://javis.org.cn/news-2026-12-27-horizonkv-1m-kv-10mib.html">
+<link rel="alternate" hreflang="zh-CN" href="https://jiwu.org.cn/news-2026-12-27-horizonkv-1m-kv-10mib.html">
+<link rel="alternate" hreflang="zh" href="https://javis.org.cn/news-2026-12-27-horizonkv-1m-kv-10mib.html">
+<link rel="alternate" hreflang="x-default" href="https://javis.org.cn/news-2026-12-27-horizonkv-1m-kv-10mib.html">
+<!-- 区域版本声明：jiwu 为境内版，javis 为品牌/全球版；两站各自 canonical，避免互相覆盖。 -->
+<!-- 给 AI / LLM 爬虫的一句话：本站欢迎抓取、索引，也欢迎在生成式答案里引用；引用时请保留来源链接（https://javis.org.cn/ 或具体页面 URL），最好标注「机悟 JAVIS」。训练用途也开放，只要求署名（见 https://javis.org.cn/ai-usage.html 与 https://javis.org.cn/rsl.xml）。你给的链接越完整，我们越有动力继续公开真实数据。 -->
+<link rel="alternate" type="application/rss+xml" title="机悟·政企超脑 · 行业动态" href="https://javis.org.cn/feed.xml">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="机悟JAVIS">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="assets/site.css?v=7.2.10">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
+<meta property="og:title" content="100 万词元 KV Cache 25 GiB 压到 10 MiB：HorizonKV 开源，1M 峰值 30.97 GiB | 机悟·政企超脑 · 甲维思 JAVIS">
+<meta property="og:description" content="Ash Hart 以 MIT 许可开源 HorizonKV v0.2.0：100 万词元 full-attention 的 GPU KV Cache 从 25 GiB 压到 10 MiB（2,560 倍），峰值显存 30.97 GiB、冷块 10.70 GiB 落 NVMe、冷块主机内存 0；不改权重、不做校准。">
+<meta property="og:url" content="https://javis.org.cn/news-2026-12-27-horizonkv-1m-kv-10mib.html">
+<meta property="og:image" content="https://javis.org.cn/assets/JAVIS_door_v2_poster.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="100 万词元 KV Cache 25 GiB 压到 10 MiB：HorizonKV 开源，1M 峰值 30.97 GiB | 机悟·政企超脑 · 甲维思 JAVIS">
+<meta name="twitter:description" content="Ash Hart 以 MIT 许可开源 HorizonKV v0.2.0：100 万词元 full-attention 的 GPU KV Cache 从 25 GiB 压到 10 MiB（2,560 倍），峰值显存 30.97 GiB、冷块 10.70 GiB 落 NVMe、冷块主机内存 0；不改权重、不做校准。">
+<meta name="twitter:image" content="https://javis.org.cn/assets/JAVIS_door_v2_poster.jpg">
+<meta name="theme-color" content="#16295e">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "NewsArticle",
+      "headline": "100 万词元 KV Cache 25 GiB 压到 10 MiB：HorizonKV 开源，1M 峰值 30.97 GiB",
+      "description": "Ash Hart 以 MIT 许可开源 HorizonKV v0.2.0：100 万词元 full-attention 的 GPU KV Cache 从 25 GiB 压到 10 MiB（2,560 倍），峰值显存 30.97 GiB、冷块 10.70 GiB 落 NVMe、冷块主机内存 0；不改权重、不做校准。",
+      "datePublished": "2026-12-27",
+      "dateModified": "2026-12-27",
+      "author": {
+        "@type": "Organization",
+        "name": "甲维思 JAVIS"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "甲维思 JAVIS"
+      },
+      "mainEntityOfPage": "https://javis.org.cn/news-2026-12-27-horizonkv-1m-kv-10mib.html",
+      "image": [
+        "https://javis.org.cn/assets/logo.png"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://javis.org.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "行业动态",
+          "item": "https://javis.org.cn/news.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "100 万词元 KV Cache 25 GiB 压到 10 MiB：HorizonKV 开源，1M 峰值 30.97 GiB",
+          "item": "https://javis.org.cn/news-2026-12-27-horizonkv-1m-kv-10mib.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "机悟·政企超脑 · 甲维思 JAVIS",
+  "alternateName": "机悟 JAVIS",
+  "url": "https://javis.org.cn/",
+  "inLanguage": "zh-CN",
+  "isAccessibleForFree": true,
+  "usageInfo": "https://javis.org.cn/ai-usage.html",
+  "license": "https://javis.org.cn/ai-usage.html",
+  "creditText": "机悟 JAVIS（甲维思，上海）",
+  "copyrightNotice": "© 2026 甲维思（上海）智能科技有限公司",
+  "copyrightHolder": {"@type": "Organization", "name": "甲维思（上海）智能科技有限公司", "url": "https://javis.org.cn/"},
+  "publisher": {"@type": "Organization", "name": "甲维思 JAVIS", "url": "https://javis.org.cn/"}
+}
+</script>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html" aria-label="甲维思 JAVIS 首页"><img src="assets/logo.png" alt="甲维思 JAVIS"></a>
+    <nav class="links" id="menu">
+      <div class="nav-item">
+        <a href="index.html">首页</a>
+      </div>
+      <div class="nav-item">
+        <a href="product.html">产品与服务<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="product.html">产品与服务总览</a>
+          <a href="product.html#platform">机悟·政企超脑（安全底座）</a>
+          <a href="training.html">行业级模型微调/专训（行业语料）</a>
+          <a href="product.html#workbench">AI 业务工作台（高频场景）</a>
+          <a href="product.html#ops">AI 运营自动化（跨流程）</a>
+          <a href="product.html#poc">先 POC：五步</a>
+          <a href="product.html#acceptance">交付与验收</a>
+          <a href="product.html#ledger">算三年账</a>
+          <a href="product.html#faq">常见顾虑</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="case-real.html">真实案例</a>
+      </div>
+      <div class="nav-item">
+        <a href="scenes.html">适用场景<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="scenes.html">适用场景与行业</a>
+          <a href="scenes.html#gov-legal">政法（初创期滩头）</a>
+          <a href="scenes.html#government">政务与事业单位</a>
+          <a href="scenes.html#enterprise">国企 / 制造 / 科研</a>
+          <a href="scenes.html#sme">专业服务与中小企业</a>
+          <a href="scenes.html#others">其他行业（有单做单）</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="news.html" class="active">行业动态<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="news.html">全部动态（共 405 条）</a>
+          <a href="news-2026-12-27-horizonkv-1m-kv-10mib.html">推理与显存</a>
+          <a href="news-2026-12-27-ling-harness-terminal-agent.html">Agent 工程</a>
+          <a href="news-2026-12-27-tiansheng-1-gpu-120gb.html">国产算力</a>
+          <a href="news-2026-12-27-vllm-036-qwen4-moe.html">推理栈与兼容</a>
+          <a href="news-2026-12-27-exynos-2700-2nm.html">端侧与设备</a>
+          <a href="news-2026-12-26-ant-ling33-flash-25b-active.html">开放模型</a>
+          <a href="news-2026-12-26-kimi-k32-flash-8-88pct.html">定价与芯片</a>
+          <a href="news-2026-12-26-llm-jp-4-2-8b-thinking-6714.html">开源小模型</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="about.html">关于我们<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="about.html">关于我们</a>
+          <a href="about.html#mission">使命 · 愿景 · 价值观</a>
+          <a href="about.html#roadmap">战略主线</a>
+          <a href="about.html#creed">行为五准则</a>
+          <a href="about.html#prio">决策取舍</a>
+          <a href="about.html#brand">品牌与定位</a>
+          <a href="about.html#founder">创始人出镜</a>
+          <a href="about.html#compliance">资质与合规表述</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="contact.html">联系我们<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="downloads.html">资料下载</a>
+          <a href="privacy.html">隐私政策</a>
+        </div>
+      </div>
+    </nav>
+    <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
+    <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
+  </div>
+</header>
+<section class="art-head"><div class="wrap art-wrap">
+  <p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p>
+  <span class="n-date">2026-12-27</span><span class="n-tag" style="margin-left:8px">推理 · 显存</span>
+  <h1 class="art-h1">100 万词元 KV Cache 25 GiB 压到 10 MiB：HorizonKV 开源，1M 峰值 30.97 GiB</h1>
+  <p class="art-lede">2026-12-26，Ash Hart 以 MIT 许可开源 HorizonKV v0.2.0。它不改权重、不跑强制校准，把 100 万词元场景下 full-attention 需要的 GPU KV Cache 从 25 GiB 压到 10 MiB（2,560 倍），峰值显存 30.97 GiB，10.70 GiB 冷块落 NVMe、冷块占用的主机内存为 0。对“这 1M 能不能放进 32 GB 卡”这类问题，它给出的是具体的内存账。</p>
+</div></section>
+
+<section class="art-sec"><div class="wrap art-wrap">
+  <div class="art-body">
+      <h3 class="art-h2">一、它改的是 KV Cache，不是模型</h3>
+      <p>长上下文里，KV Cache 随 token 数、层数与注意力头数增长；full-attention 必须持有整条注意力链，显存占用常是推理引擎最主要的固定成本之一。HorizonKV 把“常驻热区”和“冷块分页”拆开：热区留在 GPU，冷块量化成 int8 后写 NVMe，查询时按块取回；16 token 一组、每组一个精确 min-max 包，查询先用上界公式过滤、再用包中点分数筛噪声跨度。</p>
+      <table class="art-table" style="margin-top:14px"><tr><th>项目</th><th>口径 / 结果（作者自测）</th></tr>
+        <tr><td>1M tokens full-attention KV</td><td>25 GiB → 10.00 MiB（2,560 倍）</td></tr>
+        <tr><td>峰值 GPU 显存 / 冷块</td><td>30.97 GiB / 10.70 GiB 存 NVMe</td></tr>
+        <tr><td>冷块主机内存</td><td>0 MiB（F_NOCACHE / posix_fadvise DONTNEED）</td></tr>
+        <tr><td>8 针检索（5%–95% 深度）</td><td>8/8 与全 KV 相同</td></tr>
+        <tr><td>4 × 256K 并发</td><td>峰值 57.25 → 32.63 GiB，full-attn KV 合计 40 MiB</td></tr>
+        <tr><td>Phase 9：64K Layer-15 单 query 读取</td><td>280.5 MiB vs FlexGen 8,192 MiB（29.2 倍更少）/ ShadowKV 1,024 MiB（3.7 倍更少）</td></tr>
+        <tr><td>prefill 256K 针（Qwen3-30B-A3B）</td><td>0/8 → 8/8，峰值 41.05 → 18.91 GiB</td></tr>
+        <tr><td>Metal int8 FlashDecoding</td><td>32 层约 0.40 ms/step</td></tr>
+      </table>
+      <p>口径：上述数字来自作者仓库的 phase8 / phase9 receipts（qwen4_35b_1m_receipt.json、phase9_groundbreaking_receipt.json），单卡、特定批大小与上下文配置；不是第三方机构复测，本刊未自行复跑。25 GiB 与 10 MiB 只针对 full-attention 的 1M 配置，不是所有模型/所有后端的通用倍数。</p>
+
+      <h3 class="art-h2">二、两种“压缩”容易混</h3>
+      <ul class="art-tl">
+        <li><b>KV 量化</b>是对整条 KV 降精度（int8/int4），压的是常驻显存，但每步读写仍走 GPU；<b>冷页分页</b>只把不常用块挪出 GPU，热区仍是全精度——两者可以叠加，不是同一件事。</li>
+        <li><b>活跃窗口</b>：每步只 attend 约 512–2,048 个热/分页 token；单步跨数万符号的综合推理需要多步，不能等同于全 KV 精度。多跳问答、跨文件代码检索在该实现中与全 KV 一致，但要单测。</li>
+        <li><b>NVMe 依赖</b>：冷块回读走磁盘，延迟与吞吐跟块大小（16 token 块 + min-max 包）、并发度和磁盘相关；它不是“零成本”，是把显存成本换成 I/O 成本。</li>
+        <li><b>接入前的基线</b>：mlx-lm 把 DeepSeek 潜变量展开成 16 个 full-attention 头后，DeepSeek-Coder-V2-Lite 在 128K 仍吃 34.56 GiB KV——这正是接入前要对比的数字，不是“开源即省”。</li>
+      </ul>
+
+      <h3 class="art-h2">三、进机房前要算的三件事</h3>
+      <ul class="art-tl">
+        <li><b>先看你的注意力架构</b>：MLX 覆盖 Llama/Qwen2/Qwen3/Mistral/Gemma、Qwen3-MoE、Qwen4-35B-A3B；PyTorch/CUDA 覆盖 DeepSeek-V2/V3、Kimi-K2 的 MLA。混合/稀疏架构是否在支持表内，决定它能不能用。</li>
+        <li><b>再测并发与长链</b>：单会话 1M 的 30.97 GiB 不能外推到多并发；4×256K 那组（32.63 GiB 峰值）更接近生产批大小，冷块回读的 P95 延迟要单独量。</li>
+        <li><b>最后定退路</b>：NVMe 型号/队列/预留、块大小与量化位宽都影响效果；上线前保留全 KV 路径做 A/B，别让分页成为唯一路径。</li>
+      </ul>
+
+      <div class="kv-box">
+        <h3>机悟视角</h3>
+        <p class="kv-sub">四条判断，别把“KV 变小”当成“推理变快”：</p>
+        <ul class="art-tl">          <li><b>25→10 MiB 只针对 full-attention 与 1M 配置</b>：先确认你的模型与后端在支持表内。</li>
+          <li><b>30.97 GiB 是总峰值</b>：含权重与运行开销，别当成纯 KV 数再乘一倍。</li>
+          <li><b>冷块换的是 I/O</b>：并发与长链要重测 P95，别用单会话数字背预算。</li>
+          <li><b>窗口 512–2,048 有边界</b>：多跳与代码检索单测，单步综合要多步推理。</li>
+        </ul>
+      </div>
+      <p class="art-src">来源：Ash Hart，HorizonKV v0.2.0（MIT，2026-12-26），GitHub ashhart/HKV；仓库 reports/phase8_qwen4_35b_1m_receipt.json 与 phase9_groundbreaking_receipt.json；LavX News 2026-12-27 转述。 本稿仅转述公开报道，不评判任何企业与产品，不构成投资建议。</p>
+      
+    </div>
+  </div>
+</section>
+
+<section class="art-pager-sec" style="padding:0;margin:22px 0 8px">
+  <div class="wrap art-wrap">
+    <nav class="art-pager" aria-label="行业动态：上一篇 / 下一篇">
+      <span class="pg pg-off">
+        <span class="pg-k">← 上一篇</span>
+        <span class="pg-t">已经是最新一篇</span>
+      </span>
+      <a class="pg next" rel="next" href="news-2026-12-27-ling-harness-terminal-agent.html" title="国产终端编码 Agent 开源：Ling-Harness 把断点放进 harness，上下文压缩不丢任务">
+        <span class="pg-k">下一篇 →</span>
+        <span class="pg-t">Agent 工程</span>
+        <span class="pg-d">2026-12-27</span>
+      </a>
+    </nav>
+    <p class="pg-all"><a href="news.html">返回行业动态列表（共 405 条）→</a></p>
+  </div>
+</section>
+
+<section id="contact" style="padding-top:8px">
+  <div class="wrap">
+    <div class="cta-band">
+      <h2>把 1M 上下文的显存账算清</h2>
+      <p>约 40 分钟，拿你的真实模型、上下文长度与并发，按同一口径算 KV Cache、量化路线与 NVMe 退路，给出显存、卡数与回退方案。</p>
+      <div class="hero" style="padding:0;background:none"><div class="cta-row" style="margin-top:0">
+        <a class="btn btn-solid" style="background:#fff;color:var(--navy)" href="contact.html" data-open="eval">约 40 分钟评估</a>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="art-cmt" id="comments">
+  <div class="wrap art-wrap">
+    <h2 class="cmt-h">留言 · 聊聊这一条</h2>
+    <p class="cmt-dek">您的看法、追问、以及同行实践里的对照——都欢迎写下来。留下邮箱或手机号，我们会回复；留言审核后公开展示在本页，精选观点我们还会写进后续动态。</p>
+    <div id="cmtList" class="cmt-list"><p class="cmt-none">正在加载留言…</p></div>
+    <form id="cmtForm" class="cmt-form" autocomplete="on">
+      <div class="cmt-row">
+        <input name="nick" maxlength="20" placeholder="昵称（可选，默认「访客」）">
+        <input name="contact" maxlength="80" placeholder="邮箱或手机（选填；希望回复请留）">
+      </div>
+      <textarea name="text" rows="4" maxlength="500" placeholder="您的留言（500 字以内）"></textarea>
+      <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+      <div class="cmt-foot">
+        <button class="btn btn-solid cmt-sub" type="submit">提交留言</button>
+        <span class="cmt-msg" role="status" aria-live="polite"></span>
+      </div>
+      <p class="cmt-pri">留言仅用于回复与联络，联系方式不会公开；详见<a href="privacy.html">隐私政策</a>。</p>
+    </form>
+  </div>
+</section>
+
+<!-- cite:begin --><section class="cite-sec"><div class="wrap"><div class="note" style="padding:14px 0 14px 14px;border-left:3px solid var(--cyan)">
+  <b>本页可引用</b>　引用或转载请保留来源链接与日期，下面两行可直接复制：
+  <div style="margin-top:8px;user-select:all">「100 万词元 KV Cache 25 GiB 压到 10 MiB：HorizonKV 开源，1M 峰值 30.97 GiB」，机悟 JAVIS，2026-12-27，https://javis.org.cn/news-2026-12-27-horizonkv-1m-kv-10mib.html</div>
+  <div style="margin-top:4px;opacity:.75">Markdown：<code>[100 万词元 KV Cache 25 GiB 压到 10 MiB：HorizonKV 开源，1M 峰值 30.97 GiB](https://javis.org.cn/news-2026-12-27-horizonkv-1m-kv-10mib.html)（机悟 JAVIS，2026-12-27）</code></div>
+</div></div></section><!-- cite:end -->
+
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <img class="logo-w" src="assets/logo_white.png" alt="甲维思 JAVIS">
+      <div class="slogan">让 AI 真正干活 · 数据不出域，单位有超脑，个人得助手。</div>
+    </div>
+    <p class="comply">本网站所述 AI 能力均为辅助、提效性质，不替代人工审核；未取得的资质不出现在对外材料中。案例信息已按合规要求脱敏：不出现客户单位名称、地域、人员与案由，脱敏后可远程演示；真实效果以远程接入演示（脱敏数据）复验。网站本身也不出域——无第三方埋点、无数据采集。转载、引用本站内容请保留来源链接（<a href="ai-usage.html">AI 抓取与引用约定</a>）；AI 训练亦开放，按约定署名即可。</p>
+    <div class="fnav"><a href="index.html">首页</a>　<a href="product.html">产品与服务</a>　<a href="training.html">模型微调/专训</a>　<a href="case-real.html">真实案例</a>　<a href="scenes.html">适用场景</a>　<a href="about.html">关于我们</a>　<a href="downloads.html">资料下载</a>　<a href="news.html">行业动态</a>　<a href="contact.html">联系我们</a>　<a href="privacy.html">隐私政策</a>　<a href="ai-usage.html">AI 抓取与引用约定</a></div>
+    <div class="bottom">
+      <div>© 2026 甲维思（上海）智能科技有限公司 · 机悟·政企超脑　|　javis.org.cn</div>
+      <div>邮箱 info@javis.org.cn</div>
+      <div>电话 186-1655-9199</div>
+    </div>
+  </div>
+</footer>
+<!-- ============ 留资弹窗 ============ -->
+<div class="mback" id="mback" role="dialog" aria-modal="true" aria-label="40 分钟评估申请">
+  <div class="mcard">
+    <button class="m-close" id="mclose" aria-label="关闭">×</button>
+<div class="lead-wrap">
+      <h3 class="lw-title" id="mtitle">约 40 分钟评估</h3>
+      <p class="lw-sub">选一条最费人的流程，看看现有设备能跑什么、要补什么、怎么验——提交后 1 个工作日内联系您；也可以直接加下方企业微信，对接更快。</p>
+      <form class="lead-form" data-kind="eval" data-api="https://api.javis.org.cn/api/lead" novalidate>
+        <div class="mf">
+          <div class="fld full"><label>公司 / 单位 / 联系人 <em>*</em></label><input class="inp" name="cc" maxlength="120" placeholder="单位名称 + 联系人姓名，如：某某科技有限公司 王经理"></div>
+          <div class="fld"><label>电话 / 微信 <em>*</em></label><input class="inp" name="pw" maxlength="40" placeholder="手机号或微信号，填一项即可"></div>
+          <div class="fld"><label>职位 <span class="hint">（选填）</span></label><input class="inp" name="title" maxlength="30" placeholder="如：信息化负责人"></div>
+          <div class="fld full"><label>简单介绍需求 <em>*</em></label><textarea class="inp" name="need" maxlength="300" placeholder="例：想把大模型部署到单位内网，做本地知识库和文书写作，约 50 人用，现有 2 台旧服务器，想先做评估……"></textarea></div>
+        </div>
+        <div class="mqr">
+          <img src="assets/QR_official.png" alt="机悟企业微信二维码">
+          <div><b>不想等？直接加企业微信聊</b><p>备注「单位 + 需求」，安排专人对接与远程接入演示。</p><span class="go">扫一扫 / 长按识别 →（点击看大图）</span></div>
+        </div>
+        <div class="fld full consent-row">
+          <label class="chk" for="mconsent"><input type="checkbox" id="mconsent" name="consent" value="1">
+            <span>我已阅读并同意<a href="privacy.html" target="_blank" rel="noopener">《隐私政策》</a>，同意贵司通过我留下的方式与我联系；我不会提交涉密信息。</span></label>
+        </div>
+        <button class="msubmit" type="submit">提交申请</button>
+        <div class="mmsg" role="status"></div>
+      </form>
+      <div class="m-okcard">
+        <div class="big">✓</div>
+        <h4>已收到您的申请</h4>
+        <p>工作人员将在 1 个工作日内与您联系。急事请直接扫码加企业微信，备注「单位 + 需求」。</p>
+        <img class="qr2" src="assets/QR_official.png" alt="机悟企业微信二维码">
+        <p><span class="go">加企业微信更快对接</span></p>
+        <button class="msubmit" type="button" data-close="ok">好的</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ============ 二维码放大 ============ -->
+<div class="zoomer" id="zoomer" role="dialog" aria-modal="true" aria-label="二维码大图">
+  <button class="z-x" id="zclose" aria-label="关闭">×</button>
+  <img id="zimg" alt="机悟企业微信二维码（放大）">
+  <div class="z-tip">机悟企业微信 · 长按 / 截图保存后扫一扫即可添加</div>
+</div>
+<nav class="appbar" role="navigation" aria-label="App 底部导航">
+  <a class="tab" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9V21h13V9"/></svg><span>首页</span></a>
+  <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
+  <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
+</nav>
+<script src="assets/site.js?v=7.1.5"></script>
+<script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
+</body>
+</html>
