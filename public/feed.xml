@@ -6,7 +6,15 @@
     <atom:link href="https://javis.org.cn/feed.xml" rel="self" type="application/rss+xml"/>
     <description>与数据安全、云端 AI 可用性、本地化部署密切相关的重大公开事件与合规解读。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Mon, 28 Dec 2026 10:10:56 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 12:39:39 +0000</lastBuildDate>
+    <item>
+      <title>Basalt 0.11 升级 A/B：Qwen4-35B-A3B 在单张 RTX 5080 上默认没变快，--spec 32 后结构化 608–645 t/s</title>
+      <link>https://javis.org.cn/news-2026-12-28-basalt-011-ab-5080.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-28-basalt-011-ab-5080.html</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 +0000</pubDate>
+      <category>本地推理 · 推理引擎</category>
+      <description>本刊在单张 RTX 5080 上对 Basalt 0.8.0 与 0.11.0 做同题 A/B：同为默认 spec=8 时升级版没有提速（JSON 结构化 584→505 t/s，−13.5%）；单卡单槽开启 --spec 32 后，结构化 608–645 t/s、对话 344–398 t/s、40K 长读预填充约 25K t/s。</description>
+    </item>
     <item>
       <title>中国人工智能法草案首次提请审议：共 6 章 81 条，建立分级分类治理机制，为行业应用留出制度空间</title>
       <link>https://javis.org.cn/news-2026-12-28-ai-law-draft-first-review.html</link>
