@@ -6,7 +6,47 @@
     <atom:link href="https://javis.org.cn/feed.xml" rel="self" type="application/rss+xml"/>
     <description>与数据安全、云端 AI 可用性、本地化部署密切相关的重大公开事件与合规解读。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sun, 27 Dec 2026 10:13:03 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 10:10:56 +0000</lastBuildDate>
+    <item>
+      <title>中国人工智能法草案首次提请审议：共 6 章 81 条，建立分级分类治理机制，为行业应用留出制度空间</title>
+      <link>https://javis.org.cn/news-2026-12-28-ai-law-draft-first-review.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-28-ai-law-draft-first-review.html</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 +0000</pubDate>
+      <category>政策 · 合规</category>
+      <description>《中华人民共和国人工智能法（草案）》12 月 28 日提请十四届全国人大常委会第二十六次会议初次审议，共 6 章 81 条，从发展、治理和国际合作等方面作出规定，提出分级分类治理机制并对“关键人工智能”治理作特别规定。</description>
+    </item>
+    <item>
+      <title>中国国产 GPU 千卡智算中心首月满载：北京移动“京芯”一期 1,500P，训练负载占 65%</title>
+      <link>https://javis.org.cn/news-2026-12-28-bj-mobile-jingxin-1500p.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-28-bj-mobile-jingxin-1500p.html</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 +0000</pubDate>
+      <category>算力 · 国产芯片</category>
+      <description>12 月 27 日摩尔线程披露，其与北京移动共建的千卡级“京芯”智算中心 11 月投运，一期采用 MTT S5000 GPU、部署 1500P AI 算力，上线首月满载，训练任务负载占比 65%，已服务教育、能源、电力、互联网等行业。</description>
+    </item>
+    <item>
+      <title>中国大模型自己设计出芯片：7 款国产 EDA 完成 55nm 加速器，等效 740.6 万门</title>
+      <link>https://javis.org.cn/news-2026-12-28-minimax-m4-eda-55nm.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-28-minimax-m4-eda-55nm.html</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 +0000</pubDate>
+      <category>芯片 · 国产 EDA</category>
+      <description>12 月 22 日 MiniMax 宣布与华大九天、概伦电子、鸿芯微纳、芯和半导体战略合作，并披露 M4 联合中科院计算所 ChipGPT 团队，用 7 款国产 EDA 工具完成一款 55nm AI 加速器的百万门级版图设计，FPGA 原型已通过验证，尚未流片。</description>
+    </item>
+    <item>
+      <title>24GB 笔记本显卡装下 1.6 万亿参数模型：北大等提出 ESPA，本地解码最高比 oMLX 快 15 倍</title>
+      <link>https://javis.org.cn/news-2026-12-28-espa-24gb-1-6t.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-28-espa-24gb-1-6t.html</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 +0000</pubDate>
+      <category>本地推理 · 端侧</category>
+      <description>北京大学 DAGroup 与莫纳什大学、UCSB 的论文 ESPA（arXiv:2612.29160）在 24GB 笔记本 GPU 上本地运行 1.6T 参数模型、12GB 手机上运行 748B 模型，规模为此前本地系统的 2.1 倍与 16 倍，解码最高比 oMLX 快 15 倍。</description>
+    </item>
+    <item>
+      <title>SK 海力士 HBM4E 提前量产：8 层 32GB、每引脚 16Gbps，能效提升 20% 以上</title>
+      <link>https://javis.org.cn/news-2026-12-28-hbm4e-8hi-16gbps.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-28-hbm4e-8hi-16gbps.html</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 +0000</pubDate>
+      <category>算力 · 存储</category>
+      <description>SK 海力士 12 月 27 日宣布完成 HBM4E 开发并启动 8 层 32GB 产品量产，较原计划提前；每引脚速率 16Gbps 以上、能效较 HBM4 提升 20% 以上，采用 32Gb 1c 工艺 DRAM、12 纳米基底裸片与先进 MR-MUF 封装。</description>
+    </item>
     <item>
       <title>100 万词元 KV Cache 25 GiB 压到 10 MiB：HorizonKV 开源，1M 峰值 30.97 GiB</title>
       <link>https://javis.org.cn/news-2026-12-27-horizonkv-1m-kv-10mib.html</link>
