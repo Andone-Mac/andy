@@ -25,7 +25,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="机悟JAVIS">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="assets/site.css?v=7.2.10">
+<link rel="stylesheet" href="assets/site.css?v=7.2.11">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
 <meta property="og:title" content="桌面双卡跑 3 个本地 AI：256K 长文解码每秒 312.8 词元、写诗每秒 59–63 词元、5 秒视频渲染 136 秒 | 机悟·政企超脑 · 甲维思 JAVIS">
@@ -168,21 +168,44 @@
           <a href="about.html#brand">品牌与定位</a>
           <a href="about.html#founder">创始人出镜</a>
           <a href="about.html#compliance">资质与合规表述</a>
-        </div>
-      </div>
-      <div class="nav-item">
-        <a href="contact.html">联系我们<span class="caret">▾</span></a>
-        <div class="nav-sub">
-          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="contact.html">联系我们 · 留言表单</a>
           <a href="downloads.html">资料下载</a>
           <a href="privacy.html">隐私政策</a>
         </div>
       </div>
+      <button type="button" class="nav-search" id="navSearch" aria-label="站内搜索" aria-expanded="false" aria-controls="ss" title="搜索本站">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg><span>搜索</span>
+      </button>
     </nav>
     <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
     <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
   </div>
 </header>
+<!-- ============ 站内搜索（覆盖层） ============ -->
+<div class="ss" id="ss" aria-hidden="true">
+  <div class="ss-box" role="search">
+    <div class="ss-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg>
+      <input class="ss-inp" id="ssInp" type="search" placeholder="搜索行业动态、产品与服务、案例、关于我们…" autocomplete="off" spellcheck="false" aria-label="站内搜索">
+      <button type="button" class="ss-x" id="ssClose" aria-label="关闭搜索">×</button>
+    </div>
+    <div class="ss-body">
+      <div class="ss-chips" id="ssChips">
+        <b>试试这些关键词</b>
+          <button type="button" class="ss-chip" data-q="本地部署">本地部署</button>
+          <button type="button" class="ss-chip" data-q="模型微调">模型微调</button>
+          <button type="button" class="ss-chip" data-q="昇腾">昇腾</button>
+          <button type="button" class="ss-chip" data-q="DeepSeek">DeepSeek</button>
+          <button type="button" class="ss-chip" data-q="RTX 5080">RTX 5080</button>
+          <button type="button" class="ss-chip" data-q="真实案例">真实案例</button>
+          <button type="button" class="ss-chip" data-q="价格">价格</button>
+          <button type="button" class="ss-chip" data-q="数据安全">数据安全</button>
+      </div>
+      <div class="ss-list" id="ssList"></div>
+      <div class="ss-msg" id="ssMsg"></div>
+    </div>
+  </div>
+</div>
 <section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-12-21</span><span class="n-tag">本地实测 · 双卡部署</span><h1 class="art-h1">桌面双卡跑 3 个本地 AI：256K 长文解码每秒 312.8 词元、写诗每秒 59–63 词元、5 秒视频渲染 136 秒</h1><p class="art-lede">12 月 21 日，JAVIS 在一台 UOS 工作站上把三个本地 AI 引擎拉通实测：RTX 5080 16G 常驻 Qwen4-35B-A3B（NVFP4），256K 长文解码中位每秒 312.8 词元；RX 7900 XTX 24G 轮转 Muse-Glimmer-1.5-30B（Q4_K＋DFlash，暖稳态每秒 59–63 词元、可收图）与 MiniMax-H3 视频产线（4 步蒸馏 5 秒片 136.0 秒、原生立体声）。三引擎全部本地自部署、数据不出门，数字取自引擎日志与服务端执行时长。</p></div></section><section class="art-sec"><div class="wrap art-wrap"><div class="art-body"><h3 class="art-h2">一、先交代家底：一台工作站、两块卡、三个引擎</h3><p>这台工作站跑 UOS 25（不可变系统），处理器 i7-14700F（28 线程），模型实体放在 D1 数据盘（1.1 TB）。双卡分工明确：RTX 5080 16G 插 PCIe Gen5 x16 主槽（CPU 直连），当模型卡，Qwen4-35B-A3B 常驻；RX 7900 XTX 24G 插 PCIe x4 电气槽（root port Gen4 x4 → Navi 10 XL 扇出），当出片卡兼显示输出，Muse 与视频产线在这张卡上互斥轮转。两张卡不抢彼此的资源，LLM 与视频产线完全隔离。</p><table class="art-table" style="margin-top:14px"><tr><th>部件</th><th>型号 / 规格</th><th>角色</th><th>关键读数（2026-12-21 快照）</th></tr><tr><td>显卡①</td><td>RTX 5080 16G，PCIe Gen5 x16 主槽（CPU 直连）</td><td>模型卡：Qwen4-35B-A3B 常驻</td><td>显存 15,029 MiB，57°C，187 W，SM 时钟 2910 MHz</td></tr><tr><td>显卡②</td><td>RX 7900 XTX 24G，PCIe x4 电气</td><td>出片卡＋显示：Muse 与视频产线轮转</td><td>Muse 引擎占 ~20,857 MiB；视频显存峰值 21.9–22.3 GB</td></tr><tr><td>处理器</td><td>i7-14700F（28 线程）</td><td>系统与任务调度</td><td>—</td></tr><tr><td>模型盘</td><td>D1 数据盘 1.1 TB</td><td>模型实体存放</td><td>视频产线资产明细见第四节</td></tr><tr><td>系统</td><td>UOS 25（不可变）</td><td>—</td><td>—</td></tr></table><ul class="art-tl"><li>Muse 与视频产线在同一张卡上互斥：引擎显存占用 ~20,857 MiB、视频峰值 21.9–22.3 GB，都逼近 24 GB 上限，所以必须轮转排期——这是设计选择，不是缺陷。</li><li>Qwen4 与视频产线完全隔离：一个在 5080、一个在 7900 XTX，互不抢占，长文阅读与出片可以各自排期。</li></ul><h3 class="art-h2">二、引擎① Qwen4-35B-A3B：256K 长文阅读，解码中位每秒 312.8 词元</h3><p>第一个引擎负责「读」。Qwen4-35B-A3B，NVFP4 量化，Basalt 0.8.0 引擎，KV 缓存同为 NVFP4（KV 池 1.8 GiB），vision 关闭（不收图），上下文 256K（262,144）硬顶——超出直接拒绝、不截断；单槽排队。</p><table class="art-table" style="margin-top:14px"><tr><th>测试窗口</th><th>预填充</th><th>解码</th><th>质量与命中率</th></tr><tr><td>2026-12-17 受控探针</td><td>22,574–24,220 tok/s</td><td>中位 312.8 / P90 377.7 / 峰值 451 tok/s</td><td>304 题质量门 223/304（73.4%）；长文 needle 6/6</td></tr><tr><td>2026-12-21 现网流量（14:24–14:25 窗口）</td><td>12,242–19,610 tok/s</td><td>197.4–336.8 tok/s</td><td>草稿接受率 53–58%；缓存命中 96.7–97.6%</td></tr></table><ul class="art-tl"><li>两组数窗口与口径不同，不混用：12-17 是受控探针，12-21 是现网流量。解码速度受草稿接受率影响，对外统一引用中位与 P90——单点峰值（451 tok/s）不代表日常水平。</li><li>256K 硬顶是硬边界：超出即拒绝请求、不做静默截断。验收前先把「最长文档＋期望输出」算一遍，看是否越过 262,144。</li><li>定位照实说：本地自部署、不是托管 API——模型、量化与上下文策略全部可配，这是「数据不出门」场景的前提。</li><li>测量方法、KV 量化对比（3.0 → 1.8 GiB）与 304 题质量门的完整过程，见本站 2026-12-17 文章《<a href="news-2026-12-17-rtx5080-kv-nvfp4.html">国产 35B 模型 256K 上下文实测：KV 池砍掉 40%，长文预填充涨到 2.4 万 token/s，vision 关了</a>》。</li></ul><h3 class="art-h2">三、引擎② Muse-Glimmer-1.5-30B：在 AMD 卡上写诗，暖稳态每秒 59–63 词元</h3><p>第二个引擎负责「写」。Muse-Glimmer-1.5-30B 标准版，INT4-Q4_K 量化加 DFlash 投机解码，跑在 llama.cpp b13532 官方预编译 Vulkan（RADV，Mesa 24.3.0）上——本地构建，非官方 ROCm 版。测量协议：400 token 七言律诗提示词，冷＋暖轮，模型档时钟（291 W / 显存时钟高档），2026-12-21 13:50–14:05。</p><table class="art-table" style="margin-top:14px"><tr><th>指标</th><th>实测值</th></tr><tr><td>暖稳态解码</td><td>59.2–62.5 tok/s</td></tr><tr><td>冷轮解码</td><td>49.4–64.7 tok/s</td></tr><tr><td>DFlash 草稿接受率</td><td>26–30%（平均长度 2.6–2.8）</td></tr><tr><td>草稿块数 n_max</td><td>6 为甜点位；n_max=15 实测 27.5 tok/s（双展开悬崖）</td></tr><tr><td>上下文</td><td>256K（262,144），SWA 分层缩减 KV；KV q8_0；FlashAttention 开</td></tr><tr><td>并发与视觉</td><td>单并发；可收图（mmproj-INT4）</td></tr><tr><td>显存占用</td><td>~20,857 MiB</td></tr><tr><td>采样</td><td>temp 1.0 / top_k 64 / top_p 0.95</td></tr></table><ul class="art-tl"><li>部署过程：模型文件 15,686,273,440 字节，从 ModelScope 国内 CDN 下载 47 分钟，入库前做字节数与 SHA-256 双校验；投机解码草稿模型（1,883,980,192 字节）同样双校验。</li><li>速度口径提醒：这是本地 Vulkan 构建加 DFlash 的结果，不要与其他构建方式或服务端数字直接对比——同一模型，不同构建、不同协议，结果不同。</li><li>可收图（mmproj-INT4）：截图、表格、示意图都能直接喂给它，这是与引擎①（vision 关闭）的能力差异。</li><li>这款模型的开源背景（Meta 12 月以 Apache 2.0 发布、单张消费显卡可跑），见本站 2026-12-19 文章《<a href="news-2026-12-19-meta-glimmer-15-local.html">Meta 开源单张消费显卡能跑的 300 亿参数模型：DeepSWE 从 4.4 到 74.1，32GB 内存装下 1M 上下文</a>》。</li></ul><h3 class="art-h2">四、引擎③ MiniMax-H3 视频产线：5 秒片 136.0 秒，原生立体声</h3><p>第三个引擎负责「渲染」。MiniMax-H3 视频生成，ComfyUI v0.49.3（ROCm 6.4，torch 2.9.0+rocm6.4，Python 3.12.14），与 Muse 共用那张 7900 XTX。原生输出 512×288 横版、每秒 24 帧、单条 5 秒（原生上限约 15 秒），H3 原生立体声——对白、音效、音乐一次联合建模；成片 MP4（H.264 + AAC）。</p><table class="art-table" style="margin-top:14px"><tr><th>资产目录</th><th>体积</th><th>采纳情况</th></tr><tr><td>diffusion_models</td><td>30 GB</td><td>fl2va w6a8（14.9 GB，主力）；ref2va w6a8（14.9 GB，参考图/首尾帧）</td></tr><tr><td>text_encoders</td><td>40 GB</td><td>qwen3vl_32b int8_convrot（25.3 GB，AMD 兼容刚需）</td></tr><tr><td>loras</td><td>6.7 GB</td><td>pi-4step（0.54 GB，草稿采纳）；pi-2step（粗剪）</td></tr><tr><td>vae</td><td>4.5 GB</td><td>video_fp16（主力）；audio_fp32</td></tr><tr><td>model_patches</td><td>4.3 GB</td><td>controlnet union 2.0 int8</td></tr></table><p>实测性能（512×288，服务端「Prompt executed in X seconds」口径）：</p><table class="art-table" style="margin-top:14px"><tr><th>配置</th><th>2 秒片（39 帧）冷 / 热</th><th>5 秒片（124 帧）冷 / 热</th><th>显存峰值</th></tr><tr><td>dense 20 步（基线）</td><td>202.0 秒 / 108.6 秒</td><td>285.7 秒 / —</td><td>21.9–22.3 GB</td></tr><tr><td>pi-4step 蒸馏</td><td>128.8 秒（半冷）/ 50.0 秒</td><td>136.0 秒 / 118.2 秒</td><td>22.1 GB</td></tr></table><ul class="art-tl"><li>采纳两项优化：① --disable-mmap 启动参数，2 秒片 dense 冷态 202.0 秒 → 161 秒（降 20%）；② pi-4step 蒸馏 LoRA，5 秒片 285.7 秒 → 136.0 秒（约 2.1 倍提速），2 秒片热态 108.6 秒 → 50.0 秒（2.17 倍）。</li><li>质量不牺牲：pi-4step 与 dense 同 seed 清晰度持平（拉普拉斯方差 253.0 vs 249.7）。</li><li>判死四条（避坑记账，操作侧经验）：ck-attention 起不来；内置 sol-attn 与 spark-attn 在 gfx1100 无编译内核；sol_vae_int8 解码挂起；--disable-fast-disk 无收益。另有社区 ops.py 补丁（#17572）无收益且显存 +1.1 GB，已回退；turbo LoRA 两个版本（v1.2 / v1.3）adaln 形状不符、无法加载。试新优化前先查判定台账，别重复踩。</li><li>产线纪律（操作侧经验）：每条片之间释放显存——释放接口是异步标志，轮询到显存回落至 ~1.5 GB 余量再提交下一条；5 秒片 dense 20 步冷态 285.7 秒，适合定稿直出，连产必须逐条腾挪。</li><li>产能排期（冷态口径）：草稿约 136 秒/条、定稿约 286 秒/条；60 秒成片＝12 条 5 秒片，约 45 分钟（草稿迭代）或 1.6 小时（定稿直出）。建议工作流：先用 4 步蒸馏迭代草稿，过审后只对入选镜头出定稿。</li><li>竖版成片路线：交付默认 1080×1920 竖版，走「短镜头出片＋后处理放大/重构图」——原生输出口径是 512×288 横版。</li></ul><h3 class="art-h2">五、三个引擎一张表：任务、速度、显存、边界</h3><table class="art-table" style="margin-top:14px"><tr><th>引擎</th><th>硬件与规格</th><th>速度（口径）</th><th>显存与边界</th></tr><tr><td>Qwen4-35B-A3B（NVFP4）</td><td>RTX 5080 16G · 256K 上下文 · vision 关</td><td>解码中位 312.8 tok/s（12-17 探针）；现网 197.4–336.8 tok/s（12-21）</td><td>15,029 MiB · 单槽排队 · 256K 硬顶拒不截断</td></tr><tr><td>Muse-Glimmer-1.5-30B（Q4_K＋DFlash）</td><td>RX 7900 XTX 24G · 256K（SWA）· 可收图</td><td>暖稳态 59.2–62.5 tok/s（12-21）</td><td>~20,857 MiB · 单并发</td></tr><tr><td>MiniMax-H3（视频）</td><td>RX 7900 XTX 24G · 512×288 · 24 帧/秒 · 立体声</td><td>5 秒片：草稿 136.0 秒、定稿 285.7 秒（冷态）</td><td>21.9–22.3 GB · 与 Muse 同卡互斥轮转</td></tr></table><ul class="art-tl"><li>读表：三个引擎任务互不重叠——读长文、写文本带图、渲染视频；显存预算都落在 16 GB 与 24 GB 消费卡内。桌面级硬件能覆盖「读、写、渲染」全链路。</li><li>边界也照实写：单槽、单并发、同卡轮转——这是桌面工作站的产能口径，不是服务器并发吞吐。要多用户并发，是另一笔账（排期、批处理、多卡）。</li><li>本文全部数字出自同一台工作站、同日实测与日志，口径逐节标注——可复核、可追溯。</li></ul></div><div class="kv-box"><h3>机悟视角</h3><p class="kv-sub">消费级双卡加本地自部署，对正在做本地 AI 选型的团队意味着什么</p><ul class="art-tl"><li>**验收先把口径写进清单**：单工作站单槽与服务端并发吞吐是两回事；验收时先钉死提示词长度、冷暖轮次与计时口径（服务端执行时长还是端到端），再谈数字。</li><li>**蒸馏提速值得专门 A/B**：4 步蒸馏约 2.1 倍提速、清晰度持平（拉普拉斯方差 253.0 vs 249.7）；但社区推荐的加速路线要在自己的卡型上逐条验证——这台机器一天判死了四条。</li><li>**双卡分工加轮转是性价比解**：主槽卡常驻、副卡轮转出片；排期纪律（每条片之间释放显存、轮询回落再提交）是产能的一部分，不是可选项。</li><li>**数据不出门是选型前提**：材料不能出场的场景，本地自部署是验收的起点——本文三个引擎证明「读、写、渲染」全链路在桌面机上能出可用数字。</li></ul></div>
 <p class="art-src">来源：JAVIS 本地实测（2026-12-21，单台工作站：UOS 25、i7-14700F、RTX 5080 16GB + RX 7900 XTX 24GB）；Qwen4-35B-A3B 数字取自 Basalt 0.8.0 引擎运行日志（2026-12-17 受控探针与 2026-12-21 现网流量两个口径，文中分别标注），Muse-Glimmer-1.5-30B 数字取自 llama.cpp b13532 Vulkan 本地构建实测（2026-12-21 13:50–14:05、400 token 提示词冷＋暖轮），MiniMax-H3 视频数字取自 ComfyUI v0.49.3 服务端执行时长口径；单工作站单槽口径，环境不同绝对值不保证复现，不构成投资建议或产品评测结论。</p></div></section>
 
@@ -294,7 +317,7 @@
   <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
   <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
 </nav>
-<script src="assets/site.js?v=7.1.5"></script>
+<script src="assets/site.js?v=7.1.6"></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
 </body>
 </html>

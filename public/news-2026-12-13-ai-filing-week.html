@@ -25,7 +25,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="机悟JAVIS">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="assets/site.css?v=7.2.10">
+<link rel="stylesheet" href="assets/site.css?v=7.2.11">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
 <meta property="og:title" content="中国 AI 合规赶档一周：西安电影制片厂一次登记 4 款、浙江备案累计 139 款，走备案还是登记看一件事 | 机悟·政企超脑 · 甲维思 JAVIS">
@@ -168,21 +168,44 @@
           <a href="about.html#brand">品牌与定位</a>
           <a href="about.html#founder">创始人出镜</a>
           <a href="about.html#compliance">资质与合规表述</a>
-        </div>
-      </div>
-      <div class="nav-item">
-        <a href="contact.html">联系我们<span class="caret">▾</span></a>
-        <div class="nav-sub">
-          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="contact.html">联系我们 · 留言表单</a>
           <a href="downloads.html">资料下载</a>
           <a href="privacy.html">隐私政策</a>
         </div>
       </div>
+      <button type="button" class="nav-search" id="navSearch" aria-label="站内搜索" aria-expanded="false" aria-controls="ss" title="搜索本站">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg><span>搜索</span>
+      </button>
     </nav>
     <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
     <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
   </div>
 </header>
+<!-- ============ 站内搜索（覆盖层） ============ -->
+<div class="ss" id="ss" aria-hidden="true">
+  <div class="ss-box" role="search">
+    <div class="ss-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg>
+      <input class="ss-inp" id="ssInp" type="search" placeholder="搜索行业动态、产品与服务、案例、关于我们…" autocomplete="off" spellcheck="false" aria-label="站内搜索">
+      <button type="button" class="ss-x" id="ssClose" aria-label="关闭搜索">×</button>
+    </div>
+    <div class="ss-body">
+      <div class="ss-chips" id="ssChips">
+        <b>试试这些关键词</b>
+          <button type="button" class="ss-chip" data-q="本地部署">本地部署</button>
+          <button type="button" class="ss-chip" data-q="模型微调">模型微调</button>
+          <button type="button" class="ss-chip" data-q="昇腾">昇腾</button>
+          <button type="button" class="ss-chip" data-q="DeepSeek">DeepSeek</button>
+          <button type="button" class="ss-chip" data-q="RTX 5080">RTX 5080</button>
+          <button type="button" class="ss-chip" data-q="真实案例">真实案例</button>
+          <button type="button" class="ss-chip" data-q="价格">价格</button>
+          <button type="button" class="ss-chip" data-q="数据安全">数据安全</button>
+      </div>
+      <div class="ss-list" id="ssList"></div>
+      <div class="ss-msg" id="ssMsg"></div>
+    </div>
+  </div>
+</div>
 <section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-12-13</span><span class="n-tag">AI 治理 · 合规准入</span><h1 class="art-h1">中国 AI 合规赶档一周：西安电影制片厂一次登记 4 款、浙江备案累计 139 款，走备案还是登记看一件事</h1><p class="art-lede">这一周，三家省级网信办接连挂出生成式 AI 服务新增名单：陕西 12 月 11 日公告 6 款完成登记，登记日期统一为 12 月 8 日，其中西安电影制片厂一家占了 4 款；浙江公告新增 9 款备案、累计已达 139 款；内蒙古新增 2 款登记。名单本身不炸眼，值得拆的是路径：这 6 款陕西服务没有一款走「备案」，全部按「调用已备案大模型的，经省网信办同意走登记」过审。对打算上线 AI 应用的中小企业，这份公告相当于一张公开的路线图。</p></div></section>
 <section class="art-sec"><div class="wrap art-wrap"><div class="art-body">
 <h3 class="art-h2">一、一周三份公告</h3><table class="art-table" style="margin-top:14px"><tr><th>地区</th><th>公告与口径</th><th>数字</th><th>名单看点</th></tr><tr><td>陕西</td><td>12-11《新增登记信息公告》，登记日期统一 12-08</td><td>新增 6 款完成登记</td><td>西安电影制片厂 4 款「影谱」系列 + 唐都科教实验教学问答 + 西安市数据局政务问答系统</td></tr><tr><td>浙江</td><td>官网公告（截至 12-08 批次）</td><td>新增 9 款备案、累计 139 款；另新增 2 款登记</td><td>备案侧含三维、水利设计、智慧安防等行业模型</td></tr><tr><td>内蒙古</td><td>12-09《登记信息公告》</td><td>新增 2 款完成登记</td><td>公告同时明确：调用已备案大模型的应用走登记即可上线</td></tr></table><ul class="art-tl"><li>陕西公告附了逐款清单：影谱-制片助手、影谱-XR 电影创作管理平台、影谱-AIGC 电影制作平台、影谱-影片分析助手（编号尾号 S0008—S0011），登记主体均为西安电影制片厂有限公司；另有西安唐都科教仪器开发的实验教学 AI 问答、西安市数据局的政务服务智能问答系统（S0012—S0013）。</li><li>登记类型在编号体系里与备案分列：按第三方登记信息库整理的规则，编号日期段带「S」的为应用登记，不带的是大模型备案——两套通道在编号层就是分开的。</li></ul><h3 class="art-h2">二、「备案」与「登记」是两扇不同的门</h3><p>《生成式人工智能服务管理暂行办法》框架下，省网信办公告把分工写得直白：<b>自研模型</b>并对外提供服务的，走备案；<b>通过 API 接口或其他方式直接调用已备案大模型</b>做应用或功能的，经省网信办同意采用登记方式，允许上线。也就是说，底层的模型已经有人备过案，企业在上面做应用，不需要重复一次模型级审查——登记材料的重心在应用自身：使用的模型名称与备案编号要公示，编号要在网站、App 显著位置标明。</p><ul class="art-tl"><li>通道选择决定了准备周期：登记路径只核应用层信息，无需提交模型训练数据来源等整套材料；但「调用方」责任没有同步减免——本站 12-07 报道过，公安部监督检查通报已明确「底层已备案」不构成应用层免责。</li><li>上线之后有两项持续义务：显著位置标备案（登记）编号；按《人工智能生成合成内容标识办法》给生成合成内容加标识——数字人出镜、AI 配音、AI 场景图都算。</li><li>公告把咨询通道也印了出来：陕西省生成式 AI 备案登记咨询受理电话 029-81770058（工作日 9:00—17:00）——合规申报不是黑箱，路径、时限、材料都有公开窗口可问。</li></ul><h3 class="art-h2">三、为什么是一家电影厂一次拿了四款</h3><ul class="art-tl"><li>四个产品连成制片全流程：制片助手管项目与流程、XR 创作管理管虚拟拍摄与场景调度、AIGC 制作管素材与画面生成、影片分析管成片复盘——从立项到成片，每个工位各挂一个「助手」。</li><li>底模早已就位：「影谱」汉语电影行业大模型 2024 年 9 月即完成中央网信办备案，按企业口径是陕西首个行业大模型；此后又落地 2 项发明专利与 15 项软著，数据集入选国家数据局高质量数据集先行先试名单。</li><li>打法可以概括成「一个行业底模 + 一串流程应用」：底模备案一次，应用按工位逐个登记——比每上一个功能重走一遍模型审查，成本低得多，这给所有垂直行业企业打了个样。</li><li>它没有讲「AI 替导演拍片」：登记清单里的产品全是接「重复的、易错的、要留痕的」活——版本管理、素材审核、成片检查，恰是监管与验收最认的那类场景。</li></ul><h3 class="art-h2">四、数字背后的大盘</h3><ul class="art-tl"><li>浙江这次把「累计 139 款」写进公告；把各省公告放到全国图景里看——截至 10 月底全国生成式 AI 服务备案 1,245 项、应用登记 955 项（本站 11 月报道口径），登记通道的存量增速正在超过备案通道。</li><li>三地公告同一周落地，且都主动写清了登记适用条件——省一级的受理口径已经趋同，「调用已备案模型 = 登记」成为默认动作。</li><li>对集成商的含义：给政企客户交付套壳应用与做行业底模，是两条完全不同的合规线；投标材料里「模型备案号」与「应用登记编号」要分栏列示。</li></ul></div><div class="kv-box"><h3>机悟视角</h3><p class="kv-sub">登记通道让「上线一个合规的 AI 应用」变成以周计的行政动作，瓶颈从审查排期挪到了企业的材料管理。</p><ul class="art-tl"><li>路径判断：调用已备案底模做应用，优先走省网信办登记通道，材料聚焦三件——引用的模型名称与备案编号、显著位置标号方案、生成内容标识实现；不必按模型备案的清单全套重做。</li><li>批量思维：像西影那样把应用按工位拆款、挂同一个已备案底模分批登记，单款材料薄、总通过率稳；一次立项时就把登记预算排进上线计划。</li><li>验收清单：上线评审加两条硬查项——编号是否真在「显著位置」（塞进「关于我们」末页不算）、AI 生成内容是否带标识；这两项在公开公告里都写明了义务。</li><li>趋势互链：本站 11-21 报道过备案提速与「四合一开闸」、12-07 报道过公安监督检查——准入端在变快、运行端在变严，两条线合起来才是 2026 年底的完整合规环境。</li></ul></div>
@@ -296,7 +319,7 @@
   <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
   <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
 </nav>
-<script src="assets/site.js?v=7.1.5"></script>
+<script src="assets/site.js?v=7.1.6"></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
 </body>
 </html>

@@ -25,7 +25,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="机悟JAVIS">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="assets/site.css?v=7.2.10">
+<link rel="stylesheet" href="assets/site.css?v=7.2.11">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
 <meta property="og:title" content="1.16GB 的「全能小钢炮」开源：韩国 Kakao 端侧模型照片语音本机读懂，量化到三分之一、图像成绩只掉 0.4 分 | 机悟·政企超脑 · 甲维思 JAVIS">
@@ -168,21 +168,44 @@
           <a href="about.html#brand">品牌与定位</a>
           <a href="about.html#founder">创始人出镜</a>
           <a href="about.html#compliance">资质与合规表述</a>
-        </div>
-      </div>
-      <div class="nav-item">
-        <a href="contact.html">联系我们<span class="caret">▾</span></a>
-        <div class="nav-sub">
-          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="contact.html">联系我们 · 留言表单</a>
           <a href="downloads.html">资料下载</a>
           <a href="privacy.html">隐私政策</a>
         </div>
       </div>
+      <button type="button" class="nav-search" id="navSearch" aria-label="站内搜索" aria-expanded="false" aria-controls="ss" title="搜索本站">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg><span>搜索</span>
+      </button>
     </nav>
     <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
     <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
   </div>
 </header>
+<!-- ============ 站内搜索（覆盖层） ============ -->
+<div class="ss" id="ss" aria-hidden="true">
+  <div class="ss-box" role="search">
+    <div class="ss-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg>
+      <input class="ss-inp" id="ssInp" type="search" placeholder="搜索行业动态、产品与服务、案例、关于我们…" autocomplete="off" spellcheck="false" aria-label="站内搜索">
+      <button type="button" class="ss-x" id="ssClose" aria-label="关闭搜索">×</button>
+    </div>
+    <div class="ss-body">
+      <div class="ss-chips" id="ssChips">
+        <b>试试这些关键词</b>
+          <button type="button" class="ss-chip" data-q="本地部署">本地部署</button>
+          <button type="button" class="ss-chip" data-q="模型微调">模型微调</button>
+          <button type="button" class="ss-chip" data-q="昇腾">昇腾</button>
+          <button type="button" class="ss-chip" data-q="DeepSeek">DeepSeek</button>
+          <button type="button" class="ss-chip" data-q="RTX 5080">RTX 5080</button>
+          <button type="button" class="ss-chip" data-q="真实案例">真实案例</button>
+          <button type="button" class="ss-chip" data-q="价格">价格</button>
+          <button type="button" class="ss-chip" data-q="数据安全">数据安全</button>
+      </div>
+      <div class="ss-list" id="ssList"></div>
+      <div class="ss-msg" id="ssMsg"></div>
+    </div>
+  </div>
+</div>
 <section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-12-13</span><span class="n-tag">端侧模型 · 多模态</span><h1 class="art-h1">1.16GB 的「全能小钢炮」开源：韩国 Kakao 端侧模型照片语音本机读懂，量化到三分之一、图像成绩只掉 0.4 分</h1><p class="art-lede">手机能不能不联网就「看懂照片、听懂语音」？12 月 11 日，韩国 Kakao 给出了一个 1.16GB 的答案：端侧全模态模型 Kanana-2-o-1.3b 开源上线 Hugging Face。它的官方演示很生活化——拍一张研学通知单，再语音问「说明天有雨，几点去哪里集合」，模型结合照片内容与语音问题给出集合时间与雨天地点。照片和语音不经过外部服务器，许可允许条件商用。对做端侧与内网场景的团队，这份「小模型全家桶」的参数分配很值得抄作业。</p></div></section>
 <section class="art-sec"><div class="wrap art-wrap"><div class="art-body">
 <h3 class="art-h2">一、包裹清单：1.5B 里装了什么</h3><table class="art-table" style="margin-top:14px"><tr><th>组件</th><th>规模</th><th>说明</th></tr><tr><td>语言模型</td><td>12.9 亿参数</td><td>基于今年早期发布的 kanana-2-1.3b-instruct</td></tr><tr><td>视觉编码器</td><td>9870 万参数</td><td>2×2 patch-merger 投影，10 月先行开源</td></tr><tr><td>音频编码器</td><td>1.22 亿参数</td><td>80ms 帧粒度，12 月初先行开源</td></tr><tr><td>发布形态</td><td>BF16 3.06GB / 4-bit 1.16GB / 草稿模型 519MB</td><td>4-bit 约为原始体积的 38%（本刊按两档体积折算）</td></tr></table><ul class="art-tl"><li>三个组件此前分批开源，这次首次打包成一个检查点；随包还发布一个约 2.59 亿参数的 dflash2 草稿模型，投机解码时先猜一串词、大模型一遍验证，官方在 A100 单用户 vLLM 场景测得加速。</li><li>量化方式：Kakao 对整体（含两个编码器）做了 QAT 量化感知训练。按其技术博客口径，相比全精度平均损失：文本 1.05 分、语音 0.66 分、图像 0.41 分；若用朴素的就近取整量化，图像项要掉 16.81 分。</li></ul><h3 class="art-h2">二、它定位的三件事</h3><ul class="art-tl"><li>多模态联合问答：照片 + 语音 + 文本一次请求内合并理解，官方示例即「拍通知单 + 语音追问」；还可用于会议纪要，区分多人对话中「谁在什么时候说了什么」，转写支持最多 7 人、20 分钟时长的会话。</li><li>实时语音：流式听写与翻译宣称在说话人讲完前就出结果。</li><li>韩语优先的成绩单：Kakao 自评 6 个领域 52 项基准中，韩语图像理解 74.1 分、韩语音频 65.6 分，均为对比模型中最高——韩语图像比 Naver 的 HyperCLOVAX-SEED-Omni-8B 高 13.1 分，韩语音频比 Krafton 的 Raon-Speech-9B 高 0.3 分。Kakao 同时注明这是其自行设定的评测项。</li></ul><h3 class="art-h2">三、没讲清的三件事</h3><ul class="art-tl"><li>「能装进手机」≠「手机上已经能跑」：Kakao 未公布支持机型清单、内存占用与生成速度；开发者社区实测指出，官方路径依赖 vLLM 0.34.0 插件（实践上即 Linux + NVIDIA 显卡），社区已跟进的 GGUF 量化版目前仅支持文本——图像与音频编码器尚未进端侧格式。</li><li>成绩的主场是韩语：基准优势建立在韩语项目上，中文与其他语言的表现未在发布中评测。</li><li>对比对象是「更大」的模型：被它压过分的 Naver 模型为 8B 级——以 1.3B 打 8B 是亮点，但不等于跨过了旗舰级的能力线。</li></ul><h3 class="art-h2">四、给端侧与内网场景的信号</h3><ul class="art-tl"><li>体积分配可以抄：全模态模型做小，关键不只是语言模型压参数，视觉/音频编码器一起量化才留得住端侧预算——「小尺寸多模态」从口号进入工程配方。</li><li>「数据不出设备」写进了产品定义：照片、录音这类最敏感的个人数据全程本机处理，对金融、政务、医疗的移动端 AI 是可直接引用的合规叙事。</li><li>亚洲大厂在同一条线上竞速：Naver、Krafton 的模型被点名对比，说明端侧全模态已是区域巨头的标配赛道，而不是单一公司的试验。</li></ul></div><div class="kv-box"><h3>机悟视角</h3><p class="kv-sub">模型「变小」的竞赛从云侧卷到端侧，1GB 级全模态权重让离线问答、本机纪要进入硬件选型可达范围。</p><ul class="art-tl"><li>选型判断线：宣称端侧的模型，验收三件套是机型适配表、内存峰值、词元/秒——Kakao 三样都没给，采购前务必在目标设备上自测，别按发布会数字立项。</li><li>格式缺口提示：现阶段多模态理解要跑 vLLM + NVIDIA GPU 路线；等社区补齐带视觉/音频编码器的 llama.cpp 格式后，纯 CPU 端侧才真正成立。</li><li>场景对照：会议纪要、实时字幕、拍图问答三个场景与企业内网/离线环境直接同构；中文环境需要先补自有语料的评测，不能引用韩语成绩单。</li><li>趋势互链：本站 12-12 报道商汤 Realita 把实时数字人压到 8 卡 768p、12-13 报道 GGUF 微调降至 8GB 显存——发布、推理、训练、端侧四条线同时「变小」，本季度私有化 AI 的最小可行配置正在快速重写。</li></ul></div>
@@ -296,7 +319,7 @@
   <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
   <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
 </nav>
-<script src="assets/site.js?v=7.1.5"></script>
+<script src="assets/site.js?v=7.1.6"></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
 </body>
 </html>

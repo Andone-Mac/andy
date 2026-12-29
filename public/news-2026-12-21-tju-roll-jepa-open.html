@@ -25,7 +25,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="机悟JAVIS">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="assets/site.css?v=7.2.10">
+<link rel="stylesheet" href="assets/site.css?v=7.2.11">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
 <meta property="og:title" content="中国高校开源 2300 万参数机器人模型：天大 Roll-JEPA 单张 5090 两小时训成，40 任务成功率 96.7% | 机悟·政企超脑 · 甲维思 JAVIS">
@@ -168,21 +168,44 @@
           <a href="about.html#brand">品牌与定位</a>
           <a href="about.html#founder">创始人出镜</a>
           <a href="about.html#compliance">资质与合规表述</a>
-        </div>
-      </div>
-      <div class="nav-item">
-        <a href="contact.html">联系我们<span class="caret">▾</span></a>
-        <div class="nav-sub">
-          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="contact.html">联系我们 · 留言表单</a>
           <a href="downloads.html">资料下载</a>
           <a href="privacy.html">隐私政策</a>
         </div>
       </div>
+      <button type="button" class="nav-search" id="navSearch" aria-label="站内搜索" aria-expanded="false" aria-controls="ss" title="搜索本站">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg><span>搜索</span>
+      </button>
     </nav>
     <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
     <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
   </div>
 </header>
+<!-- ============ 站内搜索（覆盖层） ============ -->
+<div class="ss" id="ss" aria-hidden="true">
+  <div class="ss-box" role="search">
+    <div class="ss-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg>
+      <input class="ss-inp" id="ssInp" type="search" placeholder="搜索行业动态、产品与服务、案例、关于我们…" autocomplete="off" spellcheck="false" aria-label="站内搜索">
+      <button type="button" class="ss-x" id="ssClose" aria-label="关闭搜索">×</button>
+    </div>
+    <div class="ss-body">
+      <div class="ss-chips" id="ssChips">
+        <b>试试这些关键词</b>
+          <button type="button" class="ss-chip" data-q="本地部署">本地部署</button>
+          <button type="button" class="ss-chip" data-q="模型微调">模型微调</button>
+          <button type="button" class="ss-chip" data-q="昇腾">昇腾</button>
+          <button type="button" class="ss-chip" data-q="DeepSeek">DeepSeek</button>
+          <button type="button" class="ss-chip" data-q="RTX 5080">RTX 5080</button>
+          <button type="button" class="ss-chip" data-q="真实案例">真实案例</button>
+          <button type="button" class="ss-chip" data-q="价格">价格</button>
+          <button type="button" class="ss-chip" data-q="数据安全">数据安全</button>
+      </div>
+      <div class="ss-list" id="ssList"></div>
+      <div class="ss-msg" id="ssMsg"></div>
+    </div>
+  </div>
+</div>
 <section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-12-21</span><span class="n-tag">具身智能 · 高校开源</span><h1 class="art-h1">中国高校开源 2300 万参数机器人模型：天大 Roll-JEPA 单张 5090 两小时训成，40 任务成功率 96.7%</h1><p class="art-lede">12 月 15 日，天津大学团队开源了用 JEPA 思路训练的机器人操作策略模型 Roll-JEPA。按仓库披露：单一策略在 LIBERO 基准 40 个任务上联合训练，最佳检查点在 2,000 次评测中成功 1,934 次、成功率 96.70%，一块 RTX 5090 约 2 小时训完；推理路径仅 1988 万参数，完整训练模型 2318 万，不需要 SIGReg、VICReg 这类防坍缩损失。边界先说清：96.7% 是仿真基准成绩，非真机。</p></div></section>
 <section class="art-sec"><div class="wrap art-wrap"><div class="art-body"><h3 class="art-h2">一、成绩卡</h3><ul class="art-tl"><li><b>40 任务 96.70%</b>：在 LIBERO-Goal、LIBERO-Spatial、LIBERO-Object、LIBERO-Long 四套件共 40 个任务上联合训练单一策略，最佳检查点在 2,000 次评测（每任务 50 试次）中成功 1,934 次（本刊核对：1934 ÷ 2000 = 96.70%）</li><li><b>单张 RTX 5090 约 2 小时</b>：整轮训练在一块消费级显卡上完成</li><li><b>2300 万参数量级</b>：推理路径仅 19.88M 参数；加上只在训练期使用的预测器，完整训练模型 23.18M</li><li><b>代码完整开源</b>：仓库 12 月 15 日建立，含训练脚本、并行评测脚本与 LIBERO 数据准备说明</li></ul><h3 class="art-h2">二、两千万参数怎么够用</h3><p>Roll-JEPA 的做法是把较长的预测时域切成若干段短转移：共享预测器用连续分组的专家动作推进视觉表征，只把最后一段预测与编码后的未来观测做对比。联合嵌入预测架构（JEPA）的两个分支共用同一个可训练编码器，预测损失的梯度直达两端——不需要 EMA 目标网络，也不需要停梯度操作；同时共享动作头在训练窗口两端做动作监督，靠「保住对控制有用的表征区分度」天然防坍缩，因此训练不用 SIGReg、VICReg 这类专门防坍缩损失。推理时只吃手腕相机图像、末端位姿和任务 ID 三样输入，预测器整个丢掉——这是策略能压到两千万参数的直接原因。</p><h3 class="art-h2">三、团队自报的消融与边界</h3><p>据团队在开源视频简介中披露的消融：骨干全程冻结最好成绩 93.50%，解冻微调后再高 3.2 个百分点（本刊核算：93.50% + 3.2 = 96.70%，与总成绩自洽）；去掉未来状态预测后最好 95.40%。三个数字放在一起，说明大头收益来自「短时域因子化＋动作监督」的结构本身，微调只是补最后一小截。要同时写进台账的边界有两条：其一，96.7% 是仿真基准 LIBERO 的成绩，团队未提供真机成功率；其二，评测协议是 40 任务联合训练、每任务 50 试次，与按单任务分别训练的方法直接对比要谨慎。</p><h3 class="art-h2">四、为什么值得政企技术台账记一笔</h3><p>这不是孤立事件：武汉大学等多机构团队 12 月中旬只花 1.5 个 GPU 小时就让现成视觉模型「看懂」360 度全景并开源，登上 Hugging Face 论文日榜第一（本站 12 月 20 日报道）；12 月 19 日前后，Loyal 把 350 亿参数智能体模型压进 16GB 存储（本站当日报道）。小参数、消费级显卡、小时级训练——高校与小团队正把前沿方向的复现成本压到桌面级。对政企内网，这意味着「先在自有数据上试一轮」不再是预算问题，而是排期问题。</p></div><div class="kv-box"><h3>机悟视角</h3><p class="kv-sub">一块消费级显卡 2 小时训完一个机器人策略——具身智能的试错成本，正在压到软件项目试跑的量级。</p><ul class="art-tl"><li><b>试错成本进入小时级</b>：单卡 2 小时完成一次策略迭代，产线内网完全养得起「每周重训一次」的例行实验，不必再排队等算力</li><li><b>仿真成绩不等于真机成绩</b>：引用这类数字做采购论证时，要求供应商给真机映射数据，仿真成功率不能当交付承诺</li><li><b>2000 万参数意味着策略进边缘</b>：推理输入只要手腕相机图像、末端位姿与任务 ID，策略模型可下沉到机器人本体，现场闭环的算力门槛显著下降</li><li><b>可复现是第一关</b>：学术开源先看仓库是否带训练、评测与数据准备脚本——该项目三者齐备，可直接安排复测</li></ul></div>
 <p class="art-src">来源：GitHub 仓库 teee000/Roll-JEPA（12 月 15 日建立，作者标注天津大学 5 人团队）；该团队开源配套视频简介（12 月 21 日，消融数据来源）。评测为仿真基准 LIBERO、每任务 50 试次，非真机结果； 本文仅转述公开报道，不评判任何企业与产品，不构成投资建议。</p></div></section>
@@ -295,7 +318,7 @@
   <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
   <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
 </nav>
-<script src="assets/site.js?v=7.1.5"></script>
+<script src="assets/site.js?v=7.1.6"></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
 </body>
 </html>

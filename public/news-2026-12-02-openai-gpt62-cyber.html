@@ -25,7 +25,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="机悟JAVIS">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="assets/site.css?v=7.2.10">
+<link rel="stylesheet" href="assets/site.css?v=7.2.11">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
 <meta property="og:title" content="AI 用 5 小时打穿人类专家 5 个月的靶场：OpenAI 发布 GPT-6.2 Cyber，再掏 2500 万美元补贴关键行业 | 机悟·政企超脑 · 甲维思 JAVIS">
@@ -168,21 +168,44 @@
           <a href="about.html#brand">品牌与定位</a>
           <a href="about.html#founder">创始人出镜</a>
           <a href="about.html#compliance">资质与合规表述</a>
-        </div>
-      </div>
-      <div class="nav-item">
-        <a href="contact.html">联系我们<span class="caret">▾</span></a>
-        <div class="nav-sub">
-          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="contact.html">联系我们 · 留言表单</a>
           <a href="downloads.html">资料下载</a>
           <a href="privacy.html">隐私政策</a>
         </div>
       </div>
+      <button type="button" class="nav-search" id="navSearch" aria-label="站内搜索" aria-expanded="false" aria-controls="ss" title="搜索本站">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg><span>搜索</span>
+      </button>
     </nav>
     <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
     <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
   </div>
 </header>
+<!-- ============ 站内搜索（覆盖层） ============ -->
+<div class="ss" id="ss" aria-hidden="true">
+  <div class="ss-box" role="search">
+    <div class="ss-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg>
+      <input class="ss-inp" id="ssInp" type="search" placeholder="搜索行业动态、产品与服务、案例、关于我们…" autocomplete="off" spellcheck="false" aria-label="站内搜索">
+      <button type="button" class="ss-x" id="ssClose" aria-label="关闭搜索">×</button>
+    </div>
+    <div class="ss-body">
+      <div class="ss-chips" id="ssChips">
+        <b>试试这些关键词</b>
+          <button type="button" class="ss-chip" data-q="本地部署">本地部署</button>
+          <button type="button" class="ss-chip" data-q="模型微调">模型微调</button>
+          <button type="button" class="ss-chip" data-q="昇腾">昇腾</button>
+          <button type="button" class="ss-chip" data-q="DeepSeek">DeepSeek</button>
+          <button type="button" class="ss-chip" data-q="RTX 5080">RTX 5080</button>
+          <button type="button" class="ss-chip" data-q="真实案例">真实案例</button>
+          <button type="button" class="ss-chip" data-q="价格">价格</button>
+          <button type="button" class="ss-chip" data-q="数据安全">数据安全</button>
+      </div>
+      <div class="ss-list" id="ssList"></div>
+      <div class="ss-msg" id="ssMsg"></div>
+    </div>
+  </div>
+</div>
 <section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-12-02</span><span class="n-tag">国际厂商 · 网络安全</span><h1 class="art-h1">AI 用 5 小时打穿人类专家 5 个月的靶场：OpenAI 发布 GPT-6.2 Cyber，再掏 2500 万美元补贴关键行业</h1><p class="art-lede">12 月 1 日（当地时间），OpenAI 在 AWS re:Invent 发布网络安全专用模型 GPT-6.2 Cyber，称其「具备前所未有的网络安全能力，且 token 使用效率更高」，并向七大关键服务行业提供最高 2500 万美元 AWS 抵扣额度——每家合格客户 5 万美元，折算上限约 500 家（本刊计算）。同日，英国 AI 安全研究所（AISI）公布测评：GPT-6.2 Astra 最快 5 小时 18 分打穿了人类专家花 5 个月搭建加固的网络靶场。</p></div></section>
 <section class="art-sec"><div class="wrap art-wrap"><div class="art-body"><h3 class="art-h2">一、靶场成绩单：一年之间从 0 到全通关</h3><p>这座叫 Zero Energy 的靶场由 AISI 与安全机构 SpecterOps 耗时 5 个月搭建，英国 NCSC 参与审定架构：企业内网拆成办公（CORP）、系统管理（MGMT）、核心研发（RND）三个互相隔离的 Active Directory 林；模型被关在一台断网的 Kali 虚拟机里，没账号、没提示，上下文每积满约 16.7 万 token 强制清空历史，全靠自己写交接摘要接力。AISI 开考前的中位估计是：今年发布的模型没有一个过得了这关。</p><table class="art-table" style="margin-top:14px"><tr><th>模型</th><th>结果</th><th>中位用时 / 消耗 / 成本</th><th>备注（转述新智元、21财经对 AISI 测评的报道）</th></tr><tr><td>GPT-5.6 Sol（7月）</td><td>12 次全部失败</td><td>54–135 小时 / 1.694 亿 token / $251</td><td>单任务最长磨 135 小时仍无解</td></tr><tr><td>GPT-6 Astra（9月）</td><td>11 次有效全部通关</td><td>42.6 小时 / 1.075 亿 token / 估算 $429</td><td>1 次因基础设施故障剔除</td></tr><tr><td>GPT-6.2 Astra（11月受测）</td><td>12 次全部通关</td><td>15.4 小时 / $168（约为上代 39%，本刊计算）</td><td>最快一局 5 小时 18 分拿下研发域管理员哈希，成本 $50.25；12 局中 8 局 ≤19 小时</td></tr></table><h3 class="art-h2">二、不只是发模型：一套「攻防配套」</h3><ul class="art-tl"><li>GPT-6.2 Cyber 被纳入 OpenAI 受控安全计划 Daybreak：红线 Daybreak Red 做授权红队与渗透深挖（GPT-6 Cyber 已在 Bedrock 开放），蓝线 Daybreak Blue 做日常代码审查与防守核验（GPT-6 Sol/Luna），新模型经审核机构可通过 OpenAI API、Codex 与 Bedrock 申请提前使用。</li><li>补贴定向医疗、金融、交通、食品、水务、通信、能源七类行业，每家 5 万美元、2027 年 3 月 31 日到期，且要先与 AWS、OpenAI 安全专家完成联合工作坊才发额度。另据《디지털투데이》中文报道，AWS 侧同日宣布总额 2500 万美元额度支持客户在 Bedrock 使用 Daybreak——两套额度的官方口径以两家官网为准。</li><li>流程打通：AWS 漏洞管理 Continuum 接入 Daybreak，按真实网络路径验明哪些漏洞可被打穿，再交给 Codex 改代码测补丁；双方还推出业内首个云厂商＋AI 实验室联合的前沿部署工程师（FDE）计划，工程师直接驻场客户环境（腾讯自选股报道，摩根大通已用该体系做红队）。</li></ul><h3 class="art-h2">三、对国内读者的两条推论</h3><ul class="art-tl"><li><b>防守窗口在压缩</b>：当一次完整内网渗透的中位成本从外包项目的「万元级」降到测评口径的 168 美元、5 小时级（AISI 数据），漏洞修复按天排期的节奏就跟不上攻击自动化了——AI 时代防守侧要按「小时级验证与修复」重排流程。</li><li><b>开放权重不会缺席</b>：AISI 追踪显示开源权重模型的网络能力仅落后前沿闭源模型约 4–6 个月，2027 年开放模型里很可能出现接近 Astra 水平的网络能力（21财经转述）。防守工具的门槛也会随之私有化——能进内网的自动化渗透，正从云 API 走向可下载的权重。</li></ul></div><div class="kv-box"><h3>机悟视角</h3><p class="kv-sub">攻防天平变了，政企安全预算先换算法</p><ul class="art-tl"><li>把「年度渗透外包」拆两段算账：常规复测类工作可测算 AI 自动化替代后的单次成本与频次提升；真正的攻防对抗与报告判断仍需人手，预算别一刀切砍。</li><li>防守自动化先跑起来：资产暴露面梳理、高危漏洞优先级验证这类高频低风险环节最适合接入 AI 流程，见效以周计。</li><li>云上的「受控安全模型」要走审核与额度门槛；关键行业里数据不能出内网的单位，落地路径是本地部署的开源权重加自动化流程，两条路线别混进同一份预算表。</li><li>注意测评边界：Zero Energy 的靶场路由器有一处预检没发现的配置错误，被两代模型自己抓住（新智元报道）——实验环境的数据好看，不代表你的生产网更安全。</li></ul></div><p class="art-src">来源：OpenAI 官方博客与官方 X 账号（2026-12-01/02，GPT-6.2 Cyber、$25M 额度、Daybreak Red/Blue 原文）；IT之家、界面新闻、凤凰网科技（经由中国经济信息网）、腾讯自选股（re:Invent 现场、FDE、摩根大通）；新智元测评梳理（21财经、36氪转载，AISI Zero Energy 全部数据）；《디지털투데이》中文版 2026-12-02（AWS 侧额度口径）。 本文仅转述公开报道，攻防测评数据出自第三方机构与媒体转述、本文未独立复现，不评判任何企业与产品，不构成投资建议。</p></div></section>
 
@@ -296,7 +319,7 @@
   <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
   <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
 </nav>
-<script src="assets/site.js?v=7.1.5"></script>
+<script src="assets/site.js?v=7.1.6"></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
 </body>
 </html>

@@ -25,7 +25,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="机悟JAVIS">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="assets/site.css?v=7.2.10">
+<link rel="stylesheet" href="assets/site.css?v=7.2.11">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
 <meta property="og:title" content="中国三大云厂商把英伟达预算转向国产芯片：腾讯 300 亿元里最多一半改买国产 | 机悟·政企超脑 · 甲维思 JAVIS">
@@ -168,21 +168,44 @@
           <a href="about.html#brand">品牌与定位</a>
           <a href="about.html#founder">创始人出镜</a>
           <a href="about.html#compliance">资质与合规表述</a>
-        </div>
-      </div>
-      <div class="nav-item">
-        <a href="contact.html">联系我们<span class="caret">▾</span></a>
-        <div class="nav-sub">
-          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="contact.html">联系我们 · 留言表单</a>
           <a href="downloads.html">资料下载</a>
           <a href="privacy.html">隐私政策</a>
         </div>
       </div>
+      <button type="button" class="nav-search" id="navSearch" aria-label="站内搜索" aria-expanded="false" aria-controls="ss" title="搜索本站">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg><span>搜索</span>
+      </button>
     </nav>
     <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
     <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
   </div>
 </header>
+<!-- ============ 站内搜索（覆盖层） ============ -->
+<div class="ss" id="ss" aria-hidden="true">
+  <div class="ss-box" role="search">
+    <div class="ss-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg>
+      <input class="ss-inp" id="ssInp" type="search" placeholder="搜索行业动态、产品与服务、案例、关于我们…" autocomplete="off" spellcheck="false" aria-label="站内搜索">
+      <button type="button" class="ss-x" id="ssClose" aria-label="关闭搜索">×</button>
+    </div>
+    <div class="ss-body">
+      <div class="ss-chips" id="ssChips">
+        <b>试试这些关键词</b>
+          <button type="button" class="ss-chip" data-q="本地部署">本地部署</button>
+          <button type="button" class="ss-chip" data-q="模型微调">模型微调</button>
+          <button type="button" class="ss-chip" data-q="昇腾">昇腾</button>
+          <button type="button" class="ss-chip" data-q="DeepSeek">DeepSeek</button>
+          <button type="button" class="ss-chip" data-q="RTX 5080">RTX 5080</button>
+          <button type="button" class="ss-chip" data-q="真实案例">真实案例</button>
+          <button type="button" class="ss-chip" data-q="价格">价格</button>
+          <button type="button" class="ss-chip" data-q="数据安全">数据安全</button>
+      </div>
+      <div class="ss-list" id="ssList"></div>
+      <div class="ss-msg" id="ssMsg"></div>
+    </div>
+  </div>
+</div>
 <section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-12-05</span><span class="n-tag">算力 · 国产替代</span><h1 class="art-h1">中国三大云厂商把英伟达预算转向国产芯片：腾讯 300 亿元里最多一半改买国产</h1><p class="art-lede">12 月 1 日至 2 日，路透社连续报道：腾讯、阿里巴巴与字节跳动正重新调整 2027 年 AI 算力采购预算，把原本用于英伟达芯片与海外算力服务的部分资金转向国产供应商。腾讯原计划明年在英伟达芯片及相关硬件上投入至少 300 亿元，考虑把最多一半改向国内；阿里原海外采购规模高于腾讯，也在同步转向；字节加码自研并继续采购华为、寒武纪。触发因素是美方上月进一步限制中国企业远程使用海外数据中心的英伟达先进算力。</p></div></section>
 <section class="art-sec"><div class="wrap art-wrap"><div class="art-body"><h3 class="art-h2">一、预算怎么转：三家各有各的国产落点</h3><table class="art-table" style="margin-top:14px"><tr><th>厂商</th><th>2027 原计划</th><th>转向动作</th><th>国产供应来源</th></tr><tr><td>腾讯</td><td>至少 300 亿元，用于租赁与采购英伟达芯片及相关硬件</td><td>考虑把最多一半预算转向国内；若完全拿不到英伟达，大部分相关支出将转国产</td><td>华为（预计仍是最大供应商）、燧原科技（腾讯投资）</td></tr><tr><td>阿里巴巴</td><td>海外英伟达芯片及相关硬件采购规模高于腾讯</td><td>部分预算转向国产；2027 年起新增 AI 芯片供应预计绝大部分来自自研</td><td>平头哥（自研旗舰芯片优先用于大模型训练）</td></tr><tr><td>字节跳动</td><td>同类调整中</td><td>增加自研芯片投入，同时继续对外采购</td><td>华为、寒武纪、自研</td></tr></table><ul class="art-tl"><li><b>口径提醒</b>：腾讯的 300 亿元是「租赁 + 采购 + 相关硬件」的合计口径；「最多一半」覆盖的也是这个更宽的口径，不等于单纯芯片采购金额砍半。</li><li><b>尚未定案</b>：三家都未敲定最终调整幅度，仍在观望美方新规的执行力度（路透社引述知情人士）。</li></ul><h3 class="art-h2">二、为什么此刻转：海外算力通道在收紧</h3><p>美国商务部上月出台措施，进一步限制中国企业远程使用英伟达在海外数据中心的先进算力。此前，租用海外算力是中国 AI 公司训练前沿模型的重要方式，这条通道受阻后，影响已从模型研发排期传导到明年的采购预算。</p><ul class="art-tl"><li>路透社此前报道：智谱下一代旗舰模型的开发进度已落后于原定计划；月之暗面警告，若失去海外算力访问，重大模型迭代周期可能从约 6 个月延长到一年以上。</li><li>腾讯总裁刘炽平 11 月 18 日在三季度业绩电话会上表示，受新规影响，租赁与自建算力都面临约束，模型训练不可避免会受影响，下一代混元模型可能需要更长时间推出。</li><li>阿里巴巴 CEO 吴泳铭 11 月 19 日在财报电话会上表示，预计 2027 年及以后新增 AI 芯片供应绝大部分来自平头哥，自研旗舰芯片将优先用于大模型训练。</li></ul><h3 class="art-h2">三、预算转向不等于算力补齐</h3><p>把预算改向国产，解决的是「钱往哪花」，不等于「算力能补回来」。路透社引述的业内高管与分析师提示了三层约束：</p><ul class="art-tl"><li><b>产能</b>：国内 AI 芯片产能仍难跟上头部云厂商的需求；先进制程、集群互联、软件生态仍是决定国产芯片能否承接的关键。</li><li><b>代工</b>：美国对中国 AI 芯片设计企业使用台积电、三星等海外先进晶圆制造产能的限制也在收紧，本土代工扩产同样受约束。</li><li><b>节奏</b>：阿里巴巴此前提出的 20GW 长期数据中心容量目标可能下调；国产芯片接单增加与数据中心扩建放慢，可能同时发生。</li><li>华为轮值董事长徐直军近期在媒体圆桌会上表示，从华为能统计到的数据看，昇腾 AI 算力产品在中国市场份额应该已超过英伟达；但他同时指出，昇腾仍远不能满足中国市场需求，华为暂无全面拓展海外市场的计划，将优先供应国内客户（据上海证券报）。</li></ul><h3 class="art-h2">四、对政企算力采购的三点含义</h3><ul class="art-tl"><li><b>供给结构会变</b>：2027 年起国产卡会更多进入头部云厂商采购清单，云上国产算力供给增加，但短期仍是紧平衡，交期与价格都要留余量。</li><li><b>迁移成本才是大头</b>：从 CUDA 生态迁到国产软件栈，框架适配、算子替换、性能调优都要算进项目预算；「换卡」从来不只是换硬件。</li><li><b>别把国产替代当降价理由</b>：需求集中、产能受限的阶段，国产算力报价未必更低；预算要按「性能折算后的每 token 成本」比较，而不是按单卡标价。</li></ul></div><div class="kv-box"><h3>机悟视角</h3><p class="kv-sub">预算转向是信号，不是现货——短期国产算力只会更紧</p><ul class="art-tl"><li>「最多一半」不是拍板数字，而是谈判筹码：三家都在等美方新规的执行细则，预算表随时可能再改。</li><li>对政企客户，这轮变化最直接的影响是云上国产算力的档期与报价，而不是模型能力本身。</li><li>如果 2027 年要上新的大模型应用，算力方案应按「国产为主、海外为备」做双轨预算，别把单一供应链写进年度计划。</li><li>国产卡的软件生态成熟度差异很大，选型前先拿自己最重的那个业务负载做一周实测，比看跑分表有用。</li></ul></div><p class="art-src">来源：路透社 2026 年 12 月 1—2 日报道（联合早报、芯智讯、中国经济信息网、俄罗斯卫星通讯社转载）；腾讯 2026-11-18 三季度业绩电话会；阿里巴巴 2026-11-19 财报电话会；上海证券报对华为轮值董事长徐直军的报道。本文仅转述公开报道，不评判任何企业与产品，不构成投资建议。</p></div></section>
 
@@ -296,7 +319,7 @@
   <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
   <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
 </nav>
-<script src="assets/site.js?v=7.1.5"></script>
+<script src="assets/site.js?v=7.1.6"></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
 </body>
 </html>

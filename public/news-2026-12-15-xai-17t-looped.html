@@ -25,7 +25,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="机悟JAVIS">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="assets/site.css?v=7.2.10">
+<link rel="stylesheet" href="assets/site.css?v=7.2.11">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
 <meta property="og:title" content="马斯克称 1.7 万亿参数模型反超自家 2.5 万亿：参数少约三分之一，1.8T 循环版在训，无外部基准 | 机悟·政企超脑 · 甲维思 JAVIS">
@@ -168,21 +168,44 @@
           <a href="about.html#brand">品牌与定位</a>
           <a href="about.html#founder">创始人出镜</a>
           <a href="about.html#compliance">资质与合规表述</a>
-        </div>
-      </div>
-      <div class="nav-item">
-        <a href="contact.html">联系我们<span class="caret">▾</span></a>
-        <div class="nav-sub">
-          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="contact.html">联系我们 · 留言表单</a>
           <a href="downloads.html">资料下载</a>
           <a href="privacy.html">隐私政策</a>
         </div>
       </div>
+      <button type="button" class="nav-search" id="navSearch" aria-label="站内搜索" aria-expanded="false" aria-controls="ss" title="搜索本站">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg><span>搜索</span>
+      </button>
     </nav>
     <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
     <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
   </div>
 </header>
+<!-- ============ 站内搜索（覆盖层） ============ -->
+<div class="ss" id="ss" aria-hidden="true">
+  <div class="ss-box" role="search">
+    <div class="ss-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg>
+      <input class="ss-inp" id="ssInp" type="search" placeholder="搜索行业动态、产品与服务、案例、关于我们…" autocomplete="off" spellcheck="false" aria-label="站内搜索">
+      <button type="button" class="ss-x" id="ssClose" aria-label="关闭搜索">×</button>
+    </div>
+    <div class="ss-body">
+      <div class="ss-chips" id="ssChips">
+        <b>试试这些关键词</b>
+          <button type="button" class="ss-chip" data-q="本地部署">本地部署</button>
+          <button type="button" class="ss-chip" data-q="模型微调">模型微调</button>
+          <button type="button" class="ss-chip" data-q="昇腾">昇腾</button>
+          <button type="button" class="ss-chip" data-q="DeepSeek">DeepSeek</button>
+          <button type="button" class="ss-chip" data-q="RTX 5080">RTX 5080</button>
+          <button type="button" class="ss-chip" data-q="真实案例">真实案例</button>
+          <button type="button" class="ss-chip" data-q="价格">价格</button>
+          <button type="button" class="ss-chip" data-q="数据安全">数据安全</button>
+      </div>
+      <div class="ss-list" id="ssList"></div>
+      <div class="ss-msg" id="ssMsg"></div>
+    </div>
+  </div>
+</div>
 <section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-12-15</span><span class="n-tag">模型架构 · 传闻标注</span><h1 class="art-h1">马斯克称 1.7 万亿参数模型反超自家 2.5 万亿：参数少约三分之一，1.8T 循环版在训，无外部基准</h1><p class="art-lede">参数规模的军备竞赛，正在被「架构效率」的说法接棒——尽管这次给出数字的还是最擅长喊话的那位。12 月 14 日，马斯克回复 AI 研究员 Elie Bakouch 时称：未发布的 1.7 万亿参数模型「明显胜过」2.5 万亿参数的 Grok 4.8，即将推出的 1.8T「循环（looped）」版「显然会比 1.7T 好得多」。没有公开基准、没有评测机构、没有时间表，以下每个数字都应按「据报道的自述」采信。</p></div></section>
 <section class="art-sec"><div class="wrap art-wrap"><div class="art-body">
 <h3 class="art-h2">一、这条说法的完整链条</h3><ul class="art-tl"><li>2.5T 的 Grok 4.8 自 9 月 13 日宣布训练以来因 SpaceXSI 用 C++ 重构整个训练栈已推迟数月，截至 12 月初仍处于有限测试，官方开发者文档里旗舰仍是 Grok 4.7。</li><li>马斯克 12 月 14 日称 1.7T 是「迄今为止最好的模型」——参数量比 2.5T 少约三分之一（本刊计算：(2.5−1.7)÷2.5＝32%），若说法成立，差距来自架构、训练方法或数据质量。</li><li>AI 研究员 elie 补充的细节：1.8T 模型训练到约一半时，损失值已优于 1.7T 训练完的最终成绩，NLL 降到 0.398；马斯克称「我们正处于奇点期」。</li><li>旁证一条：数日前 SpaceX Super Intelligence 刚为另一款未发布模型 Grok 1.6T 公布欧盟《AI 法案》训练数据摘要（12 月 11 日）——超 10 万亿文本 token、逾 10 亿张图片、音频视频各超 100 万小时。训练是真的，成绩还没有第三方分数。</li></ul><h3 class="art-h2">二、「循环」是什么：行业都在同一个方向</h3><p>循环 Transformer 让数据反复穿过同一组网络层，每轮对输出再打磨一遍；因为各轮共用同一套权重，模型可以用较小规模逼近更大系统的表现。这不是 xAI 独创：据 IT之家梳理，OpenAI 的 GPT-6 Astra 开启这一浪潮，智谱 GLM-5.4 已采用循环层（官方称 7500 亿参数取得据称媲美 2 万亿至 3 万亿参数模型的表现），外界还猜测 Anthropic 的 Model 7 同样如此（本站 12-12 曾报道其增速线索）。DeepSeek、Kimi 等厂商也各有「小激活量、大总参数」的 MoE 变体在跑。架构效率正在成为参数墙之后的第二条赛道。</p><h3 class="art-h2">三、还没被证实的，都列在这里</h3><table class="art-table" style="margin-top:14px"><tr><th>事项</th><th>截至发稿状态</th></tr><tr><td>1.7T / 1.8T 发布时间</td><td>未公布</td></tr><tr><td>外部基准与第三方评测</td><td>无——xAI 未发布独立基准，外部评估机构亦无数据</td></tr><tr><td>API 可用性</td><td>不可用，开发者文档旗舰仍为 Grok 4.7</td></tr><tr><td>稠密还是 MoE、激活参数</td><td>未披露</td></tr></table></div><div class="kv-box"><h3>机悟视角</h3><p class="kv-sub">对采购方来说，跑分没出来的新闻只有一个用处：确认行业把力气从「堆参数」挪到了「提效率」——这条趋势和显存价格一样实在。</p><ul class="art-tl"><li><b>成本账跟着架构走</b>若循环架构 + 小激活量持续兑现「更小打更大」，推理侧的显存与单卡部署门槛会同步下降——政企评估 TCO 时该把「同代架构的显存需求曲线」列为比参数榜更重要的变量。</li><li><b>自述数字隔离存放</b>厂商创始人社交媒体发言没有第三方基准时，内部选型文档应标注「据报道/未证实」，等公开分数落地再进对照表——这条纪律对所有厂商一体适用。</li><li><b>本地侧早有关联证据</b>「少参数追平多参数」在消费级硬件上已被反复验证（本站多篇本地实测稿即属此类）：企业私有化选型优先验证当前能落地的小模型组合，而不是等 2T 级巨无霸。</li><li><b>训练栈重写的代价</b>Grok 4.8 因 C++ 重构推迟数月——大改底层软件栈的时间成本连头部公司都躲不开；政企自建推理平台排期时，把栈级重构单独留缓冲。</li></ul></div>
@@ -296,7 +319,7 @@
   <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
   <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
 </nav>
-<script src="assets/site.js?v=7.1.5"></script>
+<script src="assets/site.js?v=7.1.6"></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
 </body>
 </html>

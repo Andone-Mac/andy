@@ -25,7 +25,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="机悟JAVIS">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="assets/site.css?v=7.2.10">
+<link rel="stylesheet" href="assets/site.css?v=7.2.11">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
 <meta property="og:title" content="350 亿参数装进 16GB：三值开源模型 Pack of Pups 瘦身 6.9 倍，智能体成绩保留 96% | 机悟·政企超脑 · 甲维思 JAVIS">
@@ -168,21 +168,44 @@
           <a href="about.html#brand">品牌与定位</a>
           <a href="about.html#founder">创始人出镜</a>
           <a href="about.html#compliance">资质与合规表述</a>
-        </div>
-      </div>
-      <div class="nav-item">
-        <a href="contact.html">联系我们<span class="caret">▾</span></a>
-        <div class="nav-sub">
-          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="contact.html">联系我们 · 留言表单</a>
           <a href="downloads.html">资料下载</a>
           <a href="privacy.html">隐私政策</a>
         </div>
       </div>
+      <button type="button" class="nav-search" id="navSearch" aria-label="站内搜索" aria-expanded="false" aria-controls="ss" title="搜索本站">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg><span>搜索</span>
+      </button>
     </nav>
     <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
     <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
   </div>
 </header>
+<!-- ============ 站内搜索（覆盖层） ============ -->
+<div class="ss" id="ss" aria-hidden="true">
+  <div class="ss-box" role="search">
+    <div class="ss-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg>
+      <input class="ss-inp" id="ssInp" type="search" placeholder="搜索行业动态、产品与服务、案例、关于我们…" autocomplete="off" spellcheck="false" aria-label="站内搜索">
+      <button type="button" class="ss-x" id="ssClose" aria-label="关闭搜索">×</button>
+    </div>
+    <div class="ss-body">
+      <div class="ss-chips" id="ssChips">
+        <b>试试这些关键词</b>
+          <button type="button" class="ss-chip" data-q="本地部署">本地部署</button>
+          <button type="button" class="ss-chip" data-q="模型微调">模型微调</button>
+          <button type="button" class="ss-chip" data-q="昇腾">昇腾</button>
+          <button type="button" class="ss-chip" data-q="DeepSeek">DeepSeek</button>
+          <button type="button" class="ss-chip" data-q="RTX 5080">RTX 5080</button>
+          <button type="button" class="ss-chip" data-q="真实案例">真实案例</button>
+          <button type="button" class="ss-chip" data-q="价格">价格</button>
+          <button type="button" class="ss-chip" data-q="数据安全">数据安全</button>
+      </div>
+      <div class="ss-list" id="ssList"></div>
+      <div class="ss-msg" id="ssMsg"></div>
+    </div>
+  </div>
+</div>
 <section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-12-21</span><span class="n-tag">本地推理 · 开源量化</span><h1 class="art-h1">350 亿参数装进 16GB：三值开源模型 Pack of Pups 瘦身 6.9 倍，智能体成绩保留 96%</h1><p class="art-lede">12 月中旬，Loyal AI 开源了 Pack of Pups：从 Qwen4-35B-A3B 微调而来的 350 亿参数三值混合专家模型——整包含查找表、分词器与模板只占 16.05GB，比同款模型 16 位表示的 111.04GB 缩小 6.9 倍。每个 token 只激活约 30 亿参数，配合 SSD 流式加载，活跃参数实占内存约 3.4GB，官方演示甚至把它跑进了手表。智能体成绩保留原模型 96%（官方口径），Apache 2.0 可商用。</p></div></section>
 <section class="art-sec"><div class="wrap art-wrap"><div class="art-body"><h3 class="art-h2">一、体积账：111GB 怎么变 16GB</h3><table class="art-table" style="margin-top:14px"><tr><th>部件</th><th>16 位原始体积</th><th>三值化后</th></tr><tr><td>专家权重：每层 256 个「pup」× 40 层（约 322 亿个权重）</td><td>64.42 GB</td><td>8.71 GB</td></tr><tr><td>Engram 查找表（205 亿条）</td><td>40.96 GB</td><td>4.42 GB</td></tr><tr><td>注意力、共享层、分词器等</td><td>5.65 GB</td><td>2.92 GB</td></tr><tr><td>整包下载（含模板）</td><td>111.04 GB</td><td>16.05 GB</td></tr></table><p>按官方页面，每个权重只取 -1、0、+1 三个值之一——这就是「三值」的含义。模型基于阿里 Qwen4-35B-A3B（同为 Apache 2.0）微调，官方称去掉了视觉部分；以 16 位存同样的专家权重需要 64.42GB，三值化后是 8.71GB。整包 16.05GB 比 16 位口径的 111.04GB 缩小 6.9 倍（本刊核算：111.04 ÷ 16.05 ≈ 6.92）。</p><h3 class="art-h2">二、跑起来只要 3.4GB 内存</h3><p>模型 40 层、每层自带 256 个专家，每个 token 在每层激活 8 个路由专家加 1 个共享专家，全网活跃参数合计约 30 亿——「350 亿参数」与「30 亿激活」是同一个模型的两本账。官方把未激活专家与 Engram 查找表放到 SSD 上按需流式加载，活跃参数实占内存约 3.4GB，官方演示中它甚至运行在 Apple Watch Ultra 4 上。其他官方自测数字：在自家运行时同时处理 8 条工具调用请求时，H200 显卡峰值显存不超过 13.3GiB；MacBook Pro（M5 Max）读入约 1000 token 提示词的前置处理约每秒 1,310 token、短问题解码约每秒 108 token。官方明确说这些速度是早期数字、仍在优化。</p><h3 class="art-h2">三、成绩：和通用跑分不同的账</h3><ul class="art-tl"><li><b>τ²-bench 得分 78.8</b>：在带工具与规则约束的客服任务里解决 278 题中的 219 题（本刊核对：219 ÷ 278 ≈ 78.8%）</li><li><b>τ³-bench 269/374</b>：加入银行场景后解决率约 71.9%（本刊计算）</li><li><b>BFCL v4 得分 67.2</b>：测单次调用、长对话、记忆与网页搜索的工具调用能力</li><li><b>96% 保留率是任务级口径</b>：官方指「智能体任务相对原模型的成绩保留」，不是通用能力保留；且为首个检查点的成绩，模型仍在训练中</li></ul><h3 class="art-h2">四、部署有个坑：16GB 是存储口径，不是部署预算</h3><p>Hugging Face 模型卡写明：要在 vLLM 里部署，需先把权重解包成标准 16 位目录，除 16.05GB 下载量外还要约 112GB 空闲磁盘——「装进 16GB」是仓库存储口径，生产环境用主流推理引擎时磁盘要按百 GB 级预算。模型卡同时说明最新版本是事实性检查点：更新了 22 个注意力投影以修复历史事实类问题的拒答，但官方仍提醒模型可能答错日期、数字与出处，具体说法需自行核验。</p></div><div class="kv-box"><h3>机悟视角</h3><p class="kv-sub">三值量化把「350 亿参数智能体」从数据中心产品变成办公电脑产品——内网选型的关键，是把存储口径和部署口径分开算。</p><ul class="art-tl"><li><b>显存紧张机器多出一档选择</b>：约 3.4GB 活跃内存让 350 亿级别、带工具调用能力的模型进入办公电脑与边缘盒子候选表，本地化对照表值得加一行</li><li><b>双 Apache 2.0，商用无许可障碍</b>：基座与微调权重同为 Apache 2.0，进内网、做二次微调没有法务前置项，适合先跑低风险智能体试点</li><li><b>磁盘账要写进采购需求</b>：官方模型卡注明 vLLM 部署需解包约 112GB——一体机配置别只写「16GB 硬盘级」</li><li><b>按任务分档测保留率</b>：96% 是智能体任务口径，写作、编码、检索问答的保留率各自可能不同，内网上线前用自己的任务集跑一遍</li></ul></div>
 <p class="art-src">来源：Loyal 官方产品页 loyal.ai/packofpups（落款 2026 年 12 月 17 日）；Hugging Face 模型卡 LoyalAI/Pack-of-Pups；Loyal AI 官方 X 账号帖（12 月 19 日）。跑分与体积均为官方自测首检查点口径，仍在迭代； 本文仅转述公开报道，不评判任何企业与产品，不构成投资建议。</p></div></section>
@@ -295,7 +318,7 @@
   <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
   <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
 </nav>
-<script src="assets/site.js?v=7.1.5"></script>
+<script src="assets/site.js?v=7.1.6"></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
 </body>
 </html>

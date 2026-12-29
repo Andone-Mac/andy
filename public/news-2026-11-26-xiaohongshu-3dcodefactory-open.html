@@ -25,7 +25,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="机悟JAVIS">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="assets/site.css?v=7.2.10">
+<link rel="stylesheet" href="assets/site.css?v=7.2.11">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
 <meta property="og:title" content="小红书开源3D数据工厂：27B模型微调1轮，三项基准均分66.78反超2.4T旗舰 | 机悟·政企超脑 · 甲维思 JAVIS">
@@ -168,21 +168,44 @@
           <a href="about.html#brand">品牌与定位</a>
           <a href="about.html#founder">创始人出镜</a>
           <a href="about.html#compliance">资质与合规表述</a>
-        </div>
-      </div>
-      <div class="nav-item">
-        <a href="contact.html">联系我们<span class="caret">▾</span></a>
-        <div class="nav-sub">
-          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="contact.html">联系我们 · 留言表单</a>
           <a href="downloads.html">资料下载</a>
           <a href="privacy.html">隐私政策</a>
         </div>
       </div>
+      <button type="button" class="nav-search" id="navSearch" aria-label="站内搜索" aria-expanded="false" aria-controls="ss" title="搜索本站">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg><span>搜索</span>
+      </button>
     </nav>
     <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
     <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
   </div>
 </header>
+<!-- ============ 站内搜索（覆盖层） ============ -->
+<div class="ss" id="ss" aria-hidden="true">
+  <div class="ss-box" role="search">
+    <div class="ss-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg>
+      <input class="ss-inp" id="ssInp" type="search" placeholder="搜索行业动态、产品与服务、案例、关于我们…" autocomplete="off" spellcheck="false" aria-label="站内搜索">
+      <button type="button" class="ss-x" id="ssClose" aria-label="关闭搜索">×</button>
+    </div>
+    <div class="ss-body">
+      <div class="ss-chips" id="ssChips">
+        <b>试试这些关键词</b>
+          <button type="button" class="ss-chip" data-q="本地部署">本地部署</button>
+          <button type="button" class="ss-chip" data-q="模型微调">模型微调</button>
+          <button type="button" class="ss-chip" data-q="昇腾">昇腾</button>
+          <button type="button" class="ss-chip" data-q="DeepSeek">DeepSeek</button>
+          <button type="button" class="ss-chip" data-q="RTX 5080">RTX 5080</button>
+          <button type="button" class="ss-chip" data-q="真实案例">真实案例</button>
+          <button type="button" class="ss-chip" data-q="价格">价格</button>
+          <button type="button" class="ss-chip" data-q="数据安全">数据安全</button>
+      </div>
+      <div class="ss-list" id="ssList"></div>
+      <div class="ss-msg" id="ssMsg"></div>
+    </div>
+  </div>
+</div>
 <section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-11-26</span><span class="n-tag">数据合成 · 开源</span><h1 class="art-h1">小红书开源3D数据工厂：27B模型微调1轮，三项基准均分66.78反超2.4T旗舰</h1><p class="art-lede">小红书Dots Studio开源端到端3D代码合成框架3DCodeFactory及配套数据集3DCodeFactory-Data：从互联网通用纯文本全自动合成复杂3D建模任务与多维验收标准，再经沙箱实机评测筛选多轮交互轨迹。数据集含5045个复杂3D任务，总规模5.52B tokens（按Qwen3.8-27B分词器统计），单场景代码量中位数4270行。据官方技术报告，用该数据对Qwen3.8-27B做1轮全参数监督微调，BlenderWorld/P3D-Bench/3DCodeBench三项平均分由58.66升至66.78，超过同系2.4T参数旗舰Qwen3.8-Max的62.75（厂商自述口径）。代码采用Apache-2.0许可。</p></div></section><section class="art-sec"><div class="wrap art-wrap"><div class="art-body"><h3 class="art-h2">一、解决什么瓶颈：复杂3D多轮训练数据稀缺</h3><p>现有开源3D数据多局限于单物体生成、单轮指令或静态结果；真实可交互场景往往需要数千行代码与上百轮交互。3DCodeFactory以「数据工厂」思路，从通用文本全自动合成带可执行验收标准的多轮建模轨迹，补齐这一缺口。</p><ul class="art-tl"><li><b>分类体系与分布对齐</b>：自底向上聚类构建10个一级领域、56个细分类别，按目标分布采样。</li><li><b>参考图引导合成</b>：文生图模型先合成3D参考图作视觉锚点，再产出视觉/规格/功能三套评分准则。</li><li><b>沙箱多轮迭代+双轨验收</b>：程序化执行校验+多模态评审，筛选合格轨迹。</li></ul><h3 class="art-h2">二、数据规模与评测（官方技术报告口径）</h3><table class="art-table" style="margin-top:14px"><thead><tr><th>项目</th><th>数据</th></tr></thead><tbody><tr><td>复杂3D任务</td><td>5045 个（Blender 2920 / Three.js 2125）</td></tr><tr><td>训练数据总规模</td><td>5.52B tokens（55.2 亿）</td></tr><tr><td>单场景代码量中位数</td><td>4270 行</td></tr><tr><td>单轨迹平均</td><td>超 100 万 tokens</td></tr></tbody></table><table class="art-table" style="margin-top:14px"><thead><tr><th>模型（1轮全参数SFT）</th><th>微调前三项均分</th><th>微调后三项均分</th></tr></thead><tbody><tr><td>Qwen3.5-9B</td><td>28.50</td><td>56.31（+27.81）</td></tr><tr><td>Qwen3.8-27B</td><td>58.66</td><td>66.78（+8.12）</td></tr><tr><td>Qwen3.8-Max（2.4T，未微调）</td><td>—</td><td>62.75</td></tr></tbody></table><p>口径说明：三项均分指BlenderWorld/P3D-Bench/3DCodeBench平均，均引自官方技术报告，本刊未独立复测。27B微调1轮后66.78超过2.4T旗舰的62.75，指向「数据质量胜过参数堆叠」。筛选机制双盲人工评测：缺陷轨迹拦截准确率87.2%、召回率91.1%、GSB人机一致率77.3%。</p><h3 class="art-h2">三、开源资源与对本地微调的意义</h3><p>代码已开源于GitHub（3DCodeFactory/3DCodeFactory，初始发布提交2026-11-23），配套项目主页、Hugging Face数据集与arXiv技术报告（2611.28783，2026-11-21提交）。代码采用Apache-2.0，数据集许可与使用条款以Hugging Face模型卡为准。</p><ul class="art-tl"><li><b>国产团队</b>：小红书Dots Studio出品，微信官方公众号已发布。</li><li><b>降低3D智能体训练门槛</b>：从通用文本自动合成任务+验收标准，无需人工逐条标注。</li><li><b>小模型微调超旗舰</b>：高质量领域数据让27B在特定任务胜过2.4T通用旗舰。</li></ul></div><div class="kv-box"><h3>机悟视角：数据质量比参数规模更值钱</h3><p class="kv-sub">27B微调1轮超2.4T旗舰，靠的是数据不是算力。</p><ul class="art-tl"><li><b>私有化微调启示</b>：高质量领域数据+小模型，可胜过盲目堆参数，适合预算有限的政企。</li><li><b>数据合成可复制</b>：从通用文本自动合成任务与验收标准，适合政企领域数据建设。</li><li><b>3D/内容生产场景</b>：可交互场景、数字孪生与营销视觉的自动化生产。</li><li><b>机悟可帮</b>：领域数据合成方案、小模型微调算力配置与验收口径评估。</li></ul></div><p class="art-src">来源：小红书官方微信公众号（2026-11-24）、arXiv:2611.28783（2026-11-21提交）、Smarthey（2026-11-25）、eogee（2026-11-25）；评测数字均引自官方技术报告，本刊未独立复测；GitHub初始发布提交2026-11-23。 本文仅转述公开报道，不评判任何企业与产品，不构成投资建议。</p></div></section>
 
 <section class="art-pager-sec" style="padding:0;margin:22px 0 8px">
@@ -295,7 +318,7 @@
   <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
   <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
 </nav>
-<script src="assets/site.js?v=7.1.5"></script>
+<script src="assets/site.js?v=7.1.6"></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
 </body>
 </html>

@@ -25,7 +25,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="机悟JAVIS">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="assets/site.css?v=7.2.10">
+<link rel="stylesheet" href="assets/site.css?v=7.2.11">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
 <meta property="og:title" content="谷歌开源医疗模型 MedGemma 2：26B 单张 80G 卡进院内，E4B 量化后手机离线跑 | 机悟·政企超脑 · 甲维思 JAVIS">
@@ -168,21 +168,44 @@
           <a href="about.html#brand">品牌与定位</a>
           <a href="about.html#founder">创始人出镜</a>
           <a href="about.html#compliance">资质与合规表述</a>
-        </div>
-      </div>
-      <div class="nav-item">
-        <a href="contact.html">联系我们<span class="caret">▾</span></a>
-        <div class="nav-sub">
-          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="contact.html">联系我们 · 留言表单</a>
           <a href="downloads.html">资料下载</a>
           <a href="privacy.html">隐私政策</a>
         </div>
       </div>
+      <button type="button" class="nav-search" id="navSearch" aria-label="站内搜索" aria-expanded="false" aria-controls="ss" title="搜索本站">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg><span>搜索</span>
+      </button>
     </nav>
     <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
     <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
   </div>
 </header>
+<!-- ============ 站内搜索（覆盖层） ============ -->
+<div class="ss" id="ss" aria-hidden="true">
+  <div class="ss-box" role="search">
+    <div class="ss-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg>
+      <input class="ss-inp" id="ssInp" type="search" placeholder="搜索行业动态、产品与服务、案例、关于我们…" autocomplete="off" spellcheck="false" aria-label="站内搜索">
+      <button type="button" class="ss-x" id="ssClose" aria-label="关闭搜索">×</button>
+    </div>
+    <div class="ss-body">
+      <div class="ss-chips" id="ssChips">
+        <b>试试这些关键词</b>
+          <button type="button" class="ss-chip" data-q="本地部署">本地部署</button>
+          <button type="button" class="ss-chip" data-q="模型微调">模型微调</button>
+          <button type="button" class="ss-chip" data-q="昇腾">昇腾</button>
+          <button type="button" class="ss-chip" data-q="DeepSeek">DeepSeek</button>
+          <button type="button" class="ss-chip" data-q="RTX 5080">RTX 5080</button>
+          <button type="button" class="ss-chip" data-q="真实案例">真实案例</button>
+          <button type="button" class="ss-chip" data-q="价格">价格</button>
+          <button type="button" class="ss-chip" data-q="数据安全">数据安全</button>
+      </div>
+      <div class="ss-list" id="ssList"></div>
+      <div class="ss-msg" id="ssMsg"></div>
+    </div>
+  </div>
+</div>
 <section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-12-05</span><span class="n-tag">开源模型 · 医疗本地部署</span><h1 class="art-h1">谷歌开源医疗模型 MedGemma 2：26B 单张 80G 卡进院内，E4B 量化后手机离线跑</h1><p class="art-lede">12 月 3 日，Google Research 发布开源医疗模型 MedGemma 2。它基于 Gemma 4 构建，新增原生医疗工具调用与来源可核验的引用能力，提供两个尺寸：26B MoE 面向医院服务器与私有云，每次推理只激活约 40 亿参数，单张 80GB 显卡即可运行；E4B 面向手机、平板和笔记本，可在诊疗现场完全离线运行。对「数据不能出院」的医疗机构，这是目前少见的、可直接落到院内硬件的开源选项。</p></div></section>
 <section class="art-sec"><div class="wrap art-wrap"><div class="art-body"><h3 class="art-h2">一、两个尺寸怎么选</h3><table class="art-table" style="margin-top:14px"><tr><th>项</th><th>MedGemma 2 26B MoE</th><th>MedGemma 2 E4B</th></tr><tr><td>总参数</td><td>260 亿</td><td>未单独公布</td></tr><tr><td>每 token 激活</td><td>约 40 亿</td><td>—</td></tr><tr><td>推荐硬件</td><td>单张 80GB 显卡；医院服务器或私有云</td><td>手机、平板、笔记本，可完全离线</td></tr><tr><td>运行时内存</td><td>随部署框架与精度而定</td><td>4bit 混合精度口径约 4–5GB（中文媒体）；英文报道的保守整机建议为 12GB 以上</td></tr><tr><td>MedAgentBench 成功率</td><td>86.3%</td><td>53.3%</td></tr><tr><td>MedCalc-Bench Verified</td><td>72.8%</td><td>59.1%</td></tr></table><ul class="art-tl"><li><b>内存两个口径并不矛盾</b>：4–5GB 指模型权重与运行时占用，12GB 以上是英文媒体给整机（含系统与其他应用）的保守建议；采购时按实测为准。</li><li><b>26B 的意义</b>：在单张 80GB 卡上就能跑，意味着不必上多卡集群，医院机房现有服务器有机会直接承载。</li></ul><h3 class="art-h2">二、工具调用是这一代的核心变化</h3><p>上一代 MedGemma 主要做问答。MedGemma 2 强化了推理与函数调用，能判断「还需要什么信息」，再调用外部工具完成多步任务：</p><ul class="art-tl"><li><b>查病历</b>：生成 SQL 与 FHIR 查询，从授权的电子健康记录中检索患者的纵向病史。</li><li><b>算评分</b>：生成 Python 代码计算临床评分与公式，开发者可先在隔离沙箱里跑通，再部署到业务环境。</li><li><b>给依据</b>：回答时标注信息来源，方便医护人员回到原文核验。</li><li>MedAgentBench 测的正是虚拟 FHIR 电子病历里的多步检索、计算与开单任务，这也是这代模型分数提升最明显的地方。</li></ul><p>按官方博客的相对口径，26B 在 MedAgentBench 上比同尺寸 Gemma 4 提升 6%，E4B 提升 9%；MedCalc-Bench 上 26B 提升 10%、E4B 提升 56%。模型卡给出的绝对值是 86.3 对 81.3、72.8 对 66.2，E4B 为 53.3 对 48.7、59.1 对 37.9。</p><h3 class="art-h2">三、对「数据不出院」的意义</h3><ul class="art-tl"><li>医院可以在数据所在的环境里部署模型，减少患者信息发送到外部 AI 服务的环节——这是本地部署最直接的合规价值。</li><li>模型可以根据本地临床流程与语言习惯微调，不必迁就公有云的通用版本。</li><li>官方定位是「下游医疗应用的开发起点」：模型卡给的是基线分数，实际效果要靠机构用自己的数据验证与调优。</li></ul><h3 class="art-h2">四、边界与局限</h3><ul class="art-tl"><li><b>不是医疗器械</b>：Google 明确它不能替代医生作诊断，输出须在临床监督下使用；开发者需自行取得监管批准并对结果负责。</li><li><b>评测未覆盖的影像</b>：模型卡声明 CT、MRI、全切片病理、基因组、心电、内镜与手术视频、超声、钼靶等输入未纳入评测。</li><li><b>中文场景未给分数</b>：公开评测以英文数据集为主，中文病历与中文临床指南的表现需要自行测试。</li><li><b>权重需申请</b>：Hugging Face 上为 gated 访问，商用前先看清许可证与使用条款。</li></ul></div><div class="kv-box"><h3>机悟视角</h3><p class="kv-sub">开源 + 可离线，才是医疗场景真正稀缺的那一半</p><ul class="art-tl"><li>医疗 AI 的采购逻辑和通用大模型不同：先问数据能不能出院，再问分数；MedGemma 2 把「能放在院内」这件事做成了默认项。</li><li>26B 单卡 80GB 的门槛，对多数三甲医院的信息中心是可达的；E4B 则把离线能力推到手机与笔记本，适合查房、随访这类边缘场景。</li><li>别拿公开榜单直接当验收：MedAgentBench 测的是虚拟病历里的任务完成率，和你院内 HIS/EMR 的真实接口、字段规范差得很远。</li><li>真正的工作量在数据与流程：FHIR 映射、权限、审计、医生复核环节，哪一样都比换模型更花时间。</li></ul></div><p class="art-src">来源：Google Research 官方博客《Introducing MedGemma 2》（2026-12-03）、MedGemma 2 模型卡（Google Health AI Developer Foundations）、IT之家、品玩、数码今日转载。本文仅转述公开资料，不评判任何企业与产品，不构成投资建议。</p></div></section>
 
@@ -296,7 +319,7 @@
   <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
   <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
 </nav>
-<script src="assets/site.js?v=7.1.5"></script>
+<script src="assets/site.js?v=7.1.6"></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
 </body>
 </html>

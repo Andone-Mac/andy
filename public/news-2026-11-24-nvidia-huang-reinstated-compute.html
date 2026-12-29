@@ -25,7 +25,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="机悟JAVIS">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="assets/site.css?v=7.2.10">
+<link rel="stylesheet" href="assets/site.css?v=7.2.11">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
 <meta property="og:title" content="黄仁勋11天后复任英伟达CEO：股价盘中涨超30%，中国高端算力紧缺仍未解 | 机悟·政企超脑 · 甲维思 JAVIS">
@@ -168,21 +168,44 @@
           <a href="about.html#brand">品牌与定位</a>
           <a href="about.html#founder">创始人出镜</a>
           <a href="about.html#compliance">资质与合规表述</a>
-        </div>
-      </div>
-      <div class="nav-item">
-        <a href="contact.html">联系我们<span class="caret">▾</span></a>
-        <div class="nav-sub">
-          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="contact.html">联系我们 · 留言表单</a>
           <a href="downloads.html">资料下载</a>
           <a href="privacy.html">隐私政策</a>
         </div>
       </div>
+      <button type="button" class="nav-search" id="navSearch" aria-label="站内搜索" aria-expanded="false" aria-controls="ss" title="搜索本站">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg><span>搜索</span>
+      </button>
     </nav>
     <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
     <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
   </div>
 </header>
+<!-- ============ 站内搜索（覆盖层） ============ -->
+<div class="ss" id="ss" aria-hidden="true">
+  <div class="ss-box" role="search">
+    <div class="ss-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg>
+      <input class="ss-inp" id="ssInp" type="search" placeholder="搜索行业动态、产品与服务、案例、关于我们…" autocomplete="off" spellcheck="false" aria-label="站内搜索">
+      <button type="button" class="ss-x" id="ssClose" aria-label="关闭搜索">×</button>
+    </div>
+    <div class="ss-body">
+      <div class="ss-chips" id="ssChips">
+        <b>试试这些关键词</b>
+          <button type="button" class="ss-chip" data-q="本地部署">本地部署</button>
+          <button type="button" class="ss-chip" data-q="模型微调">模型微调</button>
+          <button type="button" class="ss-chip" data-q="昇腾">昇腾</button>
+          <button type="button" class="ss-chip" data-q="DeepSeek">DeepSeek</button>
+          <button type="button" class="ss-chip" data-q="RTX 5080">RTX 5080</button>
+          <button type="button" class="ss-chip" data-q="真实案例">真实案例</button>
+          <button type="button" class="ss-chip" data-q="价格">价格</button>
+          <button type="button" class="ss-chip" data-q="数据安全">数据安全</button>
+      </div>
+      <div class="ss-list" id="ssList"></div>
+      <div class="ss-msg" id="ssMsg"></div>
+    </div>
+  </div>
+</div>
 <section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-11-24</span><span class="n-tag">算力格局 · 出口管制</span><h1 class="art-h1">黄仁勋11天后复任英伟达CEO：股价盘中涨超30%，中国高端算力紧缺仍未解</h1><p class="art-lede">剧情反转只用了11天：11月23日，英伟达官网公告董事会一致投票，即日恢复黄仁勋的总裁、CEO与董事职务——距11月12日公布辞任仅11天（本站11月13日曾报道，<a href="news-2026-11-13-nvidia-huang-ceo-resign.html">链接</a>）。消息推动股价盘中涨超30%、市值增加超9000亿美元（财联社）。但对中国算力市场，关键变量没有变：出口管制新规上周已生效，高端卡一机难求，黄仁勋12月1日还要接受美国国会闭门问询。</p></div></section><section class="art-sec"><div class="wrap art-wrap"><div class="art-body"><h3 class="art-h2">一、11天反转：从辞任到复职</h3><ul class="art-tl"><li>11月11日董事会接受辞任、12日公告（本站11月13日报道）；11月23日官网公告一致恢复其总裁/CEO/董事职务。</li><li>人事安排：Kress结束临时CEO、继续任CFO；Harvey C. Jones继续担任董事长。</li><li>治理动作：独立董事委员会的独立调查继续，新设首席合规官向提名与公司治理委员会汇报。</li><li>董事会口径：听取美国政府高层意见后，认定不存在国家安全风险（证券时报/东方财富转述公告）。</li></ul><h3 class="art-h2">二、市场反应：两个口径都要看</h3><p>财联社（11月23日）：消息公布后英伟达股价盘中涨超30%，市值增加超9000亿美元。36氪（11月24日）按收盘口径：股价较前一日收盘上涨约26%，但市值仍较历史峰值跌超30%。</p><p>盘中与收盘、单日与峰值，是两组不同的参照系——引用时各自署名，别混成一个数字。市场在为「不确定性消除」定价，不是在为「出口放松」定价。</p><h3 class="art-h2">三、没变的事：出口新规、国会问询、2000万的服务器</h3><ul class="art-tl"><li>上周生效的出口新规：首次将「境外数据中心远程向中国提供算力」纳入限制——租海外云算力绕道的路也被堵了（36氪/智东西）。</li><li>12月1日：黄仁勋将接受美国国会闭门问询（36氪）。</li><li>价格现实：某型号八卡B300服务器国内报价已超2000万元，约为年初的5倍（智东西报道，via36氪）。</li></ul><h3 class="art-h2">四、国产算力的两条腿：推理已适配，训练在追赶</h3><p>36氪梳理：推理侧，昇腾等国产卡已适配DeepSeek等主流模型；训练侧，美团6月发布的LongCat-2.0用5万张国产GPU完成训练（从千卡到万卡走了三年）。同批本站报道的<a href="news-2026-11-24-chinatelecom-xing41-preview-open.html">中国电信星辰Xing4.1</a>，预训练用了8192张昇腾910C——国产训练栈的公开案例正在变多。</p><p>对政企客户的含义：别把算力规划押在「管制放松」上。双轨策略更稳：存量英伟达设备用好，新增负载评估国产卡＋开源模型组合；数据敏感业务直接走私有化。采购合同风险（调价、交付）可参考本站<a href="news-2026-11-23-ai-server-reprice-45pct.html">11月23日AI服务器加价稿</a>的清单。</p></div><div class="kv-box"><h3>机悟视角：不确定性里的确定性</h3><p class="kv-sub">人事可以反转，管制与价格不会等你。</p><ul class="art-tl"><li>不赌放松：出口新规连远程算力都管，采购规划按「持续受限」做。</li><li>双轨算力：存量N卡＋新增国产评估，开源模型让换卡成本可控。</li><li>价格要锁：2000万级报价波动大，合同写清调价与交付条款。</li><li>机悟可帮：算力选型、国产替代评估、私有化部署方案。</li></ul></div><p class="art-src">来源：英伟达官网公告（via证券时报/财联社/东方财富2026-11-23）、36氪·智东西《国产大模型的黄仁勋变量》（2026-11-24）。 本文仅转述公开报道，不评判任何企业与产品，不构成投资建议。</p></div></section>
 
 <section class="art-pager-sec" style="padding:0;margin:22px 0 8px">
@@ -295,7 +318,7 @@
   <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
   <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
 </nav>
-<script src="assets/site.js?v=7.1.5"></script>
+<script src="assets/site.js?v=7.1.6"></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
 </body>
 </html>

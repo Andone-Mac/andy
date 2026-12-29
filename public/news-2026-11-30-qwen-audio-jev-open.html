@@ -25,7 +25,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="机悟JAVIS">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="assets/site.css?v=7.2.10">
+<link rel="stylesheet" href="assets/site.css?v=7.2.11">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
 <meta property="og:title" content="国产音频模型开源：Qwen-Audio-Jev 一次前向直接给判断，团队称推理提速约 20 倍 | 机悟·政企超脑 · 甲维思 JAVIS">
@@ -168,21 +168,44 @@
           <a href="about.html#brand">品牌与定位</a>
           <a href="about.html#founder">创始人出镜</a>
           <a href="about.html#compliance">资质与合规表述</a>
-        </div>
-      </div>
-      <div class="nav-item">
-        <a href="contact.html">联系我们<span class="caret">▾</span></a>
-        <div class="nav-sub">
-          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="contact.html">联系我们 · 留言表单</a>
           <a href="downloads.html">资料下载</a>
           <a href="privacy.html">隐私政策</a>
         </div>
       </div>
+      <button type="button" class="nav-search" id="navSearch" aria-label="站内搜索" aria-expanded="false" aria-controls="ss" title="搜索本站">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg><span>搜索</span>
+      </button>
     </nav>
     <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
     <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
   </div>
 </header>
+<!-- ============ 站内搜索（覆盖层） ============ -->
+<div class="ss" id="ss" aria-hidden="true">
+  <div class="ss-box" role="search">
+    <div class="ss-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg>
+      <input class="ss-inp" id="ssInp" type="search" placeholder="搜索行业动态、产品与服务、案例、关于我们…" autocomplete="off" spellcheck="false" aria-label="站内搜索">
+      <button type="button" class="ss-x" id="ssClose" aria-label="关闭搜索">×</button>
+    </div>
+    <div class="ss-body">
+      <div class="ss-chips" id="ssChips">
+        <b>试试这些关键词</b>
+          <button type="button" class="ss-chip" data-q="本地部署">本地部署</button>
+          <button type="button" class="ss-chip" data-q="模型微调">模型微调</button>
+          <button type="button" class="ss-chip" data-q="昇腾">昇腾</button>
+          <button type="button" class="ss-chip" data-q="DeepSeek">DeepSeek</button>
+          <button type="button" class="ss-chip" data-q="RTX 5080">RTX 5080</button>
+          <button type="button" class="ss-chip" data-q="真实案例">真实案例</button>
+          <button type="button" class="ss-chip" data-q="价格">价格</button>
+          <button type="button" class="ss-chip" data-q="数据安全">数据安全</button>
+      </div>
+      <div class="ss-list" id="ssList"></div>
+      <div class="ss-msg" id="ssMsg"></div>
+    </div>
+  </div>
+</div>
 <section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-11-30</span><span class="n-tag">开源模型 · 音频决策</span><h1 class="art-h1">国产音频模型开源：Qwen-Audio-Jev 一次前向直接给判断，团队称推理提速约 20 倍</h1><p class="art-lede">大模型处理音频，传统做法是先把声音转成文字、再逐字生成答案、最后从文本里解析结果——三步里两步是浪费。阿里千问音频团队开源的 Qwen-Audio-Jev 换了个思路：给模型加一个专用决策头，音频和问题一起喂进去，一次前向直接吐出选项概率或评分。对呼叫中心质检、声纹核验这类「高频、只要结论」的场景，这个改动省下的是整条解析链路。</p></div></section>
 <section class="art-sec"><div class="wrap art-wrap"><div class="art-body"><h3 class="art-h2">一、它把「判断」做成了一次计算</h3><p>据官方仓库与技术报告，Qwen-Audio-Jev 在 Qwen-Audio-3.1-ASR-Flash-Next 的基础上加了一个 Jev 决策头，把音频任务归成三种原语：</p><table class="art-table" style="margin-top:14px"><tr><th>原语</th><th>做什么</th><th>输出</th></tr><tr><td>Choice</td><td>从候选里选一个（语种、方言、情绪、场景、乐器、意图、说话人性别年龄等）</td><td>选中项 + 各候选概率</td></tr><tr><td>Noul</td><td>判断一个命题真假（同一说话人？语音活动？合成语音？）</td><td>0–1 概率</td></tr><tr><td>Score</td><td>给有序属性打分（音质、信噪比等）</td><td>等级概率 + 期望等级</td></tr></table><p>因为是单次前向直接输出结构化结果，模型不需要自回归生成答案、也不需要从自由文本里解析结论。团队技术报告称，相关实验中相比原始模型实现约 20 倍推理加速（团队口径）。</p><h3 class="art-h2">二、两个版本，一个给精度一个给流式</h3><p>这次开源包含 Base 与 Tiny 两个版本，定位差别很清楚：</p><ul class="art-tl"><li><b>Base</b>：语言主干为 Qwen3.5-35B-A3B（MoE，约 35B 总参），音频编码器约 6.36 亿参数，面向整段录音的通用决策。</li><li><b>Tiny</b>：约 0.8B，除整段推理外还支持 160 毫秒步长的流式判断——语音活动检测与滚动信噪比可以边录边出结果。</li><li><b>许可与形态</b>：MIT 许可，权重为 Hugging Face safetensors，支持单卡推理；仓库含代码、示例与十个整段 + 两个流式的演示用例。</li><li><b>覆盖范围</b>：语音、环境声与音乐共用一套骨干，语义理解、声学识别、说话人核验、轮次结束判断与音质评价都在同一个接口下完成。</li></ul><h3 class="art-h2">三、这类模型对私有化部署意味着什么</h3><p>过去要做一套「录音质检 + 声纹核验 + 音频分类」，常见做法是拼好几个专用模型和一套调度，维护成本高、口径还容易打架。统一接口的价值在于把多模型集成压成一次调用，而 MIT 许可与单卡推理能力，让它具备进内网的现实条件。</p><ul class="art-tl"><li><b>适合的场景</b>：批量录音质检、客服通话分类、说话人核验、语音活动切片——共同点是「只要结论、不要长文本」。</li><li><b>不适合的场景</b>：需要长篇转写与摘要的任务，仍应走标准语音识别 + 语言模型链路。</li><li><b>部署前先验证</b>：中文口音、专业术语与嘈杂环境下的准确率，必须用本单位的真实音频做一轮盲测，论文指标不能直接当验收标准。</li></ul></div><div class="kv-box"><h3>机悟视角</h3><p class="kv-sub">音频 AI 落地，先把任务拆成三类</p><ul class="art-tl"><li>只要结论的任务（分类、判断、打分）：适合决策头模型，延迟与成本都低。</li><li>要文字的任务（转写、摘要、纪要）：仍走 ASR 加大模型，别混用一套模型硬扛。</li><li>要实时的任务（打断、静音检测）：看流式步长，160 毫秒是可用的量级。</li><li>要合规的任务（通话录音）：先确认数据不出内网、模型可本地加载、日志可审计。</li></ul></div><p class="art-src">来源：GitHub QwenAudio/Qwen-Audio-Jev（MIT 许可，2026-11-29 建仓；Choice/Noul/Score 三原语、Base 基于 Qwen3.5-35B-A3B、音频编码器约 636M、Tiny 支持 160ms 流式）；技术报告《Qwen-Audio-Jev: A Unified Interface for Audio Decisions》（arXiv:2610.21614）；艾瑞网《阿里千问开源 Qwen-Audio-Jev：音频大模型一次前向直接给判断》（2026-11-30，引团队技术报告约 20 倍推理加速）。加速倍数为团队报告口径。 本文仅转述公开报道，不评判任何企业与产品，不构成投资建议。</p></div></section>
 
@@ -296,7 +319,7 @@
   <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
   <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
 </nav>
-<script src="assets/site.js?v=7.1.5"></script>
+<script src="assets/site.js?v=7.1.6"></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
 </body>
 </html>

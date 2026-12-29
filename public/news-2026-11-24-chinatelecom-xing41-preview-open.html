@@ -25,7 +25,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="机悟JAVIS">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="assets/site.css?v=7.2.10">
+<link rel="stylesheet" href="assets/site.css?v=7.2.11">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
 <meta property="og:title" content="中国电信星辰Xing4.1开源：8192张昇腾910C训出285B，每token只激活17B、原生1M上下文 | 机悟·政企超脑 · 甲维思 JAVIS">
@@ -168,21 +168,44 @@
           <a href="about.html#brand">品牌与定位</a>
           <a href="about.html#founder">创始人出镜</a>
           <a href="about.html#compliance">资质与合规表述</a>
-        </div>
-      </div>
-      <div class="nav-item">
-        <a href="contact.html">联系我们<span class="caret">▾</span></a>
-        <div class="nav-sub">
-          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="contact.html">联系我们 · 留言表单</a>
           <a href="downloads.html">资料下载</a>
           <a href="privacy.html">隐私政策</a>
         </div>
       </div>
+      <button type="button" class="nav-search" id="navSearch" aria-label="站内搜索" aria-expanded="false" aria-controls="ss" title="搜索本站">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg><span>搜索</span>
+      </button>
     </nav>
     <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
     <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
   </div>
 </header>
+<!-- ============ 站内搜索（覆盖层） ============ -->
+<div class="ss" id="ss" aria-hidden="true">
+  <div class="ss-box" role="search">
+    <div class="ss-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg>
+      <input class="ss-inp" id="ssInp" type="search" placeholder="搜索行业动态、产品与服务、案例、关于我们…" autocomplete="off" spellcheck="false" aria-label="站内搜索">
+      <button type="button" class="ss-x" id="ssClose" aria-label="关闭搜索">×</button>
+    </div>
+    <div class="ss-body">
+      <div class="ss-chips" id="ssChips">
+        <b>试试这些关键词</b>
+          <button type="button" class="ss-chip" data-q="本地部署">本地部署</button>
+          <button type="button" class="ss-chip" data-q="模型微调">模型微调</button>
+          <button type="button" class="ss-chip" data-q="昇腾">昇腾</button>
+          <button type="button" class="ss-chip" data-q="DeepSeek">DeepSeek</button>
+          <button type="button" class="ss-chip" data-q="RTX 5080">RTX 5080</button>
+          <button type="button" class="ss-chip" data-q="真实案例">真实案例</button>
+          <button type="button" class="ss-chip" data-q="价格">价格</button>
+          <button type="button" class="ss-chip" data-q="数据安全">数据安全</button>
+      </div>
+      <div class="ss-list" id="ssList"></div>
+      <div class="ss-msg" id="ssMsg"></div>
+    </div>
+  </div>
+</div>
 <section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-11-24</span><span class="n-tag">国产算力 · 开源模型</span><h1 class="art-h1">中国电信星辰Xing4.1开源：8192张昇腾910C训出285B，每token只激活17B、原生1M上下文</h1><p class="art-lede">11月23日，中国电信AI开源星辰家族新一代模型Xing4.1-Preview：总参数285B、每token仅激活约17B的MoE架构，原生支持1M上下文，许可Apache 2.0。arXiv技术报告披露，预训练在8192张昇腾910C上完成——「国产算力训大模型」路线又一次公开验证。沐曦曦云C系列GPU宣布Day 0适配。注意：这是预览版，官方明确完整基准分数待技术报告发布，本文不引用任何跑分。</p></div></section><section class="art-sec"><div class="wrap art-wrap"><div class="art-body"><h3 class="art-h2">一、开源了什么</h3><p>11月23日，中国电信AI（TeleAI）开源Xing4.1-Preview，权重同步上架Hugging Face、魔搭ModelScope与天翼AI平台（本刊核验：HF仓库创建于11月22日）。许可Apache 2.0，可商用。模型卡明确：这是预览版，完整基准分数将在技术报告发布后给出——因此本文不引用任何跑分数字。</p><ul class="art-tl"><li>家族定位：星辰（TeleChat）家族最新一代。此前本站10月20日报道过<a href="news-2026-10-20-chinatelecom-xing-intent-open.html">Xing4.0-29B-Intent开源</a>，两代不是同一事件。</li><li>架构换代：Xing4.1改用MLA+DSA注意力（与DeepSeek-V3.2同源的技术路线），新增跨层IndexShare；与Xing4.0架构不同。</li><li>入口：GitHub、Hugging Face、ModelScope、AtomGit等多平台同步，另有官方技术站teleai.com.cn。</li></ul><h3 class="art-h2">二、规格与训练算力（官方模型卡 / arXiv）</h3><table class="art-table" style="margin-top:14px"><thead><tr><th>项目</th><th>数值</th></tr></thead><tbody><tr><td>总参数 / 激活参数</td><td>285B / 约17B（MoE）</td></tr><tr><td>层数</td><td>45层（前3层Dense FFN，后42层MoE）</td></tr><tr><td>专家配置</td><td>256个路由专家，每token激活8个 + 1个共享专家</td></tr><tr><td>注意力</td><td>MLA + DSA，跨层IndexShare</td></tr><tr><td>词表 / 上下文</td><td>131072 / 原生32768，YaRN扩展至1M</td></tr><tr><td>权重体积</td><td>261个safetensors分片，共521.4 GiB（本刊按HF文件清单核算）</td></tr><tr><td>预训练算力</td><td>8192张昇腾910C（arXiv 2611.22115，11月17日提交）</td></tr><tr><td>后训练平台</td><td>TeleGym（解耦异步执行）</td></tr></tbody></table><p>两个数字值得政企读者记住：8192张国产卡完成285B预训练，说明全国产栈训练已走到公开可验证的阶段；521.4 GiB的BF16权重意味着部署起点就是多机多卡——即使W8A8量化版（官方与众智FlagOS联合提供）按半精度估算约260.7 GiB（本刊估算），也远超单机单卡能力。</p><h3 class="art-h2">三、国产生态适配：沐曦Day 0</h3><p>据沐曦官方公众号（11月23日，同花顺财经转载），曦云C系列GPU率先完成Xing4.1-Preview的Day 0适配，基于MXMACA软件栈实现高吞吐、低延迟稳定运行（厂商表述，无公开基准数字）。</p><ul class="art-tl"><li>MXMACA生态口径：兼容40+主流框架、1000+模型、6000+开源项目测试，全量支持PyTorch 2.8的2410个GPU算子（厂商自述）。</li><li>自2025年12月以来，沐曦累计完成53个模型的Day 0适配（厂商口径）。</li><li>与众智FlagOS联合提供W8A8量化版本，降低部署门槛。</li></ul><p>加上训练侧的昇腾910C，这条新闻的完整图景是：国产卡训练＋国产卡推理适配＋开放权重，三段都出现公开进展。对政企私有化来说，「国产算力可选」不再是概念。</p><h3 class="art-h2">四、边界与部署提醒</h3><ul class="art-tl"><li>Preview≠生产版：官方定位预览评估，完整基准未发布；选型决策请等正式技术报告，别拿预览版直接上生产。</li><li>不引用跑分：模型卡明确基准待发布，任何流传的Xing4.1分数都无官方出处。</li><li>硬件门槛：BF16权重521.4 GiB，多机多卡起步；W8A8版约260.7 GiB（本刊估算），仍需集群级部署。</li><li>长上下文是卖点也是成本：1M上下文的KV缓存开销随长度增长，文档类场景先做负载评估。</li></ul></div><div class="kv-box"><h3>机悟视角：国产算力大模型的私有化选项</h3><p class="kv-sub">训练、推理、权重三段都国产化，评估可以开始了。</p><ul class="art-tl"><li>信创场景多一个可选项：Apache 2.0许可＋国产训练/适配背书，适合纳入选型清单。</li><li>先评估后立项：预览版用于能力验证，生产等正式版与基准报告。</li><li>长文档场景优先试：1M上下文对档案、卷宗、合同审查类负载有吸引力。</li><li>机悟可帮：按你的负载做「国产算力选型＋部署方案＋成本测算」评估。</li></ul></div><p class="art-src">来源：中国电信AI官方模型卡（Hugging Face，本刊2026-11-24核验）、arXiv 2611.22115（2026-11-17）、沐曦官方公众号（2026-11-23，via同花顺财经）、HF仓库文件清单（本刊核算权重体积）。 本文仅转述公开报道，不评判任何企业与产品，不构成投资建议。</p></div></section>
 
 <section class="art-pager-sec" style="padding:0;margin:22px 0 8px">
@@ -295,7 +318,7 @@
   <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
   <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
 </nav>
-<script src="assets/site.js?v=7.1.5"></script>
+<script src="assets/site.js?v=7.1.6"></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
 </body>
 </html>

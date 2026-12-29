@@ -25,7 +25,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="机悟JAVIS">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="assets/site.css?v=7.2.10">
+<link rel="stylesheet" href="assets/site.css?v=7.2.11">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
 <meta property="og:title" content="华为HBM方案入选ISSCC 2027：4096个数据接口、五层晶圆对晶圆键合 | 机悟·政企超脑 · 甲维思 JAVIS">
@@ -168,21 +168,44 @@
           <a href="about.html#brand">品牌与定位</a>
           <a href="about.html#founder">创始人出镜</a>
           <a href="about.html#compliance">资质与合规表述</a>
-        </div>
-      </div>
-      <div class="nav-item">
-        <a href="contact.html">联系我们<span class="caret">▾</span></a>
-        <div class="nav-sub">
-          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="contact.html">联系我们 · 留言表单</a>
           <a href="downloads.html">资料下载</a>
           <a href="privacy.html">隐私政策</a>
         </div>
       </div>
+      <button type="button" class="nav-search" id="navSearch" aria-label="站内搜索" aria-expanded="false" aria-controls="ss" title="搜索本站">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg><span>搜索</span>
+      </button>
     </nav>
     <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
     <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
   </div>
 </header>
+<!-- ============ 站内搜索（覆盖层） ============ -->
+<div class="ss" id="ss" aria-hidden="true">
+  <div class="ss-box" role="search">
+    <div class="ss-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg>
+      <input class="ss-inp" id="ssInp" type="search" placeholder="搜索行业动态、产品与服务、案例、关于我们…" autocomplete="off" spellcheck="false" aria-label="站内搜索">
+      <button type="button" class="ss-x" id="ssClose" aria-label="关闭搜索">×</button>
+    </div>
+    <div class="ss-body">
+      <div class="ss-chips" id="ssChips">
+        <b>试试这些关键词</b>
+          <button type="button" class="ss-chip" data-q="本地部署">本地部署</button>
+          <button type="button" class="ss-chip" data-q="模型微调">模型微调</button>
+          <button type="button" class="ss-chip" data-q="昇腾">昇腾</button>
+          <button type="button" class="ss-chip" data-q="DeepSeek">DeepSeek</button>
+          <button type="button" class="ss-chip" data-q="RTX 5080">RTX 5080</button>
+          <button type="button" class="ss-chip" data-q="真实案例">真实案例</button>
+          <button type="button" class="ss-chip" data-q="价格">价格</button>
+          <button type="button" class="ss-chip" data-q="数据安全">数据安全</button>
+      </div>
+      <div class="ss-list" id="ssList"></div>
+      <div class="ss-msg" id="ssMsg"></div>
+    </div>
+  </div>
+</div>
 <section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-11-27</span><span class="n-tag">国产芯片 · 先进存储</span><h1 class="art-h1">华为HBM方案入选ISSCC 2027：4096个数据接口、五层晶圆对晶圆键合</h1><p class="art-lede">据21财经11月26日援引第一财经报道，IEEE近期公布的2027年国际固态电路会议（ISSCC）议程草案显示，华为将在明年2月的会议上介绍一款定制高带宽内存（HBM）方案。论文标题披露了64通道、4096个DQ数据接口以及五层晶圆对晶圆（Wafer-on-Wafer）混合键合技术。这是华为此次进入ISSCC议程的4篇论文之一。另据彭博11月26日报道，该方案数据引脚密度达三星与SK海力士当前量产HBM4产品的两倍。需要强调的是，论文成果与产品量产之间仍需时间验证，华为尚未公布量产计划。</p></div></section><section class="art-sec"><div class="wrap art-wrap"><div class="art-body"><h3 class="art-h2">一、论文披露了什么</h3><table class="art-table" style="margin-top:14px"><thead><tr><th>参数</th><th>华为方案</th><th>对比参照</th></tr></thead><tbody><tr><td>DQ数据接口</td><td>4,096个</td><td>当前HBM4为2,048个（2倍）</td></tr><tr><td>通道数</td><td>64</td><td>—</td></tr><tr><td>封装技术</td><td>五层晶圆对晶圆混合键合</td><td>传统HBM用微凸点+TSV</td></tr><tr><td>集成内存控制器</td><td>论文标题提及</td><td>传统HBM控制器在GPU侧</td></tr></tbody></table><ul class="art-tl"><li>晶圆对晶圆混合键合替代微凸点，连接密度与能效更高，但对准精度与良率难度更大。</li><li>华为其余3篇ISSCC论文涉及旗舰移动SoC、AI处理器供电和高速有线通信。</li><li>同场议程：长鑫存储展示32Gb DDR5及LPDDR6接口技术（垂直环绕栅晶体管、晶圆对晶圆混合铜键合）；三星展示48GB HBM4E；SK海力士展示垂直栅晶体管新一代DDR5。</li></ul><h3 class="art-h2">二、供需背景：HBM是国产AI算力的核心瓶颈</h3><ul class="art-tl"><li>HBM3E单堆栈带宽已达1.2 TB/s，HBM4预计跃升至2.0 TB/s。</li><li>SK海力士、三星与美光已分配完60%–70%的2027年HBM产能，主要转向HBM4。</li><li>TrendForce上修2027年HBM混合ASP涨幅至<b>121%</b>（国泰海通转引）。</li><li>国产GPU厂商（华为、阿里、寒武纪等）当前单卡HBM配置以HBM3为主，容量约144–196 GB。</li><li>国海证券预测2027年国产GPU等效24GB HBM3需求合计达3,900万颗；长鑫若出货300万颗可支撑50–75万颗国产GPU。</li></ul><h3 class="art-h2">三、冷静看待：设计≠量产</h3><p>21财经明确指出「论文成果与产品量产之间仍需要时间验证」。彭博报道亦称华为未回应置评，量产进展不明。华为此前公布的路线图包括：到2029年每年至少推出1款新AI芯片，今年已用logic folding工艺制造手机芯片，目标2031年性能对标1.4 nm。HBM自研是这条路线的关键一环，但从ISSCC论文到规模出货，中间隔着良率爬坡、产能建设与生态适配。对政企采购而言，短期内国产算力仍以现有HBM3配置为主，自研HBM是中期利好而非即时供给。</p></div><div class="kv-box"><h3>机悟视角</h3><p class="kv-sub">国产HBM从设计走向学术展示，量产仍是中期命题。</p><ul class="art-tl"><li><b>2倍引脚密度</b>：4096 DQ vs HBM4的2048，带宽潜力翻倍，但封装良率是产业化关键。</li><li><b>供需缺口</b>：2027年HBM产能60–70%已被三大原厂锁定，国产替代窗口紧迫。</li><li><b>采购节奏</b>：短期国产算力仍用HBM3（144–196 GB），自研HBM量产前不宜纳入交付承诺。</li><li><b>机悟可帮</b>：国产GPU选型与HBM配置评估、算力集群TCO测算。</li></ul></div><p class="art-src">来源：21财经（2026-11-26，援引第一财经/IEEE ISSCC议程草案）；彭博（2026-11-26，digitaltoday中文转译）；EET-China（2026-11-25）。机构预测数据为券商研报口径，不构成投资建议。 本文仅转述公开报道，不评判任何企业与产品，不构成投资建议。</p></div></section>
 
 <section class="art-pager-sec" style="padding:0;margin:22px 0 8px">
@@ -295,7 +318,7 @@
   <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
   <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
 </nav>
-<script src="assets/site.js?v=7.1.5"></script>
+<script src="assets/site.js?v=7.1.6"></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
 </body>
 </html>

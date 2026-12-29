@@ -25,7 +25,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="机悟JAVIS">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="assets/site.css?v=7.2.10">
+<link rel="stylesheet" href="assets/site.css?v=7.2.11">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
 <meta property="og:title" content="英伟达的客户与供应商都在找备选：谷歌 TPU 走向外销、AWS 明码 2027，自研算力协议占比达 30% | 机悟·政企超脑 · 甲维思 JAVIS">
@@ -168,21 +168,44 @@
           <a href="about.html#brand">品牌与定位</a>
           <a href="about.html#founder">创始人出镜</a>
           <a href="about.html#compliance">资质与合规表述</a>
-        </div>
-      </div>
-      <div class="nav-item">
-        <a href="contact.html">联系我们<span class="caret">▾</span></a>
-        <div class="nav-sub">
-          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="contact.html">联系我们 · 留言表单</a>
           <a href="downloads.html">资料下载</a>
           <a href="privacy.html">隐私政策</a>
         </div>
       </div>
+      <button type="button" class="nav-search" id="navSearch" aria-label="站内搜索" aria-expanded="false" aria-controls="ss" title="搜索本站">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg><span>搜索</span>
+      </button>
     </nav>
     <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
     <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
   </div>
 </header>
+<!-- ============ 站内搜索（覆盖层） ============ -->
+<div class="ss" id="ss" aria-hidden="true">
+  <div class="ss-box" role="search">
+    <div class="ss-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg>
+      <input class="ss-inp" id="ssInp" type="search" placeholder="搜索行业动态、产品与服务、案例、关于我们…" autocomplete="off" spellcheck="false" aria-label="站内搜索">
+      <button type="button" class="ss-x" id="ssClose" aria-label="关闭搜索">×</button>
+    </div>
+    <div class="ss-body">
+      <div class="ss-chips" id="ssChips">
+        <b>试试这些关键词</b>
+          <button type="button" class="ss-chip" data-q="本地部署">本地部署</button>
+          <button type="button" class="ss-chip" data-q="模型微调">模型微调</button>
+          <button type="button" class="ss-chip" data-q="昇腾">昇腾</button>
+          <button type="button" class="ss-chip" data-q="DeepSeek">DeepSeek</button>
+          <button type="button" class="ss-chip" data-q="RTX 5080">RTX 5080</button>
+          <button type="button" class="ss-chip" data-q="真实案例">真实案例</button>
+          <button type="button" class="ss-chip" data-q="价格">价格</button>
+          <button type="button" class="ss-chip" data-q="数据安全">数据安全</button>
+      </div>
+      <div class="ss-list" id="ssList"></div>
+      <div class="ss-msg" id="ssMsg"></div>
+    </div>
+  </div>
+</div>
 <section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-12-15</span><span class="n-tag">算力格局 · 成本曲线</span><h1 class="art-h1">英伟达的客户与供应商都在找备选：谷歌 TPU 走向外销、AWS 明码 2027，自研算力协议占比达 30%</h1><p class="art-lede">过去一个月，英伟达第一次需要向外界反复证明客户仍然需要它：CFO 兼临时 CEO Colette Kress 在 11 月 17 日对 CNBC 说「任何客户流失的论调都不是真的」，12 月 9 日又因内控「重大缺陷」延期 5 天补交了三季报。而在它身后，客户的自研芯片开始外销、上游供应商开始分散客户结构。据《电厂》12 月 14 日的长文盘点，从算力支出重新分配到销售渠道重构，全球 AI 产业正把确定性握回自己手里。</p></div></section>
 <section class="art-sec"><div class="wrap art-wrap"><div class="art-body">
 <h3 class="art-h2">一、自研芯片从机房里走到货架上</h3><table class="art-table" style="margin-top:14px"><tr><th>厂商</th><th>外销进展</th><th>时间</th></tr><tr><td>谷歌 TPU（第 8 代）</td><td>二季度首次向客户数据中心交付并确认部分收入；与 Crux AI、甲骨文达成交付合作；CTO Amin Vahdat 称将与第三方分销商签约</td><td>7 月披露 / 10 月 / 12 月初</td></tr><tr><td>AWS Trainium（最新 Trainium4）</td><td>CEO Andy Jassy 首次明确对外销售时间表：计划 2027 年末启动；12 月初确认已在外部环境测试系统</td><td>10 月底 / 12 月初</td></tr></table><p>两家云厂的芯片过去主要自用并通过云平台对外提供算力，如今双双跨过「技术可行到规模化应用」的门槛、走向真实商业化部署后再转外售——这直接改变了中小客户拿到非英伟达算力的途径。</p><h3 class="art-h2">二、第三方口径：份额怎么变</h3><ul class="art-tl"><li>摩根大通 11 月研报：全球主要前沿 AI 实验室已公布、计划 2026 年及以后部署的算力协议中，按电力容量计英伟达 GPU 占 28%，Trainium 加 TPU 合计约 30%。口径是「前沿实验室协议」而非全市场，引用时别放大。</li><li>集邦咨询 TrendForce 12 月初预测：2027 年全球 GPU 加速器出货量同比增约 30%，而谷歌、亚马逊、Meta、微软四巨头自研 ASIC 合计出货同比增 85%，其中谷歌与 AWS 分列前两位。</li><li>英伟达自己在三季报电话会上把 2028 财年营收预期上调至同比增长约 75%，归因于智能体需求——营收增长与份额收缩两个判断在同一份财报里并存。</li></ul><h3 class="art-h2">三、上游也在去依赖：SK 海力士的客户表</h3><p>HBM 供应商 SK 海力士的财报把这轮变化量化了：2025 全年，第一大客户（市场普遍认为即英伟达）贡献 23.26 万亿韩元、占总营收 23.94%；到 2026 年前三季度，第一大客户营收增至约 34.98 万亿韩元，但英伟达口径的收入占比从上年同期的 26.98% 降到 14.79%。今年 10 月，海力士披露已与包括超大规模云厂商在内的 14 家客户达成长期供应协议，覆盖 2027、2028 年超过一半产能——TPU 与 Trainium 出货放大，HBM 的需求来源同步多元化。</p></div><div class="kv-box"><h3>机悟视角</h3><p class="kv-sub">算力供给多源化对买方是纯利好，但窗口期不等人：新选项的成熟度差、工具链迁移成本，都要在预算周期里预先定价。</p><ul class="art-tl"><li><b>双源采购进议程</b>彭博智库分析师的判断代表普遍心态：企业寻源不是不信英伟达，而是不再接受单点。政企算力预算里「非英伟达路线占比」该有明确目标值——国内对应的是昇腾/寒武纪/DCU 组合（各家联合优化数字见本站 12-13 报道）。</li><li><b>迁移成本要现算</b>自研芯片便宜与否，取决于工具链迁移和调优人力；评估任何非 CUDA 路线时，把「跑通一个真实业务的工时」写进 PoC 验收项，而不是只看纸面 TCO。</li><li><b>租算力的合规风险上行</b>英伟达同期宣布对区域云商改「只租不卖」并配合政府核查（本站 12-11 已报道），东南亚租卡通道的审查半径在扩大——依赖境外算力的模型服务应尽早做境内替代路径推演，数据不出域的方案设计价值随之上升。</li><li><b>供给多源=议价窗口</b>HBM 与自研 ASIC 放量意味着未来两年算力报价体系会重排一轮；采购计划能等的，可以把大单拆成近端小单+远端框架单，锁定降价斜率。</li></ul></div>
@@ -296,7 +319,7 @@
   <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
   <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
 </nav>
-<script src="assets/site.js?v=7.1.5"></script>
+<script src="assets/site.js?v=7.1.6"></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
 </body>
 </html>

@@ -25,7 +25,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="机悟JAVIS">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="assets/site.css?v=7.2.10">
+<link rel="stylesheet" href="assets/site.css?v=7.2.11">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
 <meta property="og:title" content="中国模型拿下全球代码竞技场开源第一：智谱 GLM-5.4 首秀 1692 分，比上代多 69 分，权重即将开放 | 机悟·政企超脑 · 甲维思 JAVIS">
@@ -168,21 +168,44 @@
           <a href="about.html#brand">品牌与定位</a>
           <a href="about.html#founder">创始人出镜</a>
           <a href="about.html#compliance">资质与合规表述</a>
-        </div>
-      </div>
-      <div class="nav-item">
-        <a href="contact.html">联系我们<span class="caret">▾</span></a>
-        <div class="nav-sub">
-          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="contact.html">联系我们 · 留言表单</a>
           <a href="downloads.html">资料下载</a>
           <a href="privacy.html">隐私政策</a>
         </div>
       </div>
+      <button type="button" class="nav-search" id="navSearch" aria-label="站内搜索" aria-expanded="false" aria-controls="ss" title="搜索本站">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg><span>搜索</span>
+      </button>
     </nav>
     <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
     <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
   </div>
 </header>
+<!-- ============ 站内搜索（覆盖层） ============ -->
+<div class="ss" id="ss" aria-hidden="true">
+  <div class="ss-box" role="search">
+    <div class="ss-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg>
+      <input class="ss-inp" id="ssInp" type="search" placeholder="搜索行业动态、产品与服务、案例、关于我们…" autocomplete="off" spellcheck="false" aria-label="站内搜索">
+      <button type="button" class="ss-x" id="ssClose" aria-label="关闭搜索">×</button>
+    </div>
+    <div class="ss-body">
+      <div class="ss-chips" id="ssChips">
+        <b>试试这些关键词</b>
+          <button type="button" class="ss-chip" data-q="本地部署">本地部署</button>
+          <button type="button" class="ss-chip" data-q="模型微调">模型微调</button>
+          <button type="button" class="ss-chip" data-q="昇腾">昇腾</button>
+          <button type="button" class="ss-chip" data-q="DeepSeek">DeepSeek</button>
+          <button type="button" class="ss-chip" data-q="RTX 5080">RTX 5080</button>
+          <button type="button" class="ss-chip" data-q="真实案例">真实案例</button>
+          <button type="button" class="ss-chip" data-q="价格">价格</button>
+          <button type="button" class="ss-chip" data-q="数据安全">数据安全</button>
+      </div>
+      <div class="ss-list" id="ssList"></div>
+      <div class="ss-msg" id="ssMsg"></div>
+    </div>
+  </div>
+</div>
 <section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-12-03</span><span class="n-tag">国产模型 · 全球榜单</span><h1 class="art-h1">中国模型拿下全球代码竞技场开源第一：智谱 GLM-5.4 首秀 1692 分，比上代多 69 分，权重即将开放</h1><p class="art-lede">12 月 2 日，模型评测平台 Arena 公告：智谱 GLM-5.4（Max）以 1692 分进入 Code Arena 的 WebDev 榜单，总榜第 15、按开源模型统计排第一，比上一代 GLM-5.3（Max）高 69 分（本刊按其得分 1623 分核算）、排名跃升 21 位。在衡量真实任务完成的 Task Outcome Index 中它以 1183 分居开源第一，Agent Arena Index 1134 分居总榜 26、开源第 3。两代参数规模同为 750B，单任务中位成本持平于 1.41 美元——分数涨了，参数与钱都没涨。榜单方同时称智谱计划开放模型权重。</p></div></section>
 <section class="art-sec"><div class="wrap art-wrap"><div class="art-body"><h3 class="art-h2">一、三个榜单，同一件事：不加参数，能力上台阶</h3><table class="art-table" style="margin-top:14px"><tr><th>榜单</th><th>得分</th><th>位置</th></tr><tr><td>Code Arena WebDev</td><td><b>1692</b></td><td>总榜第 15，开源第一</td></tr><tr><td>Task Outcome Index</td><td>1183</td><td>总榜第 21，开源第一</td></tr><tr><td>Agent Arena Index</td><td>1134</td><td>总榜第 26，开源第 3（较上代 +36 分）</td></tr></table><ul class="art-tl"><li><b>参数与成本都没变</b>：GLM-5.4（Max）与 5.3（Max）均为 750B 参数规模，单任务中位成本同为 1.41 美元——提升来自架构与训练，不是堆卡（榜单方口径）。</li><li><b>实验室位次</b>：随新版本入榜，智谱在 Code Arena 的实验室总排名升至第 6；榜单方称若开放权重，其有望成为开源模型阵营的实验室第一。</li><li><b>多源一致</b>：1692 分、开源第一、+69 分、1.41 美元四个关键数在 Arena 官方公告及 AI123、ME News 等转述中完全一致。</li></ul><h3 class="art-h2">二、循环架构：分数背后的押注</h3><p>智谱在 12 月 2 日的 API 上线公告里给出的架构口径是：GLM-5.4 是 Z.ai 首个采用 Loop Transformer 的模型——不增加参数，靠循环复用基座层加深推理（本站 12 月 2 日另一篇《GLM-5.4 API 定价持平》已详述）。这次榜单成绩等于给这条路线交了一份首份公开答卷。循环架构有个著名短板：KV 缓存随循环轮数线性膨胀，11 月 29 日公开的 TALA 论文刚把这块内存成本压缩约 12 倍，本站同日刊发解读，两篇配套读。</p><ul class="art-tl"><li><b>生态速度</b>：据社区反馈，Mistral 云在 GLM-5.4 公告当天即上架该模型（卡片写 1M 上下文）——海外云渠道先通、开源权重后到，是目前的时间线。</li><li><b>权重还没落地</b>：官方口径是「计划开放/即将发布」，截至发稿 Hugging Face 上尚无权重。要私有化部署的买家，日程表应从权重实际公布那天起算。</li></ul></div><div class="kv-box"><h3>机悟视角</h3><p class="kv-sub">「开源第一」是好卖点，但验收口径要自己定</p><ul class="art-tl"><li>1692 分只覆盖 WebDev（网页代码）场景，拿它外推「全能力开源第一」会在标书评审里被挑战；验收矩阵要按你的真实任务出。</li><li>1.41 美元的单任务中位成本是榜单方算法（中位数、单任务），企业侧成本由并发、缓存命中率与输入长度决定，私有化后这两套口径都会变。</li><li>权重未开放前，方案里别承诺「内网可部署」；开放后再核许可证——上一代 GLM 系列的商用条款就分档。</li><li>API 已在智谱开放平台商用、输入 ¥8 每百万 token——先用 API 把业务流跑通、权重开放后再切内网，是目前风险最低的路线。</li></ul></div><p class="art-src">来源：Arena 官方公告（@arena，2026-12-02～12-03，经 AI123、ME News、TodayForAI 转述，多源数字一致）；智谱官方 GLM-5.4 API 上线公告（2026-12-02，本站另一篇已详述）；Mistral 云上架信息为社区反馈口径、官方未单独公告。榜单成绩属真人盲测偏好数据，非第三方全能力评测；权重开放时间表以官方后续公告为准。本文仅转述公开报道，不评判任何企业与产品，不构成投资建议。</p></div></section>
 
@@ -296,7 +319,7 @@
   <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
   <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
 </nav>
-<script src="assets/site.js?v=7.1.5"></script>
+<script src="assets/site.js?v=7.1.6"></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
 </body>
 </html>

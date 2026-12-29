@@ -25,7 +25,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="机悟JAVIS">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="assets/site.css?v=7.2.10">
+<link rel="stylesheet" href="assets/site.css?v=7.2.11">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
 <meta property="og:title" content="国产高端 GPU 深算四号官宣：288GB 显存、7.2TB/s 带宽、支持 FP4 格式，仍处客户送样阶段 | 机悟·政企超脑 · 甲维思 JAVIS">
@@ -168,21 +168,44 @@
           <a href="about.html#brand">品牌与定位</a>
           <a href="about.html#founder">创始人出镜</a>
           <a href="about.html#compliance">资质与合规表述</a>
-        </div>
-      </div>
-      <div class="nav-item">
-        <a href="contact.html">联系我们<span class="caret">▾</span></a>
-        <div class="nav-sub">
-          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="contact.html">联系我们 · 留言表单</a>
           <a href="downloads.html">资料下载</a>
           <a href="privacy.html">隐私政策</a>
         </div>
       </div>
+      <button type="button" class="nav-search" id="navSearch" aria-label="站内搜索" aria-expanded="false" aria-controls="ss" title="搜索本站">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg><span>搜索</span>
+      </button>
     </nav>
     <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
     <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
   </div>
 </header>
+<!-- ============ 站内搜索（覆盖层） ============ -->
+<div class="ss" id="ss" aria-hidden="true">
+  <div class="ss-box" role="search">
+    <div class="ss-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg>
+      <input class="ss-inp" id="ssInp" type="search" placeholder="搜索行业动态、产品与服务、案例、关于我们…" autocomplete="off" spellcheck="false" aria-label="站内搜索">
+      <button type="button" class="ss-x" id="ssClose" aria-label="关闭搜索">×</button>
+    </div>
+    <div class="ss-body">
+      <div class="ss-chips" id="ssChips">
+        <b>试试这些关键词</b>
+          <button type="button" class="ss-chip" data-q="本地部署">本地部署</button>
+          <button type="button" class="ss-chip" data-q="模型微调">模型微调</button>
+          <button type="button" class="ss-chip" data-q="昇腾">昇腾</button>
+          <button type="button" class="ss-chip" data-q="DeepSeek">DeepSeek</button>
+          <button type="button" class="ss-chip" data-q="RTX 5080">RTX 5080</button>
+          <button type="button" class="ss-chip" data-q="真实案例">真实案例</button>
+          <button type="button" class="ss-chip" data-q="价格">价格</button>
+          <button type="button" class="ss-chip" data-q="数据安全">数据安全</button>
+      </div>
+      <div class="ss-list" id="ssList"></div>
+      <div class="ss-msg" id="ssMsg"></div>
+    </div>
+  </div>
+</div>
 <section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-12-16</span><span class="n-tag">国产算力 · 芯片发布</span><h1 class="art-h1">国产高端 GPU 深算四号官宣：288GB 显存、7.2TB/s 带宽、支持 FP4 格式，仍处客户送样阶段</h1><p class="art-lede">本站 12 月 9 日报道过财联社的预告——海光「本月」将发深算四号，超节点综合性能有望对标国际旗舰。预告兑现只用了 5 天（本刊计算）：12 月 14 日上市公司公告，12 月 15 日 HAIC 2026 大会给出完整规格表。相比「对标国际旗舰」的说法，288GB 显存和 7.2TB/s 带宽这组数字透露的产品取向更直接：这一代深算不是堆训练峰值，是押在大内存、长上下文、高并发推理上。</p></div></section>
 <section class="art-sec"><div class="wrap art-wrap"><div class="art-body">
 <h3 class="art-h2">一、官宣规格表</h3><table class="art-table" style="margin-top:14px"><tr><th>项目</th><th>口径</th></tr><tr><td>显存</td><td>288GB 容量、7.2TB/s 带宽（官方发布，IT之家 12-15 口径）</td></tr><tr><td>数据格式</td><td>计算单元新增 MXFP4、NVFP4 支持——4bit 浮点训练/推理格式与当前国际主流代际对齐</td></tr><tr><td>架构</td><td>多芯粒（Chiplet）设计，指令集层面专项增强，官方称提升训推混合负载下的实际可用算力效率</td></tr><tr><td>互连</td><td>依托海光 HSL 总线协议与 CPU 一致性互联，配第二代 Scale-up 高速互连芯片，支撑超节点方案、实现 P/D（Prefill/Decode）分离一体化部署</td></tr><tr><td>散热</td><td>引入金刚石均热层及金刚石复合材料散热片，应对高密度芯片积热</td></tr><tr><td>产品形态</td><td>标准加速卡、风冷及液冷计算模组系列化</td></tr><tr><td>商业状态</td><td>公告原话：客户送样及生态适配阶段，尚未形成规模化销售收入</td></tr></table><p>另有单一媒体口径待核：芯智讯在 12 月 15 日报道中提及深算四号「性能达到英伟达 B300 的 60%–70%」，未出现在海光公告与大会通稿中，据报道、官方未证实，本文不采信为结论，仅存档待后续。</p><h3 class="art-h2">二、这组规格在回答什么问题</h3><ul class="art-tl"><li>大显存+高带宽优先：2.7 万亿参数的旗舰模型、百万 token 上下文（本站 12-15 报道的 DeepSeek 1214 版即为 1M 上下文）与长文档推理都是内存密集型负载；P/D 分离部署里 Prefill 节点吃带宽、Decode 节点吃容量——深算四号两项都往顶配做。</li><li>多芯粒是绕开单 die 良率与先进制程产能约束的现成路线，同期国产厂商（华为昇腾、沐曦、壁仞）亦有多芯粒产品；这条路的真正变量在后段封装产能，业界口径先进制程产能缺口可能超百万颗（据雷峰网 12-16 报道）。</li><li>MXFP4/NVFP4 补齐格式代差：过去国产卡被诟病的不只是算力，是低精度格式与框架支持慢半拍；官宣把 FP4 直接写进计算单元支持列表，配合官方口径「训推混合负载效率提升」，指向的是真实训练可用性。</li><li>CPU-GPU 一致性互联（HSL）是企业负载迁移的润滑剂：内存统一寻址意味着部分应用不必重写出卡逻辑，这类软指标在采购评估里往往比峰值 TFLOPS 更早决定迁移成本。</li></ul><h3 class="art-h2">三、同场发布：卖一套「CPU+DCU+交换」的超节点</h3><p>海光同场还发布新一代高速互连交换芯片 HySwitch 2.0（官方称多项关键指标达国际领先水平，适用于超节点与超大规模集群）与面向高并发智能体应用的新一代高性能 CPU C86-4G/H。组合起来，海光这次交付的不是单卡，是「CPU+DCU+交换芯片」整柜叙事——和昇腾超节点路线（本站 12-13 已报道）正面相遇。从 12 月 9 日财联社预告，到 14 日公告、15 日发布，一周内走完「预告—公告—产品」（12-09 至 12-14 间隔 5 天，本刊计算）；本站 12-09 预告稿见《中国海光信息即将发布深算四号 DCU-4G》，本篇为其后续。</p></div><div class="kv-box"><h3>机悟视角</h3><p class="kv-sub">「尚未形成规模化销售收入」是公告里最诚实的一行——把它当成排期表，而不是减分项。</p><ul class="art-tl"><li><b>验收按「送样→适配→批量交付」三段设里程碑</b>与供应商谈 2027 框架标时，把这三段各配上明确时点与业务负载复测条件，比纠结峰值参数有用。</li><li><b>从推理侧切入</b>288GB/7.2TB/s 的组合首先利好的是长上下文、高并发推理（政务热线、文档问答、审核流），训练侧建议等生态适配案例出来再上强度。</li><li><b>整柜方案要拓扑图</b>评估超节点私有化算力时，让供应商给互连+存储的完整拓扑与实测集群效率（MFU），单卡参数表在超节点时代只是入场券。</li><li><b>单一口径数字先归档</b>「对标 B300 六成」这类媒体转述未经官方证实——写进内部选型备忘可以，写进对外决策依据要注明口径。</li></ul></div>
@@ -296,7 +319,7 @@
   <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
   <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
 </nav>
-<script src="assets/site.js?v=7.1.5"></script>
+<script src="assets/site.js?v=7.1.6"></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
 </body>
 </html>

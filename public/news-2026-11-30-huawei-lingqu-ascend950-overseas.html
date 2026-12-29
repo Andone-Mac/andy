@@ -25,7 +25,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="机悟JAVIS">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="assets/site.css?v=7.2.10">
+<link rel="stylesheet" href="assets/site.css?v=7.2.11">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
 <meta property="og:title" content="中国国产算力集群出海商用：灵衢昇腾950 集群海外开服，Token 吞吐比上代提升 20% | 机悟·政企超脑 · 甲维思 JAVIS">
@@ -168,21 +168,44 @@
           <a href="about.html#brand">品牌与定位</a>
           <a href="about.html#founder">创始人出镜</a>
           <a href="about.html#compliance">资质与合规表述</a>
-        </div>
-      </div>
-      <div class="nav-item">
-        <a href="contact.html">联系我们<span class="caret">▾</span></a>
-        <div class="nav-sub">
-          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="contact.html">联系我们 · 留言表单</a>
           <a href="downloads.html">资料下载</a>
           <a href="privacy.html">隐私政策</a>
         </div>
       </div>
+      <button type="button" class="nav-search" id="navSearch" aria-label="站内搜索" aria-expanded="false" aria-controls="ss" title="搜索本站">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg><span>搜索</span>
+      </button>
     </nav>
     <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
     <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
   </div>
 </header>
+<!-- ============ 站内搜索（覆盖层） ============ -->
+<div class="ss" id="ss" aria-hidden="true">
+  <div class="ss-box" role="search">
+    <div class="ss-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg>
+      <input class="ss-inp" id="ssInp" type="search" placeholder="搜索行业动态、产品与服务、案例、关于我们…" autocomplete="off" spellcheck="false" aria-label="站内搜索">
+      <button type="button" class="ss-x" id="ssClose" aria-label="关闭搜索">×</button>
+    </div>
+    <div class="ss-body">
+      <div class="ss-chips" id="ssChips">
+        <b>试试这些关键词</b>
+          <button type="button" class="ss-chip" data-q="本地部署">本地部署</button>
+          <button type="button" class="ss-chip" data-q="模型微调">模型微调</button>
+          <button type="button" class="ss-chip" data-q="昇腾">昇腾</button>
+          <button type="button" class="ss-chip" data-q="DeepSeek">DeepSeek</button>
+          <button type="button" class="ss-chip" data-q="RTX 5080">RTX 5080</button>
+          <button type="button" class="ss-chip" data-q="真实案例">真实案例</button>
+          <button type="button" class="ss-chip" data-q="价格">价格</button>
+          <button type="button" class="ss-chip" data-q="数据安全">数据安全</button>
+      </div>
+      <div class="ss-list" id="ssList"></div>
+      <div class="ss-msg" id="ssMsg"></div>
+    </div>
+  </div>
+</div>
 <section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-11-30</span><span class="n-tag">算力成本 · 国产集群</span><h1 class="art-h1">中国国产算力集群出海商用：灵衢昇腾950 集群海外开服，Token 吞吐比上代提升 20%</h1><p class="art-lede">11月30日，华为云把灵衢昇腾950智算集群服务推到了海外市场，国内版本早在9月30日就已上线。官方给出的三项指标都指向同一个场景：不是单卡跑分，而是「集群能不能连续跑几十天不中断」——五级快速恢复把故障恢复时间压到10分钟内，云上训练可稳定运行40天，Token 吞吐性能比上一代算力提升20%。</p></div></section>
 <section class="art-sec"><div class="wrap art-wrap"><div class="art-body"><h3 class="art-h2">一、出海这件事，官方只给了三个数</h3><p>据华为云介绍，灵衢昇腾950智算集群服务基于「全链路可观测的五级快速恢复机制」：云上训练可保障 40 天稳定运行，故障后 10 分钟内恢复，Token 吞吐性能相比上一代算力提升 20%。底层依托的是华为自研的灵衢互联协议。</p><ul class="art-tl"><li><b>国内先上、海外后上</b>：国内版本 2026 年 9 月 30 日已上线，11 月 30 日面向海外市场商用，中间隔了两个月，属于「先在国内把自己的客户跑顺，再出海」。</li><li><b>指标全是集群级</b>：40 天稳定、10 分钟恢复、吞吐 +20%，没有一项是单卡算力——这也是超节点类产品与单卡卖法的根本区别。</li><li><b>资本市场的反应更快</b>：11 月 30 日早盘 A 股华为算力概念高开，多只个股连续涨停，属于消息面驱动。</li></ul><h3 class="art-h2">二、昇腾950 超节点到底多大</h3><p>今年 7 月世界人工智能大会（WAIC 2026）上，华为首次公开展出昇腾 950 超节点（Atlas 950 SuperPoD）真机，现场规格如下（厂商公布口径，与云上服务的售卖单元不是一回事）：</p><table class="art-table" style="margin-top:14px"><tr><th>项目</th><th>公开规格</th><th>口径要点</th></tr><tr><td>现场真机规模</td><td>16 台计算柜、1024 张昇腾卡</td><td>WAIC 2026 展台配置</td></tr><tr><td>全局统一内存</td><td>256 TB</td><td>整机柜统一编址</td></tr><tr><td>卡间时延</td><td>NPU 往返 3 微秒</td><td>灵衢互联协议</td></tr><tr><td>算力</td><td>FP8 1 EFLOPS / FP4 2 EFLOPS</td><td>超节点整机口径，非单卡</td></tr><tr><td>最大扩展</td><td>8192 张卡</td><td>厂商公布的扩展上限</td></tr></table><p>需要说明的是：表中 1024 卡真机是展台形态，云上服务卖的是集群服务，具体售卖规格与单租户卡数以华为云官网为准。把「1 EFLOPS」当成单卡指标、或把展台配置当成云上最小购买单元，都是常见误读。</p><h3 class="art-h2">三、对政企采购意味着什么</h3><p>国产算力这两年最大的变化，不是单卡追上了谁，而是交付形态从「卖卡」变成「卖能连续跑几十天的集群」。这对采购侧的影响是具体的：</p><ul class="art-tl"><li><b>先算停机成本，再算算力单价</b>：训练任务动辄几十天，一次故障重启的损失可能超过硬件差价；「10 分钟恢复」这类指标要写进验收条款，而不是只看宣传页。</li><li><b>机房是硬约束</b>：超节点整柜的功耗、制冷、承重与配电都要提前核算，老机房不改很难直接塞进去。</li><li><b>软件栈决定落地速度</b>：国产卡的价值不只在纸面算力，更在 CANN 生态、算子覆盖与可交付的运维能力，私有化项目务必先在内网用真实任务跑一轮再定规模。</li></ul></div><div class="kv-box"><h3>机悟视角</h3><p class="kv-sub">出海是厂商的事，验收是你的事</p><ul class="art-tl"><li>问清售卖单元：云上集群的最小规格、单租户卡数、跨租户隔离方式，都写进合同附件。</li><li>把「40 天稳定、10 分钟恢复」变成可测条款：要求给出历史故障记录与恢复时长分布。</li><li>模型先定、算力后配：按你要跑的参数规模与上下文长度倒推显存与卡数，别反过来。</li><li>私有化落地优先做小规模试点：一套 8 卡或 16 卡环境跑通训练与推理全链路，再谈扩容。</li></ul></div><p class="art-src">来源：格隆汇《昇腾950智算集群今日海外商用，华为算力链爆发》（2026-11-30，引华为云官方介绍：五级快速恢复、40天稳定运行、10分钟故障恢复、Token吞吐提升20%、灵衢互联）；财联社《华为算力概念大幅高开》（2026-11-30，国内版本9月30日上线）；电子工程专辑《从一颗芯片到一座算力工厂：中国 AI 芯片走到哪一步了？》（2026-07，WAIC 2026 昇腾950超节点真机：16台计算柜、1024张卡、256TB统一内存、3微秒往返时延、FP8 1 EFLOPS / FP4 2 EFLOPS、最大8192卡）；第一财经《华为昇腾384超节点商用超750套，950超节点接棒》（2026-07-17）。云上服务具体售卖规格以华为云官网为准。 本文仅转述公开报道，不评判任何企业与产品，不构成投资建议。</p></div></section>
 
@@ -296,7 +319,7 @@
   <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
   <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
 </nav>
-<script src="assets/site.js?v=7.1.5"></script>
+<script src="assets/site.js?v=7.1.6"></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
 </body>
 </html>

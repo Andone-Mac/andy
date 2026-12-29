@@ -25,7 +25,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="机悟JAVIS">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="assets/site.css?v=7.2.10">
+<link rel="stylesheet" href="assets/site.css?v=7.2.11">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
 <meta property="og:title" content="腾讯微信开源电商多模态WeMM-Ecom：35B-A3B电商基准均值74.35，最小只有0.8B | 机悟·政企超脑 · 甲维思 JAVIS">
@@ -168,21 +168,44 @@
           <a href="about.html#brand">品牌与定位</a>
           <a href="about.html#founder">创始人出镜</a>
           <a href="about.html#compliance">资质与合规表述</a>
-        </div>
-      </div>
-      <div class="nav-item">
-        <a href="contact.html">联系我们<span class="caret">▾</span></a>
-        <div class="nav-sub">
-          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="contact.html">联系我们 · 留言表单</a>
           <a href="downloads.html">资料下载</a>
           <a href="privacy.html">隐私政策</a>
         </div>
       </div>
+      <button type="button" class="nav-search" id="navSearch" aria-label="站内搜索" aria-expanded="false" aria-controls="ss" title="搜索本站">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg><span>搜索</span>
+      </button>
     </nav>
     <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
     <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
   </div>
 </header>
+<!-- ============ 站内搜索（覆盖层） ============ -->
+<div class="ss" id="ss" aria-hidden="true">
+  <div class="ss-box" role="search">
+    <div class="ss-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg>
+      <input class="ss-inp" id="ssInp" type="search" placeholder="搜索行业动态、产品与服务、案例、关于我们…" autocomplete="off" spellcheck="false" aria-label="站内搜索">
+      <button type="button" class="ss-x" id="ssClose" aria-label="关闭搜索">×</button>
+    </div>
+    <div class="ss-body">
+      <div class="ss-chips" id="ssChips">
+        <b>试试这些关键词</b>
+          <button type="button" class="ss-chip" data-q="本地部署">本地部署</button>
+          <button type="button" class="ss-chip" data-q="模型微调">模型微调</button>
+          <button type="button" class="ss-chip" data-q="昇腾">昇腾</button>
+          <button type="button" class="ss-chip" data-q="DeepSeek">DeepSeek</button>
+          <button type="button" class="ss-chip" data-q="RTX 5080">RTX 5080</button>
+          <button type="button" class="ss-chip" data-q="真实案例">真实案例</button>
+          <button type="button" class="ss-chip" data-q="价格">价格</button>
+          <button type="button" class="ss-chip" data-q="数据安全">数据安全</button>
+      </div>
+      <div class="ss-list" id="ssList"></div>
+      <div class="ss-msg" id="ssMsg"></div>
+    </div>
+  </div>
+</div>
 <section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-11-24</span><span class="n-tag">开源模型 · 电商AI</span><h1 class="art-h1">腾讯微信开源电商多模态WeMM-Ecom：35B-A3B电商基准均值74.35，最小只有0.8B</h1><p class="art-lede">腾讯微信视觉团队开源电商专用多模态模型WeMM-Ecom：中英双语，覆盖0.8B/2B/4B/9B四款稠密模型与35B-A3B MoE（激活3B）。官方README自测：35B-A3B在28项电商基准均值74.35，超过多个更大参数的通用模型（厂商自测口径）。权重已上架Hugging Face，许可Apache 2.0。它与本站11月21日报道的WeMM-Video是同一技术家族的不同模型：一个做电商，一个做全模态视频理解。</p></div></section><section class="art-sec"><div class="wrap art-wrap"><div class="art-body"><h3 class="art-h2">一、电商专用多模态，五个规格</h3><p>WeMM-Ecom（GitHub仓库11月18日创建）面向电商场景的图文理解：商品识别、SKU变体区分、详情页理解等。论文（arXiv 2611.30662）举例：模型需要区分「250g装」与「500g装」这类SKU变体粒度——通用模型常忽略的差异，正是电商业务的关键。</p><table class="art-table" style="margin-top:14px"><thead><tr><th>规格</th><th>形态</th><th>官方定位</th></tr></thead><tbody><tr><td>0.8B / 2B / 4B / 9B</td><td>稠密</td><td>轻量到主力；2B在轻量组自测第一（63.50 Thinking）</td></tr><tr><td>35B-A3B</td><td>MoE，激活3B</td><td>旗舰；28项电商基准均值74.35</td></tr></tbody></table><p>单检查点混合思考（Thinking/Instruct同一权重）；上游transformers&gt;=5.3.0原生支持，无自定义补丁；提供BF16/FP8/GPTQ/GGUF四种格式，覆盖Transformers/vLLM/SGLang/llama.cpp。</p><h3 class="art-h2">二、官方自测成绩（厂商口径）</h3><table class="art-table" style="margin-top:14px"><thead><tr><th>模型</th><th>28项电商基准均值</th></tr></thead><tbody><tr><td>WeMM-Ecom-35B-A3B</td><td>74.35</td></tr><tr><td>Qwen3.8-Flash-Next</td><td>73.15</td></tr><tr><td>HY4</td><td>72.13</td></tr><tr><td>Qwen3.5-397B-A17B</td><td>72.01</td></tr></tbody></table><p>通用能力方面，官方README给出64项通用基准8组均值：35B-A3B为76.37、9B为74.18。以上全部为厂商自测，未经独立复现；对比对象与测试设置以官方仓库为准。</p><p>权重核验：本刊11月24日查HF仓库tencent/WeMM-Ecom-35B-A3B，33个safetensors分片共65.4 GiB（约70.2 GB），Apache 2.0——权重真实可下载，此前社区「仓库只有模型卡」的说法与现状不符。</p><h3 class="art-h2">三、与WeMM-Video的区别</h3><p>本站11月21日已报道<a href="news-2026-11-21-wemm-video-opensource.html">WeMM-Video开源</a>：那是全模态视频理解模型（含音频）。WeMM-Ecom是电商垂直方向，不含音频能力，两者同属微信WeMM家族但任务、数据、基准完全不同。电商客户看这篇，视频内容理解看那篇。</p><h3 class="art-h2">四、对电商与零售客户的意义</h3><ul class="art-tl"><li>商品内容自动化：SKU识别、详情页生成、图文审核，0.8B–9B轻量档可先跑起来。</li><li>私有化友好：Apache 2.0＋GGUF格式，商品数据留在内网也能做电商AI。</li><li>选型提醒：74.35是厂商自测均值，上线前用自己的商品库做验收测试。</li></ul></div><div class="kv-box"><h3>机悟视角：电商AI的私有化路径</h3><p class="kv-sub">商品数据敏感，开源垂直模型给了内网选项。</p><ul class="art-tl"><li>从轻档起步：0.8B/2B先验证SKU识别准确率，再决定是否上35B-A3B。</li><li>内网闭环：商品库与客户数据留在内网，开源权重＋本地推理即可。</li><li>验收用自己的货：厂商基准是参考，真实SKU库上的准确率才是验收标准。</li><li>机悟可帮：电商场景「模型选型＋私有化部署＋验收方案」评估。</li></ul></div><p class="art-src">来源：腾讯GitHub Tencent/WeMM-Ecom官方README（本刊2026-11-24读取）、arXiv 2611.30662、Hugging Face tencent/WeMM-Ecom-35B-A3B仓库文件清单（本刊核算）。 本文仅转述公开报道，不评判任何企业与产品，不构成投资建议。</p></div></section>
 
 <section class="art-pager-sec" style="padding:0;margin:22px 0 8px">
@@ -295,7 +318,7 @@
   <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
   <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
 </nav>
-<script src="assets/site.js?v=7.1.5"></script>
+<script src="assets/site.js?v=7.1.6"></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
 </body>
 </html>

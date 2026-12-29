@@ -25,7 +25,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="机悟JAVIS">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="assets/site.css?v=7.2.10">
+<link rel="stylesheet" href="assets/site.css?v=7.2.11">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
 <meta property="og:title" content="美国AI巨头同踩刹车：Anthropic把下一代训练推迟至少6周，OpenAI提议给超级智能设上限 | 机悟·政企超脑 · 甲维思 JAVIS">
@@ -168,21 +168,44 @@
           <a href="about.html#brand">品牌与定位</a>
           <a href="about.html#founder">创始人出镜</a>
           <a href="about.html#compliance">资质与合规表述</a>
-        </div>
-      </div>
-      <div class="nav-item">
-        <a href="contact.html">联系我们<span class="caret">▾</span></a>
-        <div class="nav-sub">
-          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="contact.html">联系我们 · 留言表单</a>
           <a href="downloads.html">资料下载</a>
           <a href="privacy.html">隐私政策</a>
         </div>
       </div>
+      <button type="button" class="nav-search" id="navSearch" aria-label="站内搜索" aria-expanded="false" aria-controls="ss" title="搜索本站">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg><span>搜索</span>
+      </button>
     </nav>
     <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
     <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
   </div>
 </header>
+<!-- ============ 站内搜索（覆盖层） ============ -->
+<div class="ss" id="ss" aria-hidden="true">
+  <div class="ss-box" role="search">
+    <div class="ss-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg>
+      <input class="ss-inp" id="ssInp" type="search" placeholder="搜索行业动态、产品与服务、案例、关于我们…" autocomplete="off" spellcheck="false" aria-label="站内搜索">
+      <button type="button" class="ss-x" id="ssClose" aria-label="关闭搜索">×</button>
+    </div>
+    <div class="ss-body">
+      <div class="ss-chips" id="ssChips">
+        <b>试试这些关键词</b>
+          <button type="button" class="ss-chip" data-q="本地部署">本地部署</button>
+          <button type="button" class="ss-chip" data-q="模型微调">模型微调</button>
+          <button type="button" class="ss-chip" data-q="昇腾">昇腾</button>
+          <button type="button" class="ss-chip" data-q="DeepSeek">DeepSeek</button>
+          <button type="button" class="ss-chip" data-q="RTX 5080">RTX 5080</button>
+          <button type="button" class="ss-chip" data-q="真实案例">真实案例</button>
+          <button type="button" class="ss-chip" data-q="价格">价格</button>
+          <button type="button" class="ss-chip" data-q="数据安全">数据安全</button>
+      </div>
+      <div class="ss-list" id="ssList"></div>
+      <div class="ss-msg" id="ssMsg"></div>
+    </div>
+  </div>
+</div>
 <section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-12-01</span><span class="n-tag">国际厂商 · AI治理</span><h1 class="art-h1">美国AI巨头同踩刹车：Anthropic把下一代训练推迟至少6周，OpenAI提议给超级智能设上限</h1><p class="art-lede">11月30日（美东时间），Anthropic CEO达里奥·阿莫代伊在官网发表《We Must Pace the Frontier》第二篇长文，披露公司已把下一代模型的预训练从原定11月推迟到明年1月——至少6周，并明确表示这不是因为出了安全事故，而是公司主动抬高安全标准；若到1月对安全进展仍不满意，还会继续推迟。同一天，OpenAI联合创始人奥特曼与总裁布罗克曼联合发文，提议为超级智能设定动态能力上限。央视《天下财经》12月1日对阿莫代伊的「AI发展五项原则」作了报道。</p></div></section>
 <section class="art-sec"><div class="wrap art-wrap"><div class="art-body"><h3 class="art-h2">一、推迟的代价：100多名核心工程师转岗、新模型训练完先「冷处理」14天</h3><ul class="art-tl"><li>据TechCrunch报道，阿莫迪把超过100名从事强化学习、预训练与推理的技术员工，调到对齐、安全、监控与防护项目（部分中文转载写作「数十名」，以英文原文报道口径为准）。</li><li>Anthropic新立内部规矩：每个前沿模型训练完成后的前14天，不得用于提升未来模型能力的研究；对齐、安防与安全测试可以例外。</li><li>他在脚注里承认：内部小规模研发并不停——「可以追回一部分延误，但远非全部」；推迟期间公司将做漏洞修复、为敏感模型建高限制算力集群、清洗强化学习环境等动作。</li><li>背景：Anthropic本月初刚发布Claude Fable 5.2与Claude Mythos 5.2两款前沿模型（CNBC报道口径），这次推迟的是「下一代」。</li></ul><h3 class="art-h2">二、他主张立法的五项原则：给「模型造模型」装控制棒</h3><ul class="art-tl"><li><b>风险评估</b>：每次启动前沿模型训练或内部部署都要做风险评估，由政府机构或其许可的第三方做强制测试，政府有权叫停发布。</li><li><b>嵌入式评估员</b>：进入公司内部、具备员工级访问权限的独立监督者，起草监管条文可参考银行监管制度。</li><li><b>防全量RSI的速度限制</b>：新模型要用于训练下一代，先等一段「冷静期」——建议初期60至90天，主管机构可大幅延长；他把它比作核反应堆的控制棒，只禁「让新模型立刻去造下一个模型」这一种用途。</li><li><b>能力阈值优先于算力限制</b>：他的原话逻辑是「限算力只是让模型变慢，慢下来的模型未必更安全」；只要能力大于安全，就可以拦下模型。</li><li><b>适用面</b>：多数条款只适用于处在或接近前沿的公司；他承认其中多数是实验而非永久承诺，14天并不长。</li></ul><p>阿莫迪给出的动因判断：大约从今年夏天起AI明显加速，主因正是「AI造AI」的递归自我改进（RSI）在行业内铺开；完全脱离人类介入的「全量RSI」目前还做不到，但「可能在不久之后就能做到」，任何公司率先做成都危险。</p><h3 class="art-h2">三、同一天，OpenAI提议给超级智能设「上限」</h3><p>奥特曼与布罗克曼11月30日联合发表文章，提出为超级智能设定动态能力上限：开发商在模型突破每一项能力阈值之前，须先证明已建立充分的安全保障；公司称不愿以「让人类丧失对自己未来掌控权」的方式构建超级智能（每日经济新闻、金十数据12月1日速递）。两家头部厂商在48小时内先后给出「减速方案」，并把Anthropic自己的训练排期当投名状——这在竞争环境里是罕见的实质动作：前沿模型的发布节奏，往往直接决定融资与营收故事。</p><p>另据每日经济新闻12月1日报道，Anthropic方面还提及一项密码学进展——其AI系统发现了攻击后量子加密算法ML-KEM的思路；报道同时引述密码学专家小组CIRG的定性：尚未对现实安全系统构成威胁，标准过渡建议不变。该消息属报道口径、尚未见Anthropic官方公告全文，此处仅记录报道，不作事实采信。</p><h3 class="art-h2">四、同一周的国内：加速官宣与年底亮剑</h3><p>与硅谷的「主动减速」形成对照的是国内的迭代节奏：12月1日阶跃星辰官宣Step 5（本批另有专稿），智谱管理层在路演中确认GLM-5.5年底发布、采用全新架构（此前媒体报道口径）。对采购方来说，净效应是前沿模型的发布窗口进入「安全门槛」主导阶段——上一代模型的服役周期被动拉长，下一代何时可用反而更难排期。</p></div><div class="kv-box"><h3>机悟视角</h3><p class="kv-sub">训练暂停信号对企业AI采购的四条影响</p><ul class="art-tl"><li>云API的「升级承诺」不再稳：头部厂商的下一代发布可以因安全节点推迟6周以上，AI功能路线图要按版本多留一档缓冲。</li><li>合同里该出现「模型版本冻结」与回退条款：明确当前调用版本、变更通知期与替代路径，把发布节奏风险留给供应商承担。</li><li>「强制测试+能力阈值」若入法，政企验收会越来越要第三方评测证据——可审计的本地部署，比纯云调用更容易拿出这套材料。</li><li>国外减速、国内加速的同框窗口期，正是重排大模型供应选型的好时点：把「谁供模型、供几代、怎么退」一次谈清。</li></ul></div><p class="art-src">来源：Dario Amodei《We Must Pace the Frontier, Part 2》官网原文（darioamodei.com，2026-11-30）；TechCrunch、CNBC 11月30日报道；央视《天下财经》12月1日报道；每日经济新闻《全球科技早参》、金十数据12月1日速递。本文仅转述公开报道，不评判任何企业与产品，不构成投资建议。</p></div></section>
 
@@ -296,7 +319,7 @@
   <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
   <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
 </nav>
-<script src="assets/site.js?v=7.1.5"></script>
+<script src="assets/site.js?v=7.1.6"></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
 </body>
 </html>

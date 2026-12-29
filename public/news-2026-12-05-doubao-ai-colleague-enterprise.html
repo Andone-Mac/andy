@@ -25,7 +25,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="机悟JAVIS">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="assets/site.css?v=7.2.10">
+<link rel="stylesheet" href="assets/site.css?v=7.2.11">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
 <meta property="og:title" content="中国 AI 同事正式进企业通讯录：字节豆包工作全量开放，千余家企业、独立工牌走审批 | 机悟·政企超脑 · 甲维思 JAVIS">
@@ -168,21 +168,44 @@
           <a href="about.html#brand">品牌与定位</a>
           <a href="about.html#founder">创始人出镜</a>
           <a href="about.html#compliance">资质与合规表述</a>
-        </div>
-      </div>
-      <div class="nav-item">
-        <a href="contact.html">联系我们<span class="caret">▾</span></a>
-        <div class="nav-sub">
-          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="contact.html">联系我们 · 留言表单</a>
           <a href="downloads.html">资料下载</a>
           <a href="privacy.html">隐私政策</a>
         </div>
       </div>
+      <button type="button" class="nav-search" id="navSearch" aria-label="站内搜索" aria-expanded="false" aria-controls="ss" title="搜索本站">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg><span>搜索</span>
+      </button>
     </nav>
     <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
     <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
   </div>
 </header>
+<!-- ============ 站内搜索（覆盖层） ============ -->
+<div class="ss" id="ss" aria-hidden="true">
+  <div class="ss-box" role="search">
+    <div class="ss-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg>
+      <input class="ss-inp" id="ssInp" type="search" placeholder="搜索行业动态、产品与服务、案例、关于我们…" autocomplete="off" spellcheck="false" aria-label="站内搜索">
+      <button type="button" class="ss-x" id="ssClose" aria-label="关闭搜索">×</button>
+    </div>
+    <div class="ss-body">
+      <div class="ss-chips" id="ssChips">
+        <b>试试这些关键词</b>
+          <button type="button" class="ss-chip" data-q="本地部署">本地部署</button>
+          <button type="button" class="ss-chip" data-q="模型微调">模型微调</button>
+          <button type="button" class="ss-chip" data-q="昇腾">昇腾</button>
+          <button type="button" class="ss-chip" data-q="DeepSeek">DeepSeek</button>
+          <button type="button" class="ss-chip" data-q="RTX 5080">RTX 5080</button>
+          <button type="button" class="ss-chip" data-q="真实案例">真实案例</button>
+          <button type="button" class="ss-chip" data-q="价格">价格</button>
+          <button type="button" class="ss-chip" data-q="数据安全">数据安全</button>
+      </div>
+      <div class="ss-list" id="ssList"></div>
+      <div class="ss-msg" id="ssMsg"></div>
+    </div>
+  </div>
+</div>
 <section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-12-05</span><span class="n-tag">企业智能体 · 办公协同</span><h1 class="art-h1">中国 AI 同事正式进企业通讯录：字节豆包工作全量开放，千余家企业、独立工牌走审批</h1><p class="art-lede">12 月 3 日，字节跳动旗下豆包工作宣布，向所有飞书企业客户全量开放「AI 同事」功能。它不是一个藏在对话框里的聊天机器人，而是在企业通讯录里有独立工牌、部门和直属上级的团队成员：管理员开通创建权限、直属上级与部门负责人审批后入职，权限按岗位单独授予。9 月小范围发布以来，已有康师傅、元气森林、博世中国等千余家企业接入。</p></div></section>
 <section class="art-sec"><div class="wrap art-wrap"><div class="art-body"><h3 class="art-h2">一、它和「个人助理」差在哪：身份与权限</h3><table class="art-table" style="margin-top:14px"><tr><th>维度</th><th>个人助理类 Agent</th><th>豆包工作 AI 同事</th></tr><tr><td>身份</td><td>借用某个员工的账号</td><td>通讯录里独立工牌、部门、直属上级</td></tr><tr><td>开通</td><td>员工自己创建即用</td><td>管理员开通创建权限，直属上级与部门负责人双重审批</td></tr><tr><td>权限</td><td>跟随个人权限</td><td>按岗位单独授权：能看哪些群、能改哪张表、第三方系统授权到哪一步</td></tr><tr><td>计费</td><td>个人订阅</td><td>企业共享 AI 额度 + 月度用量上限</td></tr></table><ul class="art-tl"><li><b>关键操作要人确认</b>：改动业务系统、进外部群这类动作须负责人确认后执行；任务目标与最终验收也由人把关。</li><li><b>全程留痕</b>：所有动作可审计；敏感群可设为私有，消息不会被带到别的群；协作范围外的人搜不到它。</li></ul><h3 class="art-h2">二、能干什么：从群聊一直做到业务系统</h3><ul class="art-tl"><li><b>协作层</b>：群里被 @ 直接接任务、跨群找人对齐进度；生成与修改文档、表格、演示文稿、图片、视频和网页。</li><li><b>流程层</b>：安排日程、参加会议、处理审批、收发企业邮件。</li><li><b>系统层</b>：经企业授权后接入制造执行系统（MES）、客户关系管理（CRM），以及简道云、WMS 等业务软件和企业自研系统，完成数据查询、表单填报、单据制作和状态更新。</li><li><b>记忆层</b>：记住授权范围内群聊、会议和文档中的关键结论，复用于后续任务并按约定跟进；负责人可调整其工作记忆，把验证有效的方法固化为团队共用技能。</li></ul><p>一个已公开的落地样本：认养一头牛让四位 AI 同事分管供应链——「牛犇犇」盯奶源余缺、「牛吨吨」盯低温产线进度与订单缺口、「牛达达」协助分仓调拨与发运、「牛满满」处理订单与履约。它们依据飞书多维表格里的业务数据和规则跟进，群里出现产线故障、车辆晚到等消息时，对应 AI 同事把产线、时间、故障类型记入台账，按规则计算订单缺口、判断影响范围，连同处置建议发给责任人，确认后再执行并写回表格。</p><h3 class="art-h2">三、计费与治理：已经进入企业采购体系</h3><ul class="art-tl"><li>飞书帮助中心披露，AI 同事从 11 月起逐步接入豆包工作与飞书的 AI 额度计费体系，企业可使用共享额度并设置月度用量上限。</li><li>管理后台支持按人员、智能体和自动化流程查看用量，并设置企业额度上限。</li><li>新开通企业赠送 14 天免费试用额度（产品推广口径，以官方页面为准）。</li></ul><h3 class="art-h2">四、政企落地前要想清楚的四件事</h3><ul class="art-tl"><li><b>权限颗粒度决定可审计性</b>：先把权限划成「只读 / 可写 / 可执行」三档，再谈接入哪些系统；一把梭的授权在审计时说不清。</li><li><b>写操作必须留人工确认点</b>：查数可以自动，改台账、发采购单、动生产计划这类动作要有责任人签字环节。</li><li><b>按岗位授权，不按「一个人」授权</b>：AI 同事是岗位角色，不是某位员工的影子；人走了、岗调了，权限要能独立回收。</li><li><b>先确认数据落在哪</b>：这类云端协同智能体的优势是接入组织关系与办公流程，官方材料强调的是权限边界与信息隔离，未说明模型推理与数据存储位置；对数据不出域的政法、医疗、金融客户，敏感业务仍应走本地部署方案，采购前把这一点写进合同。</li></ul></div><div class="kv-box"><h3>机悟视角</h3><p class="kv-sub">「AI 同事」真正的门槛不是模型，是身份、权限与审计</p><ul class="art-tl"><li>把 AI 当员工管理，是这轮企业智能体最实用的思路：有工牌、有上级、有权限边界、有试用期，出了问题能找到责任人。</li><li>对政企客户，最值得抄的不是功能清单，而是「管理员开通—双重审批—按岗授权—关键操作确认—全程留痕」这套流程。</li><li>云端协同智能体适合非敏感办公场景；涉密与敏感业务要本地部署，两者不冲突，关键是别混在同一个权限域里。</li><li>试点别一上来就接核心系统：先从一个台账、一份周报、一条审批流做起，跑两周再扩。</li></ul></div><p class="art-src">来源：腾讯新闻《豆包工作「AI 同事」来啦！已接入千余家企业》（2026-12-04）、量子位、澎湃新闻、极客公园对 12 月 3 日全量开放的报道。本文仅转述公开报道，不评判任何企业与产品，不构成投资建议。</p></div></section>
 
@@ -296,7 +319,7 @@
   <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
   <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
 </nav>
-<script src="assets/site.js?v=7.1.5"></script>
+<script src="assets/site.js?v=7.1.6"></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
 </body>
 </html>

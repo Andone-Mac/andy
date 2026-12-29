@@ -25,7 +25,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="机悟JAVIS">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="assets/site.css?v=7.2.10">
+<link rel="stylesheet" href="assets/site.css?v=7.2.11">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
 <meta property="og:title" content="中国团队让现成视觉模型「看懂」360 度全景只花 1.5 GPU 小时：武大多机构开源 360°-JEPA，登上 Hugging Face 论文日榜第一 | 机悟·政企超脑 · 甲维思 JAVIS">
@@ -168,21 +168,44 @@
           <a href="about.html#brand">品牌与定位</a>
           <a href="about.html#founder">创始人出镜</a>
           <a href="about.html#compliance">资质与合规表述</a>
-        </div>
-      </div>
-      <div class="nav-item">
-        <a href="contact.html">联系我们<span class="caret">▾</span></a>
-        <div class="nav-sub">
-          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="contact.html">联系我们 · 留言表单</a>
           <a href="downloads.html">资料下载</a>
           <a href="privacy.html">隐私政策</a>
         </div>
       </div>
+      <button type="button" class="nav-search" id="navSearch" aria-label="站内搜索" aria-expanded="false" aria-controls="ss" title="搜索本站">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg><span>搜索</span>
+      </button>
     </nav>
     <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
     <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
   </div>
 </header>
+<!-- ============ 站内搜索（覆盖层） ============ -->
+<div class="ss" id="ss" aria-hidden="true">
+  <div class="ss-box" role="search">
+    <div class="ss-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg>
+      <input class="ss-inp" id="ssInp" type="search" placeholder="搜索行业动态、产品与服务、案例、关于我们…" autocomplete="off" spellcheck="false" aria-label="站内搜索">
+      <button type="button" class="ss-x" id="ssClose" aria-label="关闭搜索">×</button>
+    </div>
+    <div class="ss-body">
+      <div class="ss-chips" id="ssChips">
+        <b>试试这些关键词</b>
+          <button type="button" class="ss-chip" data-q="本地部署">本地部署</button>
+          <button type="button" class="ss-chip" data-q="模型微调">模型微调</button>
+          <button type="button" class="ss-chip" data-q="昇腾">昇腾</button>
+          <button type="button" class="ss-chip" data-q="DeepSeek">DeepSeek</button>
+          <button type="button" class="ss-chip" data-q="RTX 5080">RTX 5080</button>
+          <button type="button" class="ss-chip" data-q="真实案例">真实案例</button>
+          <button type="button" class="ss-chip" data-q="价格">价格</button>
+          <button type="button" class="ss-chip" data-q="数据安全">数据安全</button>
+      </div>
+      <div class="ss-list" id="ssList"></div>
+      <div class="ss-msg" id="ssMsg"></div>
+    </div>
+  </div>
+</div>
 <section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-12-20</span><span class="n-tag">开源模型 · 计算机视觉</span><h1 class="art-h1">中国团队让现成视觉模型「看懂」360 度全景只花 1.5 GPU 小时：武大多机构开源 360°-JEPA，登上 Hugging Face 论文日榜第一</h1><p class="art-lede">一张 360 度全景图里，普通视觉模型看到的上下左右并不符合物理几何——天顶和地面是扭曲的，同一条线索在展开图上被切成两半。12 月中旬，武汉大学、中关村学院、华中科技大学等多机构团队提交并开源了论文《360°-JEPA: Latent Prediction Is All You Need》（arXiv:2612.22573），用一套极简办法补上这块几何感知：<b>不做任何人工标注、不改模型结构，只加一个「沿对齐物理射线做潜在预测」的训练目标</b>，让现成的视觉编码器在 8.5 万张未标注全景图上适应 360 度空间——单遍训练约 1.5 GPU 小时，推理端零额外成本。论文 12 月 16 日登上 Hugging Face Daily Papers 榜首，代码与权重以 MIT 许可公开。</p></div></section><section class="art-sec"><div class="wrap art-wrap"><div class="art-body"><h3 class="art-h2">一、方法：一个目标函数，换来全景几何感</h3><ul class="art-tl"><li>核心思路借自 LeCun 一脉的 JEPA（联合嵌入预测架构）：不预测像素，<b>在潜空间里预测「同一条物理射线上的表示」</b>——全景图展开后，把像素按射线对应关系对齐，让编码器沿真实 3D 方向保持表征一致。</li><li>适配过程不需要新数据标注：8.5 万张未标注全景图跑一遍约 1.5 GPU 小时，「未修改的编码器」直接继承，部署推理开销不变（论文口径）。</li><li>通用性是卖点：团队在 16 个主流视觉骨干上测试，<b>15 个获得提升</b>；全景语义分割中此前最严重的极区（天顶/地面）指标被官方称「翻倍以上改善」。</li></ul><h3 class="art-h2">二、为什么是 360 度：环视场景是国产 AI 的基本盘</h3><p>全景/环视相机是国内机器人、安防巡检、门店客流与车载环视的主流硬件形态——此前这些场景的通用做法是裁切拼图或为全景单独训练专用模型，成本与效果两头受挤。360°-JEPA 给出第三条路：<b>拿开源社区现成的编码器，花一次 GPU 小时级的「几何补课」，服务全部下游任务</b>。对预算敏感、又没有专职算法团队的单位，这种「后补适配」比从头训练的门槛低了一个数量级。</p><h3 class="art-h2">三、可用性清单</h3><table class="art-table" style="margin-top:14px"><tr><th>项目</th><th>状态（据论文与开源仓库）</th></tr><tr><td>论文</td><td>arXiv:2612.22573（12 月 14 日提交）</td></tr><tr><td>代码与权重</td><td>GitHub（MIT，社区统计约 348 stars）+ Hugging Face 检查点</td></tr><tr><td>榜单</td><td>HF Daily Papers 12 月 16 日第一</td></tr></table><ul class="art-tl"><li>代码 GitHub MIT 许可开源（社区统计约 348 stars），检查点已上传 Hugging Face，可直接加载复现。</li><li>HF Daily Papers 12 月 16 日榜首；同方向此前多为海外团队工作，本次由中国高校与研究机构组合拿下日榜第一（据论文作者机构名单）。</li><li>边界也说清楚：适配成本 1.5 GPU 小时指训练侧单遍，全景效果依赖编码器本身的底子；工业落地仍需拿自家场景数据验证分割与检测指标。</li></ul></div><div class="kv-box"><h3>机悟视角</h3><p class="kv-sub">「1.5 GPU 小时换一个更懂空间的视觉模型」——小显存时代的适配技术，正在把视觉 AI 的入场券压到千元级。</p><ul class="art-tl"><li><b>环视/全景存量设备值得做一次免费复测</b>：门店、园区、机器人上的 360 度相机不用换硬件，套用 MIT 开源适配层在自有标注小样本上试一轮，投入以小时计。</li><li><b>选视觉底座时加一条「可适配性」</b>：能被轻量目标函数改造的通用编码器，长期成本低于功能写死的垂直模型——这与大模型侧「选开放权重再微调」是同一逻辑。</li><li><b>JEPA 路线的火候要盯着</b>：从杨立昆的世界模型叙事到国内团队的低成本落地，潜空间预测若持续出成绩，视觉感知的技术栈换代比想象中近。</li><li><b>高校开源正在成为采购的隐形变量</b>：可复现、可商用（MIT）的中国团队工作越多，政企在视觉方案谈判桌上的替代选项就越多——技术台账里值得给这类项目留一列。</li></ul></div>
 <p class="art-src">来源：Hugging Face 论文页（arXiv:2612.22573）、程式忍者中文摘要（12-17）、AGI Hunt、MLQ.ai、arXivDaily。本文仅转述公开报道，不评判任何企业与产品，不构成投资建议。</p></div></section>
 
@@ -294,7 +317,7 @@
   <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
   <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
 </nav>
-<script src="assets/site.js?v=7.1.5"></script>
+<script src="assets/site.js?v=7.1.6"></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
 </body>
 </html>

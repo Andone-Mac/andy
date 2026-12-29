@@ -25,7 +25,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="机悟JAVIS">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="assets/site.css?v=7.2.10">
+<link rel="stylesheet" href="assets/site.css?v=7.2.11">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
 <meta property="og:title" content="蚂蚁开源6B文生图模型Ming-Image-0.2-Design：开放权重榜单第一 | 机悟·政企超脑 · 甲维思 JAVIS">
@@ -168,21 +168,44 @@
           <a href="about.html#brand">品牌与定位</a>
           <a href="about.html#founder">创始人出镜</a>
           <a href="about.html#compliance">资质与合规表述</a>
-        </div>
-      </div>
-      <div class="nav-item">
-        <a href="contact.html">联系我们<span class="caret">▾</span></a>
-        <div class="nav-sub">
-          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="contact.html">联系我们 · 留言表单</a>
           <a href="downloads.html">资料下载</a>
           <a href="privacy.html">隐私政策</a>
         </div>
       </div>
+      <button type="button" class="nav-search" id="navSearch" aria-label="站内搜索" aria-expanded="false" aria-controls="ss" title="搜索本站">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg><span>搜索</span>
+      </button>
     </nav>
     <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
     <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
   </div>
 </header>
+<!-- ============ 站内搜索（覆盖层） ============ -->
+<div class="ss" id="ss" aria-hidden="true">
+  <div class="ss-box" role="search">
+    <div class="ss-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg>
+      <input class="ss-inp" id="ssInp" type="search" placeholder="搜索行业动态、产品与服务、案例、关于我们…" autocomplete="off" spellcheck="false" aria-label="站内搜索">
+      <button type="button" class="ss-x" id="ssClose" aria-label="关闭搜索">×</button>
+    </div>
+    <div class="ss-body">
+      <div class="ss-chips" id="ssChips">
+        <b>试试这些关键词</b>
+          <button type="button" class="ss-chip" data-q="本地部署">本地部署</button>
+          <button type="button" class="ss-chip" data-q="模型微调">模型微调</button>
+          <button type="button" class="ss-chip" data-q="昇腾">昇腾</button>
+          <button type="button" class="ss-chip" data-q="DeepSeek">DeepSeek</button>
+          <button type="button" class="ss-chip" data-q="RTX 5080">RTX 5080</button>
+          <button type="button" class="ss-chip" data-q="真实案例">真实案例</button>
+          <button type="button" class="ss-chip" data-q="价格">价格</button>
+          <button type="button" class="ss-chip" data-q="数据安全">数据安全</button>
+      </div>
+      <div class="ss-list" id="ssList"></div>
+      <div class="ss-msg" id="ssMsg"></div>
+    </div>
+  </div>
+</div>
 <section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-11-27</span><span class="n-tag">国产开源 · 图像生成</span><h1 class="art-h1">蚂蚁开源6B文生图模型Ming-Image-0.2-Design：开放权重榜单第一</h1><p class="art-lede">2026年11月26日，蚂蚁百灵团队开源图像生成模型Ming-Image-0.2-Design，覆盖电商主视觉、UI/UX设计稿、建筑与空间效果图三类设计场景，构图、光照与文字渲染能力较上一代显著增强。据c114 11月27日报道，该模型在Artificial Analysis文生图榜单（AA-Image-T2I v2.1）中位列开放权重模型第一，三个设计子类均居开源首位。配套图层分解模型可将角色拆分至部件级，便于编辑与动效制作。模型仅6B参数，MIT许可，单卡80 GiB显存即可运行。</p></div></section><section class="art-sec"><div class="wrap art-wrap"><div class="art-body"><h3 class="art-h2">一、模型规格与部署门槛</h3><table class="art-table" style="margin-top:14px"><thead><tr><th>项</th><th>值</th></tr></thead><tbody><tr><td>参数量</td><td>6B（DiT架构）</td></tr><tr><td>许可</td><td>MIT</td></tr><tr><td>推荐显存</td><td>单卡80 GiB（BF16）</td></tr><tr><td>推理步数</td><td>12步（CFG 1.0）</td></tr><tr><td>最大分辨率</td><td>2048×2048</td></tr><tr><td>仓库体积</td><td>约52.9 GB（Hugging Face）</td></tr><tr><td>上一代</td><td>Ming-Image-0.1-Design-Layer</td></tr></tbody></table><ul class="art-tl"><li>配套<b>图层分解模型</b>：将生成结果拆为文字/主体/背景等可独立编辑的透明层，0.2版进一步细化到角色部件级。</li><li>与<b>Ling-3.2-flash</b>语言模型联动，可实现「描述→生成→编辑→落地页面」的设计工作流。</li><li>仓库含transformer、mllm、connector、vae、scheduler等多组件，属多阶段管线而非单体denoiser。</li></ul><h3 class="art-h2">二、榜单成绩（AA-Image-T2I v2.1，11月23日评测）</h3><table class="art-table" style="margin-top:14px"><thead><tr><th>排名维度</th><th>成绩</th></tr></thead><tbody><tr><td>开放权重总榜</td><td>第一（Elo约1,095）</td></tr><tr><td>总榜（含闭源，118个模型）</td><td>第24位</td></tr><tr><td>电商/零售子类</td><td>开源第一</td></tr><tr><td>UI/UX设计子类</td><td>开源第一</td></tr><tr><td>建筑/空间子类</td><td>开源第一</td></tr></tbody></table><p>Elo与排名数据来自Artificial Analysis公开榜单（第三方评测口径，11月26日查询）。开放权重第二名MiniMax H3-Image Elo约1,066，Qwen-Image-2.1约1,049。榜单版本之间不可比，此处仅引用v2.1。截至发稿，该模型尚无托管API（榜单定价栏显示Coming soon），使用需自行部署。</p><h3 class="art-h2">三、与站内已发图像模型的区分</h3><p>本站11月26日已报道商汤U1.6开源信息图模型（侧重数据可视化与自校正）。Ming-Image-0.2-Design的定位不同：它面向商业设计产出（电商海报、界面原型、建筑效果图），核心卖点是图层可编辑性与设计子类精度，而非信息图准确率。两者互补而非替代。对政企客户而言，Ming-Image的MIT许可与6B体量意味着可以在单张专业卡上私有化部署，设计资产不出域。</p></div><div class="kv-box"><h3>机悟视角</h3><p class="kv-sub">6B参数、MIT许可、单卡80GiB——设计资产私有化部署的新选项。</p><ul class="art-tl"><li><b>设计专用</b>：电商/UI/建筑三子类开源第一，不是通用文生图的「顺便能用」。</li><li><b>图层可编辑</b>：部件级分解让AI出图进入可修改工作流，不再是「一锤子买卖」。</li><li><b>部署门槛</b>：6B+MIT+80GiB单卡，政企设计部门可在本地跑，素材不出域。</li><li><b>机悟可帮</b>：图像生成模型私有化部署、设计工作流集成与显存选型。</li></ul></div><p class="art-src">来源：c114光通信Pro（2026-11-27）；蚂蚁百灵官方发布（2026-11-26）；Artificial Analysis AA-Image-T2I v2.1榜单（第三方评测口径）。 本文仅转述公开报道，不评判任何企业与产品，不构成投资建议。</p></div></section>
 
 <section class="art-pager-sec" style="padding:0;margin:22px 0 8px">
@@ -295,7 +318,7 @@
   <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
   <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
 </nav>
-<script src="assets/site.js?v=7.1.5"></script>
+<script src="assets/site.js?v=7.1.6"></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
 </body>
 </html>

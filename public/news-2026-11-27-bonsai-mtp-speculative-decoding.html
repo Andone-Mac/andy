@@ -25,7 +25,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="机悟JAVIS">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="assets/site.css?v=7.2.10">
+<link rel="stylesheet" href="assets/site.css?v=7.2.11">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
 <meta property="og:title" content="Ternary-Bonsai-2.5-27B 单卡开启 MTP：生成速度提升 16–29% | 机悟·政企超脑 · 甲维思 JAVIS">
@@ -168,21 +168,44 @@
           <a href="about.html#brand">品牌与定位</a>
           <a href="about.html#founder">创始人出镜</a>
           <a href="about.html#compliance">资质与合规表述</a>
-        </div>
-      </div>
-      <div class="nav-item">
-        <a href="contact.html">联系我们<span class="caret">▾</span></a>
-        <div class="nav-sub">
-          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="contact.html">联系我们 · 留言表单</a>
           <a href="downloads.html">资料下载</a>
           <a href="privacy.html">隐私政策</a>
         </div>
       </div>
+      <button type="button" class="nav-search" id="navSearch" aria-label="站内搜索" aria-expanded="false" aria-controls="ss" title="搜索本站">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg><span>搜索</span>
+      </button>
     </nav>
     <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
     <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
   </div>
 </header>
+<!-- ============ 站内搜索（覆盖层） ============ -->
+<div class="ss" id="ss" aria-hidden="true">
+  <div class="ss-box" role="search">
+    <div class="ss-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg>
+      <input class="ss-inp" id="ssInp" type="search" placeholder="搜索行业动态、产品与服务、案例、关于我们…" autocomplete="off" spellcheck="false" aria-label="站内搜索">
+      <button type="button" class="ss-x" id="ssClose" aria-label="关闭搜索">×</button>
+    </div>
+    <div class="ss-body">
+      <div class="ss-chips" id="ssChips">
+        <b>试试这些关键词</b>
+          <button type="button" class="ss-chip" data-q="本地部署">本地部署</button>
+          <button type="button" class="ss-chip" data-q="模型微调">模型微调</button>
+          <button type="button" class="ss-chip" data-q="昇腾">昇腾</button>
+          <button type="button" class="ss-chip" data-q="DeepSeek">DeepSeek</button>
+          <button type="button" class="ss-chip" data-q="RTX 5080">RTX 5080</button>
+          <button type="button" class="ss-chip" data-q="真实案例">真实案例</button>
+          <button type="button" class="ss-chip" data-q="价格">价格</button>
+          <button type="button" class="ss-chip" data-q="数据安全">数据安全</button>
+      </div>
+      <div class="ss-list" id="ssList"></div>
+      <div class="ss-msg" id="ssMsg"></div>
+    </div>
+  </div>
+</div>
 <section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-11-27</span><span class="n-tag">本地实测 · MTP</span><h1 class="art-h1">Ternary-Bonsai-2.5-27B 单卡开启 MTP 投机解码：生成速度提升 16–29%</h1><p class="art-lede">2026-11-27 在单张 AMD Radeon RX 7900 XTX 24 GB 上，为三值量化模型 Ternary-Bonsai-2.5-27B（Q2_0，1.76 bpw）开启内置 MTP（多 token 预测）草稿头投机解码。开启后，相同硬件、相同 262K 原生上下文与视觉能力前提下，**生成速度从 43.3 t/s 提升到 50.1 t/s（平均 +16%，峰值 55.8 t/s，+26%）**；在 16K 上下文下提升更明显，达到 56.1 t/s（+29%）。所有数据为本机单卡实测，模型由 PrismML 发布，Apache-2.0 许可。</p></div></section><section class="art-sec"><div class="wrap art-wrap"><div class="art-body"><h3 class="art-h2">一、背景与对象</h3><table class="art-table" style="margin-top:14px"><thead><tr><th>项</th><th>值</th></tr></thead><tbody><tr><td>模型</td><td>Ternary-Bonsai-2.5-27B（三值训练，Q2_0，1.76 bpw）</td></tr><tr><td>发布方</td><td>PrismML</td></tr><tr><td>许可</td><td>Apache-2.0（以模型卡为准）</td></tr><tr><td>权重文件</td><td>Ternary-Bonsai-2.5-27B-Q2_0-mtp.gguf（7.91 GB，含 MTP 草稿头）</td></tr><tr><td>视觉塔（可选）</td><td>Ternary-Bonsai-2.5-27B-mmproj-Q8_0.gguf（0.63 GB）</td></tr><tr><td>硬件</td><td>AMD Radeon RX 7900 XTX 24 GB</td></tr><tr><td>软件栈</td><td>ROCm、llama.cpp v1.0.0 (HIP 构建)、llama-server、OpenAI 兼容 /v1</td></tr><tr><td>上下文</td><td>262,144（原生上限，KV q4_0、flash-attn on）</td></tr></tbody></table><h3 class="art-h2">二、关键技术点</h3><ul class="art-tl"><li><b>MTP 草稿头不在主权重里</b>：基础版 `Q2_0.gguf` 传 `--spec-type draft-mtp` 会报 `context type MTP requested but model doesn't contain MTP layers`。官方单独发布带草稿头的 `Q2_0-mtp.gguf`，仅比基础版多 0.24 GB（7.91 GB 对 7.67 GB）。</li><li><b>ROCm 上无需 fork、无需补丁</b>：使用 `-mtp` 文件 + 标准参数，现装 llama.cpp 即可创建草稿上下文（日志显示 `creating MTP draft context`），`draft_n` 每 256 token 输出 293–312，说明草稿确实在参与验证。社区传的"需要 18 行 Hadamard 补丁"只适用于另一条 DSpark 草稿器路线。</li><li><b>MTP 与视觉塔、262K 上下文可共存</b>：三者同开时显存 16.63 GiB（出图后），一张 24 GB 卡仍有约 7 GiB 余量。</li></ul><h3 class="art-h2">三、实测数据（贪心解码，temperature 0 / top_k 1 / seed 42，Saturn 提示词，256 token × 3 次取平均）</h3><table class="art-table" style="margin-top:14px"><thead><tr><th>配置</th><th>decode 平均</th><th>decode 最佳</th><th>prefill</th></tr></thead><tbody><tr><td>Q2_0 · 262K · 无 MTP（基线）</td><td>43.3 t/s</td><td>44.3 t/s</td><td>701 t/s</td></tr><tr><td>Q2_0-mtp · 16K · MTP n=3</td><td><b>56.1 t/s（+29%）</b></td><td>58.8 t/s</td><td>651 t/s（−7%）</td></tr><tr><td>Q2_0-mtp · 262K · MTP n=3（生产配置）</td><td><b>50.1 t/s（+16%）</b></td><td><b>55.8 t/s（+26%）</b></td><td>623 t/s（−11%）</td></tr></tbody></table><p><b>显存</b>：14.06 GiB（无 MTP）→ 16.15 GiB（MTP）→ 16.63 GiB（MTP + 视觉输入）</p><p><b>输出质量</b>：不变。厂商实测开启/关闭草稿的平均 KL 散度为 5.2×10⁻⁵，属舍入噪声级；视觉 OCR 逐字正确。</p><h3 class="art-h2">四、生产配置</h3><table class="art-table" style="margin-top:14px"><thead><tr><th>项</th><th>值</th></tr></thead><tbody><tr><td>权重</td><td>Ternary-Bonsai-2.5-27B-Q2_0-mtp.gguf（7.91 GB）</td></tr><tr><td>视觉塔</td><td>Ternary-Bonsai-2.5-27B-mmproj-Q8_0.gguf（0.63 GB）</td></tr><tr><td>上下文</td><td>262,144（原生，KV q4_0，flash-attn on）</td></tr><tr><td>投机解码</td><td>`--spec-type draft-mtp --spec-draft-n-max 3 --spec-draft-p-min 0.1`（厂商标定默认档）</td></tr><tr><td>其余</td><td>`-ngl 999 -fa on -b 2048 -ub 512 --parallel 1 --cache-ram 4096 --jinja --reasoning off`</td></tr><tr><td>硬件档</td><td>402 W 功耗上限、COMPUTE 性能档、无核心频率帽</td></tr><tr><td>启动耗时</td><td>约 40 秒到 `/health` 200</td></tr></tbody></table><h3 class="art-h2">五、取舍与边界</h3><ul class="art-tl"><li><b>prefill 变慢 7–11%</b>：草稿头需对提示词多做一遍前向，长文档"输入很长、回答很短"的检索式场景收益会打折。</li><li><b>这是 decode 侧优化</b>：适合对话、代码补全、逐段生成、长文写作；不适合一次性灌入超长文档后只要一句话的问答。</li><li><b>单次采样、三次重复</b>：属"工程实测"而非学术基准；数字应标注为**本机实测**。</li><li><b>三值量化能力上限</b>与更高精度模型仍有差距（本次未评测，不延伸比较）。</li></ul></div><div class="kv-box"><h3>机悟视角</h3><p class="kv-sub">单卡 24GB，三值 27B，开 MTP 解码提速 16–29%。</p><ul class="art-tl"><li><b>显存仅增 2.1 GB</b>：14.06 → 16.15 GiB，视觉同开也才 16.63 GiB，24 GB 卡余量充裕。</li><li><b>无需定制分支</b>：ROCm + 标准 llama.cpp + 官方 `-mtp` 权重即可，部署门槛极低。</li><li><b>选型看负载</b>：解码密集型（聊天、写代码、长文）收益大；检索式（超长 prompt、极短 answer）收益小。</li><li><b>机悟可帮</b>：本地大模型 MTP 部署、硬件选型与任务验收口径评估。</li></ul></div><p class="art-src">来源：JAVIS 本地实测（2026-11-27，AMD RX 7900 XTX 24 GB，ROCm，llama.cpp v1.0.0 HIP）；模型：Ternary-Bonsai-2.5-27B（PrismML，Apache-2.0）；权重：Q2_0-mtp.gguf（7.91 GB）+ mmproj-Q8_0.gguf（0.63 GB）；测试协议：贪心解码，Saturn 提示词，256 token × 3 次平均；环境不同绝对值不保证复现，不构成投资建议或产品评测结论。</p></div></section>
 
 <section class="art-pager-sec" style="padding:0;margin:22px 0 8px">
@@ -295,7 +318,7 @@
   <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
   <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
 </nav>
-<script src="assets/site.js?v=7.1.5"></script>
+<script src="assets/site.js?v=7.1.6"></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
 </body>
 </html>

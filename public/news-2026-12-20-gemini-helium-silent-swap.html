@@ -25,7 +25,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="机悟JAVIS">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="assets/site.css?v=7.2.10">
+<link rel="stylesheet" href="assets/site.css?v=7.2.11">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
 <meta property="og:title" content="谷歌没开发布会就把便宜档换了：Gemini Helium 上线，输入每百万 token 1.5 美元持平，官方称输出少写四成 | 机悟·政企超脑 · 甲维思 JAVIS">
@@ -168,21 +168,44 @@
           <a href="about.html#brand">品牌与定位</a>
           <a href="about.html#founder">创始人出镜</a>
           <a href="about.html#compliance">资质与合规表述</a>
-        </div>
-      </div>
-      <div class="nav-item">
-        <a href="contact.html">联系我们<span class="caret">▾</span></a>
-        <div class="nav-sub">
-          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="contact.html">联系我们 · 留言表单</a>
           <a href="downloads.html">资料下载</a>
           <a href="privacy.html">隐私政策</a>
         </div>
       </div>
+      <button type="button" class="nav-search" id="navSearch" aria-label="站内搜索" aria-expanded="false" aria-controls="ss" title="搜索本站">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg><span>搜索</span>
+      </button>
     </nav>
     <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
     <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
   </div>
 </header>
+<!-- ============ 站内搜索（覆盖层） ============ -->
+<div class="ss" id="ss" aria-hidden="true">
+  <div class="ss-box" role="search">
+    <div class="ss-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg>
+      <input class="ss-inp" id="ssInp" type="search" placeholder="搜索行业动态、产品与服务、案例、关于我们…" autocomplete="off" spellcheck="false" aria-label="站内搜索">
+      <button type="button" class="ss-x" id="ssClose" aria-label="关闭搜索">×</button>
+    </div>
+    <div class="ss-body">
+      <div class="ss-chips" id="ssChips">
+        <b>试试这些关键词</b>
+          <button type="button" class="ss-chip" data-q="本地部署">本地部署</button>
+          <button type="button" class="ss-chip" data-q="模型微调">模型微调</button>
+          <button type="button" class="ss-chip" data-q="昇腾">昇腾</button>
+          <button type="button" class="ss-chip" data-q="DeepSeek">DeepSeek</button>
+          <button type="button" class="ss-chip" data-q="RTX 5080">RTX 5080</button>
+          <button type="button" class="ss-chip" data-q="真实案例">真实案例</button>
+          <button type="button" class="ss-chip" data-q="价格">价格</button>
+          <button type="button" class="ss-chip" data-q="数据安全">数据安全</button>
+      </div>
+      <div class="ss-list" id="ssList"></div>
+      <div class="ss-msg" id="ssMsg"></div>
+    </div>
+  </div>
+</div>
 <section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-12-20</span><span class="n-tag">API 定价 · 大模型应用</span><h1 class="art-h1">谷歌没开发布会就把便宜档换了：Gemini Helium 上线，输入每百万 token 1.5 美元持平，官方称输出少写四成</h1><p class="art-lede">12 月 18 日，谷歌发布了 Gemini 4 系列的低成本新档 Gemini Helium——没有发布会，用户先从模型菜单上发现了它：上个月的 Hydrogen 消失，顶上来的新名字叫 Helium。定位没变：便宜、快、面向高并发与并行子任务。API 价格与 Hydrogen 完全持平——每百万输入 token 1.5 美元、输出 7.5 美元，批量与 Flex 档半价，缓存命中输入 0.075 美元，上下文窗口 1M token。谷歌强调真正的省钱逻辑不在单价而在<b>输出写得更少</b>：官方称 Helium 默认思考档即可达到上一代最高思考档的智能水平，输出 token 减少 40% 以上。</p></div></section><section class="art-sec"><div class="wrap art-wrap"><div class="art-body"><h3 class="art-h2">一、规格与价格：一分钱没动，动的是「话痨度」</h3><table class="art-table" style="margin-top:14px"><tr><th>项目</th><th>口径（据什么值得买/虎嗅整理）</th></tr><tr><td>API 单价</td><td>输入 1.5 美元 / 输出 7.5 美元（每百万 token），与 Hydrogen 持平</td></tr><tr><td>批量 / Flex 档</td><td>半价；缓存命中输入 0.075 美元</td></tr><tr><td>上下文窗口</td><td>1M token；API 重新加入 minimal 思考档</td></tr><tr><td>官方称输出量</td><td>默认思考档输出 token 少 40% 以上</td></tr><tr><td>官方称内部编程测试</td><td>medium 档估算成本低 20%～30%，xhigh 档最快快 2 倍</td></tr></table><p>算一笔账（本刊计算）：一份输入 10 万 token、输出 1 万 token 的任务，标准价约 0.225 美元，与上一代完全一样；若「输出少四成」在真实任务上成立，同任务成本降到约 0.195 美元——<b>降幅约 13%，省在输出侧而非标价</b>。高并发、长输出的智能体批任务，才是这一档真正影响的账单科目。</p><h3 class="art-h2">二、成绩单：自述为主，第三方留了一手</h3><table class="art-table" style="margin-top:14px"><tr><th>评测（多为厂商自述）</th><th>Helium</th><th>对照</th></tr><tr><td>Artificial Analysis 综合指数</td><td>55</td><td>Hydrogen 50 / Claude Sonnet 5.5 52 / GPT-6.1 Terra 47</td></tr><tr><td>11 项评测第一名数</td><td>10 项</td><td>仅 Terminal-Bench 4.1 输 60.0% 对 63.9%</td></tr><tr><td>GraphWalks（25.6 万～1M token 长文档）</td><td>86.8%</td><td>Hydrogen 58.5%</td></tr><tr><td>Zapier AutomationBench v1.5（第三方）</td><td>52%</td><td>排名第三</td></tr></table><ul class="art-tl"><li>进步最大的是长文档关系追踪——从 58.5% 到 86.8% 是整张表里最陡的一跳；但这项考的是「顺着线索找关系」，不等于审合同、看财报的实际准确率。</li><li>注意口径：跑分多数由谷歌自己提供，第三方成绩排第三；首批实测反馈还少，有用户反映「选了 Helium 实际仍路由到 Hydrogen」、额度消耗比预期快——<b>菜单换了，路由和账单要自己核对</b>。</li></ul><h3 class="art-h2">三、谁能用、怎么用最划算</h3><ul class="art-tl"><li>免费账号只能在 Auto 模式下等系统分配（帮助页写明大多数简单提问走 Flash-Lite）；Google AI Plus/Pro/Ultra 可手动选择 Helium，新版 Gemini 智能体默认使用它。</li><li>开发者侧 Gemini API 与 AI Studio 免费层可调，Antigravity 对所有人开放；谷歌给并行子任务的建议是「大模型规划、Helium 执行」。</li><li>中国大陆网页版支持表目前只列 Workspace，能否使用取决于账号权限。</li><li>给按量付费用户的动作清单：拿一份真实长文档或小项目跑对照，记录实际调用的模型名、总 token 与返工次数，再决定切不切。</li></ul></div><div class="kv-box"><h3>机悟视角</h3><p class="kv-sub">低价档竞争打到了「输出冗余」头上——这恰是企业 API 账单里最容易白烧的一段。</p><ul class="art-tl"><li><b>成本审计从单价转向「有效 token」</b>：模型少说四成废话，比供应商降价一成更立竿见影；给高频 API 任务建立「输出 token/有效结论」比率指标。</li><li><b>并行子任务架构正在成为默认答案</b>：大模型规划 + 小模型执行的分层调度，同样预算能养更多并发——这正是政企知识库、批量文档处理最省钱的形态。</li><li><b>菜单名不等于调用路径</b>：路由不透明是新问题，重要流程在网关侧记录真实模型 ID，别信界面显示。</li><li><b>1M 上下文 + 1.5 美元的档位在国内已有对位竞品</b>：国际低价档持续下探，正好倒逼国产模型的私有化 TCO 算细账——按年调用量折算自建与买 API 的平衡点，每季度更新一次。</li></ul></div>
 <p class="art-src">来源：什么值得买（12-19 整理）、虎嗅、新浪科技、Google 官方帮助页口径转述。本文仅转述公开报道，不评判任何企业与产品，不构成投资建议。</p></div></section>
 
@@ -294,7 +317,7 @@
   <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
   <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
 </nav>
-<script src="assets/site.js?v=7.1.5"></script>
+<script src="assets/site.js?v=7.1.6"></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
 </body>
 </html>

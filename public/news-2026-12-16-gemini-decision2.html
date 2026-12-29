@@ -25,7 +25,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="机悟JAVIS">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="assets/site.css?v=7.2.10">
+<link rel="stylesheet" href="assets/site.css?v=7.2.11">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
 <meta property="og:title" content="谷歌发布 Gemini Decision 2：决策指数 79 分并列第一，每百万 token 输入 0.10 美元、输出 0 计费 | 机悟·政企超脑 · 甲维思 JAVIS">
@@ -168,21 +168,44 @@
           <a href="about.html#brand">品牌与定位</a>
           <a href="about.html#founder">创始人出镜</a>
           <a href="about.html#compliance">资质与合规表述</a>
-        </div>
-      </div>
-      <div class="nav-item">
-        <a href="contact.html">联系我们<span class="caret">▾</span></a>
-        <div class="nav-sub">
-          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="contact.html">联系我们 · 留言表单</a>
           <a href="downloads.html">资料下载</a>
           <a href="privacy.html">隐私政策</a>
         </div>
       </div>
+      <button type="button" class="nav-search" id="navSearch" aria-label="站内搜索" aria-expanded="false" aria-controls="ss" title="搜索本站">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg><span>搜索</span>
+      </button>
     </nav>
     <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
     <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
   </div>
 </header>
+<!-- ============ 站内搜索（覆盖层） ============ -->
+<div class="ss" id="ss" aria-hidden="true">
+  <div class="ss-box" role="search">
+    <div class="ss-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg>
+      <input class="ss-inp" id="ssInp" type="search" placeholder="搜索行业动态、产品与服务、案例、关于我们…" autocomplete="off" spellcheck="false" aria-label="站内搜索">
+      <button type="button" class="ss-x" id="ssClose" aria-label="关闭搜索">×</button>
+    </div>
+    <div class="ss-body">
+      <div class="ss-chips" id="ssChips">
+        <b>试试这些关键词</b>
+          <button type="button" class="ss-chip" data-q="本地部署">本地部署</button>
+          <button type="button" class="ss-chip" data-q="模型微调">模型微调</button>
+          <button type="button" class="ss-chip" data-q="昇腾">昇腾</button>
+          <button type="button" class="ss-chip" data-q="DeepSeek">DeepSeek</button>
+          <button type="button" class="ss-chip" data-q="RTX 5080">RTX 5080</button>
+          <button type="button" class="ss-chip" data-q="真实案例">真实案例</button>
+          <button type="button" class="ss-chip" data-q="价格">价格</button>
+          <button type="button" class="ss-chip" data-q="数据安全">数据安全</button>
+      </div>
+      <div class="ss-list" id="ssList"></div>
+      <div class="ss-msg" id="ssMsg"></div>
+    </div>
+  </div>
+</div>
 <section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-12-16</span><span class="n-tag">决策模型 · API 定价</span><h1 class="art-h1">谷歌发布 Gemini Decision 2：决策指数 79 分并列第一，每百万 token 输入 0.10 美元、输出 0 计费</h1><p class="art-lede">一个月前本站刚拆过谷歌的「只打分、不写字」的决策模型，12 月 15 日第二代就来了。官方博客给出的三项升级全部落在工程侧：Artificial Analysis 决策指数 79 分并列第一（较一代的 66 分涨 13 分）、端到端延迟从 150–250 毫秒降到 120–170 毫秒、价格一分不涨——每百万输入 token 0.10 美元，输出 0 美元。从一代首发的 11 月 11 日算起，中间只隔 34 天（本刊计算）。</p></div></section>
 <section class="art-sec"><div class="wrap art-wrap"><div class="art-body">
 <h3 class="art-h2">一、决策模型是什么</h3><p>它不聊天、不写文章，专门回答软件后台里高频的「二选一」「多选一」「按档打分」。用法是把文字、图片、音频、视频或整份 PDF（最长 256K token）连同固定问题一起发过去，模型一次前向同时返回几百道题的结果，每个选项带校准过的概率与把握度——省掉了通用大模型「一个字一个字写完 JSON、程序再解析、偶尔漏个括号流程就卡住」的整段开销，输出 token 也直接不收费。</p><ul class="art-tl"><li>官方称已进大规模生产：YouTube 用它评估推荐内容质量信号；Google Shopping 把 10 多条买家偏好压缩成一道判断。</li><li>官方演示：1 秒内扫完 100 份 PDF 合同，标出 97 份已签、3 份未签并逐份下钻；俯拍高速公路视频同时跑 10 道判断题，9.7 秒完成 2,330 次判断、10 辆红车全部数对（均为官方口径）。</li><li>调用入口：Google AI Studio 可免费试用，企业侧进 Gemini for business 公开预览。</li></ul><h3 class="art-h2">二、基准成绩：12 项里 9 项第一，但不是全赢</h3><table class="art-table" style="margin-top:14px"><tr><th>评测项</th><th>二代成绩</th><th>较一代</th></tr><tr><td>AA Decision Index</td><td>79 分（并列第一）</td><td>+13 分</td></tr><tr><td>MMMU-Pro（看图推理）</td><td>70.9%</td><td>+12.4 pp</td></tr><tr><td>MMLU-Pro（复杂知识）</td><td>82.8%</td><td>+11.3 pp</td></tr><tr><td>When2Call（该不该调工具）</td><td>91.8%</td><td>+11 pp</td></tr><tr><td>LongBench v2（256K 长文档）</td><td>64.0%（一代 55.5%）</td><td>+8.5 pp（本刊计算）</td></tr></table><p>横向放到五款决策模型（对 Liquid d1.3-ultra、Perplexity Decider v1.3、TypeSafe Jev 1.14 与自家一代，以上均为第三方梳理的官方博客附表口径）里，12 项评测拿了 9 项第一；无字幕视频理解 Video-MME 得 84.0%，三家对手这一项没有成绩。但三项纯文本任务没赢且差距都在 1.5 个百分点内：偏好打分 RewardBench 2 为 84.0% 对 85.5%，工具调用时机 91.8% 对 92.9%，电商商品匹配 61.6% 对 62.8%——只做短文本偏好或商品相关性的场景，别家决策模型照样能用；长 PDF、复杂知识、多语言和图音视频判断才是它的统治区。</p><h3 class="art-h2">三、账怎么算：一份材料、几百道题、只收一次钱</h3><ul class="art-tl"><li>计费结构：每百万输入 token 0.10 美元、输出 0 美元，也没有按不准收费的思考 token。对一份 1 万 token 的合同，问 1 道题和问 100 道题，合同本身只算一次钱，多出来的只是每道题题干的 token。</li><li>延迟 120–170 毫秒意味着可以进在线链路：客服通话中的实时分流、Agent 每次工具调用前的确认，不再需要异步批处理兜着。</li><li>迁移警告（官方提示）：从一代升到二代，概率范围和打分的把握度都要重新校准——阈值和下游规则得重跑一遍，换版本不是改个模型名。</li><li>迭代速度本身是信号：决策模型这条线从 11 月 11 日首发到 12 月 15 日出二代，只用了 34 天（本刊计算）。</li></ul><h3 class="art-h2">四、这条赛道已经挤满了人</h3><p>五款对比模型里三家是非谷歌玩家；OpenAI 一侧本站此前报道过 Decisions API 的对照分析；国产阵营里，DeepSeek 12 月 14 日更新的 1214 版把 OSWorld（操作电脑）做到 83.3 分、并行工具调用压端到端耗时——判断类任务正在从「通用模型的副业」变成独立品类。对企业 IT 而言，这轮竞争直接兑现成两件事：高频判断类调用的单价会继续下探，以及「用小模型专干一件事」的架构开始有云厂商标杆可参照。</p></div><div class="kv-box"><h3>机悟视角</h3><p class="kv-sub">把「输出免费」放在标题里定价的模型，卖的不是智能是流水线岗位——审核、分流、抽检这类活开始按次计价。</p><ul class="art-tl"><li><b>重做自建/外购账</b>内容审核、工单分类、合规抽检这类高频判断任务，按「一份材料只收一次钱」的计费结构，云端单价可能低于自维护推理的摊薄成本——前提是你的数据允许出域。</li><li><b>内网的等价物是小模型专职化</b>数据不出域的场景，这类判断用几 B 级的本地判别模型同样成立；谷歌的意义在于验证了「决策模型」是一个产品品类，私有化方案的验收表里可以给「高频判断吞吐/单价/延迟」单列一行。</li><li><b>毫秒级实时质检成为可能</b>120–170 毫秒+256K 上下文，客服通话、合同扫描、视频画面计数可以在在线链路里同步完成——评估现有 RPA/审核流程时，值得拿这三类场景做试点。</li><li><b>升级=重调阈值</b>官方明说一代到二代要重新校准概率范围；任何把模型分数接进风控规则的系统，版本升级都要走灰度，别直接切。</li></ul></div>
@@ -296,7 +319,7 @@
   <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
   <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
 </nav>
-<script src="assets/site.js?v=7.1.5"></script>
+<script src="assets/site.js?v=7.1.6"></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
 </body>
 </html>

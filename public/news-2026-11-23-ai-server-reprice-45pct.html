@@ -25,7 +25,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="机悟JAVIS">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="assets/site.css?v=7.2.10">
+<link rel="stylesheet" href="assets/site.css?v=7.2.11">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
 <meta property="og:title" content="签了合同还要加价？AI服务器最高被追涨45%，内存自2024年初涨超400% | 机悟·政企超脑 · 甲维思 JAVIS">
@@ -168,21 +168,44 @@
           <a href="about.html#brand">品牌与定位</a>
           <a href="about.html#founder">创始人出镜</a>
           <a href="about.html#compliance">资质与合规表述</a>
-        </div>
-      </div>
-      <div class="nav-item">
-        <a href="contact.html">联系我们<span class="caret">▾</span></a>
-        <div class="nav-sub">
-          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="contact.html">联系我们 · 留言表单</a>
           <a href="downloads.html">资料下载</a>
           <a href="privacy.html">隐私政策</a>
         </div>
       </div>
+      <button type="button" class="nav-search" id="navSearch" aria-label="站内搜索" aria-expanded="false" aria-controls="ss" title="搜索本站">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg><span>搜索</span>
+      </button>
     </nav>
     <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
     <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
   </div>
 </header>
+<!-- ============ 站内搜索（覆盖层） ============ -->
+<div class="ss" id="ss" aria-hidden="true">
+  <div class="ss-box" role="search">
+    <div class="ss-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg>
+      <input class="ss-inp" id="ssInp" type="search" placeholder="搜索行业动态、产品与服务、案例、关于我们…" autocomplete="off" spellcheck="false" aria-label="站内搜索">
+      <button type="button" class="ss-x" id="ssClose" aria-label="关闭搜索">×</button>
+    </div>
+    <div class="ss-body">
+      <div class="ss-chips" id="ssChips">
+        <b>试试这些关键词</b>
+          <button type="button" class="ss-chip" data-q="本地部署">本地部署</button>
+          <button type="button" class="ss-chip" data-q="模型微调">模型微调</button>
+          <button type="button" class="ss-chip" data-q="昇腾">昇腾</button>
+          <button type="button" class="ss-chip" data-q="DeepSeek">DeepSeek</button>
+          <button type="button" class="ss-chip" data-q="RTX 5080">RTX 5080</button>
+          <button type="button" class="ss-chip" data-q="真实案例">真实案例</button>
+          <button type="button" class="ss-chip" data-q="价格">价格</button>
+          <button type="button" class="ss-chip" data-q="数据安全">数据安全</button>
+      </div>
+      <div class="ss-list" id="ssList"></div>
+      <div class="ss-msg" id="ssMsg"></div>
+    </div>
+  </div>
+</div>
 <section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-11-23</span><span class="n-tag">算力成本 · 采购风险</span><h1 class="art-h1">签了合同还要加价？AI服务器最高被追涨45%，内存自2024年初涨超400%</h1><p class="art-lede">据英国《金融时报》11月22日报道，戴尔、慧与（HPE）、联想、超微电脑四家服务器厂商，已要求部分客户对已签订的AI服务器订单加价25%–45%，有客户在签约数周乃至数月后才收到重新报价。摩根大通估算，内存价格自2024年初以来已上涨超过400%（即超过原价的5倍，本刊计算）。当「签了合同」也不再锁价，政企AI采购的合同该怎么写？</p></div></section><section class="art-sec"><div class="wrap art-wrap"><div class="art-body"><h3 class="art-h2">一、发生了什么：签完合同再要钱</h3><ul class="art-tl"><li>FT转述匿名知情人士：戴尔、慧与、联想、超微要求部分客户对已签订单加价25%–45%；有客户在签约数周乃至数月后才收到重新报价。</li><li>走上法庭的案例：量化交易公司XTX Markets今年6月与戴尔签下5.49亿美元固定价订单，并另付500万美元「锁价费」；戴尔随后要求追加6200万–7000万美元（约占订单额11%–13%，本刊计算）。XTX已在爱尔兰起诉戴尔，案件审理中，戴尔未认账。</li></ul><p>口径说明：加价幅度来自FT匿名信源，厂商未官方认账；XTX案为媒体转述法庭文件，结果未定。本文按「据报道、官方未证实」记录。</p><h3 class="art-h2">二、为什么：内存是主因</h3><p>摩根大通：内存价格自2024年初上涨超400%；GPU服务器至少涨20%–30%，内存密集型CPU节点涨幅达数倍。杰富瑞估算四季度DRAM合约价环比涨30%–40%，2027年可能再同比涨40%–45%。内存约占AI服务器物料成本的30%–40%（媒体转述机构估算）。</p><p>需求端，TrendForce估算2026年全球前九大云服务商资本开支9570亿美元（同比+106%）；2026年AI服务器市场4790亿美元，2027年增92%至9200亿美元，占整体服务器比重从74.9%升至81.1%。超微2027财年一季度营收199亿美元（同比+298%），AI占71%，全年指引从650亿–720亿美元上调至720亿–820亿美元（华创证券转述）。</p><p>供需两头挤压：上游内存厂产能向HBM与高端DDR5倾斜，企业级供给被挤占；服务器厂成本上行，把压力向已签订单传导。（本段为对上述机构口径的本刊归纳。）</p><h3 class="art-h2">三、政企采购的三条提醒</h3><ul class="art-tl"><li>固定价合同≠锁价：合同里写清「调价触发条件、上限、交付时限」，不给单方重新报价留口子。</li><li>分批交付、分批付款：把付款节点绑在交付节点上，降低「先付钱后被加价」的敞口。</li><li>备国产替代清单：内存敏感配置提前评估国产内存/整机替代，留第二供应源。</li></ul><p>一笔简单账（本刊计算）：100万元的服务器订单，若被要求加价25%–45%，就变成125万–145万元——差价足以再买几张推理卡。对预算受限的政企项目，「价格锁不锁」比「报价低不低」更要紧。</p><p>这不是「内存价格曲线」的重复故事（本站11月15日已写过<a href="news-2026-11-15-storage-price-split-round.html">DDR4合约价上涨那篇</a>）；本篇聚焦「签完合同被加价」的采购合同风险，价格趋势本身可回看那篇。</p></div><div class="kv-box"><h3>机悟视角：把「锁价」写进合同</h3><p class="kv-sub">涨价周期里，采购风控比追低报价更重要。</p><ul class="art-tl"><li>签约前：写清调价触发条件、上限与交付时限，大单要求「锁价条款」，别信口头承诺。</li><li>执行中：分批交付、分批付款，付款绑交付节点；保留重新报价通知的证据。</li><li>架构侧：内存敏感负载先评估量化/更小模型，降低对高内存配置的依赖；留国产替代供应源。</li><li>机悟可帮：按你的业务负载给出「硬件选型+国产替代+合同风险清单」，让预算花在刀刃上。</li></ul></div><p class="art-src">来源：金融时报（2026-11-22，via凤凰网科技/财联社/环球网）、摩根大通/杰富瑞/TrendForce估算（媒体转述）、华创证券（超微财报）、XTX诉戴尔案（媒体转述法庭文件，审理中）。 本文仅转述公开报道，不评判任何企业与产品，不构成投资建议。</p></div></section>
 
 <section class="art-pager-sec" style="padding:0;margin:22px 0 8px">
@@ -295,7 +318,7 @@
   <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
   <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
 </nav>
-<script src="assets/site.js?v=7.1.5"></script>
+<script src="assets/site.js?v=7.1.6"></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
 </body>
 </html>

@@ -570,3 +570,171 @@
     addEventListener('load', schedule);
     addEventListener('resize', schedule);
   })();
+
+/* ================= 站内搜索（导航放大镜 → 覆盖层，索引懒加载 assets/search-index.json） =================
+   索引由 tools/build_search_v7.py 生成：docs = [[url, title, date, tag, dek, body], ...]
+   匹配规则：中文按子串匹配（空格分隔 = 多词 AND，全部命中才计入；无结果时退化为 OR）；
+   权重：标题 14(+开头 6) > 摘要 7 > 标签 5 > 正文 4起（越靠前越高）；同分按日期倒序。 */
+(function () {
+  'use strict';
+  var q = function (s, r) { return (r || document).querySelector(s); };
+  var ov = q('#ss'), btn = q('#navSearch'), inp = q('#ssInp'), list = q('#ssList'),
+      msg = q('#ssMsg'), chips = q('#ssChips'), xbtn = q('#ssClose');
+  if (!ov || !btn || !inp || !list) return;
+  var docs = null, loading = false, timer = null, cur = '', onIdx = -1, maxShown = 30;
+
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; });
+  }
+  function hl(text, terms) {
+    var low = String(text).toLowerCase(), out = '', i = 0, n = text.length;
+    while (i < n) {
+      var best = -1, bl = 0;
+      for (var k = 0; k < terms.length; k++) {
+        var p = low.indexOf(terms[k], i);
+        if (p >= 0 && (best < 0 || p < best || (p === best && terms[k].length > bl))) { best = p; bl = terms[k].length; }
+      }
+      if (best < 0) { out += esc(text.slice(i)); break; }
+      out += esc(text.slice(i, best)) + '<mark>' + esc(text.slice(best, best + bl)) + '</mark>';
+      i = best + bl;
+    }
+    return out;
+  }
+  function prep() {
+    for (var i = 0; i < docs.length; i++) {
+      var d = docs[i];
+      d._t = (d[1] || '').toLowerCase(); d._g = (d[3] || '').toLowerCase();
+      d._k = (d[4] || '').toLowerCase(); d._b = (d[5] || '').toLowerCase();
+    }
+  }
+  function score(d, terms, needAll) {
+    var sc = 0, hit = 0;
+    for (var i = 0; i < terms.length; i++) {
+      var t = terms[i], s = 0, p;
+      p = d._t.indexOf(t); if (p >= 0) s += 14 + (p === 0 ? 6 : 0);
+      p = d._g.indexOf(t); if (p >= 0) s += 5;
+      p = d._k.indexOf(t); if (p >= 0) s += 7;
+      p = d._b.indexOf(t); if (p >= 0) s += 4 + Math.max(0, 3 - Math.floor(p / 300));
+      if (!s) { if (needAll) return 0; continue; }
+      hit++; sc += s;
+    }
+    return hit ? sc : 0;
+  }
+  function snippet(d, terms) {
+    var b = d[5] || d[4] || '', low = b.toLowerCase(), pos = -1;
+    for (var i = 0; i < terms.length; i++) { var p = low.indexOf(terms[i]); if (p >= 0 && (pos < 0 || p < pos)) pos = p; }
+    if (pos < 0) return hl(b.slice(0, 96), terms);
+    var st = Math.max(0, pos - 36);
+    return (st > 0 ? '…' : '') + hl(b.slice(st, st + 108), terms) + '…';
+  }
+  function setMsg(html) { if (msg) msg.innerHTML = html; }
+  function emptyState() {
+    if (chips) chips.hidden = false;
+    list.innerHTML = ''; setMsg('');
+  }
+  function run(qs) {
+    cur = qs || '';
+    var terms = cur.toLowerCase().replace(/^\s+|\s+$/g, '').split(/\s+/).filter(Boolean);
+    if (!terms.length) { emptyState(); return; }
+    if (chips) chips.hidden = true;
+    if (!docs) { setMsg(loading ? '正在加载索引…' : '索引还未就绪，请稍候…'); return; }
+    var res = [], i, d, s;
+    for (i = 0; i < docs.length; i++) {
+      d = docs[i]; s = score(d, terms, true);
+      if (s > 0) res.push([s, d]);
+    }
+    if (!res.length && terms.length > 1) {
+      for (i = 0; i < docs.length; i++) {
+        d = docs[i]; s = score(d, terms, false);
+        if (s > 0) res.push([s, d]);
+      }
+    }
+    res.sort(function (a, b) {
+      if (b[0] !== a[0]) return b[0] - a[0];
+      var da = a[1][2] || '', db = b[1][2] || '';
+      if (db !== da) return db < da ? -1 : 1;
+      return 0;
+    });
+    onIdx = -1;
+    if (!res.length) {
+      list.innerHTML = '';
+      setMsg('没有找到与 <b>' + esc(cur) + '</b> 相关的内容。换个更短的关键词试试，例如「昇腾」「DeepSeek」「本地部署」「微调」「案例」。');
+      return;
+    }
+    var n = Math.min(res.length, maxShown), html = '';
+    html += '<div class="ss-stat">找到 ' + res.length + ' 条结果' + (res.length > n ? '，显示前 ' + n + ' 条' : '') + ' · 按 Enter 打开第一条</div>';
+    for (i = 0; i < n; i++) {
+      d = res[i][1];
+      var meta = (d[2] ? esc(d[2]) + ' · ' : '') + esc(d[3] || '');
+      html += '<a class="ss-row" href="' + esc(d[0]) + '">'
+        + '<span class="ss-t">' + hl(d[1] || '', terms) + '</span>'
+        + (meta ? '<span class="ss-m">' + meta + '</span>' : '')
+        + '<span class="ss-s">' + snippet(d, terms) + '</span></a>';
+    }
+    list.innerHTML = html;
+    setMsg('');
+  }
+  function load() {
+    if (docs || loading) return;
+    loading = true;
+    if (typeof fetch !== 'function') { loading = false; setMsg('当前浏览器不支持站内搜索。'); return; }
+    fetch('assets/search-index.json').then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(function (j) {
+      docs = (j && j.docs) || []; prep(); loading = false;
+      if (inp.value.replace(/^\s+|\s+$/g, '')) run(inp.value); else setMsg('');
+    }).catch(function () {
+      loading = false;
+      setMsg('搜索索引加载失败（请检查网络后关闭重试）。');
+    });
+  }
+  function open() {
+    var menu = q('#menu');
+    if (menu && menu.classList.contains('open')) { menu.classList.remove('open'); document.body.classList.remove('menu-open'); }
+    ov.classList.add('open'); ov.setAttribute('aria-hidden', 'false'); btn.setAttribute('aria-expanded', 'true');
+    document.body.classList.add('ss-open');
+    load();
+    setTimeout(function () { try { inp.focus(); inp.select(); } catch (e) { } }, 30);
+  }
+  function close() {
+    ov.classList.remove('open'); ov.setAttribute('aria-hidden', 'true'); btn.setAttribute('aria-expanded', 'false');
+    document.body.classList.remove('ss-open');
+  }
+  function move(step) {
+    var rows = list.querySelectorAll('.ss-row');
+    if (!rows.length) return;
+    if (onIdx >= 0 && rows[onIdx]) rows[onIdx].classList.remove('on');
+    onIdx = (onIdx + step + rows.length) % rows.length;
+    rows[onIdx].classList.add('on');
+    if (rows[onIdx].scrollIntoView) rows[onIdx].scrollIntoView({ block: 'nearest' });
+  }
+  btn.addEventListener('click', function () { ov.classList.contains('open') ? close() : open(); });
+  if (xbtn) xbtn.addEventListener('click', close);
+  ov.addEventListener('click', function (e) { if (e.target === ov) close(); });
+  document.addEventListener('keydown', function (e) {
+    if (!ov.classList.contains('open')) return;
+    if (e.key === 'Escape') { close(); return; }
+    if (e.key === 'ArrowDown' && e.target !== inp) { e.preventDefault(); move(1); }
+  });
+  inp.addEventListener('input', function () {
+    clearTimeout(timer);
+    var v = inp.value;
+    timer = setTimeout(function () { run(v); }, 130);
+  });
+  inp.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') {
+      var first = list.querySelector('.ss-row.on') || list.querySelector('.ss-row');
+      if (first) { e.preventDefault(); location.href = first.getAttribute('href'); }
+    } else if (e.key === 'ArrowDown') { e.preventDefault(); move(1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); move(-1); }
+  });
+  if (chips) {
+    chips.addEventListener('click', function (e) {
+      var c = e.target.closest && e.target.closest('.ss-chip');
+      if (!c) return;
+      inp.value = c.getAttribute('data-q') || c.textContent;
+      run(inp.value); inp.focus();
+    });
+  }
+})();

@@ -25,7 +25,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="机悟JAVIS">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="assets/site.css?v=7.2.10">
+<link rel="stylesheet" href="assets/site.css?v=7.2.11">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
 <meta property="og:title" content="欧洲厂商开放权重同时划出红线：Mistral 5 Flash 422B 总参只激活 24.1B、上下文 1M，年营收超 10 亿美元要另签许可 | 机悟·政企超脑 · 甲维思 JAVIS">
@@ -168,21 +168,44 @@
           <a href="about.html#brand">品牌与定位</a>
           <a href="about.html#founder">创始人出镜</a>
           <a href="about.html#compliance">资质与合规表述</a>
-        </div>
-      </div>
-      <div class="nav-item">
-        <a href="contact.html">联系我们<span class="caret">▾</span></a>
-        <div class="nav-sub">
-          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="contact.html">联系我们 · 留言表单</a>
           <a href="downloads.html">资料下载</a>
           <a href="privacy.html">隐私政策</a>
         </div>
       </div>
+      <button type="button" class="nav-search" id="navSearch" aria-label="站内搜索" aria-expanded="false" aria-controls="ss" title="搜索本站">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg><span>搜索</span>
+      </button>
     </nav>
     <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
     <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
   </div>
 </header>
+<!-- ============ 站内搜索（覆盖层） ============ -->
+<div class="ss" id="ss" aria-hidden="true">
+  <div class="ss-box" role="search">
+    <div class="ss-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg>
+      <input class="ss-inp" id="ssInp" type="search" placeholder="搜索行业动态、产品与服务、案例、关于我们…" autocomplete="off" spellcheck="false" aria-label="站内搜索">
+      <button type="button" class="ss-x" id="ssClose" aria-label="关闭搜索">×</button>
+    </div>
+    <div class="ss-body">
+      <div class="ss-chips" id="ssChips">
+        <b>试试这些关键词</b>
+          <button type="button" class="ss-chip" data-q="本地部署">本地部署</button>
+          <button type="button" class="ss-chip" data-q="模型微调">模型微调</button>
+          <button type="button" class="ss-chip" data-q="昇腾">昇腾</button>
+          <button type="button" class="ss-chip" data-q="DeepSeek">DeepSeek</button>
+          <button type="button" class="ss-chip" data-q="RTX 5080">RTX 5080</button>
+          <button type="button" class="ss-chip" data-q="真实案例">真实案例</button>
+          <button type="button" class="ss-chip" data-q="价格">价格</button>
+          <button type="button" class="ss-chip" data-q="数据安全">数据安全</button>
+      </div>
+      <div class="ss-list" id="ssList"></div>
+      <div class="ss-msg" id="ssMsg"></div>
+    </div>
+  </div>
+</div>
 <section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-12-18</span><span class="n-tag">开源模型 · 许可条款</span><h1 class="art-h1">欧洲厂商开放权重同时划出红线：Mistral 5 Flash 422B 总参只激活 24.1B、上下文 1M，年营收超 10 亿美元要另签许可</h1><p class="art-lede">12 月 17 日，Mistral 放出 Mistral 5 系列预览版——Flash（总参 422.1B、每 token 只激活 24.1B）与 Nano（95.2B、激活 6.7B）——权重直接上 Hugging Face，均支持 1M token 上下文与图像输入，由英伟达「Nemotron 联盟」联合预训练。比参数表更值得读的是许可：这份在 MIT 基础上改造的「生态开放权重许可」给「开放」加了两道触发线——对外卖模型服务、或年营收超 10 亿美元的集团，都要另签商用合同。开放权重不等于无条件商用，这一刀切进了不少政企私有化部署的决策流程。</p></div></section>
 <section class="art-sec"><div class="wrap art-wrap"><div class="art-body"><h3 class="art-h2">一、两个权重、一张硬件清单</h3><table class="art-table" style="margin-top:14px"><tr><th>型号</th><th>总参 / 激活</th><th>上下文</th><th>官方卡点名的部署硬件</th></tr><tr><td>Mistral 5 Flash Preview</td><td>422.1B / 24.1B</td><td>1M token（最大输出 256K）</td><td>8×H100，或 4×H200，或 2×B200/B300</td></tr><tr><td>Mistral 5 Nano Preview</td><td>95.2B / 6.7B</td><td>1M token</td><td>1×H100 或 1×H200</td></tr></table><ul class="art-tl"><li>两款都是混合专家（MoE）架构，文本加图像输入，输出文本与推理过程，思考强度分低、高、max 三档；权重同时走 Hugging Face 与种子文件两条分发渠道。</li><li>官方 API 预览定价：Flash 输入 $0.21 / 缓存输入 $0.025 / 输出 $0.60（每百万 token）；Nano 为 $0.105 / $0.0125 / $0.30。</li><li>官方博客给 Flash 的定位是「性能跟上 DeepSeek、GLM、Qwen 最新模型，体积显著更小」；Nano 则延续 Mistral 7B 的小模型路线，并称其对恶意任务的拒绝率为行业最高——均为厂商口径。</li></ul><h3 class="art-h2">二、许可条款收紧的三处</h3><p>权重采用「Mistral 5 生态开放权重许可」（MIT 修改版）。其第 2 条规定两种情形必须先另签商用许可：<b>其一，经营「模型即服务」业务</b>——通过 API 或托管端点让第三方访问模型，并对其输入、参数或训练数据有实质控制（把模型嵌进自家产品功能、或仅转发请求到别处托管的模型，不在其列）；<b>其二，营收触发线</b>——被许可方及其关联企业在任意连续 12 个月内合计营收超过 10 亿美元，无论是否卖推理，都要签约。</p><ul class="art-tl"><li>技术社区 sysnote 把新许可与 10 月 Mistral Large 4 版逐条对比，发现三处变化：新增营收触发线；触发后义务从「任何商用目的」扩到「任何用途」；内部使用豁免从「凡不向第三方开放即可」收窄为「仅限临时用于测试、评估或基准比较，且无第三方访问」。</li><li>翻译成决策语言：超过门槛的集团，用 Large 4 的权重可以在内部长期给员工用；用 Mistral 5 就只能「先评估」，正式投产要签约或改走 Mistral 托管。</li><li>个人开发者、初创与未触发条款的企业不受影响，条款与上一版同样宽松；官方在发布文里也单独说明了测试与基准比较是允许的。</li></ul><h3 class="art-h2">三、部署侧的现实</h3><p>官方推荐用其维护的 vLLM 分支部署，模型卡片注明这是「参考实现」——两款都还是 Preview 预览版而非稳定发布。硬件口径也写明白了：Nano 单机 H100/H200 能跑，Flash 要 8×H100 或 2×B200 级别——企业机房单柜可以承载的量级。</p></div><div class="kv-box"><h3>机悟视角</h3><p class="kv-sub">开源阵营又添一对「带条件」的权重——许可的营收线与 MaaS 定义，比参数表更值得法务与 IT 一起读。</p><ul class="art-tl"><li><b>私有化前先做一次营收口径自查</b>：引入这类权重前，核对「集团合计营收是否可能触及 10 亿美元线」「是否对外提供模型 API」两个问题，把判定结论与许可版本号写进部署台账，防止上线后被动作废。</li><li><b>超阈值集团两条路</b>：购买厂商商用许可，或转向许可口径更宽的国产开源底座（MIT、Apache 2.0 系）——对长期生产部署，后者的综合合规成本往往更低。</li><li><b>单机档看 Nano</b>：官方点名单张 H100/H200 的部署足迹，适合做边缘或单服务器场景候选；Flash 属于集群档评估，对应机房级方案。</li><li><b>Preview 身份要留痕</b>：型号带 Preview、API 为预览价——生产引入应等正式版与许可定稿；本轮决策依据记得截图存档，这正是本站反复讲「数据与条款都要可追溯」的原因。</li></ul></div>
 <p class="art-src">来源：Mistral 官方博客与模型文档（12-17）、Hugging Face 模型卡片（NemoChonk-Flash-422B-A24B-Preview、NemoChonk-Nano-95B-A7B-Preview）、Le Latent（12-17 许可解读）、sysnote（12-17 许可逐条对比）。本文仅转述公开报道，不评判任何企业与产品，不构成投资建议。</p></div></section>
@@ -295,7 +318,7 @@
   <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
   <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
 </nav>
-<script src="assets/site.js?v=7.1.5"></script>
+<script src="assets/site.js?v=7.1.6"></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
 </body>
 </html>

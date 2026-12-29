@@ -25,7 +25,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="机悟JAVIS">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="assets/site.css?v=7.2.10">
+<link rel="stylesheet" href="assets/site.css?v=7.2.11">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
 <meta property="og:title" content="智谱GLM-5.4今日上线：编程额度加50%、视觉随订阅附送，私有化还得看权重 | 机悟·政企超脑 · 甲维思 JAVIS">
@@ -168,21 +168,44 @@
           <a href="about.html#brand">品牌与定位</a>
           <a href="about.html#founder">创始人出镜</a>
           <a href="about.html#compliance">资质与合规表述</a>
-        </div>
-      </div>
-      <div class="nav-item">
-        <a href="contact.html">联系我们<span class="caret">▾</span></a>
-        <div class="nav-sub">
-          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="contact.html">联系我们 · 留言表单</a>
           <a href="downloads.html">资料下载</a>
           <a href="privacy.html">隐私政策</a>
         </div>
       </div>
+      <button type="button" class="nav-search" id="navSearch" aria-label="站内搜索" aria-expanded="false" aria-controls="ss" title="搜索本站">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg><span>搜索</span>
+      </button>
     </nav>
     <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
     <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
   </div>
 </header>
+<!-- ============ 站内搜索（覆盖层） ============ -->
+<div class="ss" id="ss" aria-hidden="true">
+  <div class="ss-box" role="search">
+    <div class="ss-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg>
+      <input class="ss-inp" id="ssInp" type="search" placeholder="搜索行业动态、产品与服务、案例、关于我们…" autocomplete="off" spellcheck="false" aria-label="站内搜索">
+      <button type="button" class="ss-x" id="ssClose" aria-label="关闭搜索">×</button>
+    </div>
+    <div class="ss-body">
+      <div class="ss-chips" id="ssChips">
+        <b>试试这些关键词</b>
+          <button type="button" class="ss-chip" data-q="本地部署">本地部署</button>
+          <button type="button" class="ss-chip" data-q="模型微调">模型微调</button>
+          <button type="button" class="ss-chip" data-q="昇腾">昇腾</button>
+          <button type="button" class="ss-chip" data-q="DeepSeek">DeepSeek</button>
+          <button type="button" class="ss-chip" data-q="RTX 5080">RTX 5080</button>
+          <button type="button" class="ss-chip" data-q="真实案例">真实案例</button>
+          <button type="button" class="ss-chip" data-q="价格">价格</button>
+          <button type="button" class="ss-chip" data-q="数据安全">数据安全</button>
+      </div>
+      <div class="ss-list" id="ssList"></div>
+      <div class="ss-msg" id="ssMsg"></div>
+    </div>
+  </div>
+</div>
 <section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-11-23</span><span class="n-tag">大模型前沿 · 编程订阅</span><h1 class="art-h1">智谱GLM-5.4今日上线：编程额度加50%、视觉随订阅附送，私有化还得看权重</h1><p class="art-lede">11月23日下午，智谱全球站Z.ai负责人李子玄宣布，GLM-5.4面向所有GLM Coding Plan订阅用户上线：新增视觉理解、泛Coding性能提升，V2、V3及团队版的每周额度提升至上一代的1.5倍（增加50%，本刊计算）。这是编程订阅「额度战」的又一回合，但对政企读者，更要紧的问题是另一个——新模型能不能私有化部署？截至发稿，答案是：还不能。</p></div></section><section class="art-sec"><div class="wrap art-wrap"><div class="art-body"><h3 class="art-h2">一、这次到底改了什么</h3><p>据IT之家转述智谱官方运营公告，官方口径是：「过去三个月，我们同时激进的Scaling Loop和模型大小，大家首先看到的是Loop Transformer带来的惊喜。GLM-5.4新增视觉能力与更强的泛Coding能力。」</p><ul class="art-tl"><li>新增视觉理解能力：可读截图、设计稿等图像输入（官方公告口径）。</li><li>泛Coding性能提升：官方未公布基准分数，提升幅度暂无可核数字。</li><li>V2、V3及团队版每周额度提升至1.5倍，即增加50%（本刊计算）。</li></ul><p>切换方式：把模型名设置为glm-5.4即可；在Claude Code中写作glm-5.4[1m]。订阅模型列表里显示「1M」和「视觉」字样——注意这只是界面标注，官方尚未发布技术报告、参数量与上下文规格，「1M」标注不能当作官方上下文承诺。另有媒体引用GLM-5系列文档写「20万上下文」，与列表「1M」标注不一致；在官方规格发布前，本文两个数字都不采信。</p><h3 class="art-h2">二、社区在说什么，官方没说什么</h3><p>据新浪科技转述社区信息，GLM-5.4采用Loop Transformer架构，内部测试反馈称整体性能超过3万亿参数级的Kimi K3.1 Pro——这两条都是社区/内测口径，官方未发布基准成绩，本文只记录、不作结论。</p><p>智谱管理层预期12月发布参数规模约3万亿的GLM-5.5（管理层预期，新浪科技转述）；11月20日ZCode的GitHub仓库曾短暂出现「GLM-5.5」、约三分钟后改回GLM-5.3，官方未回应（ME News转述AI观察账号mark_k）。网传「12月发布并开放权重」均未获官方证实，本文按传闻级记录。</p><h3 class="art-h2">三、政企私有化，看权重不看额度</h3><p>额度提升利好订阅用户（个人开发者与小团队），但调用仍走智谱云端。对需要数据留在内网的场景，关键在权重是否开放。</p><ul class="art-tl"><li>截至发稿，智谱Hugging Face官方组织zai-org未出现GLM-5.4权重仓库，最新仍是GLM-5.3系列（本刊2026-11-23核查公开仓库列表）。</li><li>上一代GLM-5.3与GLM-5.3-Flash权重已公开（含BF16版），仓库许可标记为other，企业商用前须读许可条款。</li><li>结论：体验5.4新能力暂走订阅；要在内网搭编程助手，当前可用的开放权重选项仍是5.3系列。5.4是否开源、何时开源，待官方公告。</li></ul></div><div class="kv-box"><h3>政企读者怎么办？</h3><p class="kv-sub">把「订阅体验」和「内网部署」两条线分开，别混为一谈。</p><ul class="art-tl"><li>个人开发者/小团队：可直接切glm-5.4，享受1.5倍额度与视觉能力；敏感代码上云前仍须做合规审查。</li><li>政企内网：不必等5.4，先评估已开源的GLM-5.3系列或其他开放权重模型，在内网硬件上跑编程任务。</li><li>采购决策：把「额度提升」当订阅成本项，而非私有化能力项——两笔预算不同。</li><li>机悟可帮：用开放权重模型在你的内网硬件上跑一轮编程任务评测，给出「能跑什么、多快、多少钱」对照表。</li></ul></div><p class="art-src">来源：新浪科技（2026-11-23）、IT之家via凤凰网科技（2026-11-23）、ME News（2026-11-21）、Hugging Face zai-org公开仓库列表（本刊2026-11-23核查）。 本文仅转述公开报道，不评判任何企业与产品，不构成投资建议。</p></div></section>
 
 <section class="art-pager-sec" style="padding:0;margin:22px 0 8px">
@@ -295,7 +318,7 @@
   <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
   <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
 </nav>
-<script src="assets/site.js?v=7.1.5"></script>
+<script src="assets/site.js?v=7.1.6"></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
 </body>
 </html>

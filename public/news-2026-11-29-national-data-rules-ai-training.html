@@ -25,7 +25,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="机悟JAVIS">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="assets/site.css?v=7.2.10">
+<link rel="stylesheet" href="assets/site.css?v=7.2.11">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
 <meta property="og:title" content="中国AI用数规则征意见：国家数据局12项举措，训练推理须依法合规、鼓励为数据付费 | 机悟·政企超脑 · 甲维思 JAVIS">
@@ -168,21 +168,44 @@
           <a href="about.html#brand">品牌与定位</a>
           <a href="about.html#founder">创始人出镜</a>
           <a href="about.html#compliance">资质与合规表述</a>
-        </div>
-      </div>
-      <div class="nav-item">
-        <a href="contact.html">联系我们<span class="caret">▾</span></a>
-        <div class="nav-sub">
-          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="contact.html">联系我们 · 留言表单</a>
           <a href="downloads.html">资料下载</a>
           <a href="privacy.html">隐私政策</a>
         </div>
       </div>
+      <button type="button" class="nav-search" id="navSearch" aria-label="站内搜索" aria-expanded="false" aria-controls="ss" title="搜索本站">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg><span>搜索</span>
+      </button>
     </nav>
     <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
     <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
   </div>
 </header>
+<!-- ============ 站内搜索（覆盖层） ============ -->
+<div class="ss" id="ss" aria-hidden="true">
+  <div class="ss-box" role="search">
+    <div class="ss-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg>
+      <input class="ss-inp" id="ssInp" type="search" placeholder="搜索行业动态、产品与服务、案例、关于我们…" autocomplete="off" spellcheck="false" aria-label="站内搜索">
+      <button type="button" class="ss-x" id="ssClose" aria-label="关闭搜索">×</button>
+    </div>
+    <div class="ss-body">
+      <div class="ss-chips" id="ssChips">
+        <b>试试这些关键词</b>
+          <button type="button" class="ss-chip" data-q="本地部署">本地部署</button>
+          <button type="button" class="ss-chip" data-q="模型微调">模型微调</button>
+          <button type="button" class="ss-chip" data-q="昇腾">昇腾</button>
+          <button type="button" class="ss-chip" data-q="DeepSeek">DeepSeek</button>
+          <button type="button" class="ss-chip" data-q="RTX 5080">RTX 5080</button>
+          <button type="button" class="ss-chip" data-q="真实案例">真实案例</button>
+          <button type="button" class="ss-chip" data-q="价格">价格</button>
+          <button type="button" class="ss-chip" data-q="数据安全">数据安全</button>
+      </div>
+      <div class="ss-list" id="ssList"></div>
+      <div class="ss-msg" id="ssMsg"></div>
+    </div>
+  </div>
+</div>
 <section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-11-29</span><span class="n-tag">数据政策 · 合规训练</span><h1 class="art-h1">中国AI用数规则征意见：国家数据局12项举措，训练推理须依法合规、鼓励为数据付费</h1><p class="art-lede">中国AI训练数据的规则要立起来了。国家数据局11月26日发布《关于完善数据规则 赋能人工智能创新发展的若干意见》（公开征求意见稿），向社会公开征求意见，征求意见时间为2026年11月26日至12月6日。据新华社报道，征求意见稿围绕人工智能发展的数据要素需求，从三大方面提出十二项具体举措，核心是让数据有序、依法合规地用于人工智能训练和推理。对企业而言，这既是用数的合规边界，也是数据资产化的政策信号。</p></div></section>
 <section class="art-sec"><div class="wrap art-wrap"><div class="art-body"><h3 class="art-h2">一、三大方面、十二项举措讲了什么</h3><p>据新华社11月26日电（记者高亢），征求意见稿的十二项举措可归为三大方面：</p><table class="art-table" style="margin-top:14px"><tr><th>方面</th><th>关键举措</th><th>对企业的含义</th></tr><tr><td>数据产权与用数</td><td>推动数据产权制度在AI用数领域运用；数据有序、依法合规用于训练和推理</td><td>训练数据来源要可追溯、可授权</td></tr><tr><td>处理者与受托方</td><td>协调数据处理者与受托方关系；支持鼓励为数据付费；建立AI企业输出风险防控机制</td><td>委托处理须授权，输出内容须风控</td></tr><tr><td>流通责任与安全</td><td>完善数据流通责任认定与安全治理机制</td><td>数据流通出问题，责任认定有依据</td></tr></table><p>征求意见稿还提出，相关部门将及时跟踪研究解决新业态新模式发展中的数据问题，不断完善适应人工智能发展的数据规则。</p><h3 class="art-h2">二、为什么企业现在就该看</h3><ul class="art-tl"><li>窗口明确：征求意见到12月6日截止，正式稿落地前是企业反馈与合规预演的窗口期。</li><li>「为数据付费」获鼓励：数据从「免费抓」转向「依法买」，高质量训练数据的采购与授权会更规范。</li><li>受托处理须授权：把数据交给第三方做训练、标注、推理时，处理者与受托方的权责要写清楚。</li><li>输出风险防控：AI企业要建立输出内容的风险防控机制，生成内容的合规审查会成为硬要求。</li></ul><h3 class="art-h2">三、与本地部署的关系</h3><p>对数据出域敏感的行业，「依法合规用于训练推理」与「数据流通责任认定」叠加，意味着把数据与模型留在本地内网、减少对外传输，是降低合规复杂度的一条现实路径。私有化部署不是合规的充分条件，但能显著减少数据跨境、跨主体流动带来的责任认定难题。</p><ul class="art-tl"><li>数据留在内网：训练与推理在本地完成，减少数据对外传输与受托处理环节。</li><li>来源可追溯：本地知识库与训练数据的授权、版本、用途可自建台账，便于责任认定。</li><li>输出可审查：本地链路便于对生成内容做留痕与风控，呼应「输出风险防控机制」。</li></ul></div><div class="kv-box"><h3>机悟视角</h3><p class="kv-sub">合规用数怎么落地</p><ul class="art-tl"><li>先理数据台账：训练与推理用了哪些数据、来源授权是否齐全，是合规的第一步。</li><li>受托处理写清权责：委托第三方处理数据时，授权范围、用途、删除义务要落到合同。</li><li>本地化降复杂度：数据与模型留内网，减少跨主体流动，责任认定更清晰。</li><li>机悟可帮你把「数据台账→授权审查→本地训练推理→输出留痕」做成可验收的合规链路，约40分钟评估见文末。</li></ul></div><p class="art-src">来源：国家数据局官网征求意见公告（nda.gov.cn）；新华社2026年11月26日电（记者高亢，腾讯新闻转载 news.qq.com/rain/a/20261126A0HHFN00）；新浪财经2026年11月27日转中新网。征求意见时间2026年11月26日至12月6日。 本文仅转述公开报道，不评判任何企业与产品，不构成投资建议。</p></div></section>
 
@@ -296,7 +319,7 @@
   <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
   <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
 </nav>
-<script src="assets/site.js?v=7.1.5"></script>
+<script src="assets/site.js?v=7.1.6"></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
 </body>
 </html>

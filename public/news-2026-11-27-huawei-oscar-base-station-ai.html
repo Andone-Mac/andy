@@ -25,7 +25,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="机悟JAVIS">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="assets/site.css?v=7.2.10">
+<link rel="stylesheet" href="assets/site.css?v=7.2.11">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
 <meta property="og:title" content="华为把自回归模型塞进基站：频谱效率提升约30%、能效提升40% | 机悟·政企超脑 · 甲维思 JAVIS">
@@ -168,21 +168,44 @@
           <a href="about.html#brand">品牌与定位</a>
           <a href="about.html#founder">创始人出镜</a>
           <a href="about.html#compliance">资质与合规表述</a>
-        </div>
-      </div>
-      <div class="nav-item">
-        <a href="contact.html">联系我们<span class="caret">▾</span></a>
-        <div class="nav-sub">
-          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="contact.html">联系我们 · 留言表单</a>
           <a href="downloads.html">资料下载</a>
           <a href="privacy.html">隐私政策</a>
         </div>
       </div>
+      <button type="button" class="nav-search" id="navSearch" aria-label="站内搜索" aria-expanded="false" aria-controls="ss" title="搜索本站">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg><span>搜索</span>
+      </button>
     </nav>
     <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
     <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
   </div>
 </header>
+<!-- ============ 站内搜索（覆盖层） ============ -->
+<div class="ss" id="ss" aria-hidden="true">
+  <div class="ss-box" role="search">
+    <div class="ss-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg>
+      <input class="ss-inp" id="ssInp" type="search" placeholder="搜索行业动态、产品与服务、案例、关于我们…" autocomplete="off" spellcheck="false" aria-label="站内搜索">
+      <button type="button" class="ss-x" id="ssClose" aria-label="关闭搜索">×</button>
+    </div>
+    <div class="ss-body">
+      <div class="ss-chips" id="ssChips">
+        <b>试试这些关键词</b>
+          <button type="button" class="ss-chip" data-q="本地部署">本地部署</button>
+          <button type="button" class="ss-chip" data-q="模型微调">模型微调</button>
+          <button type="button" class="ss-chip" data-q="昇腾">昇腾</button>
+          <button type="button" class="ss-chip" data-q="DeepSeek">DeepSeek</button>
+          <button type="button" class="ss-chip" data-q="RTX 5080">RTX 5080</button>
+          <button type="button" class="ss-chip" data-q="真实案例">真实案例</button>
+          <button type="button" class="ss-chip" data-q="价格">价格</button>
+          <button type="button" class="ss-chip" data-q="数据安全">数据安全</button>
+      </div>
+      <div class="ss-list" id="ssList"></div>
+      <div class="ss-msg" id="ssMsg"></div>
+    </div>
+  </div>
+</div>
 <section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-11-27</span><span class="n-tag">国产算力 · 无线AI</span><h1 class="art-h1">华为把自回归模型塞进基站：频谱效率提升约30%、能效提升40%</h1><p class="art-lede">2026年11月25日至26日，IT之家、快科技等媒体相继报道华为新一代无线解决方案OSCAR（Optimal Solution with Cross-Domain Autoregression for Radio）。Counterpoint Research于26日发布分析报告，评估该方案在无线物理层运行定制化高阶自回归模型的效果：现场测试频谱效率提升约30%，能效提升约40%，邻区干扰场景下各小区平均下行吞吐量翻倍。这是自回归模型范式从数据中心走向通信基础设施的标志性落地。</p></div></section><section class="art-sec"><div class="wrap art-wrap"><div class="art-body"><h3 class="art-h2">一、OSCAR解决什么问题</h3><p>移动网络长期存在三个容量损失来源：多变量小区干扰、不精确的信道估计、以及一次只优化一个小区的传统调度器。运营商传统扩容依赖购买频谱、新增站点和天线，资本开支高且受中频段资源与建站审批约束。OSCAR用自回归模型同时处理这三个环节。</p><table class="art-table" style="margin-top:14px"><thead><tr><th>环节</th><th>传统方式</th><th>OSCAR方式</th><th>提升幅度</th></tr></thead><tbody><tr><td>干扰消除</td><td>固定滤波</td><td>自回归分类+定制滤波，识别准确率&gt;99%</td><td>抑制比目标&gt;90%</td></tr><tr><td>信道估计</td><td>仅测1/20–1/10样本</td><td>从约1/10样本重建完整信道</td><td>NMSE 0.1→0.01，精度10倍</td></tr><tr><td>跨小区调度</td><td>单小区独立调度</td><td>多小区多频段联合优化</td><td>求解效率10倍</td></tr></tbody></table><ul class="art-tl"><li>历史先验数据可使模型收敛速度最高提升<b>100倍</b>。</li><li>跨小区联合调度须在<b>0.5 ms</b>传输时间间隔（TTI）内完成，OSCAR通过异构加速器上的高阶并行算法实现。</li><li>华为规划目标：上行流量增长约10倍、上行速率高于20 Mbps、99.9%可靠性下保持30–200 ms时延。</li></ul><h3 class="art-h2">二、硬件与现场测试</h3><p>OSCAR跑在通用基带处理（UBBP）板卡的异构计算加速器上，由华为SpiritPath高速互联架构连接。编码、解码和FFT等固定任务由专用芯片处理，调度与波束成形等灵活任务交给异构计算核心。官方称同等性能下计算效率约提升10倍、能耗降低约40%。SpiritPath以板上裸片间直接内存访问替代芯片间以太网交换，板内时延降至数百纳秒，板间带宽提升2倍。</p><table class="art-table" style="margin-top:14px"><thead><tr><th>测试项</th><th>参数</th></tr></thead><tbody><tr><td>地点</td><td>上海练秋湖</td></tr><tr><td>小区带宽</td><td>200 MHz</td></tr><tr><td>天线配置</td><td>64T64R大规模天线</td></tr><tr><td>商用设备</td><td>80台，近/中/远1:2:1分布</td></tr><tr><td>流量类型</td><td>短视频、流媒体、文件下载、Ping</td></tr><tr><td>结果</td><td>邻区干扰下各小区平均下行吞吐量翻倍</td></tr></tbody></table><p>以上现场测试数据来自华为公布、Counterpoint Research转引的第三方评估口径。频谱效率+30%与能效+40%为Counterpoint报告结论，非华为官方规格书承诺。</p><h3 class="art-h2">三、对政企私有化部署的启示</h3><ul class="art-tl"><li><b>自回归模型不只属于聊天</b>：OSCAR证明同一范式可在毫秒级实时约束下处理物理层信号，为工业控制、无线专网等场景打开想象空间。</li><li><b>异构加速是落地关键</b>：固定任务走专用芯片、灵活任务走通用计算核心的分工思路，与政企本地推理的GPU+NPU混合部署逻辑一致。</li><li><b>能效即成本</b>：同等性能能耗降40%，对7×24运行的基站和本地推理机房 alike，电费是长期TCO的大头。</li></ul></div><div class="kv-box"><h3>机悟视角</h3><p class="kv-sub">自回归模型从数据中心走进基站，毫秒级实时约束下的AI落地样本。</p><ul class="art-tl"><li><b>范式迁移</b>：OSCAR把LLM的自回归范式用于无线物理层，说明该架构的适用面远超对话与生成。</li><li><b>硬件分工</b>：专用芯片+异构核心的混合架构，与政企本地推理的GPU/NPU选型逻辑相通。</li><li><b>能效账</b>：能耗降40%意味着同等覆盖下电费近乎减半，长期运营价值显著。</li><li><b>机悟可帮</b>：无线专网与工业场景的本地AI推理选型、异构硬件适配评估。</li></ul></div><p class="art-src">来源：快科技（2026-11-26，Counterpoint Research分析报告转引）；IT之家（2026-11-25）；17173科技频道转载。 本文仅转述公开报道，不评判任何企业与产品，不构成投资建议。</p></div></section>
 
 <section class="art-pager-sec" style="padding:0;margin:22px 0 8px">
@@ -295,7 +318,7 @@
   <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
   <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
 </nav>
-<script src="assets/site.js?v=7.1.5"></script>
+<script src="assets/site.js?v=7.1.6"></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
 </body>
 </html>

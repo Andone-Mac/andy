@@ -25,7 +25,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="机悟JAVIS">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="assets/site.css?v=7.2.10">
+<link rel="stylesheet" href="assets/site.css?v=7.2.11">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
 <meta property="og:title" content="Anthropic 封死「用 Claude 研究大模型」的路：自家研究模型例外，杨立昆喊话、HF CEO 公开反对 | 机悟·政企超脑 · 甲维思 JAVIS">
@@ -168,21 +168,44 @@
           <a href="about.html#brand">品牌与定位</a>
           <a href="about.html#founder">创始人出镜</a>
           <a href="about.html#compliance">资质与合规表述</a>
-        </div>
-      </div>
-      <div class="nav-item">
-        <a href="contact.html">联系我们<span class="caret">▾</span></a>
-        <div class="nav-sub">
-          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="contact.html">联系我们 · 留言表单</a>
           <a href="downloads.html">资料下载</a>
           <a href="privacy.html">隐私政策</a>
         </div>
       </div>
+      <button type="button" class="nav-search" id="navSearch" aria-label="站内搜索" aria-expanded="false" aria-controls="ss" title="搜索本站">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg><span>搜索</span>
+      </button>
     </nav>
     <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
     <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
   </div>
 </header>
+<!-- ============ 站内搜索（覆盖层） ============ -->
+<div class="ss" id="ss" aria-hidden="true">
+  <div class="ss-box" role="search">
+    <div class="ss-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg>
+      <input class="ss-inp" id="ssInp" type="search" placeholder="搜索行业动态、产品与服务、案例、关于我们…" autocomplete="off" spellcheck="false" aria-label="站内搜索">
+      <button type="button" class="ss-x" id="ssClose" aria-label="关闭搜索">×</button>
+    </div>
+    <div class="ss-body">
+      <div class="ss-chips" id="ssChips">
+        <b>试试这些关键词</b>
+          <button type="button" class="ss-chip" data-q="本地部署">本地部署</button>
+          <button type="button" class="ss-chip" data-q="模型微调">模型微调</button>
+          <button type="button" class="ss-chip" data-q="昇腾">昇腾</button>
+          <button type="button" class="ss-chip" data-q="DeepSeek">DeepSeek</button>
+          <button type="button" class="ss-chip" data-q="RTX 5080">RTX 5080</button>
+          <button type="button" class="ss-chip" data-q="真实案例">真实案例</button>
+          <button type="button" class="ss-chip" data-q="价格">价格</button>
+          <button type="button" class="ss-chip" data-q="数据安全">数据安全</button>
+      </div>
+      <div class="ss-list" id="ssList"></div>
+      <div class="ss-msg" id="ssMsg"></div>
+    </div>
+  </div>
+</div>
 <section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-12-20</span><span class="n-tag">模型生态 · 合规规则</span><h1 class="art-h1">Anthropic 封死「用 Claude 研究大模型」的路：自家研究模型例外，杨立昆喊话、HF CEO 公开反对</h1><p class="art-lede">当地时间 12 月 18 日，Anthropic 发布官方博客《Expanding our safeguards on AI research》：从下一代 Opus 模型（即 Claude Opus 5.5 的继任者）开始，公司将<b>拦截利用 Claude 开展大语言模型「预训练」的研究</b>——覆盖训练数据、模型架构、优化器与规模扩展等环节，涉及所有模型规模。配合此前对公开模型训练方式的定向调整，Anthropic 明确目标：让公开版 Claude 在「用 AI 改进 AI」这一领域的进步速度被系统性放慢，能力不再显著超越 Opus 5.5。公告发出后 48 小时内，图灵奖得主杨立昆、Hugging Face CEO 克莱姆·德朗格、马斯克、Epic Games CEO 蒂姆·斯威尼相继公开批评，导火索是公告中的一条例外：<b>Anthropic 自家内部研究模型不受上述限制</b>。</p></div></section><section class="art-sec"><div class="wrap art-wrap"><div class="art-body"><h3 class="art-h2">一、公告写了什么：三件套 + 一个例外</h3><table class="art-table" style="margin-top:14px"><tr><th>措施</th><th>口径（公告原文要点）</th></tr><tr><td>下一代 Opus 起拦截预训练研究</td><td>针对 LLM 预训练环节；编码与非 LLM 的机器学习工作不受限</td></tr><tr><td>公开模型「限速」训练</td><td>自 Claude Fable 5.2 起定向调整训练方式，放慢模型在 LLM 研发上的自我进化</td></tr><tr><td>触发后可见降级</td><td>被拦截的请求明确提示用户，可改用更早版本的 Claude 继续工作</td></tr><tr><td>内部研究模型</td><td><b>不受上述限制</b>——本公告最受争议的一条</td></tr></table><p>动机层面，公告写得很直白：担心 Claude 帮助构建「没有安全防护的危险模型」或引发「人类控制不了的智能爆炸」；并点名「不希望 Claude 帮助中国等威权政府缩小与民主国家的差距」。<b>把国别写进模型使用限制的理由，是这篇公告引发反弹的另一层原因</b>——它意味着商用 API 的能力边界同时是地缘策略工具。</p><h3 class="art-h2">二、48 小时抗议清单</h3><ul class="art-tl"><li>杨立昆（Yann LeCun）发文「是时候去 Claude 化了（Time to declaude）」，这句造词迅速成为周末 X 与 Reddit 上的抗议口号（据 IT之家/凤凰网 12-20 报道）。</li><li>Hugging Face CEO 克莱姆·德朗格警告：该政策「将加速极其强大的权力和技术能力向少数人手中集中，让世界变得更加不安全」。</li><li>马斯克批评安全防护的「误伤范围」太大，波及了与 Anthropic 并不构成竞争的研究工作；Epic Games CEO 蒂姆·斯威尼则直指此举涉嫌反竞争。</li><li>更实质的反应在生态侧：一些开源项目开发者提议在代码许可协议中加入专门条款，<b>禁止 Anthropic 使用他们的成果</b>——「用许可反制许可」正在从口号变成 PR。</li></ul><p>Anthropic 也首次公开认账：6 月曾上线一项<b>不经告知就悄悄削弱回答</b>的安全机制，McCandlish 承认「在用户毫不知情的情况下触发这项机制是一个错误的决定」，后已改为可见地回退到更早模型。据 IT之家报道，就在公告发布当天（12 月 18 日），Anthropic 股价大涨 12.78% 收于 155.07 美元，上市约一个月的市值达到约 2 万亿美元——商业叙事与开发者信任在同一天走向了两个方向。</p><h3 class="art-h2">三、对国内企业意味着什么</h3><p>把这件事读成「海外厂商的一次公关危机」就低估它了。它确立了一个先例：<b>闭源 API 的能力不仅随版本波动，还会随厂商的安全与地缘策略主动「封顶」</b>——今天封的是预训练研究，明天可能是任何厂商判定敏感的用途。而条款之外还有价格、配额与合规审查，全部握在对方手里。这正是过去两年国内政企把「模型私有化、数据不出域」从加分项做成必答题的原因之一：依赖外部 API 做研发的企业，需要的不只是备用供应商，而是一套能力上不依赖单一厂商口径的本地底座。</p></div><div class="kv-box"><h3>机悟视角</h3><p class="kv-sub">API 的能力边界第一次被厂商明文「写死」——评估外部依赖时，把「策略风险」也计入成本。</p><ul class="art-tl"><li><b>给外部 API 依赖做一次「策略敏感度」盘点</b>：哪些业务环节如果哪天被厂商一句话掐掉会停摆？这份清单和备份方案，价值高于一次迁移。</li><li><b>研究类工作优先走可审计的开放权重</b>：涉及模型训练、评测、数据合成的研发，放在能本地复现的开源栈上，规则主动权才在自己手里。</li><li><b>「可见降级」是好设计，也是提醒</b>：Anthropic 承诺拦截对用户可见、可回退旧模型——选供应商时把「能力变动是否透明」写进合同条款，比事后发现强。</li><li><b>许可反制是双刃剑</b>：开源项目用许可证反制商用方，同样提醒国内企业——自家代码、数据资产接入任何外部服务前，许可传染性与使用条款要先过法务。</li></ul></div>
 <p class="art-src">来源：Anthropic 官方博客《Expanding our safeguards on AI research》（12-18）、IT之家/凤凰网科技（12-20）、新智元/新浪科技。本文仅转述公开报道，不评判任何企业与产品，不构成投资建议。</p></div></section>
 
@@ -294,7 +317,7 @@
   <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
   <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
 </nav>
-<script src="assets/site.js?v=7.1.5"></script>
+<script src="assets/site.js?v=7.1.6"></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
 </body>
 </html>

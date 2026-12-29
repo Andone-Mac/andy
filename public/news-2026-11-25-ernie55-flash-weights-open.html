@@ -25,7 +25,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="机悟JAVIS">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="assets/site.css?v=7.2.10">
+<link rel="stylesheet" href="assets/site.css?v=7.2.11">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
 <meta property="og:title" content="中国文心 280B 旗舰权重正式开源：Apache 2.0 可商用、激活仅 14B，比承诺提前两天落地 | 机悟·政企超脑 · 甲维思 JAVIS">
@@ -168,21 +168,44 @@
           <a href="about.html#brand">品牌与定位</a>
           <a href="about.html#founder">创始人出镜</a>
           <a href="about.html#compliance">资质与合规表述</a>
-        </div>
-      </div>
-      <div class="nav-item">
-        <a href="contact.html">联系我们<span class="caret">▾</span></a>
-        <div class="nav-sub">
-          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="contact.html">联系我们 · 留言表单</a>
           <a href="downloads.html">资料下载</a>
           <a href="privacy.html">隐私政策</a>
         </div>
       </div>
+      <button type="button" class="nav-search" id="navSearch" aria-label="站内搜索" aria-expanded="false" aria-controls="ss" title="搜索本站">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg><span>搜索</span>
+      </button>
     </nav>
     <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
     <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
   </div>
 </header>
+<!-- ============ 站内搜索（覆盖层） ============ -->
+<div class="ss" id="ss" aria-hidden="true">
+  <div class="ss-box" role="search">
+    <div class="ss-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg>
+      <input class="ss-inp" id="ssInp" type="search" placeholder="搜索行业动态、产品与服务、案例、关于我们…" autocomplete="off" spellcheck="false" aria-label="站内搜索">
+      <button type="button" class="ss-x" id="ssClose" aria-label="关闭搜索">×</button>
+    </div>
+    <div class="ss-body">
+      <div class="ss-chips" id="ssChips">
+        <b>试试这些关键词</b>
+          <button type="button" class="ss-chip" data-q="本地部署">本地部署</button>
+          <button type="button" class="ss-chip" data-q="模型微调">模型微调</button>
+          <button type="button" class="ss-chip" data-q="昇腾">昇腾</button>
+          <button type="button" class="ss-chip" data-q="DeepSeek">DeepSeek</button>
+          <button type="button" class="ss-chip" data-q="RTX 5080">RTX 5080</button>
+          <button type="button" class="ss-chip" data-q="真实案例">真实案例</button>
+          <button type="button" class="ss-chip" data-q="价格">价格</button>
+          <button type="button" class="ss-chip" data-q="数据安全">数据安全</button>
+      </div>
+      <div class="ss-list" id="ssList"></div>
+      <div class="ss-msg" id="ssMsg"></div>
+    </div>
+  </div>
+</div>
 <section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-11-25</span><span class="n-tag">开源模型 · 私有化部署</span><h1 class="art-h1">中国文心 280B 旗舰权重正式开源：Apache 2.0 可商用、激活仅 14B，比承诺提前两天落地</h1><p class="art-lede">11 月 23 日晚，百度文心官方公众号宣布 ERNIE 5.5 Flash Preview 正式开放模型权重：总参数 280B、每 token 激活 14B、支持 1M 上下文，Apache 2.0 协议允许下载、部署、微调与商业使用，vLLM/SGLang 及昆仑芯 Day-0 支持部署。这兑现了 11 月 11 日发布时「11 月 25 日前开源」的承诺，还提前了两天。本站 11 月 12 日已报道发布与 API 定价，本篇只讲权重开源与私有化部署这一面。官方同时提醒：Preview 是后训练中间检查点，部分能力尚未完成。</p></div></section><section class="art-sec"><div class="wrap art-wrap"><div class="art-body"><h3 class="art-h2">一、从承诺到兑现：这次开源了什么</h3><p>11 月 11 日百度发布 ERNIE 5.5 Flash Preview 时承诺「权重将于 11 月 25 日前面向全球开源社区发布」（见本站 <a href="news-2026-11-12-ernie-5-5-flash-preview.html">11 月 12 日报道</a>）。11 月 23 日晚，文心官方公众号宣布正式开放权重，11 月 24 日媒体集中报道。这是文心 Flash 系列首个开源的后训练版本——此前 11 月初开源的是 Base 模型。</p><ul class="art-tl"><li><b>Apache 2.0 许可</b>：官方公众号原文列明四项——下载模型、部署服务、模型微调、商业使用，政企内网私有化没有许可层面的障碍。</li><li><b>权重下载</b>：Hugging Face（baidu/ERNIE-5.5-Flash-Preview）与魔搭 ModelScope 双平台。</li><li><b>不想自建也有路</b>：千帆平台 API 已上线，OpenRouter 提供免费档。</li><li><b>国产芯片适配</b>：官方公众号写明 vLLM/SGLang 及昆仑芯 Day-0 支持部署。</li></ul><h3 class="art-h2">二、规格与推理优化（官方模型卡口径）</h3><table class="art-table" style="margin-top:14px"><thead><tr><th>项目</th><th>官方口径</th></tr></thead><tbody><tr><td>总参数 / 每 token 激活</td><td>280B / 14B（稀疏 MoE）</td></tr><tr><td>上下文</td><td>1M token（中期训练阶段从 128K 扩展而来）</td></tr><tr><td>注意力结构</td><td>43 层 = 37 层 HCA + 6 层 DSA；HCA 把 128 个 token 的 KV 压成 1 个条目</td></tr><tr><td>量化</td><td>W4A8 量化感知训练（QAT），FP8 KV 缓存</td></tr><tr><td>投机解码</td><td>DSpark：7 个草稿步，接受长度超过 5.5</td></tr><tr><td>长上下文提速</td><td>索引器只选 top-2048 位置，官方称 1M 上下文下约提速 40%</td></tr></tbody></table><p>对部署侧的含义：MoE 让「280B 旗舰」的每 token 计算量压在 14B 激活上，HCA/FP8 KV/索引器裁剪都是冲着长上下文的显存与速度去的。以上均为官方模型卡与发布页口径，本刊未独立复测。</p><h3 class="art-h2">三、怎么部署：官方给出的路径</h3><ul class="art-tl"><li><b>vLLM</b>：官方模型卡给出 vLLM 0.32.0 + 百度 vLLM-ERNIE 分支的安装命令。</li><li><b>SGLang</b>：官方 cookbook 提供部署文档。</li><li><b>昆仑芯</b>：Day-0 支持（官方公众号口径），信创栈多一个可评估项。</li><li><b>微调</b>：NVIDIA Megatron-Bridge，官方建议从 BF16 仓库起步。</li><li><b>输出格式</b>：模型默认「始终思考」，响应分 reasoning_content（思考）与 content（答案）两个字段，接入业务时注意解析。</li></ul><h3 class="art-h2">四、边界与部署提醒</h3><ul class="art-tl"><li><b>Preview ≠ 生产版</b>：官方原文「这是后训练过程中的中间检查点，部分能力仍在开发中，可能存在训练不充分导致的能力缺陷」。能力验证可以用它，生产上线建议等正式版或做充分回归。</li><li><b>硬件门槛</b>：280B 总参的权重体积决定了它是集群级部署对象，私有化前先做显存与负载评估，别按「14B 激活」误估整机需求。</li><li><b>1M 上下文的代价</b>：长上下文 KV 开销随长度增长，官方优化是缓解不是消除，按真实文档长度做压测。</li><li>本篇不引用第三方榜单分数；能力对比以官方技术报告为准。</li></ul></div><div class="kv-box"><h3>机悟视角：国产旗舰私有化的新选项</h3><p class="kv-sub">Apache 2.0 + 国产芯片 Day-0，可以进选型清单了。</p><ul class="art-tl"><li>许可放开：Apache 2.0 允许微调与商用，政企内网场景的合规顾虑先去掉一层。</li><li>昆仑芯 Day-0 让信创栈多一个旗舰级候选，值得做一轮实测对比。</li><li>Preview 用于能力验证与场景打样，生产版本等官方后续发布。</li><li>机悟可协助：负载评估 + 集群配置 + 量化方案 + 成本测算，约 40 分钟给出部署建议。</li></ul></div><p class="art-src">来源：百度文心官方公众号（2026-11-23）、ERNIE 官方模型卡（Hugging Face，本刊 2026-11-25 核验）、雷峰网（2026-11-24）、ERNIE 官方发布页。 本文仅转述公开报道，不评判任何企业与产品，不构成投资建议。</p></div></section>
 
 <section class="art-pager-sec" style="padding:0;margin:22px 0 8px">
@@ -295,7 +318,7 @@
   <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
   <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
 </nav>
-<script src="assets/site.js?v=7.1.5"></script>
+<script src="assets/site.js?v=7.1.6"></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
 </body>
 </html>

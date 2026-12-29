@@ -25,7 +25,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="机悟JAVIS">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="assets/site.css?v=7.2.10">
+<link rel="stylesheet" href="assets/site.css?v=7.2.11">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
 <meta property="og:title" content="DeepSeek App灰测「消耗额度」：一次对话约两分钱，C端仍免费 | 机悟·政企超脑 · 甲维思 JAVIS">
@@ -168,21 +168,44 @@
           <a href="about.html#brand">品牌与定位</a>
           <a href="about.html#founder">创始人出镜</a>
           <a href="about.html#compliance">资质与合规表述</a>
-        </div>
-      </div>
-      <div class="nav-item">
-        <a href="contact.html">联系我们<span class="caret">▾</span></a>
-        <div class="nav-sub">
-          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="contact.html">联系我们 · 留言表单</a>
           <a href="downloads.html">资料下载</a>
           <a href="privacy.html">隐私政策</a>
         </div>
       </div>
+      <button type="button" class="nav-search" id="navSearch" aria-label="站内搜索" aria-expanded="false" aria-controls="ss" title="搜索本站">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg><span>搜索</span>
+      </button>
     </nav>
     <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
     <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
   </div>
 </header>
+<!-- ============ 站内搜索（覆盖层） ============ -->
+<div class="ss" id="ss" aria-hidden="true">
+  <div class="ss-box" role="search">
+    <div class="ss-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg>
+      <input class="ss-inp" id="ssInp" type="search" placeholder="搜索行业动态、产品与服务、案例、关于我们…" autocomplete="off" spellcheck="false" aria-label="站内搜索">
+      <button type="button" class="ss-x" id="ssClose" aria-label="关闭搜索">×</button>
+    </div>
+    <div class="ss-body">
+      <div class="ss-chips" id="ssChips">
+        <b>试试这些关键词</b>
+          <button type="button" class="ss-chip" data-q="本地部署">本地部署</button>
+          <button type="button" class="ss-chip" data-q="模型微调">模型微调</button>
+          <button type="button" class="ss-chip" data-q="昇腾">昇腾</button>
+          <button type="button" class="ss-chip" data-q="DeepSeek">DeepSeek</button>
+          <button type="button" class="ss-chip" data-q="RTX 5080">RTX 5080</button>
+          <button type="button" class="ss-chip" data-q="真实案例">真实案例</button>
+          <button type="button" class="ss-chip" data-q="价格">价格</button>
+          <button type="button" class="ss-chip" data-q="数据安全">数据安全</button>
+      </div>
+      <div class="ss-list" id="ssList"></div>
+      <div class="ss-msg" id="ssMsg"></div>
+    </div>
+  </div>
+</div>
 <section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-11-27</span><span class="n-tag">国产大模型 · 计费透明</span><h1 class="art-h1">DeepSeek App灰测「消耗额度」：一次对话约两分钱，C端仍免费</h1><p class="art-lede">2026年11月26日起，部分DeepSeek用户反馈网页端和移动端App内正在灰度测试「显示本轮消耗额度」功能：完成一轮对话后，界面弹出详情页展示本次交互消耗的Token数量及按API价格折算的估算金额。当前面向个人用户的对话服务依然免费，该功能让单次对话背后的计算成本变得可见。据DoNews 11月27日报道，额度按空闲时段价格估算，缓存命中输入单价仅为未命中的五十分之一。</p></div></section><section class="art-sec"><div class="wrap art-wrap"><div class="art-body"><h3 class="art-h2">一、三档单价与一次对话的成本</h3><p>据用户截图，计费拆分为三个维度（空闲时段价格，与API持平）：</p><table class="art-table" style="margin-top:14px"><thead><tr><th>计费维度</th><th>单价（元/百万tokens）</th><th>本轮用量</th><th>折合金额</th></tr></thead><tbody><tr><td>输入·缓存命中</td><td>0.02</td><td>约18.5万tokens</td><td>约0.0037元</td></tr><tr><td>输入·缓存未命中</td><td>1</td><td>约1.2万tokens</td><td>约0.012元</td></tr><tr><td>输出</td><td>4</td><td>1,470 tokens</td><td>约0.0058元</td></tr></tbody></table><p>三项合计约<b>0.0216元</b>（约两分钱）。缓存命中指模型直接复用先前计算过的上下文KV缓存、避免重复计算，因此单价极低——仅为未命中时的<b>1/50</b>。多轮对话中，历史上下文被缓存，后续输入只需对新增部分全价计算，长对话累积成本大幅降低。</p><ul class="art-tl"><li>详情页底部新增进度提示：「截止到本轮，上下文已占用…」，接近100%时系统会提示或自动截断早期对话。</li><li>2026年9月10日起，DeepSeek API已实行高峰/空闲分时定价，高峰时段价格为空闲的2倍。</li><li>11月16日起，DeepSeek曾对免费用户实施额度限制（超7天不活跃长对话不可用、单次输入约4万字上限）。本次灰测是成本透明化的延续，并非收费信号。</li></ul><h3 class="art-h2">二、用量背景：调用量仍在高速增长</h3><ul class="art-tl"><li>据OpenRouter数据，11月25日当周DeepSeek V4.1 Flash调用量达<b>77.2万亿tokens</b>，环比增长24%；近30天累计<b>267万亿tokens</b>，增幅448%。</li><li>11月9日至15日当周，V4.1 Flash以59.2万亿tokens居OpenRouter周调用量第一。</li><li>官方状态页显示，10月以来共记录11起服务异常，其中10月15日故障持续4小时52分钟。</li></ul><h3 class="art-h2">三、对政企用户的意义</h3><p>DeepSeek把API级计费明细直接展示给C端用户，本质上是在教育市场理解「token经济学」：缓存命中率、上下文长度、输出长度共同决定单次推理成本。对政企私有化部署而言，这套逻辑同样适用——本地推理的边际成本虽不含API费用，但GPU折旧、电费与运维人力仍是真实成本。理解token计价结构，有助于在云端API与本地部署之间做出更精确的TCO对比。</p></div><div class="kv-box"><h3>机悟视角</h3><p class="kv-sub">成本透明化是成熟市场的标志，token经济学从开发者走向普通用户。</p><ul class="art-tl"><li><b>缓存即省钱</b>：命中单价0.02元/百万 vs 未命中1元/百万，差50倍——长对话场景下缓存策略是成本核心。</li><li><b>免费≠无成本</b>：一次对话约两分钱的算力成本由平台承担，规模化后不可持续，收费或限额是迟早的事。</li><li><b>本地部署的对照</b>：政企用户可用同一套token计价逻辑评估云端API vs 本地GPU的长期TCO。</li><li><b>机悟可帮</b>：云端API与本地推理的成本对比测算、缓存策略与上下文管理优化。</li></ul></div><p class="art-src">来源：DoNews（2026-11-27 08:46）；站长之家AI频道；搜狐转InfoQ（褚杏娟）；东方财富网。OpenRouter数据为第三方平台统计口径。 本文仅转述公开报道，不评判任何企业与产品，不构成投资建议。</p></div></section>
 
 <section class="art-pager-sec" style="padding:0;margin:22px 0 8px">
@@ -295,7 +318,7 @@
   <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
   <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
 </nav>
-<script src="assets/site.js?v=7.1.5"></script>
+<script src="assets/site.js?v=7.1.6"></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
 </body>
 </html>

@@ -25,7 +25,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="机悟JAVIS">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="assets/site.css?v=7.2.10">
+<link rel="stylesheet" href="assets/site.css?v=7.2.11">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
 <meta property="og:title" content="中国公安部通报 AI 大模型监督检查：超六成企业训练数据环节存在问题，200 余款服务未落实等保 | 机悟·政企超脑 · 甲维思 JAVIS">
@@ -168,21 +168,44 @@
           <a href="about.html#brand">品牌与定位</a>
           <a href="about.html#founder">创始人出镜</a>
           <a href="about.html#compliance">资质与合规表述</a>
-        </div>
-      </div>
-      <div class="nav-item">
-        <a href="contact.html">联系我们<span class="caret">▾</span></a>
-        <div class="nav-sub">
-          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="contact.html">联系我们 · 留言表单</a>
           <a href="downloads.html">资料下载</a>
           <a href="privacy.html">隐私政策</a>
         </div>
       </div>
+      <button type="button" class="nav-search" id="navSearch" aria-label="站内搜索" aria-expanded="false" aria-controls="ss" title="搜索本站">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg><span>搜索</span>
+      </button>
     </nav>
     <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
     <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
   </div>
 </header>
+<!-- ============ 站内搜索（覆盖层） ============ -->
+<div class="ss" id="ss" aria-hidden="true">
+  <div class="ss-box" role="search">
+    <div class="ss-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg>
+      <input class="ss-inp" id="ssInp" type="search" placeholder="搜索行业动态、产品与服务、案例、关于我们…" autocomplete="off" spellcheck="false" aria-label="站内搜索">
+      <button type="button" class="ss-x" id="ssClose" aria-label="关闭搜索">×</button>
+    </div>
+    <div class="ss-body">
+      <div class="ss-chips" id="ssChips">
+        <b>试试这些关键词</b>
+          <button type="button" class="ss-chip" data-q="本地部署">本地部署</button>
+          <button type="button" class="ss-chip" data-q="模型微调">模型微调</button>
+          <button type="button" class="ss-chip" data-q="昇腾">昇腾</button>
+          <button type="button" class="ss-chip" data-q="DeepSeek">DeepSeek</button>
+          <button type="button" class="ss-chip" data-q="RTX 5080">RTX 5080</button>
+          <button type="button" class="ss-chip" data-q="真实案例">真实案例</button>
+          <button type="button" class="ss-chip" data-q="价格">价格</button>
+          <button type="button" class="ss-chip" data-q="数据安全">数据安全</button>
+      </div>
+      <div class="ss-list" id="ssList"></div>
+      <div class="ss-msg" id="ssMsg"></div>
+    </div>
+  </div>
+</div>
 <section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-12-07</span><span class="n-tag">合规监管 · 数据安全</span><h1 class="art-h1">中国公安部通报 AI 大模型监督检查：超六成企业训练数据环节存在问题，200 余款服务未落实等保</h1><p class="art-lede">12 月 6 日，公安部网安局通过微信公众号通报了 2026 年对已备案登记人工智能大模型与服务的监督检查情况。检查依据《公安机关网络空间安全监督检查办法》（公安部令第 176 号），覆盖信息安全、网络安全、数据安全三条线。通报显示，多数运营主体仍将防护资源集中在"让模型少说错话"层面，对模型输出内容、数据流转和使用缺乏可验证的管控能力。</p></div></section>
 <section class="art-sec"><div class="wrap art-wrap"><div class="art-body"><h3 class="art-h2">一、三条线暴露的核心短板</h3><p><b>信息安全</b>：AI 被滥用于生成谣言和实施电信诈骗的风险日益突出。虚假灾情视频等内容生成门槛低、仿真度高，可经算法推荐迅速传播；声音、照片、证件等诈骗素材也能以低成本批量生成。</p><p><b>网络安全</b>：部分模型在系统提示词隔离与输出脱敏环节存在不足，攻击者可绕过安全对齐，获取个人身份信息、API 密钥或内部凭证。部分接口缺乏身份鉴别、权限分级与调用频控。</p><p><b>数据安全</b>：超六成企业在训练数据来源、标注、使用等环节存在问题。某头部厂商的外包标注人员资质、培训由供应商自管，厂商自身既不掌握也不监督。200 余款 AI 服务未落实等保制度。</p><ul class="art-tl"><li>大量企业认为底层模型已备案，自己只是通过 API 调用能力封装产品，合规责任应由模型厂商承担。</li><li>通报明确：调用后向公众提供服务时，自身即为服务提供者，须独立履行登记义务。</li><li>部分企业隐私协议与实际不符，未明确告知用户信息采集范围，或未单独取得用户授权同意。</li></ul><h3 class="art-h2">二、三点整改建议</h3><ul class="art-tl"><li><b>压实主体责任</b>：备案是准入程序，不是安全证明。底层模型完成备案，不意味着调用方自动获得合规豁免。</li><li><b>推动制度落地</b>：无法证明已被执行的制度，在执法核验中不仅无效，还可能成为认定管理失责的依据。</li><li><b>关口前移、系统防控</b>：强化风险识别拦截、外部数据源分级管控，健全数据全链路留痕与用途台账。</li></ul><h3 class="art-h2">三、对政企 AI 部署的含义</h3><p>通报释放的信号非常清晰：安全治理正从内容合规单轮驱动转向系统安全多轮驱动。企业自建或接入大模型时，需要根据服务范围判断是否需要履行备案或登记手续，并落实等级保护、数据安全和接口权限管理等要求。</p><ul class="art-tl"><li>只调用他人模型的应用方同样要做等级保护——它针对的是对外提供服务的系统，与模型由谁训练无关。</li><li>训练数据来源记录要细到批次，只登记数据类别无法回答检查中的追问。</li><li>整改完成的标准：下一次检查能直接调取证据，来源、标注、使用三条线的台账能互相印证。</li></ul></div><div class="kv-box"><h3>机悟视角</h3><p class="kv-sub">面向政企内网部署与数据合规的实操建议。</p><ul class="art-tl"><li>对内网私有化部署：数据流转全链路留痕是底线，不能证明被执行过的制度等于没有制度。</li><li>对 API 调用方："底层已备案"不是免责牌，应用层面向公众提供服务须独立完成登记与安全评估。</li><li>对训练数据管理：外包标注不能"甩手"，资质审核与培训记录必须由模型厂商直接掌握。</li><li>建议立即自查：训练数据来源台账、等保定级备案证明、隐私协议与实际操作的对应关系。</li></ul></div><p class="art-src">来源：公安部网安局微信公众号、联合早报（2026-12-06）、IT 之家。本文仅转述公开报道，不评判任何企业与产品，不构成投资建议。</p></div></section>
 
@@ -294,7 +317,7 @@
   <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
   <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
 </nav>
-<script src="assets/site.js?v=7.1.5"></script>
+<script src="assets/site.js?v=7.1.6"></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
 </body>
 </html>

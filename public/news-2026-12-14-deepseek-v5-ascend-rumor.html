@@ -25,7 +25,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="机悟JAVIS">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="assets/site.css?v=7.2.10">
+<link rel="stylesheet" href="assets/site.css?v=7.2.11">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
 <meta property="og:title" content="中国 DeepSeek 下一代模型被曝改用国产芯片训练、剑指 2027：整条传闻链，哪些站得住、哪些站不住 | 机悟·政企超脑 · 甲维思 JAVIS">
@@ -168,21 +168,44 @@
           <a href="about.html#brand">品牌与定位</a>
           <a href="about.html#founder">创始人出镜</a>
           <a href="about.html#compliance">资质与合规表述</a>
-        </div>
-      </div>
-      <div class="nav-item">
-        <a href="contact.html">联系我们<span class="caret">▾</span></a>
-        <div class="nav-sub">
-          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="contact.html">联系我们 · 留言表单</a>
           <a href="downloads.html">资料下载</a>
           <a href="privacy.html">隐私政策</a>
         </div>
       </div>
+      <button type="button" class="nav-search" id="navSearch" aria-label="站内搜索" aria-expanded="false" aria-controls="ss" title="搜索本站">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg><span>搜索</span>
+      </button>
     </nav>
     <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
     <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
   </div>
 </header>
+<!-- ============ 站内搜索（覆盖层） ============ -->
+<div class="ss" id="ss" aria-hidden="true">
+  <div class="ss-box" role="search">
+    <div class="ss-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg>
+      <input class="ss-inp" id="ssInp" type="search" placeholder="搜索行业动态、产品与服务、案例、关于我们…" autocomplete="off" spellcheck="false" aria-label="站内搜索">
+      <button type="button" class="ss-x" id="ssClose" aria-label="关闭搜索">×</button>
+    </div>
+    <div class="ss-body">
+      <div class="ss-chips" id="ssChips">
+        <b>试试这些关键词</b>
+          <button type="button" class="ss-chip" data-q="本地部署">本地部署</button>
+          <button type="button" class="ss-chip" data-q="模型微调">模型微调</button>
+          <button type="button" class="ss-chip" data-q="昇腾">昇腾</button>
+          <button type="button" class="ss-chip" data-q="DeepSeek">DeepSeek</button>
+          <button type="button" class="ss-chip" data-q="RTX 5080">RTX 5080</button>
+          <button type="button" class="ss-chip" data-q="真实案例">真实案例</button>
+          <button type="button" class="ss-chip" data-q="价格">价格</button>
+          <button type="button" class="ss-chip" data-q="数据安全">数据安全</button>
+      </div>
+      <div class="ss-list" id="ssList"></div>
+      <div class="ss-msg" id="ssMsg"></div>
+    </div>
+  </div>
+</div>
 <section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-12-14</span><span class="n-tag">国产算力 · 口径核查</span><h1 class="art-h1">中国 DeepSeek 下一代模型被曝改用国产芯片训练、剑指 2027：整条传闻链，哪些站得住、哪些站不住</h1><p class="art-lede">12 月 14 日的 AI 日报圈，「DeepSeek V5 剑指 2027、或首次原生基于华为昇腾 950 预训练」被排在趋势首位。这条说法不是今天才出现的：主干来自 11 月 3 日财闻与《科创板日报》的同日报道，两家的信源都是供应链与业内人士，DeepSeek 和华为均未确认。值得较真的是传闻链的演变方式——9 月是一个数据中心、11 月初变成一份训练计划、11 月中旬冒出参数、11 月底凭空多出一个「跑赢」结果。这篇把每一环的出处与核实状态摊开，再列已经确凿的部分：昇腾 950DT 的规格与上市节奏、梁文锋向投资人交底的原话、以及「换芯」若成立对政企选型的意义。</p></div></section>
 <section class="art-sec"><div class="wrap art-wrap"><div class="art-body">
 <h3 class="art-h2">一、传闻链的四段演变：每段都多加了一层</h3><table class="art-table" style="margin-top:14px"><tr><th>时间</th><th>信源与渠道</th><th>报道内容</th><th>核实状态</th></tr><tr><td>2026-09</td><td>彭博社；The Information</td><td>乌兰察布数据中心规划至少 16 万颗昇腾 950DT、成本约 25.6 亿美元，报道明确该站点最初用于推理；梁文锋向投资人称在华为芯片上训练是「最大赌注之一」</td><td>报道存在；集群定位=推理</td></tr><tr><td>2026-11-03</td><td>财闻（记者张晓迪）；《科创板日报》</td><td>V5 计划采用昇腾 950 作为核心训练算力做预训练，节奏指向 2027；训练仍在选型阶段，参数与发布节点均未定；昇腾迄今只承担推理</td><td>两家一线媒体同日报道，但均引匿名信源，官方未确认</td></tr><tr><td>2026-11-11—13</td><td>X 传闻簇（多名爆料者转述）</td><td>「V5 约 2 万亿参数、已在昇腾 950/950DT 上预训练、不用英伟达 GPU」</td><td>发帖人自标未证实；「已在预训练」与财闻「仍在选型」直接矛盾</td></tr><tr><td>2026-11-26</td><td>X 病毒帖；海外聚合文章</td><td>「V5 跑赢 Claude Opus 5.5」「16 万片昇腾从零预训练 V5」</td><td>无基准名称、无分数、无测试方；16 万片是 9 月推理集群的数字，被嫁接进训练</td></tr></table><ul class="art-tl"><li>链条里每一步都在给前一步「加戏」：9 月的报道只给了一个站点和它的用途（推理）；11 月 3 日把昇腾推进到预训练，但同时留了限定——仍在选型、2027 是预期不是排期、首轮训练未必落在乌兰察布；此后的参数、进度、「跑赢」，都没有再出现新的信源。</li><li>一个容易混淆的数字：彭博的 16 万颗 950DT 与 The Information 转述的「前沿训练约需 5 万片英伟达 GB300 或 20 万片昇腾」（后者换算约 4 张昇腾换 1 张英伟达，本刊计算）来自不同报道、不同口径——前者是集群规划，后者是训练规模估算，没有任何报道支撑「16 万片正在预训练 V5」。</li></ul><h3 class="art-h2">二、传闻之外，已经确凿的部分</h3><p>把传闻放一边，供应链与官方披露里能落地的数字其实已经不少，它们共同解释为什么「V5 上昇腾」的传闻有土壤。</p><ul class="art-tl"><li>芯片侧：昇腾 950DT 配备 144GB、4TB/s 片上内存，原生支持 FP8/MXFP8/HiF8/MXFP4 精度，单卡 FP8 算力 919 TFLOPS、FP4 算力 1.784 PFLOPS，按华为 2025 年全联接大会路线图于 2026 年四季度上市。华为轮值董事长徐直军口径：基于 950DT 的超节点主要用于训练，规模供货在今年年底或明年年初，「从明年开始，大量模型的训练会构筑在 950DT 超节点上」。</li><li>集群侧：乌兰察布站点规划约 16 万颗昇腾 950DT，市场消息按每颗约 11.1 万元人民币折算订单总额约 25.6 亿美元（与彭博口径一致，本刊按汇率粗算），交付周期或长达一年——「唯一有问题的是产能不够」正是梁文锋在被披露的投资人交流中的原话；他同时给出代价：「四张华为卡顶一张英伟达的卡，同时落后两年」。</li><li>软件侧：9 月 30 日 DeepSeek 开源面向昇腾的基础设施组件（TileLang、DeepGEMM、FlashMLA、DeepEP 等），与英伟达平台一一对应；12 月 1 日又放出 DeepInfer 在昇腾 950 上的生产级推理代码与真实流量账本（本站 12-02 已报道）。11 月下旬至 12 月初，昇腾侧接连完成 Kimi K3.1 Pro 超节点训推适配、CANN 一年开源 3500 多万行代码（本站 12-12、12-13 已报道）。</li><li>组织侧：据财闻报道，DeepSeek 与昇腾的核心研发对接团队常驻杭州，双方在 V4 阶段已完成大量底层算子适配；另有媒体报道华为工程师分阶段进驻 DeepSeek 办公地点、DeepSeek 参与影响华为未来芯片设计——这些均未见官方确认。</li></ul><h3 class="art-h2">三、传闻何时变成事实：三个可检验的指标</h3><p>中文 AI 日报与多家核查文章给出的判断一致：这条新闻的诚实版本是「一个计划 + 一个极大的站点 + 没有结果」。要让说法从传闻升级成证据，缺的不是又一轮转述，而是任何一项可检验的产出。</p><ul class="art-tl"><li>第一，一份 V5 技术报告：DeepSeek 历代模型都随发布公开训练细节，报告里的芯片、吞吐、MFU 数据是唯一能坐实「原生昇腾预训练」的文档级证据。</li><li>第二，每芯片吞吐或训练稳定性数据：在国产算力上做大模型训练与做推理是不同层次的工程难度——科大讯飞在年报里把这句话写得很明白，智能体依赖的超长上下文、Agentic RL 等前沿训练在国产平台上的工程实现仍面临很大挑战。</li><li>第三，一个只在昇腾上跑得动的推理版本或公开权重许可：DeepSeek 12 月 3 日发布的三级风险文件已声明，若模型在网络攻击、生物威胁等维度达到世界领先能力，将不开放下载——V5 发布时的权重策略，会直接决定境内外用户能不能自己跑。</li></ul></div><div class="kv-box"><h3>机悟视角</h3><p class="kv-sub">传闻本身不是新闻，「国产芯片从推理走进训练主战场」这条路径才是——政企客户按路径做预案，别按传闻做预算。</p><ul class="art-tl"><li>选型节奏：即便 V5 传闻打折，「昇腾承接头部模型全流程训练」已是 2027 年的确定性方向之一。有国产化时间表的内网项目，评估窗口应设在「主流开源模型的官方支持列表」层面，而不是押注某一代模型的芯片归属。</li><li>算力账要算两条：按被披露的口径，同等训练规模约 4 张昇腾换 1 张英伟达且落后约两年（梁文锋原话），叠加产能爬坡——私有化集群的 TCO 模型里，「每卡有效算力」和「到货周期」两个参数都比标价更敏感。</li><li>传闻分级使用：涉及「据报道」「业内人士称」的芯片与发布节点，写进采购论证材料时保留原始口径与日期，不转写成事实陈述。</li><li>观察点：未来两个季度最值得盯的三件事——V5 技术报告是否出现、950DT 超节点规模交付的实际节奏、以及 DeepSeek 风险文件对开源权重策略的具体执行。</li></ul></div>
@@ -296,7 +319,7 @@
   <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
   <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
 </nav>
-<script src="assets/site.js?v=7.1.5"></script>
+<script src="assets/site.js?v=7.1.6"></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
 </body>
 </html>

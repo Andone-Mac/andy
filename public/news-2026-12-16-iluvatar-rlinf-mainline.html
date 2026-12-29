@@ -25,7 +25,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="机悟JAVIS">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="assets/site.css?v=7.2.10">
+<link rel="stylesheet" href="assets/site.css?v=7.2.11">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
 <meta property="og:title" content="国产 GPU 站上具身智能训练主线：天数智芯合入 RLinf 官方代码，2 万步微调零中断、成功率差距缩到 1 个百分点 | 机悟·政企超脑 · 甲维思 JAVIS">
@@ -168,21 +168,44 @@
           <a href="about.html#brand">品牌与定位</a>
           <a href="about.html#founder">创始人出镜</a>
           <a href="about.html#compliance">资质与合规表述</a>
-        </div>
-      </div>
-      <div class="nav-item">
-        <a href="contact.html">联系我们<span class="caret">▾</span></a>
-        <div class="nav-sub">
-          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="contact.html">联系我们 · 留言表单</a>
           <a href="downloads.html">资料下载</a>
           <a href="privacy.html">隐私政策</a>
         </div>
       </div>
+      <button type="button" class="nav-search" id="navSearch" aria-label="站内搜索" aria-expanded="false" aria-controls="ss" title="搜索本站">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg><span>搜索</span>
+      </button>
     </nav>
     <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
     <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
   </div>
 </header>
+<!-- ============ 站内搜索（覆盖层） ============ -->
+<div class="ss" id="ss" aria-hidden="true">
+  <div class="ss-box" role="search">
+    <div class="ss-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg>
+      <input class="ss-inp" id="ssInp" type="search" placeholder="搜索行业动态、产品与服务、案例、关于我们…" autocomplete="off" spellcheck="false" aria-label="站内搜索">
+      <button type="button" class="ss-x" id="ssClose" aria-label="关闭搜索">×</button>
+    </div>
+    <div class="ss-body">
+      <div class="ss-chips" id="ssChips">
+        <b>试试这些关键词</b>
+          <button type="button" class="ss-chip" data-q="本地部署">本地部署</button>
+          <button type="button" class="ss-chip" data-q="模型微调">模型微调</button>
+          <button type="button" class="ss-chip" data-q="昇腾">昇腾</button>
+          <button type="button" class="ss-chip" data-q="DeepSeek">DeepSeek</button>
+          <button type="button" class="ss-chip" data-q="RTX 5080">RTX 5080</button>
+          <button type="button" class="ss-chip" data-q="真实案例">真实案例</button>
+          <button type="button" class="ss-chip" data-q="价格">价格</button>
+          <button type="button" class="ss-chip" data-q="数据安全">数据安全</button>
+      </div>
+      <div class="ss-list" id="ssList"></div>
+      <div class="ss-msg" id="ssMsg"></div>
+    </div>
+  </div>
+</div>
 <section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-12-16</span><span class="n-tag">国产算力 · 具身智能</span><h1 class="art-h1">国产 GPU 站上具身智能训练主线：天数智芯合入 RLinf 官方代码，2 万步微调零中断、成功率差距缩到 1 个百分点</h1><p class="art-lede">国产 GPU 在训练侧的存在感，长期停在「能跑通 demo」。12 月 16 日财联社报道的一条进展把标尺往前挪了两格：天数智芯的适配代码不是留在自家仓库，而是正式合入了具身智能强化学习框架 RLinf 的官方主线；配套验证里，单机多卡连续 2 万步监督微调零中断。对做具身智能和模型后训练的团队，这两件事分别意味着「社区更新不再绕路」和「长跑敢交给人训练任务」。</p></div></section>
 <section class="art-sec"><div class="wrap art-wrap"><div class="art-body">
 <h3 class="art-h2">一、两阶段验证的成绩单</h3><table class="art-table" style="margin-top:14px"><tr><th>阶段</th><th>做法</th><th>结果</th></tr><tr><td>单机多卡 SFT</td><td>连续 2 万步监督微调</td><td>零中断；损失曲线与国际主流 GPU 相关系数 0.99964</td></tr><tr><td>跨机 RL 后训练</td><td>600 步强化学习，国产 GPU 承担推理采样与策略更新，仿真环境保留原平台</td><td>训练侧成功率 89.6%（国际主流 GPU 方案 90.6%）</td></tr><tr><td>工程形态</td><td>代码合入 RLinf 官方主线</td><td>官方训练示例可直接微调 π0.5，无需改上层模型与算法代码</td></tr></table><p>89.6% 对 90.6% 的差距是 1.0 个百分点，换算成功率比值约 98.9%（均为本刊计算）。口径要说明：600 步属于小样本实验，单次运行的统计噪声不可忽略；相关系数衡量的是两条损失曲线走势的一致性，不是逐项误差。</p><h3 class="art-h2">二、「合入主线」为什么比「完成适配」值钱</h3><ul class="art-tl"><li>过去国产卡的「适配」多由芯片厂商自己维护分叉版本：社区框架一升级，适配层就要重做，客户拿到的永远落后社区一个身位。合入官方主线后，新特性与新示例默认带着国产卡路径走。</li><li>验证选的是 π0.5——具身智能领域的公开策略模型，走「微调」路线而非从头预训练，正是企业现在最常碰到的负载形态。</li><li>RL 后训练是「采样→环境交互→策略更新」的循环，任何一环中断都会丢掉长跑状态；2 万步零中断打的是稳定性，不是峰值算力。</li><li>仿真环境保留在原平台、采样与更新搬到国产卡——官方口径里这套混合架构说明迁移不必整机换血，可以按环节切。</li></ul><h3 class="art-h2">三、时间点：三块拼图在同一周</h3><p>把本周的国产算力新闻排开看：12 月 15 日本站报道 DeepSeek 官宣昇腾 950DT 参与 V4.1-Flash-1214 联合训练——模型厂商第一次在官方公告里写明国产芯片进训练；同日报道的另一条线是沐曦、壁仞等厂商的份额变化；今天，天数智芯进 RLinf 主线、海光深算四号官宣规格（见本批另一篇）。芯片厂、训练框架、头部模型三侧的「官方确认」在同一周凑齐，这是和往年「参数对标」完全不同性质的信号。</p></div><div class="kv-box"><h3>机悟视角</h3><p class="kv-sub">客户问「国产卡到底能不能训练」，以前只能答「能跑」；现在有了可以复跑的验收样例：2 万步、零中断、相关系数 0.99964。</p><ul class="art-tl"><li><b>把「长稳」写进 PoC 条款</b>评估国产训练卡，建议把验收从「跑通一个 epoch」改成「连续 N 千步监督微调零中断+损失曲线对照」，并要求供应商提供可复跑脚本——本次官方口径给了模板。</li><li><b>混合架构是务实解</b>仿真/物理引擎留在原平台、把采样与策略更新切到国产卡，比整机替换风险低得多；做双轨采购时可以按环节切分，先切吞吐密集的推理采样。</li><li><b>1 个百分点差距要带样本量看</b>600 步单次实验的统计噪声不小，这个数字适合当「接近」的证据，不适合当「超越」的标题；让供应商在你自己的负载上重跑才是结论。</li><li><b>生态权重上升</b>选国产算力时，「有没有合入主流开源框架主线」正在变成和显存带宽同权重的指标——框架不在主线，后续每个新模型都要自己修路。</li></ul></div>
@@ -296,7 +319,7 @@
   <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
   <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
 </nav>
-<script src="assets/site.js?v=7.1.5"></script>
+<script src="assets/site.js?v=7.1.6"></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
 </body>
 </html>

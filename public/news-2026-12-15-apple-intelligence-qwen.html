@@ -25,7 +25,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="机悟JAVIS">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="assets/site.css?v=7.2.10">
+<link rel="stylesheet" href="assets/site.css?v=7.2.11">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
 <meta property="og:title" content="苹果智能在华落地：千问装进 Siri 与写作工具，国产大模型头一回站上外资厂商的系统级入口 | 机悟·政企超脑 · 甲维思 JAVIS">
@@ -168,21 +168,44 @@
           <a href="about.html#brand">品牌与定位</a>
           <a href="about.html#founder">创始人出镜</a>
           <a href="about.html#compliance">资质与合规表述</a>
-        </div>
-      </div>
-      <div class="nav-item">
-        <a href="contact.html">联系我们<span class="caret">▾</span></a>
-        <div class="nav-sub">
-          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="contact.html">联系我们 · 留言表单</a>
           <a href="downloads.html">资料下载</a>
           <a href="privacy.html">隐私政策</a>
         </div>
       </div>
+      <button type="button" class="nav-search" id="navSearch" aria-label="站内搜索" aria-expanded="false" aria-controls="ss" title="搜索本站">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg><span>搜索</span>
+      </button>
     </nav>
     <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
     <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
   </div>
 </header>
+<!-- ============ 站内搜索（覆盖层） ============ -->
+<div class="ss" id="ss" aria-hidden="true">
+  <div class="ss-box" role="search">
+    <div class="ss-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg>
+      <input class="ss-inp" id="ssInp" type="search" placeholder="搜索行业动态、产品与服务、案例、关于我们…" autocomplete="off" spellcheck="false" aria-label="站内搜索">
+      <button type="button" class="ss-x" id="ssClose" aria-label="关闭搜索">×</button>
+    </div>
+    <div class="ss-body">
+      <div class="ss-chips" id="ssChips">
+        <b>试试这些关键词</b>
+          <button type="button" class="ss-chip" data-q="本地部署">本地部署</button>
+          <button type="button" class="ss-chip" data-q="模型微调">模型微调</button>
+          <button type="button" class="ss-chip" data-q="昇腾">昇腾</button>
+          <button type="button" class="ss-chip" data-q="DeepSeek">DeepSeek</button>
+          <button type="button" class="ss-chip" data-q="RTX 5080">RTX 5080</button>
+          <button type="button" class="ss-chip" data-q="真实案例">真实案例</button>
+          <button type="button" class="ss-chip" data-q="价格">价格</button>
+          <button type="button" class="ss-chip" data-q="数据安全">数据安全</button>
+      </div>
+      <div class="ss-list" id="ssList"></div>
+      <div class="ss-msg" id="ssMsg"></div>
+    </div>
+  </div>
+</div>
 <section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-12-15</span><span class="n-tag">大模型落地 · 终端入口</span><h1 class="art-h1">苹果智能在华落地：千问装进 Siri 与写作工具，国产大模型头一回站上外资厂商的系统级入口</h1><p class="art-lede">12 月 15 日，苹果宣布首批 Apple 智能功能正式面向中国用户开放：实时翻译、写作工具、视觉智能、照片消除、智绘表情、自然语言搜图、邮件摘要等随 iOS 27.3、iPadOS 27.3 与 macOS Golden Gate 27.3 推送。最受关注的变化在模型侧——苹果与阿里巴巴达成合作，中国用户可在 Siri、写作工具、视觉智能里直接调用千问。从 10 月 31 日公布计划、11 月 4 日开放开发者测试，到今日正式版落地，前后约一个半月。</p></div></section>
 <section class="art-sec"><div class="wrap art-wrap"><div class="art-body">
 <h3 class="art-h2">一、千问接入的是哪三个入口</h3><table class="art-table" style="margin-top:14px"><tr><th>入口</th><th>千问承担的能力</th></tr><tr><td>Siri</td><td>处理特定请求时调用千问，支持针对照片、PDF 与演示文稿提问</td></tr><tr><td>写作工具</td><td>通过千问直接创作文本；改写、校对、摘要仍以系统能力为主</td></tr><tr><td>视觉智能</td><td>借助图像理解，帮用户获取镜头中物体与场所的相关信息</td></tr></table><ul class="art-tl"><li>边界清楚：这不是千问替代苹果自研模型——Apple 智能仍由苹果自研生成式模型驱动，千问是可自选启用的扩展选项，覆盖文本与图像理解相关功能。</li><li>苹果未披露接入的千问具体模型版本、合作金额、调用规模与收入分配机制——上述口径目前都是空白，后续值得跟踪。</li><li>首批功能不含苹果在 WWDC 2026 发布的新一代 Siri AI 及其他下一代智能能力；本次范围是从 iPhone 扩展到 iPad 与 Mac。</li></ul><h3 class="art-h2">二、硬件门槛：8GB 内存是分水岭</h3><p>支持机型为 iPhone 15 Pro 系列、iPhone 16 全系及后续机型，以及 iPhone Air 与 iPhone Duo；终端侧要求搭载 A17 Pro 或更高芯片、运行内存不低于 8GB——iPhone 15 标准版及更早机型不在名单内。升级前需预留 7GB 存储空间，Siri 语言须设置为简体中文或英文。这套「端侧小模型跑系统功能、云端大模型补生成理解」的分层，与政企客户做内网 AI 时的端云分工逻辑同构：不是所有智能都要上大卡，但入口与数据通路必须先设计好。</p><h3 class="art-h2">三、为什么这一天比功能清单重要</h3><ul class="art-tl"><li>系统级入口是模型厂商过去拿不到的分发位：应用商店时代的入口在 App，操作系统时代的入口在 Siri 与写作工具——千问进 Siri，相当于国产模型通过了外资厂商最重的合规与体验审核链。</li><li>外资 AI 服务借道国产大模型入华，这是首个系统级样本；对国内行业客户，它把「国产模型能不能进关键系统」从采购议题变成了消费级已验证事实。</li><li>对苹果，中国市场的 AI 空窗期结束；对阿里，千问获得亿级设备的默认露出。双方都没披露的钱景部分，反而是后续报道要看的地方。</li></ul></div><div class="kv-box"><h3>机悟视角</h3><p class="kv-sub">巨头互相借力入场的信号，对政企信息化负责人是现成的参考系：模型选型的「合规门槛」正在被终端厂商重新定义。</p><ul class="art-tl"><li><b>选型口径变了</b>头部外资厂商愿意把系统入口开放给哪家国产模型，正在成为客户内部论证时的参照项——评估私有化模型清单时，「谁已在亿级终端上线」与「能否本地部署」同等重要。</li><li><b>端侧门槛看内存</b>8GB 内存成为系统级 AI 的硬门槛，意味着政企存量终端（尤其 2023 年前的办公机）需要重新盘点：哪些场景必须走内网模型服务补位，正是私有化部署的活。</li><li><b>接口标准值得抄</b>苹果把模型调用限制在三个明确入口、并保留自研底座——政企做 AI 上内网同样忌「全面替换」：按入口逐个接入、留好回退，验收风险最小。</li><li><b>空白项要盯</b>模型版本、调用规模、收益分配均未披露；企业若跟进「内置国产模型」类产品采购，合同里这三项要写成明示条款，别学宣传页的模糊。</li></ul></div>
@@ -296,7 +319,7 @@
   <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
   <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
 </nav>
-<script src="assets/site.js?v=7.1.5"></script>
+<script src="assets/site.js?v=7.1.6"></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
 </body>
 </html>

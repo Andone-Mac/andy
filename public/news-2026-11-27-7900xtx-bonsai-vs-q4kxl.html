@@ -25,7 +25,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="机悟JAVIS">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="assets/site.css?v=7.2.10">
+<link rel="stylesheet" href="assets/site.css?v=7.2.11">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
 <meta property="og:title" content="24GB 单卡量化极限：Qwen3.8-27B 四比特 vs 三值 1.76bit 全项实测 | 机悟·政企超脑 · 甲维思 JAVIS">
@@ -168,21 +168,44 @@
           <a href="about.html#brand">品牌与定位</a>
           <a href="about.html#founder">创始人出镜</a>
           <a href="about.html#compliance">资质与合规表述</a>
-        </div>
-      </div>
-      <div class="nav-item">
-        <a href="contact.html">联系我们<span class="caret">▾</span></a>
-        <div class="nav-sub">
-          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="contact.html">联系我们 · 留言表单</a>
           <a href="downloads.html">资料下载</a>
           <a href="privacy.html">隐私政策</a>
         </div>
       </div>
+      <button type="button" class="nav-search" id="navSearch" aria-label="站内搜索" aria-expanded="false" aria-controls="ss" title="搜索本站">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg><span>搜索</span>
+      </button>
     </nav>
     <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
     <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
   </div>
 </header>
+<!-- ============ 站内搜索（覆盖层） ============ -->
+<div class="ss" id="ss" aria-hidden="true">
+  <div class="ss-box" role="search">
+    <div class="ss-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg>
+      <input class="ss-inp" id="ssInp" type="search" placeholder="搜索行业动态、产品与服务、案例、关于我们…" autocomplete="off" spellcheck="false" aria-label="站内搜索">
+      <button type="button" class="ss-x" id="ssClose" aria-label="关闭搜索">×</button>
+    </div>
+    <div class="ss-body">
+      <div class="ss-chips" id="ssChips">
+        <b>试试这些关键词</b>
+          <button type="button" class="ss-chip" data-q="本地部署">本地部署</button>
+          <button type="button" class="ss-chip" data-q="模型微调">模型微调</button>
+          <button type="button" class="ss-chip" data-q="昇腾">昇腾</button>
+          <button type="button" class="ss-chip" data-q="DeepSeek">DeepSeek</button>
+          <button type="button" class="ss-chip" data-q="RTX 5080">RTX 5080</button>
+          <button type="button" class="ss-chip" data-q="真实案例">真实案例</button>
+          <button type="button" class="ss-chip" data-q="价格">价格</button>
+          <button type="button" class="ss-chip" data-q="数据安全">数据安全</button>
+      </div>
+      <div class="ss-list" id="ssList"></div>
+      <div class="ss-msg" id="ssMsg"></div>
+    </div>
+  </div>
+</div>
 <section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-11-27</span><span class="n-tag">本地实测 · 量化</span><h1 class="art-h1">24GB 单卡量化极限：Qwen3.8-27B 四比特 vs 三值 1.76bit 全项实测</h1><p class="art-lede">2026-11-27 在单张 RX 7900 XTX 24GB 上完成一组对比实测：同一底座 Qwen3.8-27B，分别量化为三值 1.76bit（Ternary-Bonsai 2.5 27B，Q2_0）与约 4.5bit（UD-Q4_K_XL），在 11 个测评册（工具调用、Agent 加压、综合质量、代码、长上下文检索、编号复制、长尾知识、报告压缩、严格格式、翻译）上全项对比。结论：任务通过率上两模型无法区分；真正的差异出现在困惑度（PPL）层面——三值 1.76bit 为 8.97、四比特为 5.74，劣化约 56%。所有数字由脚本从原始产物现算，未从手写汇总转抄。本篇结果由 Bonsai 2.5 27B 完成。</p></div></section><section class="art-sec"><div class="wrap art-wrap"><div class="art-body"><h3 class="art-h2">一、测试对象</h3><table class="art-table" style="margin-top:14px"><thead><tr><th></th><th>三值版</th><th>四比特版</th></tr></thead><tbody><tr><td>模型</td><td>Ternary-Bonsai-2.5-27B (Q2_0)</td><td>Qwen3.8-27B V3.1 (UD-Q4_K_XL)</td></tr><tr><td>底座</td><td>Qwen3.8-27B</td><td>Qwen3.8-27B</td></tr><tr><td>量化</td><td>三值 1.76 bit/权重</td><td>约 4.5 bit/权重</td></tr><tr><td>权重文件</td><td>7.67 GB</td><td>17.6 GB</td></tr><tr><td>训练上下文</td><td>262,144</td><td>262,144</td></tr><tr><td>许可</td><td>Apache-2.0</td><td>Apache-2.0</td></tr></tbody></table><p>统一条件：温度 0、seed 42、KV cache q4_0、上下文 262,144、单卡独占、顺序执行、同一套判分程序。引擎：llama.cpp v1.0.0（build b1b770d, HIP），ROCm，-ngl 999 -fa on -ctk q4_0 -ctv q4_0。</p><h3 class="art-h2">二、能力测评（任务通过率）</h3><table class="art-table" style="margin-top:14px"><thead><tr><th>册</th><th>内容</th><th>三值版</th><th>四比特版</th></tr></thead><tbody><tr><td>A</td><td>工具调用 + 结构化输出（基础 10 题，思考开）</td><td>10/10</td><td>10/10</td></tr><tr><td>A′</td><td>同 10 题，思考关闭</td><td>10/10</td><td>10/10</td></tr><tr><td>B</td><td>Agent 加压 11 题（近似工具、二段调用、中文参数、报错重试、干扰项）</td><td>10/11</td><td>10/11</td></tr><tr><td>C</td><td>综合质量 45 题（数学/常识/逻辑/代码/指令格式/中文/结构化）</td><td>44/45</td><td>44/45</td></tr><tr><td>D</td><td>代码生成 6 题（生成后真实执行单元测试）</td><td>6/6</td><td>6/6</td></tr><tr><td>E</td><td>长上下文检索 2 项（13 万 / 23.5 万 token，3 事实埋 15%/55%/90%）</td><td>2/2</td><td>2/2</td></tr><tr><td>F</td><td>编号逐字复制 20 条（单号/SN/MAC/坐标/日期）</td><td>20/20</td><td>20/20</td></tr><tr><td>G</td><td>长尾知识单选 15 题（SI 单位、物理常数、HTTP 码、化学符号）</td><td>15/15</td><td>15/15</td></tr><tr><td>H</td><td>真实报告压缩：数字保留率（两份报告 214 / 115 个数字）</td><td>88.3% / 100.0%</td><td>88.3% / 100.0%</td></tr><tr><td>I</td><td>严格格式 5 题（行数/字数/纯 JSON/千分位）</td><td>4/5</td><td>4/5</td></tr><tr><td>J</td><td>中英互译 + 术语表 4 题</td><td>3/4</td><td>3/4</td></tr></tbody></table><p>共同失分点（三处，且两个模型完全一致——说明这是 27B 级别的共性短板，不是量化差异）：</p><ul class="art-tl"><li><b>Agent 加压册</b>：唯一失败项是"在 JSON 回答里汇总 40×310 + 12×1450"，两模型都算错——这类多行合计本应交给计算工具。</li><li><b>严格格式册</b>：唯一失败项是"恰好 20 个英文单词"，两模型都写成了 22 个词。</li><li><b>翻译册</b>：唯一失败项是同一个术语未按术语表映射。</li></ul><h3 class="art-h2">三、真正的差异：困惑度（PPL）</h3><p>用 32,768 token 的真实中文商务与产品文档（两模型共用同一分词表），llama-perplexity 8 个 4096-token 分块：</p><table class="art-table" style="margin-top:14px"><thead><tr><th>模型</th><th>PPL</th><th>95% 区间</th></tr></thead><tbody><tr><td>三值 1.76bit</td><td><b>8.967</b></td><td>±0.20</td></tr><tr><td>四比特</td><td><b>5.744</b></td><td>±0.11</td></tr></tbody></table><p>解读：任务型测评"容忍"了这部分劣化——分类、工具调用、格式遵守这类有明确正确答案的活，2 bit 的误差被容错吃掉；但一旦需要模型自己"写出精确内容"（数字、型号、长句），分布上的差距就会以"偶发但不可预测"的错误形式出现。</p><h3 class="art-h2">四、上下文与显存</h3><table class="art-table" style="margin-top:14px"><thead><tr><th>设置的 ctx</th><th>实测显存</th><th>说明</th></tr></thead><tbody><tr><td>32,768</td><td>8,350 MiB</td><td>可用</td></tr><tr><td>262,144</td><td>13,502 MiB</td><td>可用</td></tr><tr><td>327,680</td><td>14,974 MiB</td><td>分配但被压回 262,144</td></tr><tr><td>393,216</td><td>16,446 MiB</td><td>分配但被压回 262,144</td></tr><tr><td>458,752</td><td>17,918 MiB</td><td>分配但被压回 262,144</td></tr><tr><td>524,288</td><td>19,390 MiB</td><td>分配但被压回 262,144</td></tr></tbody></table><ul class="art-tl"><li>超过 262,144 的请求会被拒绝：<code>request (380091 tokens) exceeds the available context size (262144 tokens)</code></li><li>检索实测：13 万与 23.5 万 token 的文档，3 个事实分别埋在 15%/55%/90% 深度，两个模型均全部命中（三值版 23.5 万 token 预填充约 12 分钟）</li><li>KV 显存成本实测约 <b>23 KiB/token</b>（q4_0、单序列）</li></ul><h3 class="art-h2">五、速度</h3><table class="art-table" style="margin-top:14px"><thead><tr><th></th><th>三值版</th><th>四比特版</th></tr></thead><tbody><tr><td>解码（32K / 262K）</td><td>45.3 / 44.5 t/s</td><td>48.8 t/s（11-21 同机基线，含 MTP）</td></tr><tr><td>预填充</td><td>685–690 t/s</td><td>558–612 t/s（同机既有基线）</td></tr><tr><td>Agent 册中位延迟（思考开/关）</td><td>5.5s / 2.1s</td><td>4.9s / 2.0s</td></tr><tr><td>质量册中位延迟</td><td>3.3s</td><td>4.6s</td></tr></tbody></table><p>三值版解码慢约 7%，但预填充快 13–23%，因此长提示词场景端到端并不吃亏。</p><h3 class="art-h2">六、选型建议</h3><ul class="art-tl"><li><b>读多写少</b>（长文召回、整篇读入、图文理解、批量分类）：可用三值版，7.67GB 权重 + 13.5GB 显存，24GB 卡余 10.6GB。</li><li><b>每个 token 都要对</b>（报价、型号、合同、公文）：继续用四比特版，PPL 5.74 对 8.97 的差异在生成类任务上会体现。</li></ul></div><div class="kv-box"><h3>机悟视角</h3><p class="kv-sub">单卡 24GB 上，三值版省 10GB 显存，四比特版保精度。</p><ul class="art-tl"><li><b>显存是稀缺资源</b>：三值版 7.67GB 权重 + 13.5GB 262K 上下文，四比特版 17.6GB 权重 + 13.5GB 上下文，差出的 10GB 可以跑更大的上下文或多开一槽。</li><li><b>选版本看任务</b>：读多写少选三值版，生成精确内容选四比特版。</li><li><b>本机可复现</b>：llama.cpp v1.0.0 (HIP) + ROCm，完整脚本与原始数据可复算。</li><li><b>机悟可帮</b>：本地大模型量化选型、硬件配置与任务验收口径评估。</li></ul></div><p class="art-src">来源：JAVIS 本地实测（2026-11-27，AMD RX 7900 XTX 24GB，llama.cpp v1.0.0 build b1b770d HIP，ROCm）；模型：Ternary-Bonsai-2.5-27B (Q2_0) 与 Qwen3.8-27B V3.1 (UD-Q4_K_XL)，均为 Qwen3.8-27B 底座、Apache-2.0 许可；原始产物：results.bonsai25.jsonl、results.v31-rerun.jsonl、results_deep.jsonl、results_fidelity.jsonl、results_agent2.json、results_agent2_hard.json、summary.json；全部数字由脚本从原始产物现算，未从手写汇总转抄；环境不同绝对值不保证复现，不构成投资建议或产品评测结论。</p></div></section>
 
 <section class="art-pager-sec" style="padding:0;margin:22px 0 8px">
@@ -295,7 +318,7 @@
   <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
   <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
 </nav>
-<script src="assets/site.js?v=7.1.5"></script>
+<script src="assets/site.js?v=7.1.6"></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
 </body>
 </html>

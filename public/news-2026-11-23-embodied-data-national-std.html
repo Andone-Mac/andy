@@ -25,7 +25,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="机悟JAVIS">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="assets/site.css?v=7.2.10">
+<link rel="stylesheet" href="assets/site.css?v=7.2.11">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
 <meta property="og:title" content="中国启动具身智能数据国标研制：「十五五」形成20余项标准，机器人数据要有统一规矩 | 机悟·政企超脑 · 甲维思 JAVIS">
@@ -168,21 +168,44 @@
           <a href="about.html#brand">品牌与定位</a>
           <a href="about.html#founder">创始人出镜</a>
           <a href="about.html#compliance">资质与合规表述</a>
-        </div>
-      </div>
-      <div class="nav-item">
-        <a href="contact.html">联系我们<span class="caret">▾</span></a>
-        <div class="nav-sub">
-          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="contact.html">联系我们 · 留言表单</a>
           <a href="downloads.html">资料下载</a>
           <a href="privacy.html">隐私政策</a>
         </div>
       </div>
+      <button type="button" class="nav-search" id="navSearch" aria-label="站内搜索" aria-expanded="false" aria-controls="ss" title="搜索本站">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg><span>搜索</span>
+      </button>
     </nav>
     <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
     <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
   </div>
 </header>
+<!-- ============ 站内搜索（覆盖层） ============ -->
+<div class="ss" id="ss" aria-hidden="true">
+  <div class="ss-box" role="search">
+    <div class="ss-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg>
+      <input class="ss-inp" id="ssInp" type="search" placeholder="搜索行业动态、产品与服务、案例、关于我们…" autocomplete="off" spellcheck="false" aria-label="站内搜索">
+      <button type="button" class="ss-x" id="ssClose" aria-label="关闭搜索">×</button>
+    </div>
+    <div class="ss-body">
+      <div class="ss-chips" id="ssChips">
+        <b>试试这些关键词</b>
+          <button type="button" class="ss-chip" data-q="本地部署">本地部署</button>
+          <button type="button" class="ss-chip" data-q="模型微调">模型微调</button>
+          <button type="button" class="ss-chip" data-q="昇腾">昇腾</button>
+          <button type="button" class="ss-chip" data-q="DeepSeek">DeepSeek</button>
+          <button type="button" class="ss-chip" data-q="RTX 5080">RTX 5080</button>
+          <button type="button" class="ss-chip" data-q="真实案例">真实案例</button>
+          <button type="button" class="ss-chip" data-q="价格">价格</button>
+          <button type="button" class="ss-chip" data-q="数据安全">数据安全</button>
+      </div>
+      <div class="ss-list" id="ssList"></div>
+      <div class="ss-msg" id="ssMsg"></div>
+    </div>
+  </div>
+</div>
 <section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-11-23</span><span class="n-tag">具身智能 · 数据国标</span><h1 class="art-h1">中国启动具身智能数据国标研制：「十五五」形成20余项标准，机器人数据要有统一规矩</h1><p class="art-lede">据央视新闻11月22日报道，记者从国家数据局获悉，具身智能数据国家标准研制已启动，「十五五」期间将陆续形成20余项专项国家标准，并同步开展试点验证，支撑人形机器人、特种作业机器人与工业协作臂的数据采集、训练与评测。与此同时，工信部数据显示，今年上半年人形机器人整机产品已突破400款、产量超4万台。机器人「学本事」的数据，终于要有统一规矩了。</p></div></section><section class="art-sec"><div class="wrap art-wrap"><div class="art-body"><h3 class="art-h2">一、标准要管什么</h3><p>据央视新闻（总台记者吴昊、刘柏煊），国家数据局已启动具身智能数据国家标准研制，「十五五」期间陆续形成20余项专项国家标准，并同步开展试点验证，支撑人形机器人、特种作业机器人与工业协作臂。</p><p>一项相关标准计划已公开：《高质量数据集 具身智能 面向训练基地的数据采集与模型训练规范》（计划号20262584-Z-907），TC609归口、国家数据局主管，制定周期12个月的指导性技术文件，2026年4月24日下达；起草单位含中国信息协会、中科紫东太初、北京理工大学、银河通用、中国电子技术标准化研究院、国家信息中心、中科院软件所等（本刊核查全国标准信息公共服务平台）。</p><ul class="art-tl"><li>为什么数据标准要紧：具身智能靠「数据喂出来」，各家训练数据的采集格式、标注口径、质量评测不一，数据难复用、模型能力难比较。</li><li>统一标准是行业规模化的前提——先有「度量衡」，才有「流水线」。</li></ul><h3 class="art-h2">二、产业已经跑得快</h3><p>工信部公开数据（via央广网记者付天明11月22日）：2025年中国人形机器人整机企业超140家；2026年上半年整机产品突破400款、产量超4万台，全年产量有望突破10万台。</p><p>国家数据局此时启动数据国标研制，是给这条快跑的产业「铺轨」——下半场的竞争，会从「谁能让机器人动起来」转向「谁的数据更规范、谁的模型泛化更好」。</p><h3 class="art-h2">三、对政企场景意味着什么</h3><ul class="art-tl"><li>工业/特种场景：采购机器人时把「数据格式与训练基地合规」写进验收口径，别只看演示视频。</li><li>数据资产：早按标准积累、整理作业数据的企业，未来模型训练与采购更有主动权。</li><li>私有化：机器人「大脑」（多模态大模型）同样可内网部署，生产数据留在厂内。</li></ul><p>口径说明：「20余项专项国标」为国家数据局规划口径（央视转述），标准仍在研制中，最终数量与内容以官方发布为准；工信部产量数据为公开口径转述。</p></div><div class="kv-box"><h3>机悟视角：机器人下半场拼数据</h3><p class="kv-sub">标准是轨道，数据是燃料。</p><ul class="art-tl"><li>机器人采购：把数据格式/训练基地合规写进验收口径，要求厂商交代数据来源与标注口径。</li><li>制造企业：现在就开始按标准积累、整理作业数据，未来模型训练时它是资产。</li><li>内网部署：机器人大脑（多模态大模型）可私有化部署，生产数据留在厂内、不上云。</li><li>机悟可帮：多模态大模型私有化部署评估+工业场景任务评测，给出「能跑在厂里、数据留在厂里」的方案。</li></ul></div><p class="art-src">来源：央视新闻（2026-11-22，记者吴昊、刘柏煊）、国家数据局、全国标准信息公共服务平台（计划20262584-Z-907，本刊核查）、央广网（2026-11-22，转述工信部）、每日经济新闻（2026-11-23）。 本文仅转述公开报道，不评判任何企业与产品，不构成投资建议。</p></div></section>
 
 <section class="art-pager-sec" style="padding:0;margin:22px 0 8px">
@@ -295,7 +318,7 @@
   <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
   <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
 </nav>
-<script src="assets/site.js?v=7.1.5"></script>
+<script src="assets/site.js?v=7.1.6"></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
 </body>
 </html>

@@ -25,7 +25,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="机悟JAVIS">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="assets/site.css?v=7.2.10">
+<link rel="stylesheet" href="assets/site.css?v=7.2.11">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
 <meta property="og:title" content="中国上海AI实验室悄悄开源「机器自己练出来」的模型：Sage-Evolve-35B 权重上线，MIT 许可、可自由商用 | 机悟·政企超脑 · 甲维思 JAVIS">
@@ -168,21 +168,44 @@
           <a href="about.html#brand">品牌与定位</a>
           <a href="about.html#founder">创始人出镜</a>
           <a href="about.html#compliance">资质与合规表述</a>
-        </div>
-      </div>
-      <div class="nav-item">
-        <a href="contact.html">联系我们<span class="caret">▾</span></a>
-        <div class="nav-sub">
-          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="contact.html">联系我们 · 留言表单</a>
           <a href="downloads.html">资料下载</a>
           <a href="privacy.html">隐私政策</a>
         </div>
       </div>
+      <button type="button" class="nav-search" id="navSearch" aria-label="站内搜索" aria-expanded="false" aria-controls="ss" title="搜索本站">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg><span>搜索</span>
+      </button>
     </nav>
     <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
     <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
   </div>
 </header>
+<!-- ============ 站内搜索（覆盖层） ============ -->
+<div class="ss" id="ss" aria-hidden="true">
+  <div class="ss-box" role="search">
+    <div class="ss-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg>
+      <input class="ss-inp" id="ssInp" type="search" placeholder="搜索行业动态、产品与服务、案例、关于我们…" autocomplete="off" spellcheck="false" aria-label="站内搜索">
+      <button type="button" class="ss-x" id="ssClose" aria-label="关闭搜索">×</button>
+    </div>
+    <div class="ss-body">
+      <div class="ss-chips" id="ssChips">
+        <b>试试这些关键词</b>
+          <button type="button" class="ss-chip" data-q="本地部署">本地部署</button>
+          <button type="button" class="ss-chip" data-q="模型微调">模型微调</button>
+          <button type="button" class="ss-chip" data-q="昇腾">昇腾</button>
+          <button type="button" class="ss-chip" data-q="DeepSeek">DeepSeek</button>
+          <button type="button" class="ss-chip" data-q="RTX 5080">RTX 5080</button>
+          <button type="button" class="ss-chip" data-q="真实案例">真实案例</button>
+          <button type="button" class="ss-chip" data-q="价格">价格</button>
+          <button type="button" class="ss-chip" data-q="数据安全">数据安全</button>
+      </div>
+      <div class="ss-list" id="ssList"></div>
+      <div class="ss-msg" id="ssMsg"></div>
+    </div>
+  </div>
+</div>
 <section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-12-13</span><span class="n-tag">开源模型 · 自动后训练</span><h1 class="art-h1">中国上海AI实验室悄悄开源「机器自己练出来」的模型：Sage-Evolve-35B 权重上线，MIT 许可、可自由商用</h1><p class="art-lede">12 月 8 日（UTC）上午，Hugging Face 仓库 internlm/Sage-Evolve-35B 的 22 个权重分片开始陆续上线，最后一个分片传完后 14 分钟模型卡才发布。上海人工智能实验室没有为它配新闻稿，官网技术报告栏至今写着「即将发布」。这种安静本身是信息：模型只是结果，团队真正开源的是把后训练做成自动化研究闭环的框架 Sage Evolve——诊断能力缺口、规划实验、构建数据、训练、验证，循环往复，评测细节对训练侧全程保密。</p></div></section>
 <section class="art-sec"><div class="wrap art-wrap"><div class="art-body">
 <h3 class="art-h2">一、模型卡里写得清楚的家底</h3><table class="art-table" style="margin-top:14px"><tr><th>指标</th><th>数值（按模型卡/仓库）</th></tr><tr><td>总参数</td><td>35,951,822,704（约 359.5 亿），40 层 MoE，256 个路由专家、每 token 激活 8 个</td></tr><tr><td>激活参数</td><td>每 token 约 30 亿（本刊按模型卡数值计算：约为总参数的 8.3%）</td></tr><tr><td>上下文上限</td><td>max_position_embeddings 262,144；词表 248,320</td></tr><tr><td>权重体积</td><td>BF16 约 72 GB（本刊按每参数 2 字节折算）</td></tr><tr><td>血统与许可</td><td>基于 Qwen3.5-35B-A3B-Base；权重 MIT、框架仓库 Apache 2.0，两套授权分别覆盖模型代码与权重</td></tr></table><ul class="art-tl"><li>第三方核查者 OrcaRouter 逐条比对了仓库内容：模型卡、配置文件与 safetensors 头部信息彼此一致，并确认这是「后训练产物」而非新架构。</li><li>发布当天仓库没有任何托管推理商接入——下载自跑是目前唯一用法。</li></ul><h3 class="art-h2">二、「自进化」闭环怎么转</h3><ul class="art-tl"><li>双循环：固定基准提供稳定参照；名为 Sage Atlas 的动态能力矩阵负责找盲区——当模型在当前观测集上进入平台期，系统扩容题库、抬升难度，把新暴露的缺口送回下一轮优化。</li><li>黑盒隔离：考题、出题策略与评分细节对训练侧不透明，从根上掐掉背题与定向刷分的可能——评测从「训练循环里可调优的一个模块」变成受保护的独立基础设施。</li><li>实验可追溯：每轮的假设、分支实验树、复现检查与成本落盘，验证过的方法定期蒸馏成可复用的研究技能。</li><li>框架不绑引擎：同一个进化循环已跑通 4 种 Agent CLI（Codex、Claude Code、OpenCode、DeepSeek Harness）与 5 个开源训练后端（XTuner、verl、slime、miles、AReaL）。</li></ul><h3 class="art-h2">三、成绩讲到哪，账还没算平的在哪</h3><ul class="art-tl"><li>模型卡给出 13 项基准对照（长上下文理解、多文档推理、指令遵循、编程、翻译、评审写作等域）：其中 9 项优于它所演化自的 4 个 Qwen 对照版本、3 项在全部 7 个列名模型中居首——均为厂商口径，暂无独立第三方评测。</li><li>方法侧论文（arXiv 2611.26132，11 月 19 日提交）报告：在匹配数据预算下，八个锚点任务的均值从 66.4 提到 73.7——该论文描述的是方法框架，未直接对应这个 35B 检查点，两组数字不能互相冒名。</li><li>技术报告「即将发布」；发布时点、分片上线节奏、有无新闻稿等细节经 OrcaRouter 逐条核查，其结论是「可站得住的总结很有限」：这是一个真实的、许可标注诚实的权重包，外加一张异常具体的厂商对照表。</li></ul><h3 class="art-h2">四、为什么值得企业盯着这条线</h3><ul class="art-tl"><li>后训练正在「脚本化」：诊断—造数—训练—验证交给智能体循环，意味着过去靠算法工程师排期的模型定制，未来可能按算力包时计价——政企私有化环境里的行业校正，本质是同一闭环的缩小版。</li><li>形态踩在本地部署甜点位：35B 总参/3B 激活 + 26 万词元上下文，推理侧的显存画像与消费级硬件适配度高。</li><li>MIT 权重许可在国产开源阵营里属宽松一档，商用集成不需要再叠加使用限制条款。</li><li>同一周内，Unsloth 把 GGUF 微调门槛压到 8GB 显存（见本站同日发布篇目）：训练自动化工具链与低门槛执行层同时到位，「企业自己养模型」的成本曲线正在这几周改变形状。</li></ul></div><div class="kv-box"><h3>机悟视角</h3><p class="kv-sub">「机器练模型」路线对企业采购的意义在后头：模型定制的人力成本可能让位于算力与工具链成本——但复现窗口还没到。</p><ul class="art-tl"><li>观望策略：技术报告未出、无独立评测前，把它当作「值得跟踪的开源实验」而非即用底座；需要 35B 级现成方案时，优先选有第三方复测记录的模型。</li><li>复测清单：若要在私有环境试它，重点压三项——长上下文任务的实际吞吐、指令遵循的稳定性、以及对照基座（Qwen3.5-35B-A3B）的增益是否在你的数据上重现。</li><li>许可组合可用：权重 MIT + 框架 Apache 2.0 的组合在国产开源里属友好档，商用集成前仍要自查基座模型条款的传导。</li><li>趋势位置：本站 12-09 报道过国产模型「以软补硬」路线，本篇是同一趋势的另一半——能力增长方式本身开始自动化。</li></ul></div>
@@ -296,7 +319,7 @@
   <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
   <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
 </nav>
-<script src="assets/site.js?v=7.1.5"></script>
+<script src="assets/site.js?v=7.1.6"></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
 </body>
 </html>

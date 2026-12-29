@@ -25,7 +25,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="机悟JAVIS">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="assets/site.css?v=7.2.10">
+<link rel="stylesheet" href="assets/site.css?v=7.2.11">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
 <meta property="og:title" content="国产Qwen3.8-27B编码大增：956MB适配器合三套智能体，难题通过率47.1%升至66.7% | 机悟·政企超脑 · 甲维思 JAVIS">
@@ -168,21 +168,44 @@
           <a href="about.html#brand">品牌与定位</a>
           <a href="about.html#founder">创始人出镜</a>
           <a href="about.html#compliance">资质与合规表述</a>
-        </div>
-      </div>
-      <div class="nav-item">
-        <a href="contact.html">联系我们<span class="caret">▾</span></a>
-        <div class="nav-sub">
-          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="contact.html">联系我们 · 留言表单</a>
           <a href="downloads.html">资料下载</a>
           <a href="privacy.html">隐私政策</a>
         </div>
       </div>
+      <button type="button" class="nav-search" id="navSearch" aria-label="站内搜索" aria-expanded="false" aria-controls="ss" title="搜索本站">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg><span>搜索</span>
+      </button>
     </nav>
     <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
     <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
   </div>
 </header>
+<!-- ============ 站内搜索（覆盖层） ============ -->
+<div class="ss" id="ss" aria-hidden="true">
+  <div class="ss-box" role="search">
+    <div class="ss-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg>
+      <input class="ss-inp" id="ssInp" type="search" placeholder="搜索行业动态、产品与服务、案例、关于我们…" autocomplete="off" spellcheck="false" aria-label="站内搜索">
+      <button type="button" class="ss-x" id="ssClose" aria-label="关闭搜索">×</button>
+    </div>
+    <div class="ss-body">
+      <div class="ss-chips" id="ssChips">
+        <b>试试这些关键词</b>
+          <button type="button" class="ss-chip" data-q="本地部署">本地部署</button>
+          <button type="button" class="ss-chip" data-q="模型微调">模型微调</button>
+          <button type="button" class="ss-chip" data-q="昇腾">昇腾</button>
+          <button type="button" class="ss-chip" data-q="DeepSeek">DeepSeek</button>
+          <button type="button" class="ss-chip" data-q="RTX 5080">RTX 5080</button>
+          <button type="button" class="ss-chip" data-q="真实案例">真实案例</button>
+          <button type="button" class="ss-chip" data-q="价格">价格</button>
+          <button type="button" class="ss-chip" data-q="数据安全">数据安全</button>
+      </div>
+      <div class="ss-list" id="ssList"></div>
+      <div class="ss-msg" id="ssMsg"></div>
+    </div>
+  </div>
+</div>
 <section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-11-29</span><span class="n-tag">开源模型 · 本地编码</span><h1 class="art-h1">国产Qwen3.8-27B编码大增：956MB适配器合三套智能体，难题通过率47.1%升至66.7%</h1><p class="art-lede">一个不到1GB的适配器，让国产开源模型Qwen3.8-27B的编码能力明显提升。Hugging Face的harness-hub团队近日发布Qwen3.8-27B-super-adapter：把三套编码智能体（pi、Hermes Agent、OpenCode）各自强化学习训练出的LoRA适配器，沿秩维直接拼接成一个rank-96的适配器，无需任何额外训练。AlphaSignal 11月29日报道给出的关键结果是：在OpenCode框架、开启思考模式下，SWE-bench Pro最难的51道题通过率从47.1%升到66.7%。适配器以GGUF格式发布、Apache-2.0许可，可用llama.cpp在本地跑，但仍需自备Qwen3.8-27B底座模型。</p></div></section>
 <section class="art-sec"><div class="wrap art-wrap"><div class="art-body"><h3 class="art-h2">一、一个文件，三套智能体</h3><p>智能体框架（harness）是包在大模型外面、负责给提示词、暴露工具、回传工具结果的那层软件。同一个模型在不同框架里表现可能差很多，因为各框架组织推理、命令与反馈的方式不同。harness-hub这次的做法，是把三套框架各自训练出的专用适配器合到一个文件里。</p><table class="art-table" style="margin-top:14px"><tr><th>来源适配器</th><th>训练口径</th><th>合并方式</th></tr><tr><td>pi-adapted</td><td>强化学习训练</td><td>沿秩维拼接（cat）</td></tr><tr><td>hermes-adapted</td><td>强化学习，step 160</td><td>沿秩维拼接（cat）</td></tr><tr><td>opencode-adapted</td><td>强化学习，step 150</td><td>沿秩维拼接（cat）</td></tr></table><p>三个适配器各为rank-32，拼接后rank-96（3×32）。能这样直接拼而不互相打架，是因为三套适配器的权重更新方向几乎正交——AlphaSignal测得两两余弦相似度约0.01。整个合并零额外训练，官方模型卡给出的合并方式为combination_type=cat（沿秩维拼接）。</p><h3 class="art-h2">二、跑分：12组里11组提升，但思考模式有代价</h3><p>AlphaSignal汇总的官方评测覆盖12组「框架×基准×思考模式」组合，11组提升、1组与底座持平。需要分清口径：</p><table class="art-table" style="margin-top:14px"><tr><th>组合</th><th>底座</th><th>加适配器</th><th>口径</th></tr><tr><td>OpenCode·SWE-bench Pro难51·开思考</td><td>47.1%</td><td>66.7%</td><td>官方评测，单次尝试</td></tr><tr><td>六组·关思考·pass@1均值</td><td>39.5%</td><td>49.0%</td><td>官方评测，单次尝试</td></tr><tr><td>工具调用次数·开思考</td><td>—</td><td>降19–48%</td><td>六组框架基准</td></tr><tr><td>工具调用次数·关思考</td><td>—</td><td>降53–73%</td><td>六组框架基准</td></tr></table><ul class="art-tl"><li>评测覆盖Terminal-Bench 2.1全部89题与SWE-bench Pro最难51题，每任务仅1次尝试，非多次取均值。</li><li>合并权重是在Terminal-Bench 2.1上选定的，因此该组成绩偏乐观；跨框架的分数不可直接并排比较。</li><li>单框架专用适配器在「关思考」六组里有四组比合并版更优——合并版赢在「一个文件通吃三套框架」，不是每项都最强。</li><li>开思考时工具调用次数下降，但部分基准通过率随之波动；关思考时token消耗降44–60%。</li></ul><h3 class="art-h2">三、对本地部署意味着什么</h3><p>适配器是GGUF格式、Apache-2.0许可，可用llama.cpp加载，跑在任意Qwen3.8-27B底座之上。官方模型卡显示上月下载548次，AlphaSignal称发布时下载已超1700次（两个口径统计窗口不同，不可混用）。对想在本地搭编码智能体的团队，这等于用不到1GB的增量文件，把三套主流框架的调优成果一次性拿到手。</p><ul class="art-tl"><li>底座仍需自备：适配器不含Qwen3.8-27B权重，须另行下载底座，许可与商用条款以底座为准。</li><li>本地可跑：GGUF加llama.cpp路线，权重与推理都可留在内网，适合对数据出域敏感的场景。</li><li>选型提醒：合并版适合「一套权重对接多套框架」；若只用单一框架，专用适配器在部分场景更优。</li></ul></div><div class="kv-box"><h3>机悟视角</h3><p class="kv-sub">本地编码智能体怎么落地</p><ul class="art-tl"><li>私有化优先：GGUF加llama.cpp可在内网跑，代码与提示词不出域，契合对数据主权敏感的研发团队。</li><li>底座加适配器分层：先选可商用的Qwen3.8-27B底座，再叠加适配器，升级与回滚都只动增量文件。</li><li>框架适配：合并版对接pi、Hermes、OpenCode三套框架，减少为每套框架单独维护权重的成本。</li><li>机悟可帮你把「底座选型→适配器加载→内网推理→编码智能体接入」做成一条可验收的本地链路，约40分钟评估见文末。</li></ul></div><p class="art-src">来源：Hugging Face官方模型卡（huggingface.co/harness-hub/Qwen3.8-27B-super-adapter）与官方博客harness-adapters-at-scale；AlphaSignal 2026年11月29日报道（alphasignal.ai）。跑分为官方评测口径、每任务单次尝试，下载数为平台计数。 本文仅转述公开报道，不评判任何企业与产品，不构成投资建议。</p></div></section>
 
@@ -296,7 +319,7 @@
   <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
   <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
 </nav>
-<script src="assets/site.js?v=7.1.5"></script>
+<script src="assets/site.js?v=7.1.6"></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
 </body>
 </html>

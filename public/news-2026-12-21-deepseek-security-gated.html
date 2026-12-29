@@ -25,7 +25,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="机悟JAVIS">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="assets/site.css?v=7.2.10">
+<link rel="stylesheet" href="assets/site.css?v=7.2.11">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
 <meta property="og:title" content="DeepSeek 网安模型曝「持证上岗」：企业需 1000 万实缴资本、10 万保证金，思维链全程加密 | 机悟·政企超脑 · 甲维思 JAVIS">
@@ -168,21 +168,44 @@
           <a href="about.html#brand">品牌与定位</a>
           <a href="about.html#founder">创始人出镜</a>
           <a href="about.html#compliance">资质与合规表述</a>
-        </div>
-      </div>
-      <div class="nav-item">
-        <a href="contact.html">联系我们<span class="caret">▾</span></a>
-        <div class="nav-sub">
-          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="contact.html">联系我们 · 留言表单</a>
           <a href="downloads.html">资料下载</a>
           <a href="privacy.html">隐私政策</a>
         </div>
       </div>
+      <button type="button" class="nav-search" id="navSearch" aria-label="站内搜索" aria-expanded="false" aria-controls="ss" title="搜索本站">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg><span>搜索</span>
+      </button>
     </nav>
     <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
     <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
   </div>
 </header>
+<!-- ============ 站内搜索（覆盖层） ============ -->
+<div class="ss" id="ss" aria-hidden="true">
+  <div class="ss-box" role="search">
+    <div class="ss-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg>
+      <input class="ss-inp" id="ssInp" type="search" placeholder="搜索行业动态、产品与服务、案例、关于我们…" autocomplete="off" spellcheck="false" aria-label="站内搜索">
+      <button type="button" class="ss-x" id="ssClose" aria-label="关闭搜索">×</button>
+    </div>
+    <div class="ss-body">
+      <div class="ss-chips" id="ssChips">
+        <b>试试这些关键词</b>
+          <button type="button" class="ss-chip" data-q="本地部署">本地部署</button>
+          <button type="button" class="ss-chip" data-q="模型微调">模型微调</button>
+          <button type="button" class="ss-chip" data-q="昇腾">昇腾</button>
+          <button type="button" class="ss-chip" data-q="DeepSeek">DeepSeek</button>
+          <button type="button" class="ss-chip" data-q="RTX 5080">RTX 5080</button>
+          <button type="button" class="ss-chip" data-q="真实案例">真实案例</button>
+          <button type="button" class="ss-chip" data-q="价格">价格</button>
+          <button type="button" class="ss-chip" data-q="数据安全">数据安全</button>
+      </div>
+      <div class="ss-list" id="ssList"></div>
+      <div class="ss-msg" id="ssMsg"></div>
+    </div>
+  </div>
+</div>
 <section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-12-21</span><span class="n-tag">安全合规 · 模型准入</span><h1 class="art-h1">DeepSeek 网安模型曝「持证上岗」：企业需 1000 万实缴资本、10 万保证金，思维链全程加密</h1><p class="art-lede">12 月 19 日，一份 DeepSeek 安全模型 API 的申请须知在网上流传。据报道，模型标识为 deepseek-flash-security，申请企业原则上实缴注册资本不低于 1000 万元，过审后缴 10 万元保证金，单账号至多 50 个 API Key、总并发上限 5000，思维链全程加密。截至发稿 DeepSeek 未发正式公告，官方 API 文档仍只列 flash 与 v4-pro 两款。本文要讲的是「能力与许可开始分家」这个动向。</p></div></section>
 <section class="art-sec"><div class="wrap art-wrap"><div class="art-body"><h3 class="art-h2">一、流传的申请须知：三个钱的数字，三个权的约束</h3><ul class="art-tl"><li><b>模型标识与定价</b>：据报道 API 模型名为 deepseek-flash-security，调用单价与 deepseek-flash 持平——安全能力不加价，加的是门槛</li><li><b>企业门槛</b>：申请主体原则上要求实缴注册资本不低于 1000 万元；审核通过后缴纳 10 万元保证金；账号外借、转售等违规，DeepSeek 有权扣除保证金并撤销许可</li><li><b>访问控制</b>：单账号最多可申请 50 个 Security API Key，总并发上限 5000；申请方须提交内部控制文档，说明如何落实实名制与活动留痕</li><li><b>思维链加密</b>：据报道该模型思维链全程加密，外部拿不到完整推理步骤</li></ul><h3 class="art-h2">二、从 10 月底到 12 月中：两条线索</h3><p>这不是该模型第一次浮出水面。10 月 30 日，开发者在 DeepSeek 官网前端代码里发现 /usage/model-application 灰度申请入口与 cyber-personal-v3、cyber-enterprise-v4 两个模型标识——个人通道需身份证加人脸核验，企业通道需营业执照与授权书，两个通道都要求中国大陆注册、大陆手机号、近 90 天无违规记录，通过后发放独立的 Cyber Key，Pandaily、IT之家等当时有报道。12 月 19 日开始流传的申请须知把门槛抬高、并收窄到企业通道：个人申请入口是否保留，暂无确认信息。另一侧的硬事实是：DeepSeek 现行公开 API 文档只列 deepseek-flash（由 V4.1-Flash-1214 提供服务）与 deepseek-v4-pro，Security 端点不在官方目录里。</p><table class="art-table" style="margin-top:14px"><tr><th>时间</th><th>信号</th><th>状态</th></tr><tr><td>10 月 30 日</td><td>官网前端代码曝出 Cyber 申请入口与 Cyber Key 接口</td><td>开发者拆解所见，灰度测试，无官方公告</td></tr><tr><td>12 月 4 日</td><td>官网发布《DeepSeek AI 系统性风险管理政策摘要》，12 页，L1-L3 分档：前沿能力须先证明安全裕度才可开放权重</td><td>官方文件，已发布</td></tr><tr><td>12 月 19-20 日</td><td>deepseek-flash-security 企业申请须知流传：资本门槛、保证金、50 Key、5000 并发、思维链加密</td><td>流传文档，官方未公告</td></tr><tr><td>现状</td><td>官方 API 文档仍只列 flash 与 v4-pro 两款模型</td><td>截至发稿</td></tr></table><h3 class="art-h2">三、思维链加密，防的是谁</h3><p>网安能力天然是双用途：同一条漏洞发现过程，用来自检自家系统叫防御，被人逐步学走就可能变成攻击。思维链加密的技术含义是外部拿不到完整推理步骤——一方面更难被蒸馏或照搬攻击思路，另一方面也让安全研究者难以审计模型的行为本身。DeepSeek 现有通用 API 已有一套内容安全开关：请求参数 safety_check 置为 high 即对输入输出做基础风控；文档同时写明，该参数不能替代服务提供者自身的内容审核、大模型登记与 AI 标识义务。安全模型单独走申请制，等于在内容审核之外再加一道人工审主体。这套设计官方未解释理由，留待公告。</p><h3 class="art-h2">四、跨太平洋的同一方向</h3><p>这组信号并不只属于一家公司。12 月 4 日 DeepSeek 公布的风险管理政策，把权重开放与网络攻击、化学与生物风险、有害操纵、失控四类风险评估直接挂钩（本站 12 月 4 日已刊发解读）；12 月中旬谷歌把主打漏洞发现的 Gemini Titanium 限定给认证伙伴使用（本站 12 月 17 日报道）；12 月初 Anthropic 把「禁止用 Claude 做前沿模型研究」写进条款，公开讨论集中在安全与开放边界的拉扯（本站 12 月 20 日报道）。手法各异，方向一致：高风险能力不再随通用 API 一起交付，而是分通道、审主体、按键留痕。对企业用户，真正的问题开始具体化——当安全团队最强工具不再刷卡可得，合规流程怎么设计、替代路线怎么保。</p></div><div class="kv-box"><h3>机悟视角</h3><p class="kv-sub">能力与许可分家的那天，AI 采购就从「价格问题」变成了「资格问题」——这正是本地化部署要替企业算的账。</p><ul class="art-tl"><li><b>安全类 AI 采购正从「买 token」转向「审主体」</b>：预算立项前先确认接口是否官宣产品——按流传须知立项，后续审计与合同都无从落地</li><li><b>按键审计大概率成为行业标配</b>：50 个 Key、实名活动日志、转售罚则，这套清单正是企业引入 AI 安全运营所缺的；私有化部署应默认内置，而不是事后补</li><li><b>受限 API 外溢利好本地路线</b>：越是「先审人再放能力」，企业越需要在自有内网保留安全模型的评测与替代选项</li><li><b>等官宣再写进合同</b>：本文为流传文档级信息汇编，审核周期与保证金退还条件均未公开，采购条款不应引用未发布口径</li></ul></div>
 <p class="art-src">来源：DeepSeek 安全模型 API 申请须知网传件（cocoLoop 12 月 19 日整理）；Vocal Media「DeepSeek Is Building a Cybersecurity Model for Restricted Access」（12 月 20 日）；Pandaily 对官网前端代码的报道（10 月 31 日）；IT之家 10 月报道；LINUX DO、大佬说社区用户实测截图。申请条款全部为流传文档级别，DeepSeek 截至发稿未正式公告； 本文仅转述公开报道，不评判任何企业与产品，不构成投资建议。</p></div></section>
@@ -295,7 +318,7 @@
   <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
   <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
 </nav>
-<script src="assets/site.js?v=7.1.5"></script>
+<script src="assets/site.js?v=7.1.6"></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
 </body>
 </html>

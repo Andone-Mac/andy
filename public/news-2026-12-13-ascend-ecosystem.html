@@ -25,7 +25,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="机悟JAVIS">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="assets/site.css?v=7.2.10">
+<link rel="stylesheet" href="assets/site.css?v=7.2.11">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
 <meta property="og:title" content="中国昇腾晒出生态成绩单：MiniMax 单词元 KV 缓存砍到四分之一、电信星辰训练吞吐加三成，CANN 代码开了 3500 万行 | 机悟·政企超脑 · 甲维思 JAVIS">
@@ -168,21 +168,44 @@
           <a href="about.html#brand">品牌与定位</a>
           <a href="about.html#founder">创始人出镜</a>
           <a href="about.html#compliance">资质与合规表述</a>
-        </div>
-      </div>
-      <div class="nav-item">
-        <a href="contact.html">联系我们<span class="caret">▾</span></a>
-        <div class="nav-sub">
-          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="contact.html">联系我们 · 留言表单</a>
           <a href="downloads.html">资料下载</a>
           <a href="privacy.html">隐私政策</a>
         </div>
       </div>
+      <button type="button" class="nav-search" id="navSearch" aria-label="站内搜索" aria-expanded="false" aria-controls="ss" title="搜索本站">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg><span>搜索</span>
+      </button>
     </nav>
     <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
     <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
   </div>
 </header>
+<!-- ============ 站内搜索（覆盖层） ============ -->
+<div class="ss" id="ss" aria-hidden="true">
+  <div class="ss-box" role="search">
+    <div class="ss-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg>
+      <input class="ss-inp" id="ssInp" type="search" placeholder="搜索行业动态、产品与服务、案例、关于我们…" autocomplete="off" spellcheck="false" aria-label="站内搜索">
+      <button type="button" class="ss-x" id="ssClose" aria-label="关闭搜索">×</button>
+    </div>
+    <div class="ss-body">
+      <div class="ss-chips" id="ssChips">
+        <b>试试这些关键词</b>
+          <button type="button" class="ss-chip" data-q="本地部署">本地部署</button>
+          <button type="button" class="ss-chip" data-q="模型微调">模型微调</button>
+          <button type="button" class="ss-chip" data-q="昇腾">昇腾</button>
+          <button type="button" class="ss-chip" data-q="DeepSeek">DeepSeek</button>
+          <button type="button" class="ss-chip" data-q="RTX 5080">RTX 5080</button>
+          <button type="button" class="ss-chip" data-q="真实案例">真实案例</button>
+          <button type="button" class="ss-chip" data-q="价格">价格</button>
+          <button type="button" class="ss-chip" data-q="数据安全">数据安全</button>
+      </div>
+      <div class="ss-list" id="ssList"></div>
+      <div class="ss-msg" id="ssMsg"></div>
+    </div>
+  </div>
+</div>
 <section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-12-13</span><span class="n-tag">国产算力 · 软件生态</span><h1 class="art-h1">中国昇腾晒出生态成绩单：MiniMax 单词元 KV 缓存砍到四分之一、电信星辰训练吞吐加三成，CANN 代码开了 3500 万行</h1><p class="art-lede">本站 12 月 12 日已报道昇腾 2026 年发货量破百万与 Kimi K3.1 Pro 的超节点适配；这篇专门拆大会的另一半——软件生态。12 月 12 日，以「AI 新时代共建新生态」为主题的 2026 昇腾开源软件大会在北京中关村国际创新中心举行，MiniMax、中国电信、科大讯飞等厂商把在昇腾上的实测口径第一次摆上桌面：缓存砍到四分之一、解码吞吐 8 倍、训练吞吐加三成。华为的打法也从「发布后集中适配」改为「进上游共建」。</p></div></section>
 <section class="art-sec"><div class="wrap art-wrap"><div class="art-body">
 <h3 class="art-h2">一、各家摊开的数字</h3><table class="art-table" style="margin-top:14px"><tr><th>厂商</th><th>模型与进展</th><th>大会披露口径</th></tr><tr><td>MiniMax</td><td>旗舰 M4（总参数 2.74 万亿、支持 1M 超长上下文）联合昇腾创新 MSA2 与 MFlashKV 技术</td><td>单 token 所需 KV 容量下降 4 倍；Prefilling 吞吐提升 4.48 倍、Decoding 提升 8 倍</td></tr><tr><td>中国电信</td><td>千亿参数 MoE 大模型 Xing4.1-Preview 深度亲和昇腾超节点设计，采用 DSA 与宽专家架构</td><td>依托超节点卡间高速互联与昇思混合分片，训练吞吐提升 15%—30%</td></tr><tr><td>月之暗面等</td><td>围绕超稀疏 MoE、混合线性注意力、百万上下文等新架构做算子、框架与系统级优化（K3.1 Pro 适配详情见本站 12-12 报道）</td><td>从微调训练到高效推理全链路兼容</td></tr></table><ul class="art-tl"><li>生态共建倡议同场发起：开放原子开源基金会、中国信通院、全球计算联盟、中国信息协会算力网专委会，与 MiniMax、科大讯飞、中国联通、中国移动、中国电信等共同启动，内容含推进算子、框架、模型分层原生，支持主流模型昇腾原生训练。</li><li>华为方面明确下一站目标：围绕融合算子、并行加速、系统稳定性持续构筑能力，支撑下一代 10T 级模型预训练。</li></ul><h3 class="art-h2">二、从「事后适配」到「进上游」</h3><p>过去国产芯片适配主流大模型，典型节奏是模型发布后再花数月集中优化。上海证券报近日调研举了两个对照：DeepSeek V3 发布后，产业界曾花约半年做不同芯片平台适配；而今年 6 月，智谱 GLM-5.2 发布当天便完成 9 个国产芯片平台的推理适配。时间点提前，是因为芯片厂商在研发阶段就拿到了模型厂商的需求反馈。</p><ul class="art-tl"><li>华为披露的底座进度：CANN 经过一年开源发展，社区已开源 3500 多万行代码，外部贡献占比超过 50%，昇腾已与 90 多个主流开源社区开展深度合作，覆盖算子、框架、训推加速引擎到大模型。</li><li>策略转向：全面拥抱 Triton、PyTorch、vLLM、SGLang、verl 等第三方开源社区，并推动全球开源社区在新功能、新版本正式发布之前就在昇腾平台测试验证——让软件发布时便原生支持昇腾。</li><li>第一财经梳理的厂商名单：过去一年 DeepSeek、MiniMax、Kimi、GLM、讯飞星火、电信星辰等已基于昇腾开展原生合作；12 月 1 日 DeepSeek 开源面向昇腾的生产级推理代码 DeepInfer，并披露生产环境已用昇腾 950DT 承接 DeepSeek V4.1 Flash 的大规模用户流量。</li><li>千问一侧：阿里通义千问团队近日开源 Qwen4 系列多模态模型 Qwen4-35B-A3B 完整权重，昇腾宣布同步实现推理支持，并针对长上下文、多模态理解与高并发智能体推理协同优化。</li></ul><h3 class="art-h2">三、百万卡之后：真实流量是下一关</h3><ul class="art-tl"><li>第一财经把本轮进展概括为一句话：七家国产大模型加速「跑通」昇腾，真实流量部署仍是下一关——各家合作涉及推理部署、训练微调与底层算子优化，但所处阶段并不相同。</li><li>硬件之外的短板被反复点名：软件生态、产能与 HBM 供给。沐曦 CTO 杨建预计 2027—2028 年国产 GPU 有望成为大模型训练主力；上海证券报引述的行业判断是 2027、2028 年可能是国内算力供应最紧的两年。</li><li>与发货量新闻的关系：本站 12-12《中国昇腾 2026 年发货量突破百万》讲的是「有多少卡」，本篇讲的是「卡上的软件跑成什么样」——两组数字口径互不重叠。</li></ul></div><div class="kv-box"><h3>机悟视角</h3><p class="kv-sub">竞争重心从单卡规格转向「算子—框架—模型—流量」的全栈工程，政企选型国产算力的评估清单要跟着换。</p><ul class="art-tl"><li>选型口径升级：评估国产算力平台，除了峰值算力，更该问「主流模型的哪个版本、在哪个框架分支上做过原生优化」——进上游共建的厂商，适配窗口从数月缩到发布当天。</li><li>数字要按口径使用：KV 容量降 4 倍、吞吐 8 倍等均为厂商在自家特定模型与配置下的披露，尚无统一第三方复测；上生产前用自有流量重算 TCO。</li><li>迁移成本的新变量：vLLM、SGLang、verl 被国产平台列为一等公民后，推理服务层代码与工具链的复用率明显提高，真正贵的是算子级调优的排期。</li><li>观察点：CANN 外部贡献占比、进入官方支持列表的模型数、真实业务流量承接案例，是未来两个季度最值得跟踪的三个生态指标。</li></ul></div>
@@ -296,7 +319,7 @@
   <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
   <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
 </nav>
-<script src="assets/site.js?v=7.1.5"></script>
+<script src="assets/site.js?v=7.1.6"></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
 </body>
 </html>

@@ -25,7 +25,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="机悟JAVIS">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="assets/site.css?v=7.2.10">
+<link rel="stylesheet" href="assets/site.css?v=7.2.11">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
 <meta property="og:title" content="中国厂商给开源划下第一道红线：DeepSeek 12 页政策——高危能力追平前沿，权重就不再开放 | 机悟·政企超脑 · 甲维思 JAVIS">
@@ -168,21 +168,44 @@
           <a href="about.html#brand">品牌与定位</a>
           <a href="about.html#founder">创始人出镜</a>
           <a href="about.html#compliance">资质与合规表述</a>
-        </div>
-      </div>
-      <div class="nav-item">
-        <a href="contact.html">联系我们<span class="caret">▾</span></a>
-        <div class="nav-sub">
-          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="contact.html">联系我们 · 留言表单</a>
           <a href="downloads.html">资料下载</a>
           <a href="privacy.html">隐私政策</a>
         </div>
       </div>
+      <button type="button" class="nav-search" id="navSearch" aria-label="站内搜索" aria-expanded="false" aria-controls="ss" title="搜索本站">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg><span>搜索</span>
+      </button>
     </nav>
     <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
     <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
   </div>
 </header>
+<!-- ============ 站内搜索（覆盖层） ============ -->
+<div class="ss" id="ss" aria-hidden="true">
+  <div class="ss-box" role="search">
+    <div class="ss-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg>
+      <input class="ss-inp" id="ssInp" type="search" placeholder="搜索行业动态、产品与服务、案例、关于我们…" autocomplete="off" spellcheck="false" aria-label="站内搜索">
+      <button type="button" class="ss-x" id="ssClose" aria-label="关闭搜索">×</button>
+    </div>
+    <div class="ss-body">
+      <div class="ss-chips" id="ssChips">
+        <b>试试这些关键词</b>
+          <button type="button" class="ss-chip" data-q="本地部署">本地部署</button>
+          <button type="button" class="ss-chip" data-q="模型微调">模型微调</button>
+          <button type="button" class="ss-chip" data-q="昇腾">昇腾</button>
+          <button type="button" class="ss-chip" data-q="DeepSeek">DeepSeek</button>
+          <button type="button" class="ss-chip" data-q="RTX 5080">RTX 5080</button>
+          <button type="button" class="ss-chip" data-q="真实案例">真实案例</button>
+          <button type="button" class="ss-chip" data-q="价格">价格</button>
+          <button type="button" class="ss-chip" data-q="数据安全">数据安全</button>
+      </div>
+      <div class="ss-list" id="ssList"></div>
+      <div class="ss-msg" id="ssMsg"></div>
+    </div>
+  </div>
+</div>
 <section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-12-04</span><span class="n-tag">开源生态 · AI 治理</span><h1 class="art-h1">中国厂商给开源划下第一道红线：DeepSeek 12 页政策——高危能力追平前沿，权重就不再开放</h1><p class="art-lede">长期以「开源最强」立身的 DeepSeek，第一次给自己的权重开放划了硬性门槛。官网 12 月发布的 12 页《DeepSeek AI 系统性风险管理政策摘要》规定：模型若在 cyber、生化、有害操纵、失控四类风险中任一领域达到或超过全球前沿水平，除非证明安全裕度充分并留档，不得公开权重。36 氪、TechOrange（转引路透）、《华尔街日报》等相继解读：这不等于放弃开源，但「最强模型默认开源」的时代结束了——政企采购里「开源等于永远可用」的隐含假设要加一条脚注。</p></div></section>
 <section class="art-sec"><div class="wrap art-wrap"><div class="art-body"><h3 class="art-h2">一、12 页文件定了什么</h3><p>政策把系统性风险限定在四个领域：网络攻击、化学与生物风险、有害操纵、模型失控；再按能力把模型分三档，档位直接决定权重能不能开放。</p><table class="art-table" style="margin-top:14px"><tr><th>档位</th><th>能力判定</th><th>权重开放条件</th></tr><tr><td>L1</td><td>低于当前最强开源权重模型</td><td>常规评估通过即可上线服务并公开权重</td></tr><tr><td>L2</td><td>达到或超过最强开源模型、未及全球前沿</td><td>红线分析＋严格风险缓解＋关闭护栏评测＋AI 科技伦理委员会批准，并考虑分阶段发布</td></tr><tr><td>L3</td><td>达到或超过全球前沿水平</td><td>除非证明剩余风险与红线之间有充分安全裕度并完成内部记录，否则不得公开权重</td></tr></table><h3 class="art-h2">二、「能上线」不等于「能下载」</h3><ul class="art-tl"><li><b>两条通道分开评估</b>：同时提供在线服务与权重开放时，先决定网页/API 能不能上，再对拟开放权重的版本<b>关闭服务端防护</b>重新评测——权重一旦下载，厂商无法再统一管理第三方运行环境。</li><li><b>工具权限单独触发重评</b>：只生成回答的模型与能调工具执行任务的模型产生后果的路径不同；新增工具权限或扩大能力边界的功能，上线前要重新评估。</li><li><b>最强版本可以只走 API</b>：这套规则给了「旗舰在线、权重留内」的合法路径——媒体解读普遍认为，这为未来 DeepSeek V5 的发布方式留下了悬念，目前均属推测。</li><li><b>透明度承诺</b>：此后每次发布通用模型，模型说明里要写清测了哪些风险、公司与第三方各测出什么、最终为何决定发布；政策至少每年检讨一次。</li></ul><h3 class="art-h2">三、它没说什么</h3><p>文件没有宣布放弃开放权重，也没有点名任何一款模型转闭源；DeepSeek 在文件中强调开放权重有助于透明度与创新，公司仍支持这条路线，「开放本身不是风险，要在管理发布风险的同时保留开放的好处」。红线的判定标准依据前沿安全专家意见与发展中的国际讨论，公司承认目前尚无明确共识与监管规范，先作为自身承诺列出。路透的解读是：这显示中国 AI 产业正逐渐正视美国开发商长期提出的风险；《华尔街日报》则把它读作「最强模型可能不再开源」的信号。</p><h3 class="art-h2">四、对政企选型意味着什么</h3><ul class="art-tl"><li><b>「开源 = 永远可用」的采购逻辑要改</b>：已放出的权重不受追溯影响，但「下一代继续开源」从此是概率不是承诺——合同与可行性研究里应写明模型版本与许可快照。</li><li><b>旗舰能力按 API-only 做预案</b>：若某厂商最强的版本今后长期只在线提供，依赖「下载权重在内网跑最强开源」的方案要有同能力档次的多厂商退路。</li><li><b>划红线本身就是能力信号</b>：政策覆盖的是「智能体化工具调用」类风险——侧面说明模型能力已进入需要治理的区间，私有化部署侧的权限收敛与审计设计要提前，而不是等出了事再补。</li><li><b>这不是孤例</b>：Anthropic、OpenAI 此前已相继提高发布门槛（媒体口径），头部厂商正在收敛成同一套「能力分级 + 渠道分治」的发布范式。</li></ul></div><div class="kv-box"><h3>机悟视角</h3><p class="kv-sub">把「开源」写进采购清单前，先核这四件事</p><ul class="art-tl"><li>合同锁版本：写清楚拿到的权重版本号、许可条款与衍生要求，升级路径另行约定——分级政策管的是未来发布，不是存量权重。</li><li>关键业务别单吊一家旗舰：同能力档次至少备两个开源来源，把「该厂商下一代只走 API」当成情景演练项。</li><li>智能体权限设计先行：厂商评测「关闭护栏」后还剩多少风险，你的内网就要按同样的最坏情况配沙箱、白名单与审计。</li><li>政策透明度可当尽调清单：测了哪些风险、第三方测出什么——DeepSeek 承诺随模型发布披露，采购方从此有文件可要比。</li></ul></div><p class="art-src">来源：DeepSeek 官网《DeepSeek AI 系统性风险管理政策摘要》（2026 年 12 月，12 页，四领域三档制）；36 氪·第四波科技 2026-12-03 解读；TechOrange 2026-12-04（转引 Reuters、Quartz）；DigitalToday 2026-12-04（转引《华尔街日报》）。关于 V5 发布方式的讨论为开发者社区与媒体推测，非官方口径。本文仅转述公开报道，不评判任何企业与产品，不构成投资建议。</p></div></section>
 
@@ -296,7 +319,7 @@
   <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
   <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
 </nav>
-<script src="assets/site.js?v=7.1.5"></script>
+<script src="assets/site.js?v=7.1.6"></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
 </body>
 </html>

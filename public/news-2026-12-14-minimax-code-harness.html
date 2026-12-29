@@ -25,7 +25,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="机悟JAVIS">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="assets/site.css?v=7.2.10">
+<link rel="stylesheet" href="assets/site.css?v=7.2.11">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
 <meta property="og:title" content="中国 MiniMax 把编程智能体的「外壳」开源了：同一个模型，单任务 token 少用 57%、得分只差 0.6 分 | 机悟·政企超脑 · 甲维思 JAVIS">
@@ -168,21 +168,44 @@
           <a href="about.html#brand">品牌与定位</a>
           <a href="about.html#founder">创始人出镜</a>
           <a href="about.html#compliance">资质与合规表述</a>
-        </div>
-      </div>
-      <div class="nav-item">
-        <a href="contact.html">联系我们<span class="caret">▾</span></a>
-        <div class="nav-sub">
-          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="contact.html">联系我们 · 留言表单</a>
           <a href="downloads.html">资料下载</a>
           <a href="privacy.html">隐私政策</a>
         </div>
       </div>
+      <button type="button" class="nav-search" id="navSearch" aria-label="站内搜索" aria-expanded="false" aria-controls="ss" title="搜索本站">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg><span>搜索</span>
+      </button>
     </nav>
     <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
     <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
   </div>
 </header>
+<!-- ============ 站内搜索（覆盖层） ============ -->
+<div class="ss" id="ss" aria-hidden="true">
+  <div class="ss-box" role="search">
+    <div class="ss-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg>
+      <input class="ss-inp" id="ssInp" type="search" placeholder="搜索行业动态、产品与服务、案例、关于我们…" autocomplete="off" spellcheck="false" aria-label="站内搜索">
+      <button type="button" class="ss-x" id="ssClose" aria-label="关闭搜索">×</button>
+    </div>
+    <div class="ss-body">
+      <div class="ss-chips" id="ssChips">
+        <b>试试这些关键词</b>
+          <button type="button" class="ss-chip" data-q="本地部署">本地部署</button>
+          <button type="button" class="ss-chip" data-q="模型微调">模型微调</button>
+          <button type="button" class="ss-chip" data-q="昇腾">昇腾</button>
+          <button type="button" class="ss-chip" data-q="DeepSeek">DeepSeek</button>
+          <button type="button" class="ss-chip" data-q="RTX 5080">RTX 5080</button>
+          <button type="button" class="ss-chip" data-q="真实案例">真实案例</button>
+          <button type="button" class="ss-chip" data-q="价格">价格</button>
+          <button type="button" class="ss-chip" data-q="数据安全">数据安全</button>
+      </div>
+      <div class="ss-list" id="ssList"></div>
+      <div class="ss-msg" id="ssMsg"></div>
+    </div>
+  </div>
+</div>
 <section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-12-14</span><span class="n-tag">智能体工具 · 降本机制</span><h1 class="art-h1">中国 MiniMax 把编程智能体的「外壳」开源了：同一个模型，单任务 token 少用 57%、得分只差 0.6 分</h1><p class="art-lede">做智能体应用的人最容易忽略一笔账：模型不动，只换它外面那层执行框架（harness），账单能差出几倍。12 月 8 日，MiniMax 把自家的编程智能体外壳 MiniMax Code 按 MIT 协议开源，附一份 53 页技术报告，用同一份模型权重做了 8 款主流框架的对照盲测：230 项任务上，前六名的得分只差 1.31 个百分点，token 消耗却差出 2.8 倍。被引用最多的数字是省 57.1%——它的分母是 Claude Code；但报告里更值钱的是那套不挑模型的省钱机制，以及在 DeepSeek 开源模型上同样成立的复测结果。</p></div></section>
 <section class="art-sec"><div class="wrap art-wrap"><div class="art-body">
 <h3 class="art-h2">一、230 题盲测：得分挤在一起，账单天差地别</h3><p>团队把同一个 MiniMax M4 检查点装进 8 款主流专业 harness（官方默认配置），跑覆盖软件工程、终端、浏览器与桌面操作、深度检索的 230 项综合任务，用统一自动判分器盲测。失败任务照常计入成本，质量门禁不允许靠弃答省 token。</p><table class="art-table" style="margin-top:14px"><tr><th>框架</th><th>得分</th><th>单任务 Token</th><th>口径备注</th></tr><tr><td>Claude Code</td><td>58.18%</td><td>48.2M</td><td>得分最高；token 消耗为八款最高（离群值）</td></tr><tr><td>MiniMax Code</td><td>57.59%</td><td>20.7M</td><td>与最高分差 0.59 个百分点，官方称统计上无显著差异</td></tr><tr><td>Codex</td><td>56.90%</td><td>21.3M</td><td>token 仅高于 MiniMax Code 约 3%</td></tr><tr><td>DeepSeek Harness</td><td>56.87%</td><td>24.0M</td><td>前六名整体挤在 1.31 个百分点内</td></tr></table><ul class="art-tl"><li>按官方口径，MiniMax Code 相对 Claude Code 单任务原始 token 少 57.1%，按「未缓存输入 : 缓存输入 : 输出 = 1 : 0.2 : 4」加权后成本低 55.1%。</li><li>这轮对照里 94.5%—97.7% 的 token 都走的是缓存读取——智能体的钱大头不是「生成」，是「反复搬运历史」。</li></ul><h3 class="art-h2">二、省下来的到底是什么：三笔明细账</h3><ul class="art-tl"><li>工具说明书按需加载：接入 32 个 MCP 服务器、162 个工具后，完整工具定义本身占约 46K token——任务没开始，说明书先吃掉大半。MiniMax Code 只留一份约 2K 的短目录，用到哪项再检索完整定义，会话总输入从 1016K 降到 545K。</li><li>程序化工具调用（PTC）：让模型写一段脚本在沙箱里连续完成搜索、读文件、筛选汇总，只把结论送回上下文。浏览器场景模型请求从 132 次降到 26 次、token 从 15.9M 降到 1.43M；看板挑实验再到文献协作的案例里，请求从 439 次降到 79 次、token 从 129.7M 降到 16.9M。</li><li>冻结缓存前缀：会话中途装插件、增删 MCP 会改动请求头部，让后面整段历史失去缓存资格、按原价重算。这套外壳把工具声明与目录在两次压缩之间固定住，变更一律追加到尾部——中途变更导致的缓存未命中减少 95% 以上。</li></ul><h3 class="art-h2">三、「大带小」搭配：单题成本再降七成</h3><p>报告拆了多智能体流水：协调者约占总 token 的 10%，执行者占 90%。据此在 111 项工程与知识任务上对照——M4 协调加 M4 执行，单题平均 12.87 元；把执行者换成 DeepSeek V4.1-Flash，单题降到 3.63 元，降幅约 72%（本刊计算），平均分从 0.700 到 0.688、几乎不掉。反过来让小模型协调、大模型执行，超过 94% 的 token 仍烧在执行侧，成本反而涨到全 M4 基线的 1.08 倍，分数掉到 0.654。</p><ul class="art-tl"><li>这套机制不绑定模型：同一对照在 M4、M3.1-Flash、DeepSeek V4.1-Flash 三款上复跑，效率提升稳定在 1.8—3.5 倍——对已经用开源权重做私有化部署的团队，这是可直接复用的降本层。</li></ul><h3 class="art-h2">四、读数的人得知道自己在哪个方向比</h3><p>第三方技术社区对同一份报告给出了两条冷静的注脚：其一，「省一半」的分母是离群值——Claude Code 比其余七款的中位数多花约 103%，换作和 Codex 比，节省幅度只剩约 3%；同一组数据可以讲成「MiniMax 省了一半」，也可以讲成「Claude Code 贵了一倍」，官方选了前者。其二，省 token 不等于省时间——报告自己举的一个编码任务里，请求从 134 次降到 64 次、token 少 37%，耗时反而从 17.6 分钟升到 19.5 分钟。</p><ul class="art-tl"><li>0.3—0.6 分的单轮得分差在评测噪声之内，这不是 MiniMax 一家的问题：近四个月里，四个团队先后宣布过「最强 harness」，每次领先都不到一次重跑的波动。选型时看机制与账本，比看榜单末位小数可靠。</li></ul></div><div class="kv-box"><h3>机悟视角</h3><p class="kv-sub">智能体进入按账单结算的阶段：模型之外的工程层，正在成为降本的第一杠杆。</p><ul class="art-tl"><li>落地顺序建议：私有化环境做智能体降本，先审计自己请求日志里「每轮重复发送的系统前缀与工具定义」——上下文税是现成的第一刀，再谈换模型。</li><li>MIT 开源的意义在执行层可移植：这套机制随代码开放，可以直接带进内网部署，不依赖任何一家云端 API。</li><li>搭配原则可复用：任务边界清楚、能拆开推进的活，「强模型协调 + 轻量模型执行」的组合最省钱；依赖全局状态的复杂单任务，仍该让强模型单会话跑完。</li><li>口径纪律：厂商自家评测集的单轮快照，引用时保留「官方口径」标注；跨框架成本差 2—5 倍是方向性结论，具体倍数要拿自有任务重测。</li></ul></div>
@@ -296,7 +319,7 @@
   <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
   <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
 </nav>
-<script src="assets/site.js?v=7.1.5"></script>
+<script src="assets/site.js?v=7.1.6"></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
 </body>
 </html>

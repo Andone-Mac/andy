@@ -25,7 +25,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="机悟JAVIS">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="assets/site.css?v=7.2.10">
+<link rel="stylesheet" href="assets/site.css?v=7.2.11">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
 <meta property="og:title" content="中国国产端侧芯片要跑 6000 亿参数大模型：地平线征程 7P 发布，典型模型性能提升 5 倍、视觉延时降至 1/50 | 机悟·政企超脑 · 甲维思 JAVIS">
@@ -168,21 +168,44 @@
           <a href="about.html#brand">品牌与定位</a>
           <a href="about.html#founder">创始人出镜</a>
           <a href="about.html#compliance">资质与合规表述</a>
-        </div>
-      </div>
-      <div class="nav-item">
-        <a href="contact.html">联系我们<span class="caret">▾</span></a>
-        <div class="nav-sub">
-          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="contact.html">联系我们 · 留言表单</a>
           <a href="downloads.html">资料下载</a>
           <a href="privacy.html">隐私政策</a>
         </div>
       </div>
+      <button type="button" class="nav-search" id="navSearch" aria-label="站内搜索" aria-expanded="false" aria-controls="ss" title="搜索本站">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg><span>搜索</span>
+      </button>
     </nav>
     <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
     <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
   </div>
 </header>
+<!-- ============ 站内搜索（覆盖层） ============ -->
+<div class="ss" id="ss" aria-hidden="true">
+  <div class="ss-box" role="search">
+    <div class="ss-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg>
+      <input class="ss-inp" id="ssInp" type="search" placeholder="搜索行业动态、产品与服务、案例、关于我们…" autocomplete="off" spellcheck="false" aria-label="站内搜索">
+      <button type="button" class="ss-x" id="ssClose" aria-label="关闭搜索">×</button>
+    </div>
+    <div class="ss-body">
+      <div class="ss-chips" id="ssChips">
+        <b>试试这些关键词</b>
+          <button type="button" class="ss-chip" data-q="本地部署">本地部署</button>
+          <button type="button" class="ss-chip" data-q="模型微调">模型微调</button>
+          <button type="button" class="ss-chip" data-q="昇腾">昇腾</button>
+          <button type="button" class="ss-chip" data-q="DeepSeek">DeepSeek</button>
+          <button type="button" class="ss-chip" data-q="RTX 5080">RTX 5080</button>
+          <button type="button" class="ss-chip" data-q="真实案例">真实案例</button>
+          <button type="button" class="ss-chip" data-q="价格">价格</button>
+          <button type="button" class="ss-chip" data-q="数据安全">数据安全</button>
+      </div>
+      <div class="ss-list" id="ssList"></div>
+      <div class="ss-msg" id="ssMsg"></div>
+    </div>
+  </div>
+</div>
 <section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-12-20</span><span class="n-tag">国产算力 · 端侧推理</span><h1 class="art-h1">中国国产端侧芯片要跑 6000 亿参数大模型：地平线征程 7P 发布，典型模型性能提升 5 倍、视觉延时降至 1/50</h1><p class="art-lede">12 月 18 日，2026 地平线技术生态大会上，地平线创始人兼 CEO 余凯正式发布新一代旗舰智驾计算平台征程 7P（J7P），定位「迈向 L4 级自动驾驶的超级计算平台」，计划 2027 年推向市场。官方给出的四项跃升：面效比提升 3 倍、典型模型性能提升 5 倍、感知信息量提升 16 倍、系统总线带宽与 BPU 可用带宽均提升 4 倍，视觉链路延时降至原来的 1/50。余凯同时透露，这颗芯片可支持 5000 亿、6000 亿参数的端侧模型——把过去只有机房才装得下的模型体量，直接压到车端和设备端。</p></div></section><section class="art-sec"><div class="wrap art-wrap"><div class="art-body"><h3 class="art-h2">一、官方成绩单：五个倍数，一个没说的数</h3><table class="art-table" style="margin-top:14px"><tr><th>项目（对上一代）</th><th>官方口径</th></tr><tr><td>面效比（单位面积计算效率）</td><td>提升至 3 倍</td></tr><tr><td>典型模型性能</td><td>提升 5 倍</td></tr><tr><td>感知信息量</td><td>提升 16 倍</td></tr><tr><td>系统总线带宽 / BPU 可用带宽</td><td>均提升 4 倍</td></tr><tr><td>视觉链路延时</td><td>降至原来的 1/50</td></tr><tr><td>支持端侧模型参数规模</td><td>5000 亿～6000 亿（余凯口径）</td></tr><tr><td>上市时间</td><td>2027 年推向市场</td></tr></table><ul class="art-tl"><li>没说的数：官方公布了多项效率指标，但<b>未披露外界最关注的峰值 AI 算力（TOPS）</b>（芯智讯观察到）——这一代的叙事重心从「算力多大」转向「同样的面积和带宽能跑多大的模型」。</li><li>精度覆盖 2-32bit 全精度，官方称可实现算法精准部署、把开发效率提升 5 倍；并首次支持 CUDA 算子工具（36 氪）。</li><li>背景锚点：余凯在此前演讲中提到，地平线已在此前的星空芯片上跑通了 1250 亿参数大模型——征程 7 系列把这条线推到 5000 亿～6000 亿。</li></ul><h3 class="art-h2">二、两大「原生」：BPU 黎曼与「光子进、控制出」</h3><p>征程 7P 搭载两大自研核心 IP。其一是 <b>BPU 黎曼</b>——地平线称其为国内首个「物理 AI 原生智能计算架构」，首次搭载于征程 7P；其二是<b>原生 CV ISP</b>——官方称之为国内首个「光子进，控制出」的端到端机器视觉系统。</p><ul class="art-tl"><li>传统 ISP 以人眼观感为核心设计目标；地平线的原生 CV ISP 改为<b>以机器视觉为中心</b>，与智驾算法协同训练——图像不再追求「好看」，而是追求「让模型读得准」。</li><li>官方指标：支持 12 路摄像头全在线，视觉链路延时低至 400 微秒；全链路 Pipeline 支持 12bit，信息量提升 16 倍，调参工作量降至 1/4。</li><li>芯片定义阶段即引入算法团队参与，按实际模型需求设计硬件以提高资源利用率（据快科技报道）——「为模型造芯」正在成为国产智驾芯片的通用方法论。</li></ul><h3 class="art-h2">三、超出座舱：对端侧部署意味着什么</h3><p>智驾之外，这次发布更值得政企 IT 部门注意的是一个信号：<b>5000 亿～6000 亿参数级模型的推理，正在被规划进单颗端侧芯片</b>。当端到端大模型与视觉语言动作模型（VLA）上车，芯片要同时消化传感器数据、环境理解、行为预测与决策——这套「大模型塞进小设备」的工程能力，与工厂质检终端、巡检机器人、边缘视频分析是同一道题。当然，按官方口径芯片 2027 年才推向市场，从发布会指标到生产可用还隔着整车验证与工具链成熟度。</p></div><div class="kv-box"><h3>机悟视角</h3><p class="kv-sub">「6000 亿参数端侧模型」是芯片厂商的目标口径，落地要按批次验——但它给端侧选型画出了一条新的时间线。</p><ul class="art-tl"><li><b>把端侧算力写进 2027 预算表</b>：若你的场景在等「一台设备跑一个大模型」（车载、巡检、边缘视频），这一代国产芯片的规格发布就是排期信号，选型调研现在启动正合适。</li><li><b>盯「带宽与延时」而非只看 TOPS</b>：官方这次刻意不晒峰值算力、改晒面效比与链路延时——评估端侧盒子时，内存带宽、视觉链路延时、单位面积效率比单一 TOPS 数字更接近真实体验。</li><li><b>2-32bit 全精度是工程细节，也是采购要点</b>：端侧跑大模型最怕量化掉精度，精度覆盖范围直接决定哪些模型能原样落地，做 POC 时按这条列验收项。</li><li><b>参数规模≠能力承诺</b>：「支持 6000 亿参数」说的是装得下，不等于跑得快、跑得准。政企用户拿自家真实任务（文档检索、工单归类、视频结构化）验收，比对照发布会 PPT 靠谱。</li></ul></div>
 <p class="art-src">来源：快科技/新浪科技（2026-12-18）、36 氪快讯、芯智讯、凤凰网科技、AI Club 余凯演讲实录。本文仅转述公开报道，不评判任何企业与产品，不构成投资建议。</p></div></section>
 
@@ -294,7 +317,7 @@
   <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
   <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
 </nav>
-<script src="assets/site.js?v=7.1.5"></script>
+<script src="assets/site.js?v=7.1.6"></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
 </body>
 </html>

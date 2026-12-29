@@ -25,7 +25,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="机悟JAVIS">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="assets/site.css?v=7.2.10">
+<link rel="stylesheet" href="assets/site.css?v=7.2.11">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
 <meta property="og:title" content="中国 Qwen4 的 35B 模型 8GB 显卡就能本地微调：Unsloth 开放 GGUF 直接训练，底座冻结、只练小适配器 | 机悟·政企超脑 · 甲维思 JAVIS">
@@ -168,21 +168,44 @@
           <a href="about.html#brand">品牌与定位</a>
           <a href="about.html#founder">创始人出镜</a>
           <a href="about.html#compliance">资质与合规表述</a>
-        </div>
-      </div>
-      <div class="nav-item">
-        <a href="contact.html">联系我们<span class="caret">▾</span></a>
-        <div class="nav-sub">
-          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="contact.html">联系我们 · 留言表单</a>
           <a href="downloads.html">资料下载</a>
           <a href="privacy.html">隐私政策</a>
         </div>
       </div>
+      <button type="button" class="nav-search" id="navSearch" aria-label="站内搜索" aria-expanded="false" aria-controls="ss" title="搜索本站">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg><span>搜索</span>
+      </button>
     </nav>
     <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
     <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
   </div>
 </header>
+<!-- ============ 站内搜索（覆盖层） ============ -->
+<div class="ss" id="ss" aria-hidden="true">
+  <div class="ss-box" role="search">
+    <div class="ss-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg>
+      <input class="ss-inp" id="ssInp" type="search" placeholder="搜索行业动态、产品与服务、案例、关于我们…" autocomplete="off" spellcheck="false" aria-label="站内搜索">
+      <button type="button" class="ss-x" id="ssClose" aria-label="关闭搜索">×</button>
+    </div>
+    <div class="ss-body">
+      <div class="ss-chips" id="ssChips">
+        <b>试试这些关键词</b>
+          <button type="button" class="ss-chip" data-q="本地部署">本地部署</button>
+          <button type="button" class="ss-chip" data-q="模型微调">模型微调</button>
+          <button type="button" class="ss-chip" data-q="昇腾">昇腾</button>
+          <button type="button" class="ss-chip" data-q="DeepSeek">DeepSeek</button>
+          <button type="button" class="ss-chip" data-q="RTX 5080">RTX 5080</button>
+          <button type="button" class="ss-chip" data-q="真实案例">真实案例</button>
+          <button type="button" class="ss-chip" data-q="价格">价格</button>
+          <button type="button" class="ss-chip" data-q="数据安全">数据安全</button>
+      </div>
+      <div class="ss-list" id="ssList"></div>
+      <div class="ss-msg" id="ssMsg"></div>
+    </div>
+  </div>
+</div>
 <section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-12-13</span><span class="n-tag">本地训练 · 开源工具</span><h1 class="art-h1">中国 Qwen4 的 35B 模型 8GB 显卡就能本地微调：Unsloth 开放 GGUF 直接训练，底座冻结、只练小适配器</h1><p class="art-lede">过去想在本地微调 30B 以上量级的模型，绕不开大显存计算卡。本周开源微调框架 Unsloth 更新了「Train and Fine-tune GGUFs」文档：开发者可直接对 GGUF 模型做 LoRA 训练，官方给出的入门配置是 8GB 显存 + 32GB 内存 + NVMe 固态硬盘，跑的是阿里开源的 Qwen4-35B-A3B 量化包。本站 12-12 刚报道过老显卡靠推理引擎提速翻倍，这一次被压低门槛的是「训练」那一半——私有化环境里，微调和推理可以共用同一张入门级卡。</p></div></section>
 <section class="art-sec"><div class="wrap art-wrap"><div class="art-body">
 <h3 class="art-h2">一、门槛降在哪：对照着看</h3><table class="art-table" style="margin-top:14px"><tr><th>环节</th><th>传统本地微调做法</th><th>Unsloth 本次的做法</th></tr><tr><td>显存</td><td>模型权重、梯度、优化器状态全堆显卡，显存见底直接报错</td><td>只为常驻层、3 个流式槽位、输出层和训练内存留空间，官方口径约 5—6GB 起步，8GB 卡可跑通</td></tr><tr><td>权重存放</td><td>必须整体装进显存</td><td>offload_layers 设为 auto：显存放不下的进内存，再放不下进固态硬盘</td></tr><tr><td>训练对象</td><td>全参数或大适配器</td><td>底座 GGUF 保持打包冻结，只训练 LoRA 适配器（注意力层 r=16 起步）</td></tr><tr><td>产物</td><td>训练后还要转格式才能部署</td><td>结束时自动保存为 llama.cpp LoRA GGUF，聊天端直接叠在底座上加载</td></tr></table><ul class="art-tl"><li>官方列出的支持面：Qwen4、Inkling-2-Mini、DeepSeek-V4.1-Flash、Qwen3.8-Flash-Next、Qwen3.8-27B 等模型的 GGUF 包可本地训练。</li><li>硬件建议出自官方文档：8GB 显存微调 Qwen4-35B-A3B，配 32GB 及以上内存才「装得下又跑得快」；显卡越强、内存越大越快，关键是内存要够。</li></ul><h3 class="art-h2">二、瓶颈是怎么从显卡挪到硬盘的</h3><ul class="art-tl"><li>异步预取：借 CUDAGraphs 与 CUDAStreams 提前搬运后面几层，把数据拷贝藏在计算背后，削掉「GPU 等 CPU/内存/SSD」的空窗。</li><li>记忆结构卸载：Qwen4 这类外挂大词表结构的模型，其查表部分可自动放内存、内存紧张时移到固态硬盘，训练时按需流式读取。</li><li>自研内核与优化器：沿用 Triton 反向传播内核；4-bit 优化器状态每个训练参数只存约 1.06 字节，对比 8-bit AdamW 的 2 字节再砍一半。</li><li>量化的精度账：官方另组数据显示 UD-Q4_K_XL 在其量化评估中得分 95.0%，对比 BF16 的 95.3%——4 位包与全精度在这套评估里差距约 0.3 个百分点（本刊按其公布数值计算差值）。</li></ul><h3 class="art-h2">三、别忽略的三道代价</h3><ul class="art-tl"><li>硬盘成了新瓶颈：留在固态硬盘上的每一层，每个训练步要被读取两次；内存装得下全部卸载层时提速明显，装不下时硬盘随机读带宽直接决定节奏。</li><li>显存预算的前提很硬：5—6GB 是「注意力层 LoRA + 1024 token 序列」口径；更长序列、更大批次、对 MoE 专家层也挂 LoRA，都要再加显存。</li><li>平台边界：桌面端应用里 GGUF 训练暂不支持 macOS；文档给出的速度对照图按内存/显存档位分列，实际耗时因内存容量、NVMe 读写与序列长度差异很大。</li></ul><h3 class="art-h2">四、对企业的意义：最小配置改写了</h3><ul class="art-tl"><li>「微调不必买训练卡」第一次成为工程事实：8GB 显存 + 32GB 内存的配置，与多数企业 2020 年后采购的办公主机、入门 workstation 重合，术语校正、格式约束、小语种问答这类轻后训练可以在内网 PC 级设备上闭环。</li><li>与推理共用一台机：同一份 GGUF 底座既能服务化推理、又能挂着 LoRA 迭代，私有化环境的数据完全不用出域。</li><li>能力边界要讲清：这条路线替代的是「小规模定制」，数据中心级的全参数后训练与大规模强化学习仍属集群场景；GGUF 本是推理格式，拿它训练换来的是门槛，不是速度上限。</li><li>评测留一手：上述数字均出自官方文档与发布说明，尚无第三方独立复测；纳入选型前，用自家语料跑一轮端到端微调计时最稳。</li></ul></div><div class="kv-box"><h3>机悟视角</h3><p class="kv-sub">推理、微调两条链路同步下沉到入门级显卡，企业私有 AI 的预算表可以把「训练专用卡」一栏先划掉。</p><ul class="art-tl"><li>最小可用配置参考：8GB 显存 + 32GB 内存 + NVMe，跑 35B 级 MoE 的 LoRA 微调与推理——验收指标加两条：内存容量与固态硬盘随机读性能，它们比显卡型号更决定训练耗时。</li><li>迭代节奏建议：底模不动、按业务滚动训 LoRA 适配器，产物直接是 llama.cpp 格式，灰度与回滚都只是换一个适配器文件。</li><li>风险边界：官方口径基于注意力层 LoRA 与短序列；长上下文、大批次训练仍需更大显存，且 Mac 端暂不支持 GGUF 训练。</li><li>对照阅读：本站 12-12《老显卡跑 Qwen4 提速》讲推理侧，本篇讲训练侧——两侧同时降到消费级门槛，是本轮本地大模型最值得记录的变化。</li></ul></div>
@@ -296,7 +319,7 @@
   <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
   <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
 </nav>
-<script src="assets/site.js?v=7.1.5"></script>
+<script src="assets/site.js?v=7.1.6"></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
 </body>
 </html>

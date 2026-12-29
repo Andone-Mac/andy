@@ -25,7 +25,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="机悟JAVIS">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="assets/site.css?v=7.2.10">
+<link rel="stylesheet" href="assets/site.css?v=7.2.11">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
 <meta property="og:title" content="Meta 发布 Muse Video 2：一条提示词出 30 秒带声多镜头短片，API 每秒 0.08 美元，一条 30 秒约 2.4 美元 | 机悟·政企超脑 · 甲维思 JAVIS">
@@ -168,21 +168,44 @@
           <a href="about.html#brand">品牌与定位</a>
           <a href="about.html#founder">创始人出镜</a>
           <a href="about.html#compliance">资质与合规表述</a>
-        </div>
-      </div>
-      <div class="nav-item">
-        <a href="contact.html">联系我们<span class="caret">▾</span></a>
-        <div class="nav-sub">
-          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="contact.html">联系我们 · 留言表单</a>
           <a href="downloads.html">资料下载</a>
           <a href="privacy.html">隐私政策</a>
         </div>
       </div>
+      <button type="button" class="nav-search" id="navSearch" aria-label="站内搜索" aria-expanded="false" aria-controls="ss" title="搜索本站">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg><span>搜索</span>
+      </button>
     </nav>
     <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
     <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
   </div>
 </header>
+<!-- ============ 站内搜索（覆盖层） ============ -->
+<div class="ss" id="ss" aria-hidden="true">
+  <div class="ss-box" role="search">
+    <div class="ss-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg>
+      <input class="ss-inp" id="ssInp" type="search" placeholder="搜索行业动态、产品与服务、案例、关于我们…" autocomplete="off" spellcheck="false" aria-label="站内搜索">
+      <button type="button" class="ss-x" id="ssClose" aria-label="关闭搜索">×</button>
+    </div>
+    <div class="ss-body">
+      <div class="ss-chips" id="ssChips">
+        <b>试试这些关键词</b>
+          <button type="button" class="ss-chip" data-q="本地部署">本地部署</button>
+          <button type="button" class="ss-chip" data-q="模型微调">模型微调</button>
+          <button type="button" class="ss-chip" data-q="昇腾">昇腾</button>
+          <button type="button" class="ss-chip" data-q="DeepSeek">DeepSeek</button>
+          <button type="button" class="ss-chip" data-q="RTX 5080">RTX 5080</button>
+          <button type="button" class="ss-chip" data-q="真实案例">真实案例</button>
+          <button type="button" class="ss-chip" data-q="价格">价格</button>
+          <button type="button" class="ss-chip" data-q="数据安全">数据安全</button>
+      </div>
+      <div class="ss-list" id="ssList"></div>
+      <div class="ss-msg" id="ssMsg"></div>
+    </div>
+  </div>
+</div>
 <section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-12-17</span><span class="n-tag">AI 视频 · 运营自动化</span><h1 class="art-h1">Meta 发布 Muse Video 2：一条提示词出 30 秒带声多镜头短片，API 每秒 0.08 美元，一条 30 秒约 2.4 美元</h1><p class="art-lede">12 月 16 日，Meta 把视频生成模型升级到了「讲完整故事」：Muse Video 2 用一条提示词就能产出多镜头短片——自动分场景生成再拼接，单段最长 30 秒，脚步声、对白和画面原生同步；不满意某个瞬间，用一句「这里灯光调暖，然后切全景」就能只改那一段。官方 API 定价每秒 0.08 美元，按 30 秒一条折合约 2.4 美元（本刊计算）。视频生产第一次在成本上贴近「一张信息图」的量级。</p></div></section>
 <section class="art-sec"><div class="wrap art-wrap"><div class="art-body">
 <h3 class="art-h2">一、能力清单</h3><ul class="art-tl"><li><b>多镜头一条过</b>：一个请求按场景逐段生成并自动拼接；可从已有片段末帧续写，运动、光照、声音接着上一段走。</li><li><b>多模态参考</b>：提示词里用 @Image/@Video/@Audio 直接挂参考——最多 20 张图、5 段视频、5 条语音/音乐，角色、商品、风格和音色跨镜头保持一致。</li><li><b>自然语言改旧片</b>：对已有视频换风格、加/删物体、改运镜，只动描述的部分，片长与节奏保持不变；也可选中关键帧，指定某一时刻单独改。</li><li><b>分发即达</b>：成片可一键发到 Meta 系应用；模型同步上线 Meta Model API、OpenRouter 与 Runway，开发者可直接调用。</li></ul><h3 class="art-h2">二、规格与价格</h3><table class="art-table" style="margin-top:14px"><tr><th>项目</th><th>官方口径</th></tr><tr><td>时长/画质</td><td>单次请求 4-30 秒，720p，六种画幅（21:9 至 9:16）；更长内容靠续写串联</td></tr><tr><td>API 价格</td><td>muse-video-2.0 输入与输出每秒均为 0.08 美元（官方定价表）</td></tr><tr><td>工程边界</td><td>渲染通常 1-4 分钟；成片服务端仅保留 30 天，逾期删除</td></tr><tr><td>榜单</td><td>LMArena：文本转视频 1595 分（领先第二名 56 分）、图生视频 1580 分（+72）、视频编辑 1451 分（+27）</td></tr></table><h3 class="art-h2">三、官方自己写的限制</h3><p>文档里三条边界值得抄进评估表：参考图能保角色一致，但「不保证完全一致」；音频质量逐次有波动，语音可能跨镜头变化；续写时旋律与节奏未必无缝衔接——官方建议拼完整片后统一替换配乐轨道。生成一条 30 秒、每秒 0.08 美元约 2.4 美元、按 1 美元≈7 元折合约 17 元（本刊计算），便宜是真便宜，「抽卡」成本也得算进工作流。</p></div><div class="kv-box"><h3>机悟视角</h3><p class="kv-sub">当一条 30 秒带声短片的边际成本掉到个位数美元，内容团队的瓶颈就从「做不做得起」换成了「审得过来吗」。</p><ul class="art-tl"><li><b>短视频内容库可以进自动化流水线了</b>：电商商品片、活动预热、社媒日更素材，按条计费成本可控；配套要补的是质检环节——一致性「不保证完全」意味着每批都要人抽验。</li><li><b>工作流三件事必须自己兜底</b>：成片 30 天删除意味着系统必须自动回拉入库；多镜头拼接的音频衔接有官方承认的断层；@Audio 参考保音色跨镜头一致，仍是新约定，接口稳定性观察一轮再上量。</li><li><b>国产视频模型对标多了三个维度</b>：多镜头一致性、末帧续写、原生同步音频——比单纯比「单段谁更长」更贴近企业内容生产的真实需求。</li><li><b>Meta 生态绑定的另一面</b>：一键分发到 Instagram/WhatsApp 对出海运营是现成通路；但国内业务落地仍需走 API 自接，别把「发布便利」误读成「可用范围」。</li></ul></div>
@@ -296,7 +319,7 @@
   <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
   <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
 </nav>
-<script src="assets/site.js?v=7.1.5"></script>
+<script src="assets/site.js?v=7.1.6"></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
 </body>
 </html>

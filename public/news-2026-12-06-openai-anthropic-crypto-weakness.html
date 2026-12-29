@@ -25,7 +25,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="机悟JAVIS">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="assets/site.css?v=7.2.10">
+<link rel="stylesheet" href="assets/site.css?v=7.2.11">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
 <meta property="og:title" content="中国数据安全窗口期：OpenAI 与 Anthropic 承认发现互联网加密数学弱点，迁移提前至 2027 上半年 | 机悟·政企超脑 · 甲维思 JAVIS">
@@ -168,21 +168,44 @@
           <a href="about.html#brand">品牌与定位</a>
           <a href="about.html#founder">创始人出镜</a>
           <a href="about.html#compliance">资质与合规表述</a>
-        </div>
-      </div>
-      <div class="nav-item">
-        <a href="contact.html">联系我们<span class="caret">▾</span></a>
-        <div class="nav-sub">
-          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="contact.html">联系我们 · 留言表单</a>
           <a href="downloads.html">资料下载</a>
           <a href="privacy.html">隐私政策</a>
         </div>
       </div>
+      <button type="button" class="nav-search" id="navSearch" aria-label="站内搜索" aria-expanded="false" aria-controls="ss" title="搜索本站">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg><span>搜索</span>
+      </button>
     </nav>
     <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
     <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
   </div>
 </header>
+<!-- ============ 站内搜索（覆盖层） ============ -->
+<div class="ss" id="ss" aria-hidden="true">
+  <div class="ss-box" role="search">
+    <div class="ss-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg>
+      <input class="ss-inp" id="ssInp" type="search" placeholder="搜索行业动态、产品与服务、案例、关于我们…" autocomplete="off" spellcheck="false" aria-label="站内搜索">
+      <button type="button" class="ss-x" id="ssClose" aria-label="关闭搜索">×</button>
+    </div>
+    <div class="ss-body">
+      <div class="ss-chips" id="ssChips">
+        <b>试试这些关键词</b>
+          <button type="button" class="ss-chip" data-q="本地部署">本地部署</button>
+          <button type="button" class="ss-chip" data-q="模型微调">模型微调</button>
+          <button type="button" class="ss-chip" data-q="昇腾">昇腾</button>
+          <button type="button" class="ss-chip" data-q="DeepSeek">DeepSeek</button>
+          <button type="button" class="ss-chip" data-q="RTX 5080">RTX 5080</button>
+          <button type="button" class="ss-chip" data-q="真实案例">真实案例</button>
+          <button type="button" class="ss-chip" data-q="价格">价格</button>
+          <button type="button" class="ss-chip" data-q="数据安全">数据安全</button>
+      </div>
+      <div class="ss-list" id="ssList"></div>
+      <div class="ss-msg" id="ssMsg"></div>
+    </div>
+  </div>
+</div>
 <section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-12-06</span><span class="n-tag">数据安全 · 后量子密码</span><h1 class="art-h1">中国数据安全窗口期：OpenAI 与 Anthropic 承认发现互联网加密数学弱点，迁移提前至 2027 上半年</h1><p class="art-lede">12 月 5 日，OpenAI 与 Anthropic 在各自官网同步发布了一份措辞完全一致的联合声明。声明说：近几个月来，两家公司的研究人员在测试尚未发布的模型时，分别发现用于保护互联网安全的部分密码技术存在数学弱点。这些弱点是加密算法数学结构中原本存在的问题，不影响美国国家标准与技术研究院（NIST）制定的后量子密码标准，目前也未达到直接威胁公众的程度。两家已将自身系统的迁移时间从「数年后」提前至 2027 年上半年，关键系统会更早完成切换。</p></div></section>
 <section class="art-sec"><div class="wrap art-wrap"><div class="art-body"><h3 class="art-h2">一、声明核心事实</h3><ul class="art-tl"><li><b>发现者</b>：OpenAI 与 Anthropic 各自独立发现，均在测试未发布模型的过程中。</li><li><b>性质</b>：弱点在底层数学结构中一直存在，不是模型「造出来」的，只是以前没人用这种方式找得这么快。</li><li><b>范围</b>：不影响 NIST 后量子标准（新标准基于不同的数学原理，不共享同样弱点）；与 Anthropic 11 月 30 日发布的格密码论文无关。</li><li><b>通报</b>：两家第一时间报告美国政府，并与政府就披露范围与时间保持密切协商；美国政府在 12 月 2 日的公告中引用了这些发现。</li></ul><table class="art-table" style="margin-top:14px"><tr><th>时间</th><th>事件</th><th>来源</th></tr><tr><td>11-30</td><td>Anthropic 发布 4 篇格密码理论论文（附 Lean 4 证明）</td><td>Anthropic 官网</td></tr><tr><td>12-02</td><td>美国 NSA、ODNI、CISA 联合声明：前沿 AI 公司报告新发现，影响部分在用密码系统</td><td>白宫/NSA</td></tr><tr><td>12-05</td><td>OpenAI 与 Anthropic 发布联合声明，确认发现并公布迁移时间表</td><td>两家官网</td></tr></table>
 <h3 class="art-h2">二、四道内部封锁</h3><p>声明明确列出四项内部安全措施，绝口不提具体发现时间与受影响算法：</p><ul class="art-tl"><li>严格限制对数学发现的访问权限。</li><li>全面收紧旗下最强大模型的安全管控。</li><li>拒绝公开具体研究方法，也不公布精确发现时间线。</li><li>同步加固商用模型与内部模型的安全护栏，防止模型被用于开发针对主流密码学的新攻击。</li></ul><p>不公开时间线的原因：一旦披露，外界就能反推出是哪一代内部模型越过了这条能力线，进而推断模型在多短的计算预算内完成数学分析。</p>
@@ -298,7 +321,7 @@
   <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
   <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
 </nav>
-<script src="assets/site.js?v=7.1.5"></script>
+<script src="assets/site.js?v=7.1.6"></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
 </body>
 </html>

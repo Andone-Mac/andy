@@ -25,7 +25,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="机悟JAVIS">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="assets/site.css?v=7.2.10">
+<link rel="stylesheet" href="assets/site.css?v=7.2.11">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
 <meta property="og:title" content="中国摩尔线程 MTT S5000 完成 2 万卡交付：国产 GPU 智算集群进入万卡时代 | 机悟·政企超脑 · 甲维思 JAVIS">
@@ -168,21 +168,44 @@
           <a href="about.html#brand">品牌与定位</a>
           <a href="about.html#founder">创始人出镜</a>
           <a href="about.html#compliance">资质与合规表述</a>
-        </div>
-      </div>
-      <div class="nav-item">
-        <a href="contact.html">联系我们<span class="caret">▾</span></a>
-        <div class="nav-sub">
-          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="contact.html">联系我们 · 留言表单</a>
           <a href="downloads.html">资料下载</a>
           <a href="privacy.html">隐私政策</a>
         </div>
       </div>
+      <button type="button" class="nav-search" id="navSearch" aria-label="站内搜索" aria-expanded="false" aria-controls="ss" title="搜索本站">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg><span>搜索</span>
+      </button>
     </nav>
     <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
     <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
   </div>
 </header>
+<!-- ============ 站内搜索（覆盖层） ============ -->
+<div class="ss" id="ss" aria-hidden="true">
+  <div class="ss-box" role="search">
+    <div class="ss-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg>
+      <input class="ss-inp" id="ssInp" type="search" placeholder="搜索行业动态、产品与服务、案例、关于我们…" autocomplete="off" spellcheck="false" aria-label="站内搜索">
+      <button type="button" class="ss-x" id="ssClose" aria-label="关闭搜索">×</button>
+    </div>
+    <div class="ss-body">
+      <div class="ss-chips" id="ssChips">
+        <b>试试这些关键词</b>
+          <button type="button" class="ss-chip" data-q="本地部署">本地部署</button>
+          <button type="button" class="ss-chip" data-q="模型微调">模型微调</button>
+          <button type="button" class="ss-chip" data-q="昇腾">昇腾</button>
+          <button type="button" class="ss-chip" data-q="DeepSeek">DeepSeek</button>
+          <button type="button" class="ss-chip" data-q="RTX 5080">RTX 5080</button>
+          <button type="button" class="ss-chip" data-q="真实案例">真实案例</button>
+          <button type="button" class="ss-chip" data-q="价格">价格</button>
+          <button type="button" class="ss-chip" data-q="数据安全">数据安全</button>
+      </div>
+      <div class="ss-list" id="ssList"></div>
+      <div class="ss-msg" id="ssMsg"></div>
+    </div>
+  </div>
+</div>
 <section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-12-07</span><span class="n-tag">国产GPU · 算力基础设施</span><h1 class="art-h1">中国摩尔线程 MTT S5000 完成 2 万卡交付：国产 GPU 智算集群进入万卡时代</h1><p class="art-lede">12 月 6 日，摩尔线程（688795.SH）公告称，公司全功能 GPU 产品 MTT S5000 首次在单体智算集群层面实现 2 万卡交付。终端客户反馈显示，由上述产品搭建的 GPU 智算集群已全部成功上架、点亮，后续将主要用于大模型训练，并可支持模型推理等任务。本次交付是摩尔线程智算 GPU 产品截至目前在单体智算集群层面实现的最大规模批量交付。</p></div></section>
 <section class="art-sec"><div class="wrap art-wrap"><div class="art-body"><h3 class="art-h2">一、交付关键信息</h3><ul class="art-tl"><li>产品：MTT S5000 全功能 GPU</li><li>规模：单体智算集群 2 万卡</li><li>状态：已全部完成上架、点亮</li><li>用途：主要用于大模型训练，可支持模型推理</li><li>客户：终端客户通过 OEM 及经销渠道下达订单</li></ul><p>摩尔线程表示，本次集群上架、点亮属于终端项目建设的阶段性进展，未来新增订单存在不确定性。公司将根据订单约定及收入确认原则在相应会计期间确认收入。</p><h3 class="art-h2">二、国产算力生态进展</h3><table class="art-table" style="margin-top:14px"><tr><th>里程碑</th><th>时间</th><th>说明</th></tr><tr><td>京东云十万卡集群</td><td>2026 年 9 月宣布</td><td>以摩尔线程 GPU 为算力底座</td></tr><tr><td>S5000 安全可靠测评</td><td>已通过</td><td>商业化基础进一步夯实</td></tr><tr><td>PD 分离异构推理方案</td><td>进入真实业务场景</td><td>受益国内 Token 调用量增长</td></tr><tr><td>花港架构（新一代）</td><td>预期中</td><td>提升训练与推理综合竞争力</td></tr></table><ul class="art-tl"><li>此前已成功交付多个万卡级集群及智算产品，客户覆盖互联网、AI 创新企业、运营商、科研院所等。</li><li>中信建投研报：摩尔线程已逐步实现由 GPU 芯片供应商向软硬件一体化智算平台提供商的升级。</li><li>BIS 新规之下国产替代加速，有望推动收入大幅增长。</li></ul><h3 class="art-h2">三、对行业的影响</h3><p>以国产芯片为底座的算力集群，已进入万卡计算时代。对于需要大规模训练和推理的政企客户，国产 GPU 集群的规模化交付意味着：</p><ul class="art-tl"><li>算力供给不再只依赖英伟达单一来源，多元化供给降低了供应链风险。</li><li>大模型训练成本有望进一步降低：国产 GPU 的成本优势结合模型架构创新（如 MSA2 稀疏注意力），可以大幅降低每 Token 的推理成本。</li><li>具身智能、科学计算等先进生产力行业，拥有了能定制的大规模算力基础。</li></ul></div><div class="kv-box"><h3>机悟视角</h3><p class="kv-sub">面向政企内网部署与数据合规的实操建议。</p><ul class="art-tl"><li>对算力规划：MTT S5000 的 2 万卡交付验证了国产 GPU 在大规模训练场景下的工程化能力。</li><li>对采购决策：京东云十万卡集群计划表明头部客户已开始规模化采用国产算力，供应链备货能力在增强。</li><li>对推理部署：PD 分离异构推理方案进入真实业务场景，国产 GPU 不只用于训练，推理侧也在加速。</li><li>建议关注花港架构的发布进度，评估是否纳入下一代算力基础设施规划。</li></ul></div><p class="art-src">来源：摩尔线程公告（2026-12-06）、上海证券报、财联社科创板日报、央广网。本文仅转述公开报道，不评判任何企业与产品，不构成投资建议。</p></div></section>
 
@@ -294,7 +317,7 @@
   <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
   <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
 </nav>
-<script src="assets/site.js?v=7.1.5"></script>
+<script src="assets/site.js?v=7.1.6"></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
 </body>
 </html>

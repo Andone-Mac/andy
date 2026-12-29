@@ -25,7 +25,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="机悟JAVIS">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="assets/site.css?v=7.2.10">
+<link rel="stylesheet" href="assets/site.css?v=7.2.11">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
 <meta property="og:title" content="蚂蚁开源1240亿参数多模态Ling-3.2-air：每token激活55亿，智能体基准15.7%→61% | 机悟·政企超脑 · 甲维思 JAVIS">
@@ -168,21 +168,44 @@
           <a href="about.html#brand">品牌与定位</a>
           <a href="about.html#founder">创始人出镜</a>
           <a href="about.html#compliance">资质与合规表述</a>
-        </div>
-      </div>
-      <div class="nav-item">
-        <a href="contact.html">联系我们<span class="caret">▾</span></a>
-        <div class="nav-sub">
-          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="contact.html">联系我们 · 留言表单</a>
           <a href="downloads.html">资料下载</a>
           <a href="privacy.html">隐私政策</a>
         </div>
       </div>
+      <button type="button" class="nav-search" id="navSearch" aria-label="站内搜索" aria-expanded="false" aria-controls="ss" title="搜索本站">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg><span>搜索</span>
+      </button>
     </nav>
     <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
     <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
   </div>
 </header>
+<!-- ============ 站内搜索（覆盖层） ============ -->
+<div class="ss" id="ss" aria-hidden="true">
+  <div class="ss-box" role="search">
+    <div class="ss-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg>
+      <input class="ss-inp" id="ssInp" type="search" placeholder="搜索行业动态、产品与服务、案例、关于我们…" autocomplete="off" spellcheck="false" aria-label="站内搜索">
+      <button type="button" class="ss-x" id="ssClose" aria-label="关闭搜索">×</button>
+    </div>
+    <div class="ss-body">
+      <div class="ss-chips" id="ssChips">
+        <b>试试这些关键词</b>
+          <button type="button" class="ss-chip" data-q="本地部署">本地部署</button>
+          <button type="button" class="ss-chip" data-q="模型微调">模型微调</button>
+          <button type="button" class="ss-chip" data-q="昇腾">昇腾</button>
+          <button type="button" class="ss-chip" data-q="DeepSeek">DeepSeek</button>
+          <button type="button" class="ss-chip" data-q="RTX 5080">RTX 5080</button>
+          <button type="button" class="ss-chip" data-q="真实案例">真实案例</button>
+          <button type="button" class="ss-chip" data-q="价格">价格</button>
+          <button type="button" class="ss-chip" data-q="数据安全">数据安全</button>
+      </div>
+      <div class="ss-list" id="ssList"></div>
+      <div class="ss-msg" id="ssMsg"></div>
+    </div>
+  </div>
+</div>
 <section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-11-24</span><span class="n-tag">开源模型 · 多模态智能体</span><h1 class="art-h1">蚂蚁开源1240亿参数多模态Ling-3.2-air：每token激活55亿，智能体基准15.7%→61%</h1><p class="art-lede">蚂蚁百灵通用多模态主线迎来新版本：Ling-3.2-air权重11月23日上架Hugging Face，总参数1240亿、每token激活55亿，沿用Ling-3.0-flash-VL的原生多模态架构（文本/图像/视频），许可MIT。官方模型卡显示，工作流自动化基准AutomationBench-AA从15.7%升到61%。注意区分：这不是本站11月23日报道的LingSante-3.1医疗系列，而是通用主线Ling 3.2。</p></div></section><section class="art-sec"><div class="wrap art-wrap"><div class="art-body"><h3 class="art-h2">一、发布了什么</h3><p>Ling-3.2-air是蚂蚁inclusionAI团队Ling 3.2系列的首个开放权重模型（HF「Ling 3.2 Collection」目前仅此一员）。它与11月23日蚂蚁阿福大会开源的<a href="news-2026-11-23-ant-lingsante-medical-open.html">LingSante-3.1医疗系列</a>参数规模相同（124B/5.5B），但定位不同：医疗系列面向诊疗场景，Ling-3.2-air面向通用工作流自动化与专业文档推理。</p><ul class="art-tl"><li>权重：13个FP8 safetensors分片，共120.4 GiB≈129.3 GB（本刊按HF文件清单核算）。</li><li>许可：MIT（模型卡标记；仓库文件列表未见独立LICENSE文本，商用前建议向官方确认）。</li><li>架构：与Ling-3.0-flash-VL相同的原生多模态，支持文本、图像、视频输入。</li><li>推理框架：官方给出SGLang（推荐）与vLLM两套服务命令，80GB显存卡（H100/H800）建议--tp 8。</li></ul><h3 class="art-h2">二、官方基准：自动化与文档是主攻方向</h3><p>以下数字全部来自官方模型卡自述对比（对照上一代Ling-3.0-flash-VL），为厂商自测口径，未经独立复现：</p><table class="art-table" style="margin-top:14px"><thead><tr><th>基准</th><th>Ling-3.0-flash-VL</th><th>Ling-3.2-air</th><th>变化</th></tr></thead><tbody><tr><td>AutomationBench-AA<br>（工作流自动化）</td><td>15.7%</td><td>61%</td><td>+45.3个百分点</td></tr><tr><td>GDP.pdf 全通过率<br>（专业文档）</td><td>8.4%</td><td>16%</td><td>接近翻倍</td></tr><tr><td>AA-Briefcase v1.1 Elo</td><td>987</td><td>1340</td><td>+353</td></tr><tr><td>Terminal-Bench 4.0<br>（终端任务）</td><td>0%</td><td>27%</td><td>从零到有</td></tr></tbody></table><p>另外，Artificial Analysis Intelligence Index v5.0.1得分23。媒体转述的完整对比表还显示SWE-bench Pro从26.40升至58.28、HLE从21.96升至31.42（DoNews/C114，11月24日）——总体方向一致：智能体与长程任务能力提升幅度最大。</p><h3 class="art-h2">三、法律评测的两级口径：87.7%与0.8%</h3><p>模型卡专门披露了Harvey LAB-AA v1.1法律评测的两级结果：按评分点（criterion）通过率87.7%；整任务全通过率在材料幻觉检查前为8.3%、检查后仅0.8%。</p><ul class="art-tl"><li>两级口径不可混用：87.7%是「单个评分点做对」，0.8%是「整个任务全部做对且无材料幻觉」。</li><li>对法律、合规这类高风险场景，整任务通过率才是可交付口径——模型卡自己把这条边界写得很清楚。</li><li>这也是本站反复提醒的：看基准先问「哪一级口径」，别拿评分点通过率当整案交付能力。</li></ul><h3 class="art-h2">四、部署门槛与「day-0支持」的真实状态</h3><ul class="art-tl"><li>硬件：FP8权重约129 GB，官方建议80GB显存卡×8（tp8）——这是机房级部署，不是笔记本方案。</li><li>vLLM支持状态：官方推荐SGLang；vLLM侧的recipes配方PR #1286截至发稿仍处open状态（未合并）。「day-0支持」更准确的说法是「配方可用」，生产接入前先在测试环境验证。</li><li>MIT许可宽松，但权重体积与多卡门槛决定了它适合有GPU集群的团队。</li></ul></div><div class="kv-box"><h3>机悟视角：多模态智能体进机房的门槛</h3><p class="kv-sub">能力跃升是真的，部署门槛也是真的。</p><ul class="art-tl"><li>文档/办公自动化是主战场：专业文档推理与工作流自动化提升最大，适合流程自动化升级类场景。</li><li>先算硬件账：129 GB FP8权重＋8卡建议，立项前先盘点现有GPU。</li><li>高风险场景看整任务口径：法律评测0.8%的全通过率提醒我们，交付标准要按整案定。</li><li>机悟可帮：按你的场景做「模型选型＋硬件配置＋验收口径」评估。</li></ul></div><p class="art-src">来源：Hugging Face inclusionAI/Ling-3.2-air官方模型卡（本刊2026-11-24核验，权重体积按文件清单核算）、DoNews（2026-11-24）、C114通信网（2026-11-24）、vLLM recipes PR #1286（open状态，本刊核验）。 本文仅转述公开报道，不评判任何企业与产品，不构成投资建议。</p></div></section>
 
 <section class="art-pager-sec" style="padding:0;margin:22px 0 8px">
@@ -295,7 +318,7 @@
   <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
   <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
 </nav>
-<script src="assets/site.js?v=7.1.5"></script>
+<script src="assets/site.js?v=7.1.6"></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
 </body>
 </html>

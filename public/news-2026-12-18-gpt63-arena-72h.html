@@ -25,7 +25,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="机悟JAVIS">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="assets/site.css?v=7.2.10">
+<link rel="stylesheet" href="assets/site.css?v=7.2.11">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
 <meta property="og:title" content="GPT-6.3 Astra 在公开评测平台限时直连 72 小时：Agent 榜升至第二，窗口过后只剩匿名对战 | 机悟·政企超脑 · 甲维思 JAVIS">
@@ -168,21 +168,44 @@
           <a href="about.html#brand">品牌与定位</a>
           <a href="about.html#founder">创始人出镜</a>
           <a href="about.html#compliance">资质与合规表述</a>
-        </div>
-      </div>
-      <div class="nav-item">
-        <a href="contact.html">联系我们<span class="caret">▾</span></a>
-        <div class="nav-sub">
-          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="contact.html">联系我们 · 留言表单</a>
           <a href="downloads.html">资料下载</a>
           <a href="privacy.html">隐私政策</a>
         </div>
       </div>
+      <button type="button" class="nav-search" id="navSearch" aria-label="站内搜索" aria-expanded="false" aria-controls="ss" title="搜索本站">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg><span>搜索</span>
+      </button>
     </nav>
     <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
     <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
   </div>
 </header>
+<!-- ============ 站内搜索（覆盖层） ============ -->
+<div class="ss" id="ss" aria-hidden="true">
+  <div class="ss-box" role="search">
+    <div class="ss-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg>
+      <input class="ss-inp" id="ssInp" type="search" placeholder="搜索行业动态、产品与服务、案例、关于我们…" autocomplete="off" spellcheck="false" aria-label="站内搜索">
+      <button type="button" class="ss-x" id="ssClose" aria-label="关闭搜索">×</button>
+    </div>
+    <div class="ss-body">
+      <div class="ss-chips" id="ssChips">
+        <b>试试这些关键词</b>
+          <button type="button" class="ss-chip" data-q="本地部署">本地部署</button>
+          <button type="button" class="ss-chip" data-q="模型微调">模型微调</button>
+          <button type="button" class="ss-chip" data-q="昇腾">昇腾</button>
+          <button type="button" class="ss-chip" data-q="DeepSeek">DeepSeek</button>
+          <button type="button" class="ss-chip" data-q="RTX 5080">RTX 5080</button>
+          <button type="button" class="ss-chip" data-q="真实案例">真实案例</button>
+          <button type="button" class="ss-chip" data-q="价格">价格</button>
+          <button type="button" class="ss-chip" data-q="数据安全">数据安全</button>
+      </div>
+      <div class="ss-list" id="ssList"></div>
+      <div class="ss-msg" id="ssMsg"></div>
+    </div>
+  </div>
+</div>
 <section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-12-18</span><span class="n-tag">前沿模型 · 评测通道</span><h1 class="art-h1">GPT-6.3 Astra 在公开评测平台限时直连 72 小时：Agent 榜升至第二，窗口过后只剩匿名对战</h1><p class="art-lede">评测平台 Arena 12 月 17 日在 X 公告：GPT-6.3 Astra（Medium 版）自 12 月 18 日上午 10 点（太平洋时间，即北京时间 19 日凌晨 2 点）起开放 72 小时 Direct Mode 直连——用户可以点名选它做一对一任务；窗口结束后模型保留在对战与智能体模式，收回的只是「直连」。上一周 OpenAI 刚以 24 天的间隔发布这款旗舰（本站 12 月 12 日有全文复盘），媒体报道它已在 Arena 的 Agent 榜单升至第二。限时直连这件事本身，比排名更值得记：公开评测平台正在成为官方发布与厂商跑分之外的第三条验证通道。</p></div></section>
 <section class="art-sec"><div class="wrap art-wrap"><div class="art-body"><h3 class="art-h2">一、这次公告改了什么</h3><ul class="art-tl"><li><b>可定点评测</b>：Direct Mode 让用户直接选择指定模型；此前该模型只能在对战（匿名配对）与智能体两种模式里被使用。对同一套任务反复跑同一个模型，是这个窗口最直接的用途。</li><li><b>窗口时点</b>：12 月 18 日 10:00（太平洋时间）开启、持续 72 小时；按其公告推算，到 12 月 21 日 10:00（太平洋时间）截止（本刊换算为北京时间 22 日凌晨 2 点）。</li><li><b>窗口之后</b>：模型继续留在 Battle 与 Agent 模式，结束的只是「指名直选」——评测结论若引用这个窗口，应注明是限时直连条件下的结果。</li><li><b>榜单信号</b>：Crypto Briefing 报道，该模型在 Arena 的 Agent Arena Index 上跳至第二。</li></ul><h3 class="art-h2">二、模型本体回顾</h3><p>GPT-6.3 Astra 由 OpenAI 于 12 月 11 日发布，距上一代仅 24 天。据新京报贝壳财经、虎嗅、36 氪的发布报道：ChatGPT Plus、Pro、Business 额度提至上一代的三倍；API 标准单价不变——每百万 token 输入 $8、缓存输入 $0.40、输出 $40；标准与快速模式响应提速 25%；新增「持续模式」在 Codex 与 Responses API 开放，允许模型围绕一个请求连续工作数小时乃至超过 24 小时；官方长视频基准 LVBench 的单次回答成本从上一代 $5.11 降至 $0.26。</p><h3 class="art-h2">三、三条边界</h3><ul class="art-tl"><li><b>「Medium」只是其中一个配置</b>：Arena 公告点名的是 GPT-6.3 Astra（Medium），窗口里得到的结论只能钉在这个档位上，不能外推到整个 Astra 家族的其他强度设置。</li><li><b>公众访问不是受控基准</b>：窗口给的是交互机会，不是可复现的测试环境——同一提示词不同轮次结果可能不同，界面显示的模型名也不披露全部运行参数。</li><li><b>使用条款未披露</b>：公告没有说明额度、地区资格与账号条件是否一致，有时效性评测计划的读者应先在自家会话里确认条件。</li></ul></div><div class="kv-box"><h3>机悟视角</h3><p class="kv-sub">限时直连窗口正在变成模型选型的新型基础设施——会用的人不是围观榜单，是自带任务集。</p><ul class="art-tl"><li><b>企业选型者抓窗口</b>：把 10–20 个有明确可验收结果的真实任务（文档处理、代码、智能体流程）预先备好，在窗口里以同一条件跑完并留档输入输出——这是把「榜单第二」落到自家业务口径上成本最低的做法。</li><li><b>两类数据源都有偏</b>：Arena 指数来自用户投票的 Elo 体系，反映偏好、不反映工程验收；厂商基准（如上文 $0.26 的 LVBench 成本）为自报口径。对内网部署场景，两者都替代不了自有私有任务集。</li><li><b>迭代节奏本身是信号</b>：两代旗舰间隔 24 天、API 单价不动、额度翻三倍——前沿模型正走向「月更」节奏，企业选型要给升级路径留接口，而不是押注某一个时点的「最优解」。</li><li><b>发布全量复盘见本站</b>：<a href="news-2026-12-12-gpt63-astra-persistent.html">《OpenAI 隔 24 天急发 GPT-6.3 Astra：单个任务最长连跑 24 小时，编程单任务成本不到对手十分之一》</a>。</li></ul></div>
 <p class="art-src">来源：Arena 官方 X 账号（12-17 公告）、Crypto Briefing（12-17/18）、remio Tech（12-18 事件梳理）、AGI Hunt；发布参数引自新京报贝壳财经（12-12）、虎嗅（12-12）、36 氪（12-12）。本文仅转述公开报道，不评判任何企业与产品，不构成投资建议。</p></div></section>
@@ -295,7 +318,7 @@
   <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
   <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
 </nav>
-<script src="assets/site.js?v=7.1.5"></script>
+<script src="assets/site.js?v=7.1.6"></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
 </body>
 </html>

@@ -25,7 +25,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="机悟JAVIS">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="assets/site.css?v=7.2.10">
+<link rel="stylesheet" href="assets/site.css?v=7.2.11">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
 <meta property="og:title" content="中国人形机器人国产化率超 93%：优必选 Walker S3 减重 14.29%，单次作业 8 小时 | 机悟·政企超脑 · 甲维思 JAVIS">
@@ -168,21 +168,44 @@
           <a href="about.html#brand">品牌与定位</a>
           <a href="about.html#founder">创始人出镜</a>
           <a href="about.html#compliance">资质与合规表述</a>
-        </div>
-      </div>
-      <div class="nav-item">
-        <a href="contact.html">联系我们<span class="caret">▾</span></a>
-        <div class="nav-sub">
-          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="contact.html">联系我们 · 留言表单</a>
           <a href="downloads.html">资料下载</a>
           <a href="privacy.html">隐私政策</a>
         </div>
       </div>
+      <button type="button" class="nav-search" id="navSearch" aria-label="站内搜索" aria-expanded="false" aria-controls="ss" title="搜索本站">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg><span>搜索</span>
+      </button>
     </nav>
     <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
     <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
   </div>
 </header>
+<!-- ============ 站内搜索（覆盖层） ============ -->
+<div class="ss" id="ss" aria-hidden="true">
+  <div class="ss-box" role="search">
+    <div class="ss-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg>
+      <input class="ss-inp" id="ssInp" type="search" placeholder="搜索行业动态、产品与服务、案例、关于我们…" autocomplete="off" spellcheck="false" aria-label="站内搜索">
+      <button type="button" class="ss-x" id="ssClose" aria-label="关闭搜索">×</button>
+    </div>
+    <div class="ss-body">
+      <div class="ss-chips" id="ssChips">
+        <b>试试这些关键词</b>
+          <button type="button" class="ss-chip" data-q="本地部署">本地部署</button>
+          <button type="button" class="ss-chip" data-q="模型微调">模型微调</button>
+          <button type="button" class="ss-chip" data-q="昇腾">昇腾</button>
+          <button type="button" class="ss-chip" data-q="DeepSeek">DeepSeek</button>
+          <button type="button" class="ss-chip" data-q="RTX 5080">RTX 5080</button>
+          <button type="button" class="ss-chip" data-q="真实案例">真实案例</button>
+          <button type="button" class="ss-chip" data-q="价格">价格</button>
+          <button type="button" class="ss-chip" data-q="数据安全">数据安全</button>
+      </div>
+      <div class="ss-list" id="ssList"></div>
+      <div class="ss-msg" id="ssMsg"></div>
+    </div>
+  </div>
+</div>
 <section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-11-30</span><span class="n-tag">具身智能 · 国产机器人</span><h1 class="art-h1">中国人形机器人国产化率超 93%：优必选 Walker S3 减重 14.29%，单次作业 8 小时</h1><p class="art-lede">11月29日，优必选发布新一代工业人形机器人 Walker S3。官方给的一组数字很「工程化」：整机减重 14.29%、线束少 66%、螺丝少 50%、总装复杂度降 40%，供应链全链条国产化率超过 93%。对工厂来说，这些指标比「会走路」重要得多——它们决定这台机器人能不能批量造、修得快不快。</p></div></section>
 <section class="art-sec"><div class="wrap art-wrap"><div class="art-body"><h3 class="art-h2">一、这次升级，改的都是「量产指标」</h3><p>按优必选公开介绍，Walker S3 的升级集中在结构、装配与维护三个环节：</p><table class="art-table" style="margin-top:14px"><tr><th>项目</th><th>官方数据</th><th>说明</th></tr><tr><td>整机重量</td><td>59.3 kg（174 cm）</td><td>较上一代下降 14.29%</td></tr><tr><td>自由度</td><td>51 个</td><td>新髋关节结构，支持 2 m/s 拟人行走</td></tr><tr><td>续航</td><td>单次作业最长 8 小时</td><td>官方口径，实际取决于负载与工况</td></tr><tr><td>装配</td><td>线束 -66%、螺丝 -50%</td><td>航空级轻量化材料，核心零部件精简</td></tr><tr><td>维护</td><td>故障修复时间 -76%</td><td>模块化快拆，手臂与末端可快速拆换</td></tr><tr><td>国产化</td><td>供应链全链条超 93%</td><td>按车规级零部件标准设计，总装复杂度 -40%</td></tr></table><p>另外两个数字值得单独提：部署效率提升 38%（官方称「开箱即开工」），自研拟人灵巧手的运动精度提升 22%。感知方案上，官方称其搭载「全球首个工业人形机器人纯视觉空间智能方案」——这类「首个」属厂商表述，具体能力仍需现场验证。</p><h3 class="art-h2">二、为什么「国产化率 93%」是个关键数</h3><p>人形机器人过去两年最贵、最难交付的不是算法，是关节模组、灵巧手、减速器与线束这些零部件。国产化率 93% 意味着绝大多数零件可以在国内采购与替换，对采购方的直接影响有三条：</p><ul class="art-tl"><li><b>交付周期可控</b>：不依赖跨境物流的零部件，备件与维修响应更快，这对连续生产的工厂是硬指标。</li><li><b>成本有下降空间</b>：零部件本地化是价格下行的前提，行业普遍预期整机价格会随规模下探。</li><li><b>适配国产产线</b>：车规级零部件标准与国产供应链对齐后，机器人才有机会进入汽车、3C 这类节拍严格的产线。</li></ul><p>资本市场反应也直接：11 月 30 日港股早盘，优必选一度涨超 10%，成交明显放大。</p><h3 class="art-h2">三、工厂该关注的不是「像人」，是「能不能验收」</h3><p>工业人形机器人的采购逻辑正在从「演示好看」转向「能不能算清账」。S3 给出的指标里，真正能进验收条款的是续航、故障修复时间、部署效率与备件国产化率；「自由度」「拟人行走」属于能力上限，不是交付承诺。</p><ul class="art-tl"><li><b>先定工位</b>：搬运、质检、上下料对精度与节拍的要求完全不同，同一台机器人在不同工位的可用性差别很大。</li><li><b>再定验收</b>：把 8 小时续航拆成「单班次实际有效作业时长」，把故障修复时间写进 SLA。</li><li><b>最后定扩展</b>：模块化快拆的价值在于后期换末端执行器，采购时要问清接口标准与适配成本。</li></ul></div><div class="kv-box"><h3>机悟视角</h3><p class="kv-sub">具身智能落地，先算三笔账</p><ul class="art-tl"><li>节拍账：单工位节拍能不能跟上产线，8 小时续航在真实负载下还剩多少。</li><li>维护账：故障修复时间、备件国产化率、本地服务网点，决定停机损失。</li><li>扩展账：末端执行器与接口是否标准化，换工位要不要重新集成。</li><li>数据账：视觉与运控数据是否留在厂内、能否对接到既有 MES，这决定后续能不能持续优化。</li></ul></div><p class="art-src">来源：太平洋科技《优必选发布新一代人形机器人Walker S3，单次作业最长可达8小时》（2026-11-30，整机59.3kg、减重14.29%、51自由度、2m/s、8小时、线束-66%、螺丝-50%、部署效率+38%、灵巧手精度+22%、故障修复-76%、总装复杂度-40%、国产化率超93%）；上海证券报《港股异动｜发布新一代人形机器人Walker S3 优必选一度涨超10%》（2026-11-30）。续航与效率数据为厂商口径。 本文仅转述公开报道，不评判任何企业与产品，不构成投资建议。</p></div></section>
 
@@ -296,7 +319,7 @@
   <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
   <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
 </nav>
-<script src="assets/site.js?v=7.1.5"></script>
+<script src="assets/site.js?v=7.1.6"></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
 </body>
 </html>

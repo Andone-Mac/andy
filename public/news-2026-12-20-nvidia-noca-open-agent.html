@@ -25,7 +25,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="机悟JAVIS">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="assets/site.css?v=7.2.10">
+<link rel="stylesheet" href="assets/site.css?v=7.2.11">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
 <meta property="og:title" content="英伟达把「AI 操控电脑」的安全层开源了：NOCA 五道控制放在模型之外，Apache 2.0 | 机悟·政企超脑 · 甲维思 JAVIS">
@@ -168,21 +168,44 @@
           <a href="about.html#brand">品牌与定位</a>
           <a href="about.html#founder">创始人出镜</a>
           <a href="about.html#compliance">资质与合规表述</a>
-        </div>
-      </div>
-      <div class="nav-item">
-        <a href="contact.html">联系我们<span class="caret">▾</span></a>
-        <div class="nav-sub">
-          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="contact.html">联系我们 · 留言表单</a>
           <a href="downloads.html">资料下载</a>
           <a href="privacy.html">隐私政策</a>
         </div>
       </div>
+      <button type="button" class="nav-search" id="navSearch" aria-label="站内搜索" aria-expanded="false" aria-controls="ss" title="搜索本站">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg><span>搜索</span>
+      </button>
     </nav>
     <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
     <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
   </div>
 </header>
+<!-- ============ 站内搜索（覆盖层） ============ -->
+<div class="ss" id="ss" aria-hidden="true">
+  <div class="ss-box" role="search">
+    <div class="ss-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg>
+      <input class="ss-inp" id="ssInp" type="search" placeholder="搜索行业动态、产品与服务、案例、关于我们…" autocomplete="off" spellcheck="false" aria-label="站内搜索">
+      <button type="button" class="ss-x" id="ssClose" aria-label="关闭搜索">×</button>
+    </div>
+    <div class="ss-body">
+      <div class="ss-chips" id="ssChips">
+        <b>试试这些关键词</b>
+          <button type="button" class="ss-chip" data-q="本地部署">本地部署</button>
+          <button type="button" class="ss-chip" data-q="模型微调">模型微调</button>
+          <button type="button" class="ss-chip" data-q="昇腾">昇腾</button>
+          <button type="button" class="ss-chip" data-q="DeepSeek">DeepSeek</button>
+          <button type="button" class="ss-chip" data-q="RTX 5080">RTX 5080</button>
+          <button type="button" class="ss-chip" data-q="真实案例">真实案例</button>
+          <button type="button" class="ss-chip" data-q="价格">价格</button>
+          <button type="button" class="ss-chip" data-q="数据安全">数据安全</button>
+      </div>
+      <div class="ss-list" id="ssList"></div>
+      <div class="ss-msg" id="ssMsg"></div>
+    </div>
+  </div>
+</div>
 <section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-12-20</span><span class="n-tag">智能体 · 桌面自动化</span><h1 class="art-h1">英伟达把「AI 操控电脑」的安全层开源了：NOCA 五道控制放在模型之外，Apache 2.0</h1><p class="art-lede">12 月 16 日，英伟达把 <b>NVIDIA-Labs Open Computer Agent（NOCA）</b>以 Apache 2.0 许可放上 GitHub（v0.0.1），12 月 18 日官方研究博客发布《Five Controls That Help Keep Computer-Use Agents Within Scope》，12 月 20 日（北京时间）NVIDIA AI 账号正式官宣——一个让 AI 像人一样操作桌面、浏览器和终端的研究框架，连白皮书（55 页）带文档一起公开。它回答的问题很实际：当智能体拿着用户的权限、读着任何网页可能夹带的恶意指令时，<b>怎么保证它不越权？英伟达的答案是不靠模型自觉，靠模型之外的五道确定性控制</b>。</p></div></section><section class="art-sec"><div class="wrap art-wrap"><div class="art-body"><h3 class="art-h2">一、核心设计：模型只提案，运行时管授权</h3><p>NOCA 把「提议」与「权限」切开：模型提出计划、动作和完成判断；任务运行时（task runtime）在模型之外决定哪些提案生效、维护任务状态、判定任务何时算完成。官网对场景的定义也值得抄下来——智能体走图形界面而非 API，意味着它能操作<b>没有任何开放接口的存量软件：老桌面应用、内部系统、政务门户、供应商网站</b>，不需要定制集成。</p><table class="art-table" style="margin-top:14px"><tr><th>五道控制（官方博客）</th><th>解决什么</th></tr><tr><td>把权限限制到任务所需的最小范围</td><td>防止一次任务顺手拿到全部凭证</td></tr><tr><td>动作执行前校验界面是否变化</td><td>防界面被诱导后「指哪不打哪」</td></tr><tr><td>防止结果不确定的动作被执行两次</td><td>重复提交、重复转账类事故</td></tr><tr><td>人工审批绑定到具体一次调用</td><td>批了 A 不等于批了 B</td></tr><tr><td>「任务完成」必须可追溯到运行证据</td><td>防智能体自说自话宣告成功</td></tr></table><h3 class="art-h2">二、三个域的部署结构：沙箱里没有钥匙</h3><ul class="art-tl"><li>部署分 <b>Host / OpenShell 沙箱 / Target 目标机</b>三个域，各自只持有本域凭证：模型提供方密钥、工具凭证、SSH 登录全部留在主机侧——<b>沙箱里的智能体拿不到钥匙本身</b>，只被按需放行单次请求。</li><li>目标机侧的桌面、浏览器、终端三个控制器各暴露一个需要认证的 HTTPS API（默认端口 8000/8001/8002），执行动作前先对照目标机当前状态。</li><li>官方文档给出一次实验的并行样例：8 台虚拟机、8 个沙箱、8 个任务同时跑，全部由一个终端编排；支持自家 native 模式，也兼容把 OpenAI Codex 放进任务运行器执行。</li><li>定位要读准：README 写明这是<b>面向研究者的实验工具包</b>（experimental toolkit），不是开箱即产的产品——v0.0.1、arXiv「coming soon」，工程化程度以复现实验为尺度。</li></ul><h3 class="art-h2">三、政企上智能体前，这份「参考架构」怎么用</h3><p>国内做 RPA 与智能体运维的团队大多卡在同一个问题上：让 AI 动手操作生产系统，出事谁兜底？NOCA 没有给模型答案，给了<b>结构答案</b>——把「不能信任模型自我约束」当作设计前提，用模型外部的确定性代码收口。这套三域分离 + 五道控制的骨架与具体模型无关，换成任何国产开源模型同样成立，恰好是私有化部署场景可以直接借鉴的蓝本：审计要留证据链、审批要绑定单次调用、危险动作要防重放，每一条都能落到验收清单上。</p></div><div class="kv-box"><h3>机悟视角</h3><p class="kv-sub">智能体进生产的瓶颈从来不是「能不能操作」，而是「越界了怎么办」——英伟达把答案开源了。</p><ul class="art-tl"><li><b>把五道控制抄成自家验收清单</b>：最小权限、执行前校验、防重放、审批绑定、证据化完成——给任何电脑操作类智能体上生产前逐条打勾。</li><li><b>凭证与沙箱分离是架构问题，不是配置问题</b>：如果智能体运行环境里能直接翻出密钥和 SSH 口令，说明分层从根上就不对。</li><li><b>存量系统免集成接入是真实需求</b>：政务门户、供应商网站这类没有 API 的老界面，正是 computer-use 智能体的第一落点——但先只在隔离目标机上跑。</li><li><b>开源框架≠开源模型</b>：NOCA 管的是执行边界，模型仍可自选；政企做本地化时，控制层开源反而让「换模型」变成低风险动作。</li></ul></div>
 <p class="art-src">来源：NVIDIA 官方研究博客（12-18）、GitHub NVIDIA/NOCA（Apache-2.0，含 v0.0.1 发布记录与白皮书）、NVIDIA NOCA 文档站、AREX 整理（12-20）。本文仅转述公开报道，不评判任何企业与产品，不构成投资建议。</p></div></section>
 
@@ -294,7 +317,7 @@
   <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
   <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
 </nav>
-<script src="assets/site.js?v=7.1.5"></script>
+<script src="assets/site.js?v=7.1.6"></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
 </body>
 </html>

@@ -25,7 +25,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="机悟JAVIS">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="assets/site.css?v=7.2.10">
+<link rel="stylesheet" href="assets/site.css?v=7.2.11">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
 <meta property="og:title" content="中国国产视频模型把秒价摆上明面：字节 Seedance 2.6 开放 API，720p 每秒约 1.51 元、4K 约 6.03 元 | 机悟·政企超脑 · 甲维思 JAVIS">
@@ -168,21 +168,44 @@
           <a href="about.html#brand">品牌与定位</a>
           <a href="about.html#founder">创始人出镜</a>
           <a href="about.html#compliance">资质与合规表述</a>
-        </div>
-      </div>
-      <div class="nav-item">
-        <a href="contact.html">联系我们<span class="caret">▾</span></a>
-        <div class="nav-sub">
-          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="contact.html">联系我们 · 留言表单</a>
           <a href="downloads.html">资料下载</a>
           <a href="privacy.html">隐私政策</a>
         </div>
       </div>
+      <button type="button" class="nav-search" id="navSearch" aria-label="站内搜索" aria-expanded="false" aria-controls="ss" title="搜索本站">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg><span>搜索</span>
+      </button>
     </nav>
     <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
     <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
   </div>
 </header>
+<!-- ============ 站内搜索（覆盖层） ============ -->
+<div class="ss" id="ss" aria-hidden="true">
+  <div class="ss-box" role="search">
+    <div class="ss-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg>
+      <input class="ss-inp" id="ssInp" type="search" placeholder="搜索行业动态、产品与服务、案例、关于我们…" autocomplete="off" spellcheck="false" aria-label="站内搜索">
+      <button type="button" class="ss-x" id="ssClose" aria-label="关闭搜索">×</button>
+    </div>
+    <div class="ss-body">
+      <div class="ss-chips" id="ssChips">
+        <b>试试这些关键词</b>
+          <button type="button" class="ss-chip" data-q="本地部署">本地部署</button>
+          <button type="button" class="ss-chip" data-q="模型微调">模型微调</button>
+          <button type="button" class="ss-chip" data-q="昇腾">昇腾</button>
+          <button type="button" class="ss-chip" data-q="DeepSeek">DeepSeek</button>
+          <button type="button" class="ss-chip" data-q="RTX 5080">RTX 5080</button>
+          <button type="button" class="ss-chip" data-q="真实案例">真实案例</button>
+          <button type="button" class="ss-chip" data-q="价格">价格</button>
+          <button type="button" class="ss-chip" data-q="数据安全">数据安全</button>
+      </div>
+      <div class="ss-list" id="ssList"></div>
+      <div class="ss-msg" id="ssMsg"></div>
+    </div>
+  </div>
+</div>
 <section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-12-19</span><span class="n-tag">国产模型 · 算力定价</span><h1 class="art-h1">中国国产视频模型把秒价摆上明面：字节 Seedance 2.6 开放 API，720p 每秒约 1.51 元、4K 约 6.03 元</h1><p class="art-lede">12 月 16 日，字节跳动在火山引擎 FORCE 原动力大会（上海）发布视频生成模型 Seedance 2.6；本周火山方舟挂出完整价目表：「元/个」的视频单价（720p 7.56 元、1080p 18.71 元、4K 30.13 元，均为 5 秒 16:9 口径）与「元/百万 token」的推理单价（720p 输入不含视频 70 元）同页并列。按官方示例折算，720p 每秒约 1.51 元——视频生成第一次有了像大语言模型一样的逐秒账。</p></div></section>
 <section class="art-sec"><div class="wrap art-wrap"><div class="art-body"><h3 class="art-h2">一、一张表看两套账</h3><table class="art-table" style="margin-top:14px"><tr><th>分辨率档</th><th>视频单价<br>（5 秒，元/个）</th><th>折每秒<br>（元）</th><th>每百万 token 价<br>（输入不含视频，元）</th></tr><tr><td>720p</td><td>7.56</td><td>约 1.51</td><td>70（含视频输入 42）</td></tr><tr><td>1080p</td><td>18.71</td><td>约 3.74</td><td>约 77（本刊回推）</td></tr><tr><td>4K</td><td>30.13</td><td>约 6.03</td><td>约 31（本刊回推）</td></tr></table><ul class="art-tl"><li>视频单价与 720p 的每百万 token 价均为火山方舟定价页直接挂出的数字（12 月 19 日查）；1080p、4K 的 token 价是按官方「token =（输入时长+输出时长）× 宽 × 高 × 帧率 ÷ 1024」口径从视频单价回推所得，为本刊计算，与社区流传口径一致。</li><li>以 720p 回验公式：5 秒 16:9 约 10.8 万 token × 70 元/百万 = 7.56 元/个，与官方单价逐分吻合（本刊计算）。</li><li>据 ChainCatcher、KuCoin 报道，本代标准版价格与上一代 Seedance 2.5 持平；国际版经 BytePlus 提供，命名 Dreamina-Seedance-2.6，已公开可用。</li></ul><h3 class="art-h2">二、反直觉的价格表：4K 每件贵 4 倍，每百万 token 反而更便宜</h3><p>视频模型的 token 消耗与像素数成正比：4K 的像素是 720p 的 9 倍，1080p 是 2.25 倍。所以 4K 的每百万 token 价（约 31 元，本刊回推）反而不到 720p（70 元）的一半，但折算到「每秒成片」，4K（6.03 元）仍是 720p（1.51 元）的约 4 倍——30.13 ÷ 7.56 = 3.99（本刊计算）。对使用者的含义很直接：<b>跨分辨率比价，只有统一换成「每秒成片多少钱」才是同一口径</b>；拿「元/百万 token」横比分辨率，结论会整个反过来。</p><h3 class="art-h2">三、标准版与 Flash 版：两条产品线</h3><ul class="art-tl"><li>据报道，标准版最高支持 4K，Flash 版最高 1080p、成本较标准版低近四成，面向批量出片、分镜与缩略图这类吞吐型场景（KuCoin、新浪报道口径）。</li><li>单条视频时长覆盖 4 到 30 秒量级，文生视频、首尾帧、视频编辑与延长共用同一 API 入口（以火山方舟模型列表页为准，本刊 12 月 19 日观察）。</li><li>豆包视频生成走的是「同一模型、双栈供给」：国内经火山方舟，海外经 BytePlus——对出海内容团队，这是少数国内外同代同价的选项之一。</li></ul></div><div class="kv-box"><h3>机悟视角</h3><p class="kv-sub">秒价明码——这是内容、电商、营销类客户可以直接拿去和财务对账的一篇。</p><ul class="art-tl"><li><b>按秒定价让「视频内容生产线」第一次可以预算化</b>：100 条 720p、5 秒素材约 756 元（本刊计算），批量 A/B 素材的投入产出在纸面上就成立，不用再等供应商报价单。</li><li><b>秒价是横向比价的新通用单位</b>：与图像生成对照，本站已写过腾讯混元图像 2K 单张 0.2 元的挂牌价——图像、视频都进入「每件多少钱」时代，选型表可以合并成一张账。</li><li><b>素材上云先分级</b>：含品牌未发布产品、真人肖像、内部培训的素材传公有云视频模型，需要先过分类分级；这类内容优先评估私有化或指定区域部署，再谈价格。</li><li><b>12 月视频模型密集上新、报价一路下探</b>：签年度框架合同记得留降价与档位调整条款；选型看编辑、延长、首尾帧的生态完整度，不只看单条生成质量。</li></ul></div>
 <p class="art-src">来源：火山方舟模型价格页与模型列表（12-19 查询）、FORCE 原动力大会发布报道（什么值得买、次世代模型库，12-16）、ChainCatcher、KuCoin 快讯、新浪科技。本文仅转述公开报道，不评判任何企业与产品，不构成投资建议。</p></div></section>
@@ -295,7 +318,7 @@
   <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
   <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
 </nav>
-<script src="assets/site.js?v=7.1.5"></script>
+<script src="assets/site.js?v=7.1.6"></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
 </body>
 </html>

@@ -25,7 +25,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="机悟JAVIS">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="assets/site.css?v=7.2.10">
+<link rel="stylesheet" href="assets/site.css?v=7.2.11">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
 <meta property="og:title" content="中国国产算力再得替代窗口：英伟达被曝暂停四款「合规」芯片对华出货，超 350 亿美元订单生变 | 机悟·政企超脑 · 甲维思 JAVIS">
@@ -168,21 +168,44 @@
           <a href="about.html#brand">品牌与定位</a>
           <a href="about.html#founder">创始人出镜</a>
           <a href="about.html#compliance">资质与合规表述</a>
-        </div>
-      </div>
-      <div class="nav-item">
-        <a href="contact.html">联系我们<span class="caret">▾</span></a>
-        <div class="nav-sub">
-          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="contact.html">联系我们 · 留言表单</a>
           <a href="downloads.html">资料下载</a>
           <a href="privacy.html">隐私政策</a>
         </div>
       </div>
+      <button type="button" class="nav-search" id="navSearch" aria-label="站内搜索" aria-expanded="false" aria-controls="ss" title="搜索本站">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg><span>搜索</span>
+      </button>
     </nav>
     <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
     <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
   </div>
 </header>
+<!-- ============ 站内搜索（覆盖层） ============ -->
+<div class="ss" id="ss" aria-hidden="true">
+  <div class="ss-box" role="search">
+    <div class="ss-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg>
+      <input class="ss-inp" id="ssInp" type="search" placeholder="搜索行业动态、产品与服务、案例、关于我们…" autocomplete="off" spellcheck="false" aria-label="站内搜索">
+      <button type="button" class="ss-x" id="ssClose" aria-label="关闭搜索">×</button>
+    </div>
+    <div class="ss-body">
+      <div class="ss-chips" id="ssChips">
+        <b>试试这些关键词</b>
+          <button type="button" class="ss-chip" data-q="本地部署">本地部署</button>
+          <button type="button" class="ss-chip" data-q="模型微调">模型微调</button>
+          <button type="button" class="ss-chip" data-q="昇腾">昇腾</button>
+          <button type="button" class="ss-chip" data-q="DeepSeek">DeepSeek</button>
+          <button type="button" class="ss-chip" data-q="RTX 5080">RTX 5080</button>
+          <button type="button" class="ss-chip" data-q="真实案例">真实案例</button>
+          <button type="button" class="ss-chip" data-q="价格">价格</button>
+          <button type="button" class="ss-chip" data-q="数据安全">数据安全</button>
+      </div>
+      <div class="ss-list" id="ssList"></div>
+      <div class="ss-msg" id="ssMsg"></div>
+    </div>
+  </div>
+</div>
 <section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-12-16</span><span class="n-tag">算力供应 · 出口管制</span><h1 class="art-h1">中国国产算力再得替代窗口：英伟达被曝暂停四款「合规」芯片对华出货，超 350 亿美元订单生变</h1><p class="art-lede">「符合美国出口管制」曾经是中国客户下单英伟达芯片时的安全线。12 月 15 日，路透社援引两名知情人士报道，这条安全线本身失效了：英伟达通知中国客户，暂停出货 L20、RTX Pro 5000、RTX Pro 6000D 三款在售合规产品，并取消新开发的 RTX Pro 5500 原定本月的小批量出货。暂停原因与持续时间均未披露，英伟达官方截至发稿未回应。对正在编制 2027 年算力预算的团队来说，变量从「能不能买」变成了「合规的能不能按时到」。</p></div></section>
 <section class="art-sec"><div class="wrap art-wrap"><div class="art-body">
 <h3 class="art-h2">一、停的是哪四款，牵住多大的盘子</h3><table class="art-table" style="margin-top:14px"><tr><th>产品</th><th>定位</th><th>本次变化</th></tr><tr><td>L20</td><td>面向中国市场的数据中心推理卡</td><td>暂停对华交付（据报道）</td></tr><tr><td>RTX Pro 5000</td><td>专业工作站显卡</td><td>暂停对华交付（据报道）</td></tr><tr><td>RTX Pro 6000D</td><td>专业工作站显卡（中国特供版）</td><td>暂停对华交付（据报道）</td></tr><tr><td>RTX Pro 5500</td><td>新开发工作站卡，被互联网厂商当作扩算力的备选</td><td>原定 12 月小批量出货取消，后续商业交付时间存疑</td></tr></table><ul class="art-tl"><li>订单规模（路透 10 月 20 日独家报道口径）：字节跳动、阿里巴巴、腾讯已订购超过 300 万张 RTX Pro 5500，按每张约 11,400 美元计，潜在订单总金额超过 350 亿美元；算上其他中国客户，该卡在华订单总量超过 600 万张（约合 684 亿美元，本刊计算）。</li><li>供货早已紧张：英伟达此前告知客户及合作伙伴无法保证满足全部订单；一名知情人士称部分合作伙伴实际拿到的供货量可能仅为订购量的 5%–10%（以 300 万张计约 15 万–30 万张，本刊计算）；2027 年该卡全球产量可能不超过 300 万张。</li><li>产能排布是背景之一：自 2027 年起，英伟达预计把在台积电获得的大量产能优先分配给新一代 Rubin 数据中心平台，而非 RTX Pro 5500 等产品。</li><li>原时间表：12 月向客户提供早期样品、2027 年第一季度商业交付——如今 12 月这段已被砍掉。</li></ul><h3 class="art-h2">二、「合规特供」逐级收窄的完整台阶</h3><table class="art-table" style="margin-top:14px"><tr><th>时间</th><th>动作</th></tr><tr><td>2022 年</td><td>A100、H100 被禁对华，英伟达推出降规的 A800、H800 维持合规出货</td></tr><tr><td>2023 年 10 月</td><td>管制收紧，A800/H800 入限；随后推出 H20、L20 等中国市场产品</td></tr><tr><td>2025 年 4 月</td><td>H20 对华出口也需许可证，英伟达为此在 2026 财年第一季度计提 45 亿美元库存及采购承诺费用；8 月获批少量出货，相关收入仅约 6,000 万美元</td></tr><tr><td>2026 年 11 月 17 日</td><td>临时 CEO 科莱特·克雷斯在财报说明会明确：不再向中国出售 Hopper 系列（含曾获许可的 H200），且无计划为后继产品申请对华出口许可；获准的 H200 需先运美接受检查、缴 25% 关税，且未能转嫁成本</td></tr><tr><td>2026 年 12 月 15 日（本条）</td><td>连现行管制下允许销售的 L20/RTX Pro 系列也暂停交付——此次不是政府禁令，是英伟达自行通知（据报道，官方未确认）</td></tr></table><p>英伟达在 SEC 年报里写过一句重话：公司「实际上已被排除在中国数据中心计算市场之外」。10-Q 同时披露，2027 财年第三季度面向中国市场的数据中心 Hopper 产品收入 24 亿美元；2027 财年前三个季度又计提 4 亿美元 H200 相关库存及采购承诺费用。</p><h3 class="art-h2">三、华盛顿的手与中国的账</h3><ul class="art-tl"><li>12 月 14 日，美国两党四名参议员（民主党沃伦、安迪·金，共和党肯尼迪、班克斯）联名致函商务部长卢特尼克：要求立即撤销或暂停英伟达面向中国及马来西亚、泰国、越南、新加坡等东南亚中间商的 AI 芯片与服务器出口许可证，将 Megaspeed 相关实体列入实体清单，并在 12 月 17 日参议院银行委员会听证前书面回应。</li><li>议员们同时质疑商务部是否用足出口管制执行权限，盯上了「海外租算力」的漏洞；此前黄仁勋已向国会提交书面声明，提出对部分区域性云服务商保留 AI 计算系统所有权等模式调整。目前没有证据显示议员施压与本次停供存在直接因果。</li><li>但中国业务在账面上仍然重要：截至 2026 年 10 月 25 日的 2027 财年第三财季，英伟达来自总部位于中国内地及香港客户的营收 110.50 亿美元，同比增 271.7%，约占当季总营收 9.5%；前三个季度累计 234.80 亿美元，同比增 41.3%（按客户总部统计，含游戏显卡、网络设备、汽车芯片，不完全等同于交付中国境内的 AI 芯片收入）。</li></ul><h3 class="art-h2">四、对买方意味着什么</h3><p>过去几年，中国厂商的默认策略是「旗舰买不到就买降规合规卡」，把推理和中小规模训练压在 H20、L20、RTX Pro 这类产品上。本条新闻把这条退路的可靠性打了问号：不是政策不允许，而是供应商随时可能不卖。2027 年算力规划里，「合规≠必交付」需要写进风险项。国产这一侧，本站 12 月 15 日刚报道 DeepSeek 官宣昇腾 950DT 参与训练，本批同日另有天数智芯框架合入主线与海光深算四号官宣规格两篇——芯片、框架、模型厂商确认三块拼图正在同时补齐。能否真正接住需求，仍取决于产能、软件适配、集群效率与综合成本。</p></div><div class="kv-box"><h3>机悟视角</h3><p class="kv-sub">停供名单从「被禁的」扩大到「合规的」，采购评估的问法就要换：从「这款能不能买」变成「如果它也不发货，备份是谁」。</p><ul class="art-tl"><li><b>给采购单加一列「断供概率」</b>连现行规则允许销售的产品都出现暂停先例，2027 计划里单一供应商依赖的评估权重要上调，双供应商（国际+国产）并行的 PoC 值得提前做。</li><li><b>「先运美检查+25% 关税」改的是成本结构</b>即便个别型号恢复出货，10-Q 披露的这套流程与无法转嫁的成本意味着交付周期和价格都不回旧样，报价对比要把通关节奏算进去。</li><li><b>国产替代从口号进验收</b>昇腾进训练（本站 12-15）、RLinf 主线合入（本站本批）、深算四号出规格（本站本批）——评估国产卡别再只看参数表，让供应商跑你们自己的业务负载，看长稳与复现。</li><li><b>消息级别先存档</b>本条仍是匿名信源口径、官方未确认；建议持续跟踪英伟达后续回应与 12 月 17 日听证材料，出现官方口径前，商务谈判中不要把它当作已成事实引用。</li></ul></div>
@@ -296,7 +319,7 @@
   <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
   <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
 </nav>
-<script src="assets/site.js?v=7.1.5"></script>
+<script src="assets/site.js?v=7.1.6"></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
 </body>
 </html>

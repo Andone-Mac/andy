@@ -25,7 +25,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="机悟JAVIS">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="assets/site.css?v=7.2.10">
+<link rel="stylesheet" href="assets/site.css?v=7.2.11">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
 <meta property="og:title" content="中国AI规则密集落地：科技部给智能机器人研发划红线，全国首部地级市AI法规今天施行 | 机悟·政企超脑 · 甲维思 JAVIS">
@@ -168,21 +168,44 @@
           <a href="about.html#brand">品牌与定位</a>
           <a href="about.html#founder">创始人出镜</a>
           <a href="about.html#compliance">资质与合规表述</a>
-        </div>
-      </div>
-      <div class="nav-item">
-        <a href="contact.html">联系我们<span class="caret">▾</span></a>
-        <div class="nav-sub">
-          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="contact.html">联系我们 · 留言表单</a>
           <a href="downloads.html">资料下载</a>
           <a href="privacy.html">隐私政策</a>
         </div>
       </div>
+      <button type="button" class="nav-search" id="navSearch" aria-label="站内搜索" aria-expanded="false" aria-controls="ss" title="搜索本站">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg><span>搜索</span>
+      </button>
     </nav>
     <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
     <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
   </div>
 </header>
+<!-- ============ 站内搜索（覆盖层） ============ -->
+<div class="ss" id="ss" aria-hidden="true">
+  <div class="ss-box" role="search">
+    <div class="ss-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg>
+      <input class="ss-inp" id="ssInp" type="search" placeholder="搜索行业动态、产品与服务、案例、关于我们…" autocomplete="off" spellcheck="false" aria-label="站内搜索">
+      <button type="button" class="ss-x" id="ssClose" aria-label="关闭搜索">×</button>
+    </div>
+    <div class="ss-body">
+      <div class="ss-chips" id="ssChips">
+        <b>试试这些关键词</b>
+          <button type="button" class="ss-chip" data-q="本地部署">本地部署</button>
+          <button type="button" class="ss-chip" data-q="模型微调">模型微调</button>
+          <button type="button" class="ss-chip" data-q="昇腾">昇腾</button>
+          <button type="button" class="ss-chip" data-q="DeepSeek">DeepSeek</button>
+          <button type="button" class="ss-chip" data-q="RTX 5080">RTX 5080</button>
+          <button type="button" class="ss-chip" data-q="真实案例">真实案例</button>
+          <button type="button" class="ss-chip" data-q="价格">价格</button>
+          <button type="button" class="ss-chip" data-q="数据安全">数据安全</button>
+      </div>
+      <div class="ss-list" id="ssList"></div>
+      <div class="ss-msg" id="ssMsg"></div>
+    </div>
+  </div>
+</div>
 <section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-12-01</span><span class="n-tag">监管合规 · 具身智能</span><h1 class="art-h1">中国AI规则密集落地：科技部给智能机器人研发划红线，全国首部地级市AI法规今天施行</h1><p class="art-lede">11月30日17时，科技部官网发布《智能机器人研发伦理指引》（国家科技伦理委员会人工智能伦理分委员会编制，下称指引）；同一周，《苏州市人工智能产业发展和应用促进条例》于12月1日正式施行，成为全国首部地级市人工智能专项地方性法规。指引文件原文要求智能机器人「始终处于人类有效监督、授权与可中止控制之下」，并首次把合成数据的标注义务写进官方伦理文件；苏州条例则把人工智能芯片、智能软件、具身智能机器人列为产业发展重点。</p></div></section>
 <section class="art-sec"><div class="wrap art-wrap"><div class="art-body"><h3 class="art-h2">一、指引立了什么：五项原则、两条硬约束</h3><p>按科技部官网发布的指引原文，这份文件「供相关科研机构和科研人员参考使用」——属参考性指引而非强制性标准，但条文颗粒度很细：首次官方界定智能机器人、具身智能、人—机器人交互三个术语，并明确「自主程度应作为风险分级和人类监督强度的重要依据」。五项基本原则为：以人为本、增进福祉；安全可控、人类监督；隐私保护、最小必要；公平公正、普惠包容；责任担当、失责可溯。</p><ul class="art-tl"><li><b>身份标识</b>：智能机器人应设置易于识别的身份标识，以显著方式表明机器人身份，不得隐瞒非人类属性或刻意模仿人类身份导致误认。</li><li><b>人类主导</b>：系统应始终处于人类有效监督、授权与可中止控制之下，建立人工干预与控制权切换机制，支持必要时暂停、调整或终止。</li><li><b>情感陪伴红线</b>：面向儿童、老年人、残疾人等脆弱群体应开展专项风险评估与保护性设计；涉及情感交互、长期陪伴的，须评估情感依恋与退出困难风险、设置交互退出与关系终止机制，且「不得以延长使用时长或增强情感依恋作为优化目标」。</li><li><b>重大变更须重评</b>：具备持续学习、行为策略自适应等高自主特征的研发，要设专门人类监督机制、明确人工确认节点；发生重大技术更新、功能扩展、自主能力提升或应用场景变化的，应重新开展风险评估，必要时重新进行伦理审查，并留存记录。</li></ul><h3 class="art-h2">二、对数据工作最实的一条：合成数据必须标源头</h3><p>指引「知情同意与数据合规」条款的原文要求是：建立覆盖数据全流程的安全管理机制，明确数据接触与共享的权限；「使用合成数据的，应标注其合成属性，披露生成过程、适用条件及局限，不得混同真实数据或规避审查」；同时加强生物识别、行迹轨迹类敏感个人信息的保护，防范过度采集。结合「责任明晰与追溯问责」对联合研发、技术外包、第三方集成划清各参与方责任的要求，这份文件约束的不再是抽象伦理，而是数据岗位的日常动作。</p><ul class="art-tl"><li>对机器人数据采集、标注与仿真管线：来源标识、加工链路留痕、批次可回溯，从工程习惯升格为书面合规要求。</li><li>指引文末列出的参考依据包括《个人信息保护法》《数据安全法》与GB/T 47245—2026《机器人智能控制系统总体架构》。</li><li>央视网、新华网、中新社11月30日至12月1日均作了报道，多源口径一致。</li></ul><h3 class="art-h2">三、苏州条例：地级市「小切口」立法开张</h3><p>据中新网11月30日报道，《苏州市人工智能产业发展和应用促进条例》12月1日起施行——它是继上海、深圳之后国内第三部AI专项地方性法规，也是首部出自地级市的。条例由苏州市人大常委会9月1日通过、江苏省人大常委会9月30日批准，10月16日以第36号公告公布，全文已收录进国家法律法规数据库。</p><ul class="art-tl"><li><b>产业章单列</b>：条例专设「产业发展」一章，把人工智能芯片、智能软件、具身智能机器人列为重点方向；条文同时细化十五个方面应用推广措施。</li><li><b>安全治理成章</b>：设「安全治理」专章，明确网信部门统筹人工智能安全治理与监督管理、科技部门负责前沿基础研究与关键核心技术攻关。</li><li><b>产业底盘</b>：报道口径显示，苏州已集聚人工智能相关企业超3100家。</li></ul><h3 class="art-h2">四、为什么是这一周</h3><p>把时间线并排看：国家数据局上周就AI「用数规则」公开征求意见（本站前几日已有报道），科技部11月30日发指引，苏州条例12月1日施行——规则面正从「模型训练与数据」向「机器人走进物理世界」「城市级产业促进」两头延伸。对AI供应商，一个清晰信号正在成形：可监督、可审计、可追溯的数据与系统架构，会越来越多地出现在政企项目的招标与验收条款里。</p></div><div class="kv-box"><h3>机悟视角</h3><p class="kv-sub">做机器人与AI运营项目的企业，这份自查清单可以直接抄</p><ul class="art-tl"><li>面向儿童、老人、患者场景的产品：对照指引把「可退出、可终止、不以情感依恋为目标」做一遍自查——今天是参考指引，明天可能就是验收材料。</li><li>数据侧先做一件成本最低的事：给合成数据加来源标注与适用条件说明，管线里留痕，避免与真实数据混同。</li><li>政企投标材料里，把「人工干预节点、可中止控制、审计留痕」写成架构特性，而不是合规承诺。</li><li>关注地方立法扩散：地级市专项立法已有首例，多城市布局的AI项目宜把地方条例差异列入实施前检查。</li></ul></div><p class="art-src">来源：科技部官网《智能机器人研发伦理指引》发布公告及指引PDF原文（www.most.gov.cn，2026-11-30）；央视网、新华网、中新社、科技日报11月30日—12月1日报道；《苏州市人工智能产业发展和应用促进条例》全文（国家法律法规数据库）；中新网11月30日苏州条例新闻发布会报道。本文仅转述公开报道，不评判任何企业与产品，不构成投资建议。</p></div></section>
 
@@ -296,7 +319,7 @@
   <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
   <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
 </nav>
-<script src="assets/site.js?v=7.1.5"></script>
+<script src="assets/site.js?v=7.1.6"></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
 </body>
 </html>

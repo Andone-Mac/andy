@@ -25,7 +25,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="机悟JAVIS">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="assets/site.css?v=7.2.10">
+<link rel="stylesheet" href="assets/site.css?v=7.2.11">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
 <meta property="og:title" content="中国 Qwen4-35B-A3B 实测：同卡同量化跑平 Qwen3.8-27B，真差在速度与上下文取舍 | 机悟·政企超脑 · 甲维思 JAVIS">
@@ -168,21 +168,44 @@
           <a href="about.html#brand">品牌与定位</a>
           <a href="about.html#founder">创始人出镜</a>
           <a href="about.html#compliance">资质与合规表述</a>
-        </div>
-      </div>
-      <div class="nav-item">
-        <a href="contact.html">联系我们<span class="caret">▾</span></a>
-        <div class="nav-sub">
-          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="contact.html">联系我们 · 留言表单</a>
           <a href="downloads.html">资料下载</a>
           <a href="privacy.html">隐私政策</a>
         </div>
       </div>
+      <button type="button" class="nav-search" id="navSearch" aria-label="站内搜索" aria-expanded="false" aria-controls="ss" title="搜索本站">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg><span>搜索</span>
+      </button>
     </nav>
     <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
     <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
   </div>
 </header>
+<!-- ============ 站内搜索（覆盖层） ============ -->
+<div class="ss" id="ss" aria-hidden="true">
+  <div class="ss-box" role="search">
+    <div class="ss-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg>
+      <input class="ss-inp" id="ssInp" type="search" placeholder="搜索行业动态、产品与服务、案例、关于我们…" autocomplete="off" spellcheck="false" aria-label="站内搜索">
+      <button type="button" class="ss-x" id="ssClose" aria-label="关闭搜索">×</button>
+    </div>
+    <div class="ss-body">
+      <div class="ss-chips" id="ssChips">
+        <b>试试这些关键词</b>
+          <button type="button" class="ss-chip" data-q="本地部署">本地部署</button>
+          <button type="button" class="ss-chip" data-q="模型微调">模型微调</button>
+          <button type="button" class="ss-chip" data-q="昇腾">昇腾</button>
+          <button type="button" class="ss-chip" data-q="DeepSeek">DeepSeek</button>
+          <button type="button" class="ss-chip" data-q="RTX 5080">RTX 5080</button>
+          <button type="button" class="ss-chip" data-q="真实案例">真实案例</button>
+          <button type="button" class="ss-chip" data-q="价格">价格</button>
+          <button type="button" class="ss-chip" data-q="数据安全">数据安全</button>
+      </div>
+      <div class="ss-list" id="ssList"></div>
+      <div class="ss-msg" id="ssMsg"></div>
+    </div>
+  </div>
+</div>
 <section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-12-05</span><span class="n-tag">本地部署 · 实测对比</span><h1 class="art-h1">中国 Qwen4-35B-A3B 实测：同卡同量化跑平 Qwen3.8-27B，真差在速度与上下文取舍</h1><p class="art-lede">12 月 4 日阿里开源 Qwen4-35B-A3B，Apache 2.0、原生多模态、百万上下文。官方基准声称在 DeepSWE、Terminal-Bench、HealthBench 等长程 agent 任务上大幅领先 27B 级模型。我们把它和 Qwen3.8-27B 放到同一张 RX 7900 XTX 24GB 卡上、同用 4bit 量化、同引擎跑了一遍：9 项能力测试全部无显著差异（p＞0.27），端到端「读代码改 bug」Qwen4 却快 3.4 倍；代价是默认上下文只能开到 65K，想跑 180K 得关视觉、量化 KV。结论直白：单轮任务别看参数量，要快选 Qwen4、要长选 Qwen3.8，24GB 卡上两者互斥、不能并存。</p></div></section>
 <section class="art-sec"><div class="wrap art-wrap"><div class="art-body"><h3 class="art-h2">一、架构差异决定了显存账本</h3><p>两个模型在 24GB 卡上都把显存吃到 22 GiB 级，但内部结构完全不同：</p><table class="art-table" style="margin-top:14px"><tr><th>维度</th><th>Qwen4-35B-A3B</th><th>Qwen3.8-27B</th></tr><tr><td>架构</td><td>MoE，35B 总参、约 3.8B 激活；另含 20.5B n-gram 表（engram）</td><td>稠密 27B</td></tr><tr><td>量化档位</td><td>UD-IQ4_XS（主体 19.11 GiB）</td><td>UD-Q4_K_XL（主体 21.8 GiB）</td></tr><tr><td>显存占用（含视觉投影器）</td><td>21.9–22.1 GiB</td><td>22.3 GiB</td></tr><tr><td>上下文上限（本机 24GB）</td><td>65,536（默认） / 184,320（关视觉+KV q8_0）</td><td>161,792</td></tr><tr><td>冷启动</td><td>首次约 250 秒，预热后 50 秒</td><td>30–60 秒</td></tr><tr><td>特殊处理</td><td>engram 表 11.5 GB 常驻系统内存</td><td>MTP 投机解码可用</td></tr></table><ul class="art-tl"><li><b>Qwen4 的 n-gram 表</b>（第 2 层 1000 万条 bigram/trigram，20.5B 参数）每个 token 只读 16 行，带宽极低，所以官方建议把它留在系统内存、按需读。本机实测这 11.5 GB 放内存后，显存才腾出空间给更长的上下文。</li><li><b>Qwen3.8 是纯稠密</b>，没有外挂表，上下文直接受限于 KV 缓存大小，但在 24GB 卡上反而能开到 161K。</li><li><b>两者互斥</b>：同一时刻只能跑一个，切换需完整重载（冷启 40–250 秒）。</li></ul><h3 class="art-h2">二、速度：Qwen4 解码快 15%，端到端快 3.4 倍</h3><table class="art-table" style="margin-top:14px"><tr><th>提示长度</th><th>Qwen4 Prefill (t/s)</th><th>Qwen4 Decode (t/s)</th><th>Qwen3.8 Prefill</th><th>Qwen3.8 Decode</th></tr><tr><td>2K</td><td>930</td><td>55.6</td><td>—</td><td>48.3</td></tr><tr><td>8K</td><td>1,296</td><td>56.5</td><td>—</td><td>—</td></tr><tr><td>32K</td><td>982</td><td>49.0</td><td>608</td><td>—</td></tr></table><ul class="art-tl"><li><b>短提示（&lt;1K）decode 中位 **54.9 t/s**（5 次采样）。</b></li><li><b>同语料、同采样、同引擎</b>（llama.cpp HIP、Flash-Attention、温度 0）。</li><li><b>端到端「读代码改 bug」3 道题</b>：Qwen4 共 70 秒、Qwen3.8 共 241 秒。同等正确率下 Qwen4 快 3.4 倍。官方基准里的 DeepSWE 61.8 vs 42.2、Terminal-Bench 21.2 vs 5.6 是长程 agent / 仓库级场景，本机以 3 道小型 SWE 任务测试，**未能复现该量级差异**，但 Qwen4 确实快得多。</li><li><b>工具调用格式更稳</b>：JSON schema 严格校验 3 题，Qwen4 3/3、Qwen3.8 2/3。</li></ul><h3 class="art-h2">三、能力：9 项单测全部无显著差异（p＞0.27）</h3><table class="art-table" style="margin-top:14px"><tr><th>测试项</th><th>规模</th><th>Qwen4-35B-A3B</th><th>Qwen3.8-27B</th><th>结论</th></tr><tr><td>MMLU-Pro</td><td>196 题 / 12 学科</td><td><b>68.9%</b></td><td>66.3%</td><td>差 2.6 pt，p=0.59</td></tr><tr><td>MATH-500</td><td>30 题，难度 1–5 分层</td><td>86.7%</td><td><b>90.0%</b></td><td>差 3.3 pt，p=0.69</td></tr><tr><td>逻辑推理（程序生成）</td><td>12 题</td><td>12/12</td><td>12/12</td><td>打平（题目饱和）</td></tr><tr><td>IFEval 指令遵循</td><td>20 条硬约束</td><td>85%</td><td><b>95%</b></td><td>差 10 pt，p=0.29</td></tr><tr><td>NIAH 32K 检索</td><td>3 深度</td><td>3/3</td><td>3/3</td><td>打平</td></tr><tr><td>NIAH 96K 检索</td><td>3 深度</td><td>不可运行</td><td>3/3</td><td>Qwen3.8 独占</td></tr><tr><td>编程（执行验证）</td><td>6 题</td><td>5/6</td><td>5/6</td><td>打平，错题不同</td></tr><tr><td>工具调用 JSON</td><td>3 题</td><td><b>3/3</b></td><td>2/3</td><td>差 1 题，p=0.27</td></tr><tr><td>SWE-lite 读码改 bug</td><td>3 题</td><td>3/3</td><td>3/3</td><td>打平</td></tr></table><ul class="art-tl"><li><b>所有 p 值 ＞ 0.27</b>：在本测试规模（30–196 题/项）下，两者能力未见统计显著差别。</li><li><b>数学答案归一化影响大</b>：做 LaTeX 括号配平、归一化（\dfrac→\frac、百分号、y=-4→-4）后，两模型 MATH 分数分别从 70%/57% 修正到 86.7%/90.0%。</li><li><b>截断补跑规则一致</b>：因 token 预算耗尽未出结论的题，关闭思考模式以更大预算重跑一次；Qwen3.8 因思考更长受益更大（补跑后数学由 21/30 升至 27/30）。</li><li><b>自建题先验收</b>：6 道编程题、3 道 SWE-lite 均先用参考实现验证——正确实现必过、预置 bug 版本必挂，过程中修正 4 处题目自身错误。</li></ul><h3 class="art-h2">四、长上下文：想跑 180K 得付代价</h3><p>Qwen4 默认档只有 65K，但通过两处取舍可在 24GB 卡上跑到 184K：</p><table class="art-table" style="margin-top:14px"><tr><th>配置</th><th>上下文</th><th>视觉</th><th>显存</th><th>172K 预填充</th><th>172K 解码</th></tr><tr><td>Q4 (UD-IQ4_XS)</td><td>184,320</td><td>关</td><td>22.90–23.61 GiB</td><td>692 t/s</td><td>25.1 t/s</td></tr><tr><td>Q3 (UD-Q3_K_XL)</td><td>184,320</td><td>开</td><td>23.11 GiB</td><td>727 t/s</td><td>25.3 t/s</td></tr></table><ul class="art-tl"><li><b>代价</b>：关闭视觉投影器（省 0.9 GB）+ KV 缓存量化到 q8_0（180K 的 KV 从 3.6 GB 降到 1.8 GB）。</li><li><b>速度随长度衰减</b>：96K 预填充 1,326 t/s（82 秒）、128K 降到 1,083 t/s（126 秒）、172K 降到 692 t/s（240 秒）；解码同步从 38.3 降到 25.1 t/s。</li><li><b>检索可信度验证</b>：向 172K 文本正中注入随机串 `JJJSSVTH-85353`，模型原样复现，证明是真实检索而非模式补全（会附加免责话术，属噪声）。</li><li><b>工程坑</b>：若宿主进程受内存限额约束（engram 表 11.5 GB 常驻内存），会先出现假性劣化（预填充跌到 162 t/s、检索答错），随后被 OOM 终止——这类数据不可采信。</li></ul><h3 class="art-h2">五、在本机配置下未观察到收益的优化项</h3><table class="art-table" style="margin-top:14px"><tr><th>优化项</th><th>预期</th><th>实测结果</th></tr><tr><td>LoRA 适配器（代码能力）</td><td>提升特定任务</td><td>正确题数 45→43（132 题基准），解码 48.3→44.0 t/s，显存 +0.86 GiB → 默认关闭</td></tr><tr><td>DSpine 投机解码</td><td>官方称 2.7–3.8×</td><td>四组参数均未超过既有 MTP（44.1 t/s）：AR 29.0、n2 44.1、n7 31.5、n15 29.2 → 不采用</td></tr><tr><td>MoE 专家显存缓存（<code>--moe-cache-mib</code>）</td><td>发布方称可翻倍</td><td>专家已全部驻显存，无缓存对象 → 未观察到收益</td></tr><tr><td>模型内嵌 MTP 投机解码</td><td>发布方称 1.2–1.3×</td><td>当前引擎版本未接通该模型的 MTP 头（草稿数为 0）→ 未观察到收益</td></tr></table><h3 class="art-h2">六、选型建议：按「要多快、要多长」决定</h3><ul class="art-tl"><li><b>要速度、要工具调用稳、单轮任务</b> → Qwen4-35B-A3B：解码 ~55 t/s、端到端快 3.4 倍、JSON schema 3/3、冷启动后 50 秒可用。</li><li><b>要长文档、要 96K+ 检索、不愿折腾视觉/KV</b> → Qwen3.8-27B：原生 161K、96K 检索全中、MTP 可用、无外挂表、冷启动 30–60 秒。</li><li><b>要极致长上下文（180K）且能接受关视觉、量化 KV</b> → Qwen4-35B-A3B（Q4 或 Q3 档），但预填充 172K 要 240 秒，解码仅 25 t/s。</li><li><b>24GB 单卡的现实边界</b>：两模型都接近把显存吃满（21.9–22.3 GiB），无法并存，切换需完整重载。别指望「稀疏激活」省显存——它省的是计算，engram 表照样要 11.5 GB 内存。</li></ul></div><div class="kv-box"><h3>机悟视角</h3><p class="kv-sub">发布方基准与本地实测的差距，是场景差距</p><ul class="art-tl"><li>官方 DeepSWE 61.8 vs 42.2、Terminal-Bench 21.2 vs 5.6 是「长程 agent / 仓库级代码修改」场景。本机以 3 道小型 SWE 任务测试，**未能复现该量级差异**，但 Qwen4 确实快得多（70s vs 241s）。</li><li>本地实测规模有限（30–196 题/项），p 值大于 0.27 说明「在本规模下看不出差异」，不等于「真无差异」。选型时把「速度差异」放第一位，把「能力差异」放参考位。</li><li>24GB 卡上只能二选一。如果业务既要快又要长，得上 48GB 卡或双卡，别在 24GB 上硬凑。</li><li>engram 表留内存是 Qwen4 系的显性成本：配 64GB+ 内存的机器体验会明显更好（首批提示不慢、长上下文更稳）。</li></ul></div><p class="art-src">来源：阿里云官方 Hugging Face 模型卡（2026-12-04，Apache 2.0，架构、参数、基准分数为发布方口径）；本机独立实测（2026-12-04，RX 7900 XTX 24GB、ROCm 7.1、llama.cpp HIP、4bit 量化、同题同参数、程序化判分）。发布方基准（DeepSWE、Terminal-Bench、HealthBench 等）与本机单轮任务测试场景不同，不可直接比较。本文仅转述公开报道与实测记录，不评判任何企业与产品，不构成投资建议。</p></div></section>
 
@@ -296,7 +319,7 @@
   <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
   <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
 </nav>
-<script src="assets/site.js?v=7.1.5"></script>
+<script src="assets/site.js?v=7.1.6"></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
 </body>
 </html>

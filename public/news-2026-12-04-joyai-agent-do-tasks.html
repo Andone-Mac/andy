@@ -25,7 +25,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="机悟JAVIS">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="assets/site.css?v=7.2.10">
+<link rel="stylesheet" href="assets/site.css?v=7.2.11">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
 <meta property="og:title" content="中国平台的 AI 分身开始替人办事：京东 JoyAI 公测，代下单、代打电话订座，付款仍要本人确认 | 机悟·政企超脑 · 甲维思 JAVIS">
@@ -168,21 +168,44 @@
           <a href="about.html#brand">品牌与定位</a>
           <a href="about.html#founder">创始人出镜</a>
           <a href="about.html#compliance">资质与合规表述</a>
-        </div>
-      </div>
-      <div class="nav-item">
-        <a href="contact.html">联系我们<span class="caret">▾</span></a>
-        <div class="nav-sub">
-          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="contact.html">联系我们 · 留言表单</a>
           <a href="downloads.html">资料下载</a>
           <a href="privacy.html">隐私政策</a>
         </div>
       </div>
+      <button type="button" class="nav-search" id="navSearch" aria-label="站内搜索" aria-expanded="false" aria-controls="ss" title="搜索本站">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg><span>搜索</span>
+      </button>
     </nav>
     <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
     <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
   </div>
 </header>
+<!-- ============ 站内搜索（覆盖层） ============ -->
+<div class="ss" id="ss" aria-hidden="true">
+  <div class="ss-box" role="search">
+    <div class="ss-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg>
+      <input class="ss-inp" id="ssInp" type="search" placeholder="搜索行业动态、产品与服务、案例、关于我们…" autocomplete="off" spellcheck="false" aria-label="站内搜索">
+      <button type="button" class="ss-x" id="ssClose" aria-label="关闭搜索">×</button>
+    </div>
+    <div class="ss-body">
+      <div class="ss-chips" id="ssChips">
+        <b>试试这些关键词</b>
+          <button type="button" class="ss-chip" data-q="本地部署">本地部署</button>
+          <button type="button" class="ss-chip" data-q="模型微调">模型微调</button>
+          <button type="button" class="ss-chip" data-q="昇腾">昇腾</button>
+          <button type="button" class="ss-chip" data-q="DeepSeek">DeepSeek</button>
+          <button type="button" class="ss-chip" data-q="RTX 5080">RTX 5080</button>
+          <button type="button" class="ss-chip" data-q="真实案例">真实案例</button>
+          <button type="button" class="ss-chip" data-q="价格">价格</button>
+          <button type="button" class="ss-chip" data-q="数据安全">数据安全</button>
+      </div>
+      <div class="ss-list" id="ssList"></div>
+      <div class="ss-msg" id="ssMsg"></div>
+    </div>
+  </div>
+</div>
 <section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-12-04</span><span class="n-tag">AI 智能体 · 生活场景</span><h1 class="art-h1">中国平台的 AI 分身开始替人办事：京东 JoyAI 公测，代下单、代打电话订座，付款仍要本人确认</h1><p class="art-lede">个人智能体的赛道从「回答」卷到「代办」了。12 月 1 日，京东 JoyAI 开启邀请制公测，App 与网页版同步开放，主打四件事：长流程任务闭环、AI 代打电话、分身好友互联、偏好记忆。南都、界面等媒体实测显示，从「给母亲挑新年礼物」到「约保洁上门」都能在对话内走通，代打电话会先确认身份称呼、声明只传话不承诺，挂断后给出结果摘要。平台们抢的是决策入口，而「办事」这条链路里最敏感的付款环节，目前仍留了人工闸门。</p></div></section>
 <section class="art-sec"><div class="wrap art-wrap"><div class="art-body"><h3 class="art-h2">一、四大能力与实测细节</h3><table class="art-table" style="margin-top:14px"><tr><th>能力</th><th>表现</th><th>实测口径（媒体）</th></tr><tr><td>办事闭环</td><td>搜品→选规格→凑优惠→生成待支付订单，全程在对话内</td><td>界面新闻：无需跳转京东主站，支付手动确认、可开自动付款</td></tr><tr><td>AI 代打电话</td><td>订座、预约、问候传话，先确认称呼与边界</td><td>南都：通话后输出结果摘要，主动说明话术重复并给二次致电选项</td></tr><tr><td>分身互联</td><td>分身之间传话、同步偏好</td><td>官方功能清单</td></tr><tr><td>偏好记忆</td><td>结合家庭信息收敛选品方向</td><td>界面新闻：礼物场景先锁「冬季保暖」再给多价位段</td></tr></table><h3 class="art-h2">二、生态接入的广度</h3><ul class="art-tl"><li><b>京东体系全量接入</b>：零售、物流、健康、外卖、家政、酒旅、养车（官方口径）；外部接入滴滴、曹操出行、瑞幸咖啡、麦当劳、微信读书等应用（网经社转述）。</li><li><b>跨端出口</b>：钛媒体实测其办事结果可经微信 ClawBot 发到用户微信——通道规则由微信定。</li><li><b>渠道</b>：App（安卓各市场）、网页版 joyai.com，iOS 正式版仍在应用商店审核；公测凭邀请码。</li></ul><h3 class="art-h2">三、为什么是京东敢先跑</h3><p>钛媒体的拆解给了两张牌：一是确定性——代下单最怕价格、库存、时效不准，京东自营的这几项数据在自己手里，物流运营 1800 多个仓加 2000 多个云仓（合计约 3800 个节点，本刊计算）、网络几乎覆盖全国县区，「这个价格、明天到货」可以直接写进助手答复；二是上门服务——保洁、保养、体检陪同这类非标服务过去全靠用户自己打电话，恰好是「分身」最能接管的琐事。披露的数字里只有一条流量口径：双 11 期间日活峰值达常态期 5 倍以上，未给基数。</p><h3 class="art-h2">四、牌桌上的其他人</h3><p>蚂蚁做灵光、美团做小美、抖音本地生活助手「小团」7 月升级到 2.0 主打代下单打车订位——平台系智能体在同一周密集亮牌（钛媒体/36 氪梳理）。共同的商业含义：用户把需求交给助手，由助手选平台、挑商品、下单，供给方自己的搜索页与推荐位被直接绕过，这正是高毛利广告收入的腹地。京东是这一轮里最晚交卷的一家，但握着履约终点。</p></div><div class="kv-box"><h3>机悟视角</h3><p class="kv-sub">平台抢入口，企业该抄的是它留的人工闸门</p><ul class="art-tl"><li>付款与身份核验保留本人确认——human-in-the-loop 不是体验妥协，是智能体进生产的合规底座；企业 agent 采购验收条款应照此写。</li><li>代打电话先声明身份与边界、事后回传摘要：外呼、客服类 AI 运营自动化的透明化模板已经出现，对内落地时可以直接对标。</li><li>「接得住」的前提是履约链可控：企业内部智能体先打通自家系统（工单、库存、审批），再谈跨平台代操作，顺序反了就是演示品。</li><li>平台入口迁移是营销侧信号：决策起点移向助手，企业官网与商品数据要被 AI 顺畅调用，结构化与可引用性要提前做。</li></ul></div><p class="art-src">来源：京东官方公测公告（2026-12-01，四大能力、接入清单）；南方都市报/搜狐 2026-12-02 实测；界面新闻 2026-12-01 实测与行业分析；钛媒体、36 氪 2026-12-02《刘强东不下牌桌》（仓库数量、ClawBot 通道、双 11 日活口径、竞对梳理）；网经社 2026-12-02 消息稿。产品能力表述均为官方与媒体实测口径，本文仅转述公开报道，不评判任何企业与产品，不构成投资建议。</p></div></section>
 
@@ -296,7 +319,7 @@
   <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
   <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
 </nav>
-<script src="assets/site.js?v=7.1.5"></script>
+<script src="assets/site.js?v=7.1.6"></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
 </body>
 </html>

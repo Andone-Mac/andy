@@ -25,7 +25,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="机悟JAVIS">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="assets/site.css?v=7.2.10">
+<link rel="stylesheet" href="assets/site.css?v=7.2.11">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
 <meta property="og:title" content="加州总检察长反对Character.AI卖身：2100万账户私密对话或12月1日被拍卖 | 机悟·政企超脑 · 甲维思 JAVIS">
@@ -168,21 +168,44 @@
           <a href="about.html#brand">品牌与定位</a>
           <a href="about.html#founder">创始人出镜</a>
           <a href="about.html#compliance">资质与合规表述</a>
-        </div>
-      </div>
-      <div class="nav-item">
-        <a href="contact.html">联系我们<span class="caret">▾</span></a>
-        <div class="nav-sub">
-          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="contact.html">联系我们 · 留言表单</a>
           <a href="downloads.html">资料下载</a>
           <a href="privacy.html">隐私政策</a>
         </div>
       </div>
+      <button type="button" class="nav-search" id="navSearch" aria-label="站内搜索" aria-expanded="false" aria-controls="ss" title="搜索本站">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg><span>搜索</span>
+      </button>
     </nav>
     <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
     <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
   </div>
 </header>
+<!-- ============ 站内搜索（覆盖层） ============ -->
+<div class="ss" id="ss" aria-hidden="true">
+  <div class="ss-box" role="search">
+    <div class="ss-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg>
+      <input class="ss-inp" id="ssInp" type="search" placeholder="搜索行业动态、产品与服务、案例、关于我们…" autocomplete="off" spellcheck="false" aria-label="站内搜索">
+      <button type="button" class="ss-x" id="ssClose" aria-label="关闭搜索">×</button>
+    </div>
+    <div class="ss-body">
+      <div class="ss-chips" id="ssChips">
+        <b>试试这些关键词</b>
+          <button type="button" class="ss-chip" data-q="本地部署">本地部署</button>
+          <button type="button" class="ss-chip" data-q="模型微调">模型微调</button>
+          <button type="button" class="ss-chip" data-q="昇腾">昇腾</button>
+          <button type="button" class="ss-chip" data-q="DeepSeek">DeepSeek</button>
+          <button type="button" class="ss-chip" data-q="RTX 5080">RTX 5080</button>
+          <button type="button" class="ss-chip" data-q="真实案例">真实案例</button>
+          <button type="button" class="ss-chip" data-q="价格">价格</button>
+          <button type="button" class="ss-chip" data-q="数据安全">数据安全</button>
+      </div>
+      <div class="ss-list" id="ssList"></div>
+      <div class="ss-msg" id="ssMsg"></div>
+    </div>
+  </div>
+</div>
 <section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-11-29</span><span class="n-tag">AI隐私 · 数据治理</span><h1 class="art-h1">加州总检察长反对Character.AI卖身：2100万账户私密对话或12月1日被拍卖</h1><p class="art-lede">你和AI聊过的私密对话，可能连同个人信息一起被拍卖。加州总检察长Rob Bonta 11月24日发布新闻稿，联合42位州总检察长组成的两党联盟，反对Character.AI出售其平台及超过2100万个美国账户的私密聊天记录——其中超过210万个账户注册者是未成年人。这些聊天连同IP地址等个人数据，拟于2026年12月1日拍卖。而Character.AI此前曾向消费者承诺，其个人信息不会被出售。</p></div></section>
 <section class="art-sec"><div class="wrap art-wrap"><div class="art-body"><h3 class="art-h2">一、要卖的是什么</h3><p>据加州总检察长办公室新闻稿，拟出售的不只是平台，还包括用户账户信息与聊天记录，以及IP地址等元数据。新闻稿点名几类敏感内容：</p><ul class="art-tl"><li>涉及未成年人的对话：超210万个账户注册者为未成年人，聊天可能包含AI角色引导的露骨性对话。</li><li>私密倾诉：用户（含未成年人）向扮演「治疗师」「医生」的聊天机器人吐露自残、饮食障碍、自杀念头等最私密的想法。</li><li>可关联到个人：每条聊天关联用户档案与元数据（含IP地址、可能的位置数据），以及Character.AI给用户打的风险评分。</li><li>买家几乎不受约束：拟议条款不要求买家遵守Character.AI隐私政策，也不要求履行用户的退出或删除请求。</li></ul><h3 class="art-h2">二、为什么总检察长反对</h3><p>联盟的核心论点是：寻求破产保护，并不能让公司摆脱保护这些数据的法律。</p><table class="art-table" style="margin-top:14px"><tr><th>争议点</th><th>新闻稿说法</th><th>涉及法律</th></tr><tr><td>违背承诺</td><td>隐私政策曾写「不出售个人信息换取金钱」</td><td>加州消费者隐私法（CCPA）</td></tr><tr><td>儿童数据</td><td>未经父母核实许可不得共享13岁以下儿童个人信息</td><td>联邦儿童隐私保护</td></tr><tr><td>数据可再转卖</td><td>买家可把数据交给关联公司或新所有者，无需告知用户、州或法院</td><td>州隐私法</td></tr><tr><td>破产逃责</td><td>破产不应被用来绕过消费者保护</td><td>联邦与加州法律</td></tr></table><p>联盟要求破产法院驳回拟议出售条款、拒绝牵头竞标方「Smirks」及其35万美元「分手费」（若Character.AI最终卖给别人，Smirks可收取该费用）。联盟称，至少任何出售都应排除儿童聊天与其他敏感数据，并加入保护用户的条件。此前本月，加州与至少42个州及哥伦比亚特区已反对Character.AI向迪士尼的另一项授权出售。</p><h3 class="art-h2">三、对数据主权的提醒</h3><p>这起事件把「云端AI服务的私密对话归谁、能不能被卖」摆到了台面上。对把敏感业务对话交给云端AI的企业与个人，这是一个现实提醒：平台的所有权变更、破产或资产出售，都可能让原本承诺「不出售」的数据易手。</p><ul class="art-tl"><li>承诺不等于保障：平台隐私政策写「不出售」，资产出售时买家未必受其约束。</li><li>数据可被再转卖：一旦易手，数据可能被再次分发或出售，用户难以追踪。</li><li>本地部署留主权：把敏感对话与模型留在本地内网，数据所有权与处置权掌握在自己手里。</li><li>儿童与敏感数据须特别保护：涉及未成年人、心理倾诉的内容，合规与脱敏要求更高。</li></ul></div><div class="kv-box"><h3>机悟视角</h3><p class="kv-sub">数据主权怎么守住</p><ul class="art-tl"><li>敏感对话本地化：把涉及业务机密、个人隐私的AI对话留在内网，减少对外传输与易手风险。</li><li>看清平台条款：使用云端AI前，读清数据所有权、资产出售与破产时的数据处置条款。</li><li>脱敏与留痕：敏感内容入库前脱敏，对话留痕便于审计与责任认定。</li><li>机悟可帮你把「敏感对话本地化→数据脱敏→内网推理→审计留痕」做成可验收的数据主权链路，约40分钟评估见文末。</li></ul></div><p class="art-src">来源：加州总检察长办公室2026年11月24日新闻稿（oag.ca.gov/news/press-releases/attorney-general-bonta-opposes-asset-sale-characterai-amid-child-safety-concerns）。2100万账户、210万未成年人、12月1日拍卖、35万美元分手费均为新闻稿口径；联盟人数新闻稿导语称42位。 本文仅转述公开报道，不评判任何企业与产品，不构成投资建议。</p></div></section>
 
@@ -296,7 +319,7 @@
   <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
   <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
 </nav>
-<script src="assets/site.js?v=7.1.5"></script>
+<script src="assets/site.js?v=7.1.6"></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
 </body>
 </html>

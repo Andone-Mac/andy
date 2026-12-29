@@ -25,7 +25,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="机悟JAVIS">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="assets/site.css?v=7.2.10">
+<link rel="stylesheet" href="assets/site.css?v=7.2.11">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
 <meta property="og:title" content="中国腾讯发布混元图像 3.5：一张 2K 图 0.2 元，透明图、组图直出，内部盲测综合能力比上一代提升超 30% | 机悟·政企超脑 · 甲维思 JAVIS">
@@ -168,21 +168,44 @@
           <a href="about.html#brand">品牌与定位</a>
           <a href="about.html#founder">创始人出镜</a>
           <a href="about.html#compliance">资质与合规表述</a>
-        </div>
-      </div>
-      <div class="nav-item">
-        <a href="contact.html">联系我们<span class="caret">▾</span></a>
-        <div class="nav-sub">
-          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="contact.html">联系我们 · 留言表单</a>
           <a href="downloads.html">资料下载</a>
           <a href="privacy.html">隐私政策</a>
         </div>
       </div>
+      <button type="button" class="nav-search" id="navSearch" aria-label="站内搜索" aria-expanded="false" aria-controls="ss" title="搜索本站">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg><span>搜索</span>
+      </button>
     </nav>
     <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
     <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
   </div>
 </header>
+<!-- ============ 站内搜索（覆盖层） ============ -->
+<div class="ss" id="ss" aria-hidden="true">
+  <div class="ss-box" role="search">
+    <div class="ss-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg>
+      <input class="ss-inp" id="ssInp" type="search" placeholder="搜索行业动态、产品与服务、案例、关于我们…" autocomplete="off" spellcheck="false" aria-label="站内搜索">
+      <button type="button" class="ss-x" id="ssClose" aria-label="关闭搜索">×</button>
+    </div>
+    <div class="ss-body">
+      <div class="ss-chips" id="ssChips">
+        <b>试试这些关键词</b>
+          <button type="button" class="ss-chip" data-q="本地部署">本地部署</button>
+          <button type="button" class="ss-chip" data-q="模型微调">模型微调</button>
+          <button type="button" class="ss-chip" data-q="昇腾">昇腾</button>
+          <button type="button" class="ss-chip" data-q="DeepSeek">DeepSeek</button>
+          <button type="button" class="ss-chip" data-q="RTX 5080">RTX 5080</button>
+          <button type="button" class="ss-chip" data-q="真实案例">真实案例</button>
+          <button type="button" class="ss-chip" data-q="价格">价格</button>
+          <button type="button" class="ss-chip" data-q="数据安全">数据安全</button>
+      </div>
+      <div class="ss-list" id="ssList"></div>
+      <div class="ss-msg" id="ssMsg"></div>
+    </div>
+  </div>
+</div>
 <section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-12-17</span><span class="n-tag">国产模型 · AIGC 成本</span><h1 class="art-h1">中国腾讯发布混元图像 3.5：一张 2K 图 0.2 元，透明图、组图直出，内部盲测综合能力比上一代提升超 30%</h1><p class="art-lede">12 月 17 日上午，腾讯混元把专业生图模型的价目表压到了「两毛钱」：Hy Image 3.5（混元图像 3.5）正式版上线，腾讯云 API 生成一张 2K 图 0.20 元，只对输出图片收费。比价格更要紧的是三项新能力——透明 PNG 直出、组图生成、视觉指代——这三样恰好是电商详情页、品牌物料这类「交付即用」场景里过去必须人工补的环节。</p></div></section>
 <section class="art-sec"><div class="wrap art-wrap"><div class="art-body">
 <h3 class="art-h2">一、新增什么：透明图、组图、视觉指代</h3><ul class="art-tl"><li><b>透明生成/抠图直出</b>：模型直接输出带 alpha 通道的 PNG，跳过「先生图再抠图」两步；<b>组图生成</b>支持一次出一套图；<b>视觉指代</b>可以指着图里某个区域说改哪里。</li><li>文生图、图生图单次最多上传 5 张参考图，最高 2K 分辨率，多种尺寸比例；支持在此前对话基础上连续修改图片。</li><li>图生图主打多轮一致性：官方称人物、商品与品牌元素保留更忠实，连续多轮编辑中前序修改持续生效、画质不逐轮衰减，局部编辑时主体不漂移。</li></ul><h3 class="art-h2">二、价格与官方自评</h3><table class="art-table" style="margin-top:14px"><tr><th>项目</th><th>官方口径</th></tr><tr><td>API 价格</td><td>腾讯云 API 正式版 2K 图像 0.20 元/张，仅对输出图片收费；号称同一梯队能力模型中定价最低（海外渠道折合约 0.032 美元/张）</td></tr><tr><td>代际提升</td><td>腾讯内部盲测：综合能力较 Hy Image 3.5 preview 提升超过 30%</td></tr><tr><td>梯队自评</td><td>整体效果处「国内第一梯队」：大幅领先可灵 Kling Image 4.0，与字节 Seedream 5.5 整体持平，与海外顶尖的 GPT-Image-2.6 仍存差距</td></tr></table><h3 class="art-h2">三、铺货节奏：8 款应用 + 3 条 API 通道</h3><p>模型当天已接入腾讯元宝 AI 助手、办公智能体工作台 WorkBuddy、创意影视游戏工作台 Miora、腾讯妙思营销创意平台、AI 知识管家 ima、专业影视智能平台 WorkRally、剧集游戏内容制作工具 OnSolo、游戏资产平台 LAP；API 能力同步上线腾讯云 TokenHub、腾讯云媒体处理 MPS 与云点播 VOD——企业与开发者当天就能调。</p></div><div class="kv-box"><h3>机悟视角</h3><p class="kv-sub">生图从「效果图」进入「交付件」阶段：透明通道和组图能力补的是工作流最后一道工序，0.2 元压的是规模化门槛。</p><ul class="art-tl"><li><b>内容成本对账有新基准</b>：按 0.20 元/张计，一千张 2K 素材约 200 元（本刊计算）——电商上新图、公众号配图的量级账重算一遍，自建生图流水线的回本模型也要重估。</li><li><b>「交付即用」写进需求清单</b>：透明 PNG、组图一致性、区域指代编辑这三项，是过去生图工作流里人工耗时最集中的环节，采购或选型时直接照抄成验收条款。</li><li><b>官方自评留了差距</b>：「与海外顶尖模型仍存差距」是腾讯自己写的——评测报告引用时保留这句，比只引「国内第一梯队」更可信。</li><li><b>API 只走腾讯云通道</b>：当前调用路径绑定自家云平台，多模型路由架构的企业把它当「通道之一」评估，注意密钥与配额治理别跟着散开。</li></ul></div>
@@ -296,7 +319,7 @@
   <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
   <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
 </nav>
-<script src="assets/site.js?v=7.1.5"></script>
+<script src="assets/site.js?v=7.1.6"></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
 </body>
 </html>

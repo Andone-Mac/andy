@@ -25,7 +25,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="机悟JAVIS">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="assets/site.css?v=7.2.10">
+<link rel="stylesheet" href="assets/site.css?v=7.2.11">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
 <meta property="og:title" content="国产匿名模型 HungerG 被认领：阶跃星辰确认 Step 5 进入发布倒计时 | 机悟·政企超脑 · 甲维思 JAVIS">
@@ -168,21 +168,44 @@
           <a href="about.html#brand">品牌与定位</a>
           <a href="about.html#founder">创始人出镜</a>
           <a href="about.html#compliance">资质与合规表述</a>
-        </div>
-      </div>
-      <div class="nav-item">
-        <a href="contact.html">联系我们<span class="caret">▾</span></a>
-        <div class="nav-sub">
-          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="contact.html">联系我们 · 留言表单</a>
           <a href="downloads.html">资料下载</a>
           <a href="privacy.html">隐私政策</a>
         </div>
       </div>
+      <button type="button" class="nav-search" id="navSearch" aria-label="站内搜索" aria-expanded="false" aria-controls="ss" title="搜索本站">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg><span>搜索</span>
+      </button>
     </nav>
     <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
     <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
   </div>
 </header>
+<!-- ============ 站内搜索（覆盖层） ============ -->
+<div class="ss" id="ss" aria-hidden="true">
+  <div class="ss-box" role="search">
+    <div class="ss-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg>
+      <input class="ss-inp" id="ssInp" type="search" placeholder="搜索行业动态、产品与服务、案例、关于我们…" autocomplete="off" spellcheck="false" aria-label="站内搜索">
+      <button type="button" class="ss-x" id="ssClose" aria-label="关闭搜索">×</button>
+    </div>
+    <div class="ss-body">
+      <div class="ss-chips" id="ssChips">
+        <b>试试这些关键词</b>
+          <button type="button" class="ss-chip" data-q="本地部署">本地部署</button>
+          <button type="button" class="ss-chip" data-q="模型微调">模型微调</button>
+          <button type="button" class="ss-chip" data-q="昇腾">昇腾</button>
+          <button type="button" class="ss-chip" data-q="DeepSeek">DeepSeek</button>
+          <button type="button" class="ss-chip" data-q="RTX 5080">RTX 5080</button>
+          <button type="button" class="ss-chip" data-q="真实案例">真实案例</button>
+          <button type="button" class="ss-chip" data-q="价格">价格</button>
+          <button type="button" class="ss-chip" data-q="数据安全">数据安全</button>
+      </div>
+      <div class="ss-list" id="ssList"></div>
+      <div class="ss-msg" id="ssMsg"></div>
+    </div>
+  </div>
+</div>
 <section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-11-30</span><span class="n-tag">国产模型 · 发布前瞻</span><h1 class="art-h1">国产匿名模型 HungerG 被认领：阶跃星辰确认 Step 5 进入发布倒计时</h1><p class="art-lede">一个没有模型卡、没有权重、没有定价页的匿名模型，先在海外程序员的编辑器里火了——这是 HungerG 过去一周的处境。11 月 30 日，阶跃星辰用一条预热视频把它认领了：「HungerG, step into the light. Step 5 is coming.」围绕匿名模型做发布前测，正在成为国产大模型的新惯例。</p></div></section>
 <section class="art-sec"><div class="wrap art-wrap"><div class="art-body"><h3 class="art-h2">一、事件：从「匿名霸榜」到官方认领</h3><p>据科创板日报与 36 氪报道，HungerG 此前在未公开研发团队、模型架构与参数的情况下，登陆 OpenCode、Qoder 两大编程平台，位列 OpenCode 周总调用量前三。11 月 30 日，阶跃星辰发布预热视频正式认领，公司高层亦透露新一代旗舰基座模型 Step 5 即将正式发布。</p><ul class="art-tl"><li><b>认领方式</b>：不是发模型卡，而是发预热视频，配一句英文标语，把「匿名模型」与「旗舰型号」直接绑在一起。</li><li><b>先测后发</b>：匿名上线期间，平台侧拿到的是真实调用数据——哪些语言、什么任务、多少轮工具调用，这些比发布会 PPT 更有说服力。</li><li><b>发布仍未落地</b>：截至发稿，Step 5 的参数量、架构、许可证与开放程度都未公布，本页不引用任何未证实的参数传闻。</li></ul><h3 class="art-h2">二、为什么大模型都爱上「匿名内测」</h3><p>匿名上线的好处是双向的：对厂商，能在不受品牌预期干扰的情况下拿到真实评测与口碑；对平台，匿名模型往往伴随限时免费，能拉动调用量。对使用方，这套玩法也带来一个新问题——你调用的模型到底是谁、什么时候会消失、数据去了哪里，在匿名期内都是不确定的。</p><ul class="art-tl"><li><b>对开发者</b>：匿名期的体验分数可以参考，但不能作为选型依据，因为正式版的定价、限流与上下文长度通常会变。</li><li><b>对企业采购</b>：匿名模型不适合承载生产任务，尤其是涉及业务数据的场景——服务条款与数据留存政策在匿名期往往不完整。</li><li><b>对私有化需求</b>：真正的判断点不是「跑分第几」，而是「会不会开放权重、许可是否允许商用与本地部署」。</li></ul><h3 class="art-h2">三、接下来该看什么</h3><p>Step 5 正式发布后，值得关注的顺序是：开放程度 → 许可条款 → 部署门槛 → 跑分。前两项决定能不能用，第三项决定用得起用不起，跑分只影响选谁。</p><ul class="art-tl"><li><b>开放程度</b>：只开 API 还是开放权重，直接决定能不能进内网。</li><li><b>许可条款</b>：商用限制、二次分发、蒸馏条款，私有化项目必须逐条看。</li><li><b>部署门槛</b>：参数量与量化档对应的显存需求，决定是一台机器还是一个小集群。</li><li><b>实测口径</b>：编程类模型的「调用量前三」不等于「任务通过率前三」，等第三方复测出来再下结论。</li></ul></div><div class="kv-box"><h3>机悟视角</h3><p class="kv-sub">匿名模型热，采购要冷处理</p><ul class="art-tl"><li>匿名期只做体验，不接生产：条款、限流与数据政策都可能变。</li><li>等三件事再评估：权重是否开放、许可是否允许商用、显存门槛多少。</li><li>跑分看第三方复测：平台调用量反映流行度，不反映任务通过率。</li><li>国产模型选型留后路：优先支持标准接口与可替换权重的方案，避免被单一供应商锁死。</li></ul></div><p class="art-src">来源：《科创板日报》《阶跃星辰即将发布新一代基座模型Step 5》（2026-11-30，预热视频配文、HungerG 登陆 OpenCode 与 Qoder、OpenCode 周总调用量前三）；36氪《阶跃认领匿名模型HungerG，印奇透露Step 5即将正式发布》（2026-11-30）；经济观察网同题报道（2026-11-30）。Step 5 参数、架构与许可均未公布，本文不含未证实的参数传闻。 本文仅转述公开报道，不评判任何企业与产品，不构成投资建议。</p></div></section>
 
@@ -296,7 +319,7 @@
   <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
   <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
 </nav>
-<script src="assets/site.js?v=7.1.5"></script>
+<script src="assets/site.js?v=7.1.6"></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
 </body>
 </html>

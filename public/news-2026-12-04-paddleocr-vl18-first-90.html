@@ -25,7 +25,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="机悟JAVIS">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="assets/site.css?v=7.2.10">
+<link rel="stylesheet" href="assets/site.css?v=7.2.11">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
 <meta property="og:title" content="中国文档解析模型率先破 90%：PaddleOCR-VL-1.8 开源，生僻字识别 47.9% 拉到 98.9% | 机悟·政企超脑 · 甲维思 JAVIS">
@@ -168,21 +168,44 @@
           <a href="about.html#brand">品牌与定位</a>
           <a href="about.html#founder">创始人出镜</a>
           <a href="about.html#compliance">资质与合规表述</a>
-        </div>
-      </div>
-      <div class="nav-item">
-        <a href="contact.html">联系我们<span class="caret">▾</span></a>
-        <div class="nav-sub">
-          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="contact.html">联系我们 · 留言表单</a>
           <a href="downloads.html">资料下载</a>
           <a href="privacy.html">隐私政策</a>
         </div>
       </div>
+      <button type="button" class="nav-search" id="navSearch" aria-label="站内搜索" aria-expanded="false" aria-controls="ss" title="搜索本站">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg><span>搜索</span>
+      </button>
     </nav>
     <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
     <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
   </div>
 </header>
+<!-- ============ 站内搜索（覆盖层） ============ -->
+<div class="ss" id="ss" aria-hidden="true">
+  <div class="ss-box" role="search">
+    <div class="ss-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg>
+      <input class="ss-inp" id="ssInp" type="search" placeholder="搜索行业动态、产品与服务、案例、关于我们…" autocomplete="off" spellcheck="false" aria-label="站内搜索">
+      <button type="button" class="ss-x" id="ssClose" aria-label="关闭搜索">×</button>
+    </div>
+    <div class="ss-body">
+      <div class="ss-chips" id="ssChips">
+        <b>试试这些关键词</b>
+          <button type="button" class="ss-chip" data-q="本地部署">本地部署</button>
+          <button type="button" class="ss-chip" data-q="模型微调">模型微调</button>
+          <button type="button" class="ss-chip" data-q="昇腾">昇腾</button>
+          <button type="button" class="ss-chip" data-q="DeepSeek">DeepSeek</button>
+          <button type="button" class="ss-chip" data-q="RTX 5080">RTX 5080</button>
+          <button type="button" class="ss-chip" data-q="真实案例">真实案例</button>
+          <button type="button" class="ss-chip" data-q="价格">价格</button>
+          <button type="button" class="ss-chip" data-q="数据安全">数据安全</button>
+      </div>
+      <div class="ss-list" id="ssList"></div>
+      <div class="ss-msg" id="ssMsg"></div>
+    </div>
+  </div>
+</div>
 <section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-12-04</span><span class="n-tag">文档 AI · 开源模型</span><h1 class="art-h1">中国文档解析模型率先破 90%：PaddleOCR-VL-1.8 开源，生僻字识别 47.9% 拉到 98.9%</h1><p class="art-lede">12 月 3 日，百度把 PaddleOCR-VL-1.8 放上 GitHub、Hugging Face 与魔搭，官网与千帆同步可调用。这一版没有变大——识别模型仍是 0.9B 的紧凑视觉语言模型——攻的是落地里最脏的两类活：拍歪、折皱、形变文档的版面解析，以及生僻字、手写、古籍这些长尾内容。官方数据：17 语种 MDPBench 91.02%，全球首个破 90%；中文生僻字识别从 47.92% 跳到 98.91%。对做政企知识库的团队，文档解析这条流水线的国产开源基线又抬高了一截。</p></div></section>
 <section class="art-sec"><div class="wrap art-wrap"><div class="art-body"><h3 class="art-h2">一、四个基准的数</h3><table class="art-table" style="margin-top:14px"><tr><th>基准</th><th>得分</th><th>官方口径</th></tr><tr><td>OmniDocBench v1.6</td><td>97.44</td><td>较 1.6 版（96.33）提高 1.11 分（本刊计算）</td></tr><tr><td>MDPBench（17 语种）</td><td>91.02</td><td>全球首个突破 90% 的模型，大幅领先第二名</td></tr><tr><td>Real5 / Wild-OmniDocBench</td><td>94.67 / 91.18</td><td>拍摄退化与复杂场景两榜均列第一</td></tr><tr><td>CMLOCRBench（8 种民族文字）</td><td>86.8</td><td>最强基线为 70.3，领先 16.5 个百分点（本刊换算）</td></tr></table><p>以上均为百度技术报告（arXiv 2612.04209）与官方发布稿口径：在其评测的专用 OCR 与通用多模态系统中排名第一，并非「所有 OCR 系统」的全量排名。</p><h3 class="art-h2">二、长尾内容的账</h3><ul class="art-tl"><li><b>生僻字 47.92% → 98.91%</b>（提升 50.99 个百分点、相对翻倍，本刊计算）；单行文本识别 80.00% → 86.43%。</li><li><b>8 种少数民族文字首次进模型</b>：藏、维吾尔、哈萨克、蒙古、壮、白、凉山规范彝、朝鲜文；官方称是全球首个原生支持传统蒙古文与凉山规范彝文的通用 OCR 及多模态模型，该基准（CMLOCRBench）计划开源。</li><li><b>一个要说清的保留</b>：针对「刻意改动字符、不许靠上下文猜」的 CHAOS-Bench，忠实转录率从 10.73% 提到 31.41%——翻了三倍但绝对值仍低，逐字忠实场景别指望它一次到位。</li></ul><h3 class="art-h2">三、工程侧：零开销矫正与 4.34 页/秒</h3><ul class="art-tl"><li><b>PP-DocLayoutV4 版面模型</b>：原生四点框（Polygon）定位、联合建模前后继关系排阅读顺序；单次前向同步输出平移、旋转、错切、透视四项几何形变参数，「零额外开销」自动矫正，拍照档案、古籍、杂志这类退化页面不用先跑一遍图像预处理。</li><li><b>吞吐 4.34 页/秒（单张 A100）</b>：多阶段异步流水线、视觉多图合批、CUDA Graph 等工程优化堆出来的，官方称是其实测系统里最快——换算约每小时 15,624 页（本刊计算）。</li><li><b>沿用两阶段架构</b>：版面分析 + 区域识别，0.9B 识别模型 + 3 系列累计已服务 193 个国家和地区的开发者（官方口径）；模型、代码、技术报告全部公开。</li></ul><h3 class="art-h2">四、和站内旧稿的关系</h3><p>本站此前多篇讲「文档入库、法规校验」的落地复盘，痛点集中在扫描质量与长尾字。1.8 这一代把「拍照形变」与「生僻字/民族文字」两块最容易人工兜底的成本直接压低；同系列 1.5/1.6 的旧基准数字（94.5%/96.33%）自本篇起停用，以 1.8 口径为准。</p></div><div class="kv-box"><h3>机悟视角</h3><p class="kv-sub">文档解析这条流水线，私有化部署看四点</p><ul class="art-tl"><li>0.9B 识别模型的显存代价可控：知识库解析节点单卡即可起服务，解析放内网、原始扫描件不出域。</li><li>「零开销矫正」省的是预处理流水线：档案翻拍、现场取证照片这类真实退化输入，直接进模型比先修图再 OCR 少一整段工程。</li><li>民族文字支持对政务窗口、边疆单位档案数字化是即插即用的增量能力，109 语言 + 8 种少数民族文字的覆盖在开源方案里目前领先。</li><li>97% 综合分≠每个字段可信：表格、公式、生僻字的分项不同，金额与法条级字段仍需校验层兜底——解析精度要按字段验收，不按总表验收。</li></ul></div><p class="art-src">来源：PaddleOCR 官方文档站与微信发布稿（2026-12-03 发布、各基准得分、8 种民族文字、193 国家和地区、模型地址）；arXiv 2612.04209 技术报告（97.44/94.67/91.02/91.18、CMLOCRBench 0.868 vs 基线 0.703、CHAOS-Bench 31.41%、A100 4.34 页/秒）；GitHub PaddlePaddle/PaddleOCR、Hugging Face 模型页。成绩为厂商自测与论文口径，「第一」限定在其评测的系统集合内；本文仅转述公开报道，不评判任何企业与产品，不构成投资建议。</p></div></section>
 
@@ -296,7 +319,7 @@
   <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
   <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
 </nav>
-<script src="assets/site.js?v=7.1.5"></script>
+<script src="assets/site.js?v=7.1.6"></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
 </body>
 </html>

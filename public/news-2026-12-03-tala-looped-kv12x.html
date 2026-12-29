@@ -25,7 +25,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="机悟JAVIS">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="assets/site.css?v=7.2.10">
+<link rel="stylesheet" href="assets/site.css?v=7.2.11">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
 <meta property="og:title" content="循环大模型的显存账被补上：TALA 把 KV 缓存压缩约 12 倍，训练算力还省 28% | 机悟·政企超脑 · 甲维思 JAVIS">
@@ -168,21 +168,44 @@
           <a href="about.html#brand">品牌与定位</a>
           <a href="about.html#founder">创始人出镜</a>
           <a href="about.html#compliance">资质与合规表述</a>
-        </div>
-      </div>
-      <div class="nav-item">
-        <a href="contact.html">联系我们<span class="caret">▾</span></a>
-        <div class="nav-sub">
-          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="contact.html">联系我们 · 留言表单</a>
           <a href="downloads.html">资料下载</a>
           <a href="privacy.html">隐私政策</a>
         </div>
       </div>
+      <button type="button" class="nav-search" id="navSearch" aria-label="站内搜索" aria-expanded="false" aria-controls="ss" title="搜索本站">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg><span>搜索</span>
+      </button>
     </nav>
     <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
     <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
   </div>
 </header>
+<!-- ============ 站内搜索（覆盖层） ============ -->
+<div class="ss" id="ss" aria-hidden="true">
+  <div class="ss-box" role="search">
+    <div class="ss-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg>
+      <input class="ss-inp" id="ssInp" type="search" placeholder="搜索行业动态、产品与服务、案例、关于我们…" autocomplete="off" spellcheck="false" aria-label="站内搜索">
+      <button type="button" class="ss-x" id="ssClose" aria-label="关闭搜索">×</button>
+    </div>
+    <div class="ss-body">
+      <div class="ss-chips" id="ssChips">
+        <b>试试这些关键词</b>
+          <button type="button" class="ss-chip" data-q="本地部署">本地部署</button>
+          <button type="button" class="ss-chip" data-q="模型微调">模型微调</button>
+          <button type="button" class="ss-chip" data-q="昇腾">昇腾</button>
+          <button type="button" class="ss-chip" data-q="DeepSeek">DeepSeek</button>
+          <button type="button" class="ss-chip" data-q="RTX 5080">RTX 5080</button>
+          <button type="button" class="ss-chip" data-q="真实案例">真实案例</button>
+          <button type="button" class="ss-chip" data-q="价格">价格</button>
+          <button type="button" class="ss-chip" data-q="数据安全">数据安全</button>
+      </div>
+      <div class="ss-list" id="ssList"></div>
+      <div class="ss-msg" id="ssMsg"></div>
+    </div>
+  </div>
+</div>
 <section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-12-03</span><span class="n-tag">模型架构 · 推理成本</span><h1 class="art-h1">循环大模型的显存账被补上：TALA 把 KV 缓存压缩约 12 倍，训练算力还省 28%</h1><p class="art-lede">「用循环换深度」是大模型降本的最新路线：同一组层权重反复执行，参数内存不涨、有效算力翻倍——智谱 GLM-5.4 官方架构口径正是循环复用基座层。但这条路线有个著名漏点：标准注意力会为每一次层执行各存一份 KV 缓存，12 层循环 4 次就是 48 份，长上下文下内存优势被循环自己吃掉。11 月 29 日公开的 TALA 论文（arXiv:2611.39694，官方实现已开源）把这个漏点补上了：持久 KV 缓存压缩约 12 倍，训练算力还省 28.4%，质量不降反升。</p></div></section>
 <section class="art-sec"><div class="wrap art-wrap"><div class="art-body"><h3 class="art-h2">一、做法：一份基底全员共用，每轮只补差量</h3><ul class="art-tl"><li><b>拆成两段</b>：每个 token 在进任何层之前，从其初始表示导出一个较宽的「基底」潜变量，跨全部物理层与循环轮次共享；每次层执行再存一个紧凑的「阶段」潜变量，补上本轮特有的上下文信息。</li><li><b>层各自读、参数跨轮共享</b>：每层用自己的投影从基底+阶段解出键值再相加做注意力——不同层能从同一份基底提取不同特征，投影参数跨轮共享，守住循环架构「不加参数」的原则。</li><li><b>训练先证明了一件事</b>：在模拟存储压力下，第 4 轮对第 1 轮缓存的关注权重从 0.17 升到 0.41，且四轮缓存全部保留——早期的 KV 表示本来就被反复复用，拆开存是浪费。</li></ul><h3 class="art-h2">二、论文账本：省了内存，质量反而更高</h3><table class="art-table" style="margin-top:14px"><tr><th>指标（约 450M 参数 · 4 循环 · 20B token）</th><th>原版循环模型</th><th>TALA</th></tr><tr><td>持久 KV 缓存</td><td>基准（1.00×）</td><td>约 12× 压缩（11.93×）</td></tr><tr><td>训练 FLOPs</td><td>2.98×10²⁰</td><td>-28.4%</td></tr><tr><td>验证 NLL（越低越好）</td><td>2.538</td><td><b>2.511</b>（-0.027，本刊计算）</td></tr><tr><td>RULER-NIAH @4K</td><td>73.81%</td><td><b>80.74%</b>（+6.93pp，本刊计算）</td></tr></table><ul class="art-tl"><li><b>同预算全面占优</b>：92 组模型-数据配比、四档算力预算的 IsoFLOPs 扫描里 TALA 验证损失始终最低，拟合的算力最优前沿未出现交叉；等损耗下训练算力效率为原版的 1.92 倍。</li><li><b>压缩越狠优势越大</b>：TALA 在 12 倍压缩下的困惑度低于上一代方案 LT-MLA 在 36 倍压缩下的成绩；把基底共享范围逐步扩到全栈，持久 KV 再降约 44%，质量还同步提升。</li><li><b>不只对循环模型有效</b>：论文把 TALA 套到常规 Transformer 同样获得优势——意味着这是注意力层级的通用省法。</li></ul></div><div class="kv-box"><h3>机悟视角</h3><p class="kv-sub">私有化部署的显存账，正在被「权重」和「缓存」两侧同时拆解</p><ul class="art-tl"><li>长上下文成本的主项是 KV 缓存不是参数：每百万 token 上下文的缓存缩 12 倍，等于同一张卡的并发数或上下文上限直接放大一个量级——报价单上就少一台卡。</li><li>与权重侧互补：本站同日刊的 LMSYS 专家分页在「权重常驻」一侧砍成本（<a href="news-2026-12-03-sglang-paged-experts.html">见另一篇</a>），TALA 在「缓存增长」一侧砍——循环架构+专家分页的叠加，是小卡跑强模型的最省钱组合路径。</li><li>纸面到服务还有距离：450M 参数规模的验证，数十亿至千亿级生产模型的收益要等后续公开复现，采购决策先按「技术趋势」而非「现货能力」归档。</li><li>自研或微调团队可直接拿 GitHub 开源实现（TALA、TALA+SWA 双变体）做内部预训练实验，验收盯两个数：每 token 持久 KV 字节数、给定压缩率下的精度保留。</li></ul></div><p class="art-src">来源：arXiv:2611.39694《Breaking the KV Cache Bottleneck in Looped Transformers with Shared Token Latents》（2026-11-29 提交，全部数字出自论文摘要与正文）；官方实现 github.com/ddshif/TALA（含中文讲解动画）；alphaXiv 中文编译（数字与原文一致）。为学术团队自测结果，未经第三方在生产规模复现。本文仅转述公开报道，不评判任何企业与产品，不构成投资建议。</p></div></section>
 
@@ -296,7 +319,7 @@
   <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
   <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
 </nav>
-<script src="assets/site.js?v=7.1.5"></script>
+<script src="assets/site.js?v=7.1.6"></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
 </body>
 </html>

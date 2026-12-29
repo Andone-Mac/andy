@@ -25,7 +25,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="机悟JAVIS">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="assets/site.css?v=7.2.10">
+<link rel="stylesheet" href="assets/site.css?v=7.2.11">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
 <meta property="og:title" content="国产 GPU 先囤下 59.6 亿元存货与预付：摩尔线程业绩会称「花港」全功能 GPU 年内推出、新增 FP4 | 机悟·政企超脑 · 甲维思 JAVIS">
@@ -168,21 +168,44 @@
           <a href="about.html#brand">品牌与定位</a>
           <a href="about.html#founder">创始人出镜</a>
           <a href="about.html#compliance">资质与合规表述</a>
-        </div>
-      </div>
-      <div class="nav-item">
-        <a href="contact.html">联系我们<span class="caret">▾</span></a>
-        <div class="nav-sub">
-          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="contact.html">联系我们 · 留言表单</a>
           <a href="downloads.html">资料下载</a>
           <a href="privacy.html">隐私政策</a>
         </div>
       </div>
+      <button type="button" class="nav-search" id="navSearch" aria-label="站内搜索" aria-expanded="false" aria-controls="ss" title="搜索本站">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg><span>搜索</span>
+      </button>
     </nav>
     <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
     <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
   </div>
 </header>
+<!-- ============ 站内搜索（覆盖层） ============ -->
+<div class="ss" id="ss" aria-hidden="true">
+  <div class="ss-box" role="search">
+    <div class="ss-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg>
+      <input class="ss-inp" id="ssInp" type="search" placeholder="搜索行业动态、产品与服务、案例、关于我们…" autocomplete="off" spellcheck="false" aria-label="站内搜索">
+      <button type="button" class="ss-x" id="ssClose" aria-label="关闭搜索">×</button>
+    </div>
+    <div class="ss-body">
+      <div class="ss-chips" id="ssChips">
+        <b>试试这些关键词</b>
+          <button type="button" class="ss-chip" data-q="本地部署">本地部署</button>
+          <button type="button" class="ss-chip" data-q="模型微调">模型微调</button>
+          <button type="button" class="ss-chip" data-q="昇腾">昇腾</button>
+          <button type="button" class="ss-chip" data-q="DeepSeek">DeepSeek</button>
+          <button type="button" class="ss-chip" data-q="RTX 5080">RTX 5080</button>
+          <button type="button" class="ss-chip" data-q="真实案例">真实案例</button>
+          <button type="button" class="ss-chip" data-q="价格">价格</button>
+          <button type="button" class="ss-chip" data-q="数据安全">数据安全</button>
+      </div>
+      <div class="ss-list" id="ssList"></div>
+      <div class="ss-msg" id="ssMsg"></div>
+    </div>
+  </div>
+</div>
 <section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-12-02</span><span class="n-tag">国产算力 · 供应链</span><h1 class="art-h1">国产 GPU 先囤下 59.6 亿元存货与预付：摩尔线程业绩会称「花港」全功能 GPU 年内推出、新增 FP4</h1><p class="art-lede">12 月 1 日，摩尔线程董事长、总经理张建中在 2026 年第三季度业绩说明会上给了三个硬数：基于「花港」架构的全功能 GPU 产品预计年内推出，新架构产品已增加 FP4 精度支持；截至 9 月末公司存货 33.6 亿元、预付款项 26.0 亿元、合计 59.6 亿元，用于提前采购晶圆与存储；面向词元服务商的 MTT S5000 PD 分离方案已承接头部模型厂商的实际业务流量。</p></div></section>
 <section class="art-sec"><div class="wrap art-wrap"><div class="art-body"><h3 class="art-h2">一、业绩会上的三个信号</h3><ul class="art-tl"><li><b>「花港」进入倒计时</b>：这是摩尔线程数据中心与训推一体的架构线——本站 11 月 21 日「庐山」报道已交代两条路线的分工（庐山属消费级图形渲染线，花港规划训推一体与图形渲染两颗芯片）。这次是官方第一次给花港全功能 GPU 产品明确「年内推出」的时间预期，并确认新架构加入 FP4。</li><li><b>59.6 亿元备料</b>：存货 33.6 亿＋预付 26.0 亿（金十数据、财联社口径，合计为公告原文），张建中称公司 2023 年起布局供应链国产化，通过提前采购晶圆、存储等原材料与设备为后续交付储备资源。</li><li><b>从卖卡到「词元生产」</b>：董秘薛岩松介绍，公司正联合合作伙伴打造 AI Token 工厂，以 PD 分离异构推理方案（MTT S5000 为主力）服务 TSP（Token Service Provider，词元服务提供商）；该方案已承接头部模型厂商实际业务流量、完成商业化验证，是收入高增长的引擎之一。公司围绕「模型训练工厂、词元生产工厂、智能体生产工厂」三线布局。</li></ul><h3 class="art-h2">二、时间线：接下来一个月看什么</h3><table class="art-table" style="margin-top:14px"><tr><th>时间</th><th>事件</th><th>对采购的意义</th></tr><tr><td>2026-09</td><td>京东云宣布拟建十万卡全功能 GPU 集群，以摩尔线程产品为算力底座</td><td>国产卡进入十万卡规划口径</td></tr><tr><td>2026-11-18</td><td>消费级显卡「庐山」预告（本站已报道）</td><td>图形渲染线，与花港分线</td></tr><tr><td>2026-12-01</td><td>业绩会：花港全功能 GPU 年内推出、新增 FP4</td><td>数据中心线首次给产品时间预期</td></tr><tr><td>2026-12-29—30</td><td>MDC 2026 开发者大会（北京）</td><td>完整规格、价格与交付节奏的下一个可验证节点</td></tr></table><p>已交付多个万卡级集群、客户覆盖互联网、运营商及智算中心、科研院所等场景，也在业绩会上被重申（新浪财经转财联社）。需要划清的一条边界：「预计年内推出」是公司预期而非订单交付——从发布到可采购，中间还隔着量产、驱动与推理引擎适配的窗口期。</p></div><div class="kv-box"><h3>机悟视角</h3><p class="kv-sub">从「发卡片」到「交流量」，国产卡的验证口径该升级</p><ul class="art-tl"><li>FP4 支持是推理成本的真信号：低精度直接改写每 token 成本与显存占用，选型对比时把「FP4 工具链成熟度＋精度损失实测」列为必问题，别只抄 TFLOPS。</li><li>「已承接头部厂商实际业务流量」比跑分榜值钱：评估国产算力优先要同场景的流量案例与故障记录，没有案例的数字一律降权。</li><li>有硬交付节点的项目，把 12 月 29—30 日 MDC 列进采购决策日历：规格、生态与产能口径都在那里定形，之前签框架合同要留调整条款。</li><li>59.6 亿备料是供给端信心的量化证据：谈交期时可以直接要求书面承诺——厂商敢说备了多少料，就有底气写什么时候交。</li></ul></div><p class="art-src">来源：摩尔线程 2026 年第三季度业绩说明会（12 月 1 日）：《科创板日报》/财联社、金十数据（花港年内推出、供应链国产化、59.6 亿）、新浪财经转财联社（PD 分离、TSP、词元工厂、万卡集群交付、京东云十万卡背景）、凤凰网科技/和讯网、36氪快讯、搜狐财经。 本文仅转述公开报道，「年内推出」为公司口径而非交付承诺，不评判任何企业与产品，不构成投资建议。</p></div></section>
 
@@ -296,7 +319,7 @@
   <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
   <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
 </nav>
-<script src="assets/site.js?v=7.1.5"></script>
+<script src="assets/site.js?v=7.1.6"></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
 </body>
 </html>

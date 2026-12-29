@@ -25,7 +25,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="机悟JAVIS">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="assets/site.css?v=7.2.10">
+<link rel="stylesheet" href="assets/site.css?v=7.2.11">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
 <meta property="og:title" content="亚马逊交出 1.1 万亿参数开源底牌：Ergo 权重 626GB 可下载，Bedrock 每百万 token 输入 $1、输出 $3 | 机悟·政企超脑 · 甲维思 JAVIS">
@@ -168,21 +168,44 @@
           <a href="about.html#brand">品牌与定位</a>
           <a href="about.html#founder">创始人出镜</a>
           <a href="about.html#compliance">资质与合规表述</a>
-        </div>
-      </div>
-      <div class="nav-item">
-        <a href="contact.html">联系我们<span class="caret">▾</span></a>
-        <div class="nav-sub">
-          <a href="contact.html">联系方式 · 留言表单</a>
+          <a href="contact.html">联系我们 · 留言表单</a>
           <a href="downloads.html">资料下载</a>
           <a href="privacy.html">隐私政策</a>
         </div>
       </div>
+      <button type="button" class="nav-search" id="navSearch" aria-label="站内搜索" aria-expanded="false" aria-controls="ss" title="搜索本站">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg><span>搜索</span>
+      </button>
     </nav>
     <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
     <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
   </div>
 </header>
+<!-- ============ 站内搜索（覆盖层） ============ -->
+<div class="ss" id="ss" aria-hidden="true">
+  <div class="ss-box" role="search">
+    <div class="ss-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg>
+      <input class="ss-inp" id="ssInp" type="search" placeholder="搜索行业动态、产品与服务、案例、关于我们…" autocomplete="off" spellcheck="false" aria-label="站内搜索">
+      <button type="button" class="ss-x" id="ssClose" aria-label="关闭搜索">×</button>
+    </div>
+    <div class="ss-body">
+      <div class="ss-chips" id="ssChips">
+        <b>试试这些关键词</b>
+          <button type="button" class="ss-chip" data-q="本地部署">本地部署</button>
+          <button type="button" class="ss-chip" data-q="模型微调">模型微调</button>
+          <button type="button" class="ss-chip" data-q="昇腾">昇腾</button>
+          <button type="button" class="ss-chip" data-q="DeepSeek">DeepSeek</button>
+          <button type="button" class="ss-chip" data-q="RTX 5080">RTX 5080</button>
+          <button type="button" class="ss-chip" data-q="真实案例">真实案例</button>
+          <button type="button" class="ss-chip" data-q="价格">价格</button>
+          <button type="button" class="ss-chip" data-q="数据安全">数据安全</button>
+      </div>
+      <div class="ss-list" id="ssList"></div>
+      <div class="ss-msg" id="ssMsg"></div>
+    </div>
+  </div>
+</div>
 <section class="art-head"><div class="wrap art-wrap"><p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p><span class="n-date">2026-12-02</span><span class="n-tag">国际模型 · 开放权重</span><h1 class="art-h1">亚马逊交出 1.1 万亿参数开源底牌：Ergo 权重 626GB 可下载，Bedrock 每百万 token 输入 $1、输出 $3</h1><p class="art-lede">12 月 1 日（当地时间），亚马逊在 re:Invent 2026 发布首个内部研发的开放权重模型 Ergo：总参数 1.1 万亿、每 token 只激活 550 亿（约 5%，本刊计算）、上下文 100 万。权重已上 Hugging Face，最紧凑的 MXFP4 档 626GB，vLLM 与 SGLang 首日支持。TechCrunch 把它的动机概括成一句话：替企业守住提示词与上下文这些「exhaust」数据的控制权。</p></div></section>
 <section class="art-sec"><div class="wrap art-wrap"><div class="art-body"><h3 class="art-h2">一、规格与价格：开放权重 + Bedrock 托管两条路</h3><table class="art-table" style="margin-top:14px"><tr><th>项目</th><th>数字/口径</th></tr><tr><td>参数结构</td><td>MoE 总参 1.1 万亿；256 个路由专家、每 token 激活 8 个＋1 个共享专家，激活 550 亿（Hugging Face 模型卡）</td></tr><tr><td>上下文</td><td>输入 100 万 token，最大输出 128K（131,072），纯文本模态</td></tr><tr><td>权重体积</td><td>MXFP4 626GB / MXFP8 1.17TB / BF16 2.22TB，三档精度全部开放下载</td></tr><tr><td>Bedrock 定价</td><td>每百万 token：输入 $1、输出 $3、缓存读取 $0.03（缓存写入 $1.25，30 分钟 TTL）</td></tr><tr><td>托管速度</td><td>跑 Trainium3 标准模式输出超 400 tok/s；Turbo 模式（配同日发布的 Trainium3 SR 推理芯片）超 2200 tok/s，有限预览、未公布定价</td></tr></table><h3 class="art-h2">二、成绩怎么摆：官方口径要分层读</h3><p>亚马逊宣称 Ergo 在「全部七项编程基准上位居美国开放权重模型第一」——这个类别是亚马逊自己划定的（OrcaRouter 核对公告原文后同样点明）。把口径拆开看：</p><ul class="art-tl"><li><b>智能体编程</b>：DeepSWE 公开基准 74.2%；职场任务基准 AutomationBench-AA 得 70.0 分，仅次于 Kimi K3.1 Pro，但高于 Opus 5.5、GPT-6 Astra 等在榜闭源模型（厂商公布）。</li><li><b>同任务对比（官方口径）</b>：内部 FMR-Bench 的 AI SWE 子项上 Ergo 平均 14.3 分钟/$1.41，Kimi K3.1 Pro 为 21.7 分钟/$1.58——官方称「快约五成、成本低约一成」；本刊按数字折算即单任务时长少 34%、成本低 10.8%。公开基准 Terminal-Bench 4.0 为 63.3 对 46.2， Ergo 领先；但账面反超只出现在内部基准这一项。</li><li><b>基础模型效率</b>：官方称代码任务计算效率是 Kimi K2 Base 的 19.6 倍、文档任务 5.9 倍——自报口径，未经独立复现。</li></ul><h3 class="art-h2">三、许可与锁定：这次「开源」带两个钩子</h3><ul class="art-tl"><li>Amazon Ergo Open-Weights License 允许免费运行、微调、修改与再分发；但「模型即服务」业务若企业（含关联方）连续 12 个月合计总收入超 2000 万美元，需与亚马逊另签书面协议。企业内部使用与非 MaaS 场景不受此限——商用前该读许可证专页，而不是发布公告。</li><li>最亮眼的速度数字都长在自家芯片上：400/2200 tok/s 来自 Bedrock+Trainium3 组合；自托管拿到的是权重本身，性能要自己测。626GB 的 MXFP4 也意味着自部署是多卡集群的量级，不是单机活。</li><li>Bedrock 对 Ergo 采取零数据保留、不拿客户提示词与输出训练（TechCrunch 转述），这正对应「美国制造、数据可控」的卖点；至顶网同题报道引用 AWS 芯片副总裁 Ron Diamant：客户最想要的是「提示词保持私密」与「成本可控」。</li></ul></div><div class="kv-box"><h3>机悟视角</h3><p class="kv-sub">云厂商把开放权重做成武器，私有化选型要跟着重排</p><ul class="art-tl"><li>评估「开放权重替代闭源 API」时把许可列进第一道核查：12 个月收入条款对「模型即服务」的定义边界，直接决定你的对外业务能不能用它。</li><li>$1/$3 是托管报价，不是自建成本。1.1T 权重自部署要按集群、能耗、运维重算总账，再与按量调用对比，两个数不能混用。</li><li>速度数字绑硬件：官方 400/2200 tok/s 出自 Trainium3 组合环境，自托管性能须以自家硬件实测为准，别拿厂商托管数写进方案书。</li><li>对数据主权敏感的国内场景，这条动态的价值是信号——连亚马逊都在用开放权重抢「数据不出境」的企业单，私有化部署已是全球大厂的正面战场。</li></ul></div><p class="art-src">来源：Amazon re:Invent 2026 发布（2026-12-01 当地时间）；TechCrunch 2026-12-01（Ron Diamant 访谈、exhaust 框架）；品玩、电子工程专辑、至顶网 2026-12-02（基准数据、定价、许可条款、Trainium3 SR）；OrcaRouter 核对亚马逊公告、Bedrock 模型卡与 Hugging Face 权重仓库（MXFP4/MXFP8/BF16 体积、专家结构、跨区域限制）。 本文仅转述公开报道，评测与效率数字为厂商自测口径、未经第三方独立复现，不评判任何企业与产品，不构成投资建议。</p></div></section>
 
@@ -296,7 +319,7 @@
   <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
   <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
 </nav>
-<script src="assets/site.js?v=7.1.5"></script>
+<script src="assets/site.js?v=7.1.6"></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
 </body>
 </html>
