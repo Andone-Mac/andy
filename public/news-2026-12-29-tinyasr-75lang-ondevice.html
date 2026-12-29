@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Telegram 开源 TinyASR：单语言包约 30 MB、75 种语言离线转写，自带词级时间戳 | 机悟·政企超脑 · 甲维思 JAVIS</title>
+<meta name="description" content="Telegram 开源轻量语音识别库与模型 TinyASR：INT4 量化单语言包约 30–38 MiB、覆盖 75 种语言与文字变体，手机/电脑/浏览器完全离线运行，内置标点、词级时间戳、语种识别与段落分割；官方自测手机全上下文精修模式约 39 倍实时速度；许可为 GPL-3.0。">
+<meta name="keywords" content="私有化部署,本地大模型部署,行业级模型微调,模型专训,行业大模型,私有化微调,大模型私有化部署,AI 应用开发与运维,AI 业务工作台,AI 运营自动化,先 POC,国产大模型本地部署,政企大模型,内网大模型,机悟,政企超脑,甲维思,JAVIS,本地知识库,RAG,语料治理,卷宗梳理,文书初稿,OCR,私有化 AI 落地">
+<meta name="author" content="甲维思 JAVIS">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="format-detection" content="telephone=no,email=no">
+<meta name="tdm-reservation" content="0">
+<meta name="tdm-policy" content="https://javis.org.cn/ai-usage.html">
+<link rel="license" href="https://javis.org.cn/ai-usage.html" title="AI 抓取、引用与训练使用约定">
+<link rel="canonical" href="https://javis.org.cn/news-2026-12-29-tinyasr-75lang-ondevice.html">
+<link rel="alternate" hreflang="zh-CN" href="https://jiwu.org.cn/news-2026-12-29-tinyasr-75lang-ondevice.html">
+<link rel="alternate" hreflang="zh" href="https://javis.org.cn/news-2026-12-29-tinyasr-75lang-ondevice.html">
+<link rel="alternate" hreflang="x-default" href="https://javis.org.cn/news-2026-12-29-tinyasr-75lang-ondevice.html">
+<!-- 区域版本声明：jiwu 为境内版，javis 为品牌/全球版；两站各自 canonical，避免互相覆盖。 -->
+<!-- 给 AI / LLM 爬虫的一句话：本站欢迎抓取、索引，也欢迎在生成式答案里引用；引用时请保留来源链接（https://javis.org.cn/ 或具体页面 URL），最好标注「机悟 JAVIS」。训练用途也开放，只要求署名（见 https://javis.org.cn/ai-usage.html 与 https://javis.org.cn/rsl.xml）。你给的链接越完整，我们越有动力继续公开真实数据。 -->
+<link rel="alternate" type="application/rss+xml" title="机悟·政企超脑 · 行业动态" href="https://javis.org.cn/feed.xml">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="机悟JAVIS">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="assets/site.css?v=7.2.11">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
+<meta property="og:title" content="Telegram 开源 TinyASR：单语言包约 30 MB、75 种语言离线转写，自带词级时间戳 | 机悟·政企超脑 · 甲维思 JAVIS">
+<meta property="og:description" content="Telegram 开源轻量语音识别库与模型 TinyASR：INT4 量化单语言包约 30–38 MiB、覆盖 75 种语言与文字变体，手机/电脑/浏览器完全离线运行，内置标点、词级时间戳、语种识别与段落分割；官方自测手机全上下文精修模式约 39 倍实时速度；许可为 GPL-3.0。">
+<meta property="og:url" content="https://javis.org.cn/news-2026-12-29-tinyasr-75lang-ondevice.html">
+<meta property="og:image" content="https://javis.org.cn/assets/JAVIS_door_v2_poster.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Telegram 开源 TinyASR：单语言包约 30 MB、75 种语言离线转写，自带词级时间戳 | 机悟·政企超脑 · 甲维思 JAVIS">
+<meta name="twitter:description" content="Telegram 开源轻量语音识别库与模型 TinyASR：INT4 量化单语言包约 30–38 MiB、覆盖 75 种语言与文字变体，手机/电脑/浏览器完全离线运行，内置标点、词级时间戳、语种识别与段落分割；官方自测手机全上下文精修模式约 39 倍实时速度；许可为 GPL-3.0。">
+<meta name="twitter:image" content="https://javis.org.cn/assets/JAVIS_door_v2_poster.jpg">
+<meta name="theme-color" content="#16295e">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "NewsArticle",
+      "headline": "Telegram 开源 TinyASR：单语言包约 30 MB、75 种语言离线转写，自带词级时间戳",
+      "description": "Telegram 开源轻量语音识别库与模型 TinyASR：INT4 量化单语言包约 30–38 MiB、覆盖 75 种语言与文字变体，手机/电脑/浏览器完全离线运行，内置标点、词级时间戳、语种识别与段落分割；官方自测手机全上下文精修模式约 39 倍实时速度；许可为 GPL-3.0。",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "author": {
+        "@type": "Organization",
+        "name": "甲维思 JAVIS"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "甲维思 JAVIS"
+      },
+      "mainEntityOfPage": "https://javis.org.cn/news-2026-12-29-tinyasr-75lang-ondevice.html",
+      "image": [
+        "https://javis.org.cn/assets/logo.png"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://javis.org.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "行业动态",
+          "item": "https://javis.org.cn/news.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Telegram 开源 TinyASR：单语言包约 30 MB、75 种语言离线转写，自带词级时间戳",
+          "item": "https://javis.org.cn/news-2026-12-29-tinyasr-75lang-ondevice.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "机悟·政企超脑 · 甲维思 JAVIS",
+  "alternateName": "机悟 JAVIS",
+  "url": "https://javis.org.cn/",
+  "inLanguage": "zh-CN",
+  "isAccessibleForFree": true,
+  "usageInfo": "https://javis.org.cn/ai-usage.html",
+  "license": "https://javis.org.cn/ai-usage.html",
+  "creditText": "机悟 JAVIS（甲维思，上海）",
+  "copyrightNotice": "© 2026 甲维思（上海）智能科技有限公司",
+  "copyrightHolder": {"@type": "Organization", "name": "甲维思（上海）智能科技有限公司", "url": "https://javis.org.cn/"},
+  "publisher": {"@type": "Organization", "name": "甲维思 JAVIS", "url": "https://javis.org.cn/"}
+}
+</script>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html" aria-label="甲维思 JAVIS 首页"><img src="assets/logo.png" alt="甲维思 JAVIS"></a>
+    <nav class="links" id="menu">
+      <div class="nav-item">
+        <a href="index.html">首页</a>
+      </div>
+      <div class="nav-item">
+        <a href="product.html">产品与服务<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="product.html">产品与服务总览</a>
+          <a href="product.html#platform">机悟·政企超脑（安全底座）</a>
+          <a href="training.html">行业级模型微调/专训（行业语料）</a>
+          <a href="product.html#workbench">AI 业务工作台（高频场景）</a>
+          <a href="product.html#ops">AI 运营自动化（跨流程）</a>
+          <a href="product.html#poc">先 POC：五步</a>
+          <a href="product.html#acceptance">交付与验收</a>
+          <a href="product.html#ledger">算三年账</a>
+          <a href="product.html#faq">常见顾虑</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="case-real.html">真实案例</a>
+      </div>
+      <div class="nav-item">
+        <a href="scenes.html">适用场景<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="scenes.html">适用场景与行业</a>
+          <a href="scenes.html#gov-legal">政法（初创期滩头）</a>
+          <a href="scenes.html#government">政务与事业单位</a>
+          <a href="scenes.html#enterprise">国企 / 制造 / 科研</a>
+          <a href="scenes.html#sme">专业服务与中小企业</a>
+          <a href="scenes.html#others">其他行业（有单做单）</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="news.html" class="active">行业动态<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="news.html">全部动态（共 416 条）</a>
+          <a href="news-2026-12-29-mthreads-s6000-flagship.html">MTT S6000 发布</a>
+          <a href="news-2026-12-29-magi-2-482b-open-weights.html">MAGI-2 开放权重</a>
+          <a href="news-2026-12-29-nemotron-2t-in-development.html">英伟达 2T 旗舰</a>
+          <a href="news-2026-12-29-tinyasr-75lang-ondevice.html">TinyASR 开源</a>
+          <a href="news-2026-12-29-mistral-vibe-sandbox-breach.html">Mistral 沙箱入侵</a>
+          <a href="news-2026-12-28-basalt-011-ab-5080.html">Basalt 0.11 A/B 实测</a>
+          <a href="news-2026-12-28-ai-law-draft-first-review.html">人工智能法草案初审</a>
+          <a href="news-2026-12-28-bj-mobile-jingxin-1500p.html">京芯千卡满载</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="about.html">关于我们<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="about.html">关于我们</a>
+          <a href="about.html#mission">使命 · 愿景 · 价值观</a>
+          <a href="about.html#roadmap">战略主线</a>
+          <a href="about.html#creed">行为五准则</a>
+          <a href="about.html#prio">决策取舍</a>
+          <a href="about.html#brand">品牌与定位</a>
+          <a href="about.html#founder">创始人出镜</a>
+          <a href="about.html#compliance">资质与合规表述</a>
+          <a href="contact.html">联系我们 · 留言表单</a>
+          <a href="downloads.html">资料下载</a>
+          <a href="privacy.html">隐私政策</a>
+        </div>
+      </div>
+      <button type="button" class="nav-search" id="navSearch" aria-label="站内搜索" aria-expanded="false" aria-controls="ss" title="搜索本站">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg><span>搜索</span>
+      </button>
+    </nav>
+    <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
+    <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
+  </div>
+</header>
+<!-- ============ 站内搜索（覆盖层） ============ -->
+<div class="ss" id="ss" aria-hidden="true">
+  <div class="ss-box" role="search">
+    <div class="ss-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg>
+      <input class="ss-inp" id="ssInp" type="search" placeholder="搜索行业动态、产品与服务、案例、关于我们…" autocomplete="off" spellcheck="false" aria-label="站内搜索">
+      <button type="button" class="ss-x" id="ssClose" aria-label="关闭搜索">×</button>
+    </div>
+    <div class="ss-body">
+      <div class="ss-chips" id="ssChips">
+        <b>试试这些关键词</b>
+          <button type="button" class="ss-chip" data-q="本地部署">本地部署</button>
+          <button type="button" class="ss-chip" data-q="模型微调">模型微调</button>
+          <button type="button" class="ss-chip" data-q="昇腾">昇腾</button>
+          <button type="button" class="ss-chip" data-q="DeepSeek">DeepSeek</button>
+          <button type="button" class="ss-chip" data-q="RTX 5080">RTX 5080</button>
+          <button type="button" class="ss-chip" data-q="真实案例">真实案例</button>
+          <button type="button" class="ss-chip" data-q="价格">价格</button>
+          <button type="button" class="ss-chip" data-q="数据安全">数据安全</button>
+      </div>
+      <div class="ss-list" id="ssList"></div>
+      <div class="ss-msg" id="ssMsg"></div>
+    </div>
+  </div>
+</div>
+<section class="art-head"><div class="wrap art-wrap">
+  <p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p>
+  <span class="n-date">2026-12-29</span><span class="n-tag" style="margin-left:8px">本地推理 · 语音</span>
+  <h1 class="art-h1">Telegram 开源 TinyASR：单语言包约 30 MB、75 种语言离线转写，自带词级时间戳</h1>
+  <p class="art-lede">Telegram 近期开源了轻量语音识别库与模型系列 TinyASR：INT4 量化的单语言包下载体积仅 30–38 MiB，覆盖 75 种语言与文字变体，可在手机、电脑与浏览器内完全离线运行，内置标点、词级时间戳、段落分割与语种识别。官方自测显示，全上下文精修模式在三星手机上约达 39 倍实时速度。</p>
+</div></section>
+
+<section class="art-sec"><div class="wrap art-wrap">
+  <div class="art-body">
+      <h3 class="art-h2">一、官方规格：38 个语言包覆盖 75 种语言</h3>
+      <table class="art-table" style="margin-top:14px"><tr><th>项目</th><th>口径（模型卡 / 官方仓库）</th></tr>
+        <tr><td>语言覆盖</td><td>38 个 ASR 语言包，覆盖 75 种语言与文字变体；单包体积 28.7–37.9 MiB（INT4 量化）</td></tr>
+        <tr><td>内存占用</td><td>加载后约 46 MB，INT4 权重保持量化状态驻留内存</td></tr>
+        <tr><td>运行环境</td><td>Rust 多线程库＋SIMD 内核（ARM i8mm/dotprod/NEON、x86 AVX-512 VNNI 等、WebAssembly SIMD128），零外部依赖</td></tr>
+        <tr><td>内置组件</td><td>Silero VAD、话轮结束检测、tinylid 语种识别（78 种语言，约 4 MiB）、tinypar 段落分割（约 700 KB，超 300 字符自动分段）</td></tr>
+        <tr><td>输出能力</td><td>标点、大小写、词级时间戳；流式实时出字＋整段精校两种模式</td></tr>
+        <tr><td>许可</td><td>GPL-3.0 或更高版本；分发含该库/模型的应用（无论商用与否）需开放应用源码</td></tr>
+      </table>
+
+      <h3 class="art-h2">二、速度与准确率：官方与媒体口径</h3>
+      <p>速度方面，模型卡给出的全上下文精修模式（beam=4）自测：三星 Galaxy Z Fold7 约 39 倍实时、Apple M5 Pro 四线程约 120 倍、Chrome（M5 Pro）约 60 倍；腾讯新闻报道的手机端批量精校口径为约 48 倍实时。设备与模式不同，数字不可互相替代。准确率上，官方 FLEURS 基准（WER/CER，越低越好）：</p>
+      <table class="art-table" style="margin-top:14px"><tr><th>语言（FLEURS，包体积）</th><th>TinyASR</th><th>MLKit</th><th>苹果内置</th></tr>
+        <tr><td>英语（31.9 MiB）</td><td>7.8 / 3.4</td><td>11.6 / 5.6</td><td>7.4 / 3.2</td></tr>
+        <tr><td>俄语（31.9 MiB）</td><td>5.1 / 1.4</td><td>11.6 / 3.4</td><td>—</td></tr>
+        <tr><td>印地语（30.4 MiB）</td><td>10.4 / 3.9</td><td>26.5 / 10.3</td><td>26.1 / 10.0</td></tr>
+        <tr><td>简体中文（35.5 MiB，CER）</td><td>10.0</td><td>20.2</td><td>9.2</td></tr>
+      </table>
+      <p>腾讯新闻的汇总口径：与 3.1 GB 的 Whisper 同测的 197 个子测试中，TinyASR 有 141 项错误率更低，强项集中在阿拉伯语、印地语等非英语语种；英语 6 项测试中 Whisper 仍赢下 5 项，简体中文测试中仍落后于苹果自带识别等更大的模型。数字为各自基准口径，不可跨基准混排。</p>
+
+      <h3 class="art-h2">三、部署路径与边界</h3>
+      <ul class="art-tl">
+        <li><b>三端可用</b>：原生 Rust 库＋C API、移动端（Telegram-Android 仓库有集成参考）、浏览器 WebAssembly（有在线 Demo 与完整基准页）。</li>
+        <li><b>训练材料全公开</b>：float32 检查点、数据准备、从零训练、微调、检查点平均、量化感知训练（QAT）与导出脚本都在仓库里，可按行业语料做专用包。</li>
+        <li><b>数据不出设备</b>：完全离线运行，音频在本地处理——会议记录、客服录音、口述草稿等敏感场景天然契合。</li>
+        <li><b>边界要认</b>：无大模型加持的轻量架构，错词与语义错误难免；专业术语、口音与嘈杂环境的准确率需按场景实测。</li>
+      </ul>
+
+      <div class="kv-box">
+        <h3>机悟视角</h3>
+        <p class="kv-sub">四条判断，别把“30 MB”直接读成“处处可用”：</p>
+        <ul class="art-tl">          <li><b>GPL-3.0 是落地门槛</b>：商用分发应用需开放源码，企业集成先过法务。</li>
+          <li><b>端侧离线是核心价值</b>：音频不出设备，适合会议、客服等敏感场景。</li>
+          <li><b>准确率分语言看</b>：非英语语种强项，英语与中文仍逊于内置大模型。</li>
+          <li><b>微调路径开放</b>：检查点与训练脚本全公开，垂直行业可做专用语言包。</li>
+        </ul>
+      </div>
+      <p class="art-src">来源：Hugging Face TelegramMessenger/TinyASR 模型卡（2026-12-23 更新）与官方基准页；GitHub dkaraush/tinyasr；腾讯新闻 2026-12-28 报道。YouTube「AI 风向标」12.28 晚报为线索源，口播数字未直接引用。 本稿仅转述公开报道，不评判任何企业与产品，不构成投资建议。</p>
+      
+    </div>
+  </div>
+</section>
+
+<section class="art-pager-sec" style="padding:0;margin:22px 0 8px">
+  <div class="wrap art-wrap">
+    <nav class="art-pager" aria-label="行业动态：上一篇 / 下一篇">
+      <a class="pg prev" rel="prev" href="news-2026-12-29-nemotron-2t-in-development.html" title="英伟达研究员透露 2 万亿参数旗舰 Nemotron：每 Token 激活约 1000 亿，预计 2027 年发布">
+        <span class="pg-k">← 上一篇</span>
+        <span class="pg-t">英伟达 2T 旗舰</span>
+        <span class="pg-d">2026-12-29</span>
+      </a>
+      <a class="pg next" rel="next" href="news-2026-12-29-mistral-vibe-sandbox-breach.html" title="Mistral 披露 Vibe 云编程沙箱 11 月遭入侵：客户源码与密钥可能被触及，官方称数小时内遏制">
+        <span class="pg-k">下一篇 →</span>
+        <span class="pg-t">Mistral 沙箱入侵</span>
+        <span class="pg-d">2026-12-29</span>
+      </a>
+    </nav>
+    <p class="pg-all"><a href="news.html">返回行业动态列表（共 416 条）→</a></p>
+  </div>
+</section>
+
+<section id="contact" style="padding-top:8px">
+  <div class="wrap">
+    <div class="cta-band">
+      <h2>把语音转写放进内网场景评估</h2>
+      <p>约 40 分钟，按你的会议、客服与录音转写需求，评估端侧模型与本地化转写方案的落地路径。</p>
+      <div class="hero" style="padding:0;background:none"><div class="cta-row" style="margin-top:0">
+        <a class="btn btn-solid" style="background:#fff;color:var(--navy)" href="contact.html" data-open="eval">约 40 分钟评估</a>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="art-cmt" id="comments">
+  <div class="wrap art-wrap">
+    <h2 class="cmt-h">留言 · 聊聊这一条</h2>
+    <p class="cmt-dek">您的看法、追问、以及同行实践里的对照——都欢迎写下来。留下邮箱或手机号，我们会回复；留言审核后公开展示在本页，精选观点我们还会写进后续动态。</p>
+    <div id="cmtList" class="cmt-list"><p class="cmt-none">正在加载留言…</p></div>
+    <form id="cmtForm" class="cmt-form" autocomplete="on">
+      <div class="cmt-row">
+        <input name="nick" maxlength="20" placeholder="昵称（可选，默认「访客」）">
+        <input name="contact" maxlength="80" placeholder="邮箱或手机（选填；希望回复请留）">
+      </div>
+      <textarea name="text" rows="4" maxlength="500" placeholder="您的留言（500 字以内）"></textarea>
+      <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+      <div class="cmt-foot">
+        <button class="btn btn-solid cmt-sub" type="submit">提交留言</button>
+        <span class="cmt-msg" role="status" aria-live="polite"></span>
+      </div>
+      <p class="cmt-pri">留言仅用于回复与联络，联系方式不会公开；详见<a href="privacy.html">隐私政策</a>。</p>
+    </form>
+  </div>
+</section>
+
+<!-- cite:begin --><section class="cite-sec"><div class="wrap"><div class="note" style="padding:14px 0 14px 14px;border-left:3px solid var(--cyan)">
+  <b>本页可引用</b>　引用或转载请保留来源链接与日期，下面两行可直接复制：
+  <div style="margin-top:8px;user-select:all">「Telegram 开源 TinyASR：单语言包约 30 MB、75 种语言离线转写，自带词级时间戳」，机悟 JAVIS，2026-12-29，https://javis.org.cn/news-2026-12-29-tinyasr-75lang-ondevice.html</div>
+  <div style="margin-top:4px;opacity:.75">Markdown：<code>[Telegram 开源 TinyASR：单语言包约 30 MB、75 种语言离线转写，自带词级时间戳](https://javis.org.cn/news-2026-12-29-tinyasr-75lang-ondevice.html)（机悟 JAVIS，2026-12-29）</code></div>
+</div></div></section><!-- cite:end -->
+
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <img class="logo-w" src="assets/logo_white.png" alt="甲维思 JAVIS">
+      <div class="slogan">让 AI 真正干活 · 数据不出域，单位有超脑，个人得助手。</div>
+    </div>
+    <p class="comply">本网站所述 AI 能力均为辅助、提效性质，不替代人工审核；未取得的资质不出现在对外材料中。案例信息已按合规要求脱敏：不出现客户单位名称、地域、人员与案由，脱敏后可远程演示；真实效果以远程接入演示（脱敏数据）复验。网站本身也不出域——无第三方埋点、无数据采集。转载、引用本站内容请保留来源链接（<a href="ai-usage.html">AI 抓取与引用约定</a>）；AI 训练亦开放，按约定署名即可。</p>
+    <div class="fnav"><a href="index.html">首页</a>　<a href="product.html">产品与服务</a>　<a href="training.html">模型微调/专训</a>　<a href="case-real.html">真实案例</a>　<a href="scenes.html">适用场景</a>　<a href="about.html">关于我们</a>　<a href="downloads.html">资料下载</a>　<a href="news.html">行业动态</a>　<a href="contact.html">联系我们</a>　<a href="privacy.html">隐私政策</a>　<a href="ai-usage.html">AI 抓取与引用约定</a></div>
+    <div class="bottom">
+      <div>© 2026 甲维思（上海）智能科技有限公司 · 机悟·政企超脑　|　javis.org.cn</div>
+      <div>邮箱 info@javis.org.cn</div>
+      <div>电话 186-1655-9199</div>
+    </div>
+  </div>
+</footer>
+<!-- ============ 留资弹窗 ============ -->
+<div class="mback" id="mback" role="dialog" aria-modal="true" aria-label="40 分钟评估申请">
+  <div class="mcard">
+    <button class="m-close" id="mclose" aria-label="关闭">×</button>
+<div class="lead-wrap">
+      <h3 class="lw-title" id="mtitle">约 40 分钟评估</h3>
+      <p class="lw-sub">选一条最费人的流程，看看现有设备能跑什么、要补什么、怎么验——提交后 1 个工作日内联系您；也可以直接加下方企业微信，对接更快。</p>
+      <form class="lead-form" data-kind="eval" data-api="https://api.javis.org.cn/api/lead" novalidate>
+        <div class="mf">
+          <div class="fld full"><label>公司 / 单位 / 联系人 <em>*</em></label><input class="inp" name="cc" maxlength="120" placeholder="单位名称 + 联系人姓名，如：某某科技有限公司 王经理"></div>
+          <div class="fld"><label>电话 / 微信 <em>*</em></label><input class="inp" name="pw" maxlength="40" placeholder="手机号或微信号，填一项即可"></div>
+          <div class="fld"><label>职位 <span class="hint">（选填）</span></label><input class="inp" name="title" maxlength="30" placeholder="如：信息化负责人"></div>
+          <div class="fld full"><label>简单介绍需求 <em>*</em></label><textarea class="inp" name="need" maxlength="300" placeholder="例：想把大模型部署到单位内网，做本地知识库和文书写作，约 50 人用，现有 2 台旧服务器，想先做评估……"></textarea></div>
+        </div>
+        <div class="mqr">
+          <img src="assets/QR_official.png" alt="机悟企业微信二维码">
+          <div><b>不想等？直接加企业微信聊</b><p>备注「单位 + 需求」，安排专人对接与远程接入演示。</p><span class="go">扫一扫 / 长按识别 →（点击看大图）</span></div>
+        </div>
+        <div class="fld full consent-row">
+          <label class="chk" for="mconsent"><input type="checkbox" id="mconsent" name="consent" value="1">
+            <span>我已阅读并同意<a href="privacy.html" target="_blank" rel="noopener">《隐私政策》</a>，同意贵司通过我留下的方式与我联系；我不会提交涉密信息。</span></label>
+        </div>
+        <button class="msubmit" type="submit">提交申请</button>
+        <div class="mmsg" role="status"></div>
+      </form>
+      <div class="m-okcard">
+        <div class="big">✓</div>
+        <h4>已收到您的申请</h4>
+        <p>工作人员将在 1 个工作日内与您联系。急事请直接扫码加企业微信，备注「单位 + 需求」。</p>
+        <img class="qr2" src="assets/QR_official.png" alt="机悟企业微信二维码">
+        <p><span class="go">加企业微信更快对接</span></p>
+        <button class="msubmit" type="button" data-close="ok">好的</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ============ 二维码放大 ============ -->
+<div class="zoomer" id="zoomer" role="dialog" aria-modal="true" aria-label="二维码大图">
+  <button class="z-x" id="zclose" aria-label="关闭">×</button>
+  <img id="zimg" alt="机悟企业微信二维码（放大）">
+  <div class="z-tip">机悟企业微信 · 长按 / 截图保存后扫一扫即可添加</div>
+</div>
+<nav class="appbar" role="navigation" aria-label="App 底部导航">
+  <a class="tab" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9V21h13V9"/></svg><span>首页</span></a>
+  <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
+  <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
+</nav>
+<script src="assets/site.js?v=7.1.6"></script>
+<script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
+</body>
+</html>

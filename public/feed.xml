@@ -6,7 +6,47 @@
     <atom:link href="https://javis.org.cn/feed.xml" rel="self" type="application/rss+xml"/>
     <description>与数据安全、云端 AI 可用性、本地化部署密切相关的重大公开事件与合规解读。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Tue, 29 Dec 2026 08:50:26 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 10:56:35 +0000</lastBuildDate>
+    <item>
+      <title>国产旗舰 GPU 算力达前代 3 倍：摩尔线程 MTT S6000 发布，同步推出十万卡级智算集群方案</title>
+      <link>https://javis.org.cn/news-2026-12-29-mthreads-s6000-flagship.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-29-mthreads-s6000-flagship.html</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
+      <category>算力 · 国产芯片</category>
+      <description>12 月 29 日摩尔线程在 MDC 2026 发布旗舰 GPU MTT S6000：原生支持 FP4 至 FP64 全精度，AI 算力达前代 S5000 的 3 倍；同步推出单机 16 颗芯片的 SGX6000H 服务器、C256 超节点与夸娥 3.0 十万卡级智算集群方案，并宣布全国产化“庐山”工程。</description>
+    </item>
+    <item>
+      <title>4820 亿参数音视频模型开放权重：MAGI-2 一次生成视频与立体声，商用需另签许可</title>
+      <link>https://javis.org.cn/news-2026-12-29-magi-2-482b-open-weights.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-29-magi-2-482b-open-weights.html</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
+      <category>开放权重 · 视频生成</category>
+      <description>Sand.ai 开放 482.26B 参数音视频生成模型 MAGI-2 权重：一次扩散同时生成视频与 44.1 kHz 立体声，支持文本、首帧与参考素材三种输入；官方要求 8 张约 240 GB 显存的 GPU；vLLM-Omni 12 月 29 日宣布 Day-0 支持；许可为非商用免费、商用需另签书面许可。</description>
+    </item>
+    <item>
+      <title>英伟达研究员透露 2 万亿参数旗舰 Nemotron：每 Token 激活约 1000 亿，预计 2027 年发布</title>
+      <link>https://javis.org.cn/news-2026-12-29-nemotron-2t-in-development.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-29-nemotron-2t-in-development.html</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
+      <category>国际模型 · 开放权重</category>
+      <description>英伟达预训练研究员 George Grigorev 12 月 28 日在采访中透露：正研发总参数约 2 万亿、稀疏 MoE 架构的开放权重旗舰 Nemotron，每 Token 激活约 1000 亿参数，预计 2027 年晚些时候发布；注意口径为研究员采访透露，非官方产品公告。</description>
+    </item>
+    <item>
+      <title>Telegram 开源 TinyASR：单语言包约 30 MB、75 种语言离线转写，自带词级时间戳</title>
+      <link>https://javis.org.cn/news-2026-12-29-tinyasr-75lang-ondevice.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-29-tinyasr-75lang-ondevice.html</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
+      <category>本地推理 · 语音</category>
+      <description>Telegram 开源轻量语音识别库与模型 TinyASR：INT4 量化单语言包约 30–38 MiB、覆盖 75 种语言与文字变体，手机/电脑/浏览器完全离线运行，内置标点、词级时间戳、语种识别与段落分割；官方自测手机全上下文精修模式约 39 倍实时速度；许可为 GPL-3.0。</description>
+    </item>
+    <item>
+      <title>Mistral 披露 Vibe 云编程沙箱 11 月遭入侵：客户源码与密钥可能被触及，官方称数小时内遏制</title>
+      <link>https://javis.org.cn/news-2026-12-29-mistral-vibe-sandbox-breach.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-29-mistral-vibe-sandbox-breach.html</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
+      <category>国际厂商 · 网络安全</category>
+      <description>Mistral AI 确认 11 月初一名不明入侵者访问了少数 Vibe 云沙箱（11 月 3–4 日创建且当时活跃），客户 GitHub 源码、上传文件与会话历史可能被触及；公司 12 月下旬才邮件通知，并称数小时内遏制访问、撤销凭据；GitHub 的 Git 事件日志仅保留 7 天、早已过期。</description>
+    </item>
     <item>
       <title>Basalt 0.11 升级 A/B：Qwen4-35B-A3B 在单张 RTX 5080 上默认没变快，--spec 32 后结构化 608–645 t/s</title>
       <link>https://javis.org.cn/news-2026-12-28-basalt-011-ab-5080.html</link>
