@@ -6,7 +6,47 @@
     <atom:link href="https://javis.org.cn/feed.xml" rel="self" type="application/rss+xml"/>
     <description>与数据安全、云端 AI 可用性、本地化部署密切相关的重大公开事件与合规解读。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Tue, 29 Dec 2026 10:56:35 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 10:13:21 +0000</lastBuildDate>
+    <item>
+      <title>公安部年末预警：黑客借助AI入侵银企直联盗取资金，攻击周期从以周压缩到小时级</title>
+      <link>https://javis.org.cn/news-2026-12-30-mps-ai-bank-attack.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-30-mps-ai-bank-attack.html</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
+      <category>安全 · AI 攻防</category>
+      <description>12 月 29 日公安部刑侦局发布年末预警：黑客借助 AI 攻击金融系统，多家支付机构银企直联端口遭入侵、企业账户资金被盗；媒体报道逾 50 家第三方支付机构端口被入侵，专家称攻击周期已从以周压缩到以小时。</description>
+    </item>
+    <item>
+      <title>国产团队开源35B全双工全模态智能体：MiniCPM-o 5.5权重落地，端侧内存占用仅7.58 GiB</title>
+      <link>https://javis.org.cn/news-2026-12-30-minicpm-o-55-open-source.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-30-minicpm-o-55-open-source.html</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
+      <category>开源 · 端侧部署</category>
+      <description>12 月 29 日面壁智能联合清华 THUNLP 开源 MiniCPM-o 5.5：35B-A3B MoE 架构、每次推理约激活 30 亿参数，权重与代码均为 Apache-2.0；官方称端侧内存占用降至 7.58 GiB、可在 M4 iPad 实时全双工，昇腾、沐曦等国产芯片完成 Day-0 适配。</description>
+    </item>
+    <item>
+      <title>阿里Qwen-Audio-4发布：语音合成登顶全球榜，部分后训练在国产真武芯片完成</title>
+      <link>https://javis.org.cn/news-2026-12-30-qwen-audio-4-zhenwu.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-30-qwen-audio-4-zhenwu.html</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
+      <category>语音模型 · 国产算力</category>
+      <description>12 月 30 日阿里发布 Qwen-Audio-4 系列（Live/TTS/ASR 三款）：TTS 登顶 Artificial Analysis 语音合成与声音复刻两项全球第一、支持 138 种语言 24 种方言；官方称部分后训练在平头哥真武 810 芯片完成，单卡每小时处理 465 万 token 与 60 小时语音。</description>
+    </item>
+    <item>
+      <title>数据「只经过，不落脚」：硅基流动成国内首个通过信通院ZDR评测的企业</title>
+      <link>https://javis.org.cn/news-2026-12-30-siliconflow-zdr-caict.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-30-siliconflow-zdr-caict.html</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
+      <category>数据安全 · 合规评测</category>
+      <description>12 月 21 日信通院深度观察报告会上，硅基流动宣布通过“词元（Token）服务零数据留存（ZDR）专项评测”，为国内首家获认证企业；评测依据信通院牵头标准，覆盖 18 项测试，对平台及第三方链路全流程核验。</description>
+    </item>
+    <item>
+      <title>百轮修改像素级一致：阿里发布Qwen-Image-3.5，单图生成低至0.08元</title>
+      <link>https://javis.org.cn/news-2026-12-30-qwen-image-35-edit.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-30-qwen-image-35-edit.html</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
+      <category>图像生成 · 内容生产</category>
+      <description>12 月 30 日阿里发布图像生成与编辑一体模型 Qwen-Image-3.5：连续编辑上百轮保持未改区域像素级一致、单次最多 10 张参考图、原生 RGBA 输出；据智通财经报道获 Arena 单图编辑榜国产模型第一（1481 分），API 单图生成低至 0.08 元。</description>
+    </item>
     <item>
       <title>国产旗舰 GPU 算力达前代 3 倍：摩尔线程 MTT S6000 发布，同步推出十万卡级智算集群方案</title>
       <link>https://javis.org.cn/news-2026-12-29-mthreads-s6000-flagship.html</link>
