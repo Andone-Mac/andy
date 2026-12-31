@@ -50,7 +50,7 @@
 - 首页：https://javis.org.cn/
 - 产品与服务：https://javis.org.cn/product.html
 - 行业级模型微调/专训：https://javis.org.cn/training.html
-- 某院真实案例：https://javis.org.cn/case-real.html
+- 真实案例（某院/某集团出海/5080实测）：https://javis.org.cn/case-real.html
 - 适用场景与行业：https://javis.org.cn/scenes.html
 - 关于我们：https://javis.org.cn/about.html
 - 资料下载：https://javis.org.cn/downloads.html
