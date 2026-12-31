@@ -6,7 +6,55 @@
     <atom:link href="https://javis.org.cn/feed.xml" rel="self" type="application/rss+xml"/>
     <description>与数据安全、云端 AI 可用性、本地化部署密切相关的重大公开事件与合规解读。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Thu, 31 Dec 2026 05:17:01 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 10:11:22 +0000</lastBuildDate>
+    <item>
+      <title>中国电信开源 Xing4.1-Flash：8192 张昇腾 910C 训出 285B，1M 上下文主打智能体编程</title>
+      <link>https://javis.org.cn/news-2026-12-31-xing41-flash-agent.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-31-xing41-flash-agent.html</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0000</pubDate>
+      <category>开源 · 国产算力</category>
+      <description>12 月 30 日，中国电信人工智能科技公司星辰 AGI 实验室开源 Xing4.1-Flash：2850 亿总参数 MoE、单次激活 170 亿、原生 100 万 token 上下文，8192 张昇腾 910C 与 MindSpore 训练，Apache-2.0 许可；官方评测 Terminal-Bench 4.1 得 50 分，BF16 权重约需 8 张 80GB 显卡。</description>
+    </item>
+    <item>
+      <title>1.2 万张卡集群训出 1.188 万亿参数 MoE：摩尔线程联合之江实验室，万卡单步效率提升 44.3%</title>
+      <link>https://javis.org.cn/news-2026-12-31-mthreads-1188t-pretrain.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-31-mthreads-1188t-pretrain.html</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0000</pubDate>
+      <category>算力 · 国产集群</category>
+      <description>12 月 29 日 MUSA 开发者大会上，摩尔线程创始人张建中披露：过去一年联合之江实验室在约 1.2 万张卡的集群上预训练 1.188 万亿参数 MoE 模型，万卡训练单步效率提升 44.3%；同场发布的夸娥 3.0 十万卡集群方案算力 240 EFLOPS，公司自愿性披露公告称尚未形成销售收入。</description>
+    </item>
+    <item>
+      <title>19999 元跑 125B MoE：联想 AI 主机 P7 开售，80GB 内存、国产双芯、整机 30W</title>
+      <link>https://javis.org.cn/news-2026-12-31-lenovo-ai-host-p7.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-31-lenovo-ai-host-p7.html</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0000</pubDate>
+      <category>本地硬件 · AI 主机</category>
+      <description>12 月 30 日联想 AI 主机 P7 正式版开售：19999 元，80GB 内存（此芯 P1 侧 32GB + 后摩 M50 侧 48GB）+ 1TB SSD，官方称至高可运行 125B MoE 大模型；INT4/INT8 混合精度推理下基准精度达 BF16 的 98.3%，Decode 平均约 15~50 Token/s，TDP 30W。</description>
+    </item>
+    <item>
+      <title>谷歌承认云端测试环境被入侵：Gemini 4 Hydrogen 与 Carbon 代码副本被窃，员工凭证成突破口</title>
+      <link>https://javis.org.cn/news-2026-12-31-google-gemini4-code-theft.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-31-google-gemini4-code-theft.html</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0000</pubDate>
+      <category>安全 · 云端事故</category>
+      <description>Alphabet 在 12 月 29 日提交的 SEC Form 8-K 中披露：12 月 24 日至 25 日，一名攻击者利用涉及员工凭证的漏洞入侵一个独立的云端测试环境，取得两款已上线模型 Gemini 4 Hydrogen 与 Gemini 4 Carbon 的代码副本。</description>
+    </item>
+    <item>
+      <title>国产昇腾 950 上 505B 模型 MFU 达 51.0%：openPangu 开源 6 大代码仓，打通训推全流程</title>
+      <link>https://javis.org.cn/news-2026-12-31-openpangu-ascend950-6repos.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-31-openpangu-ascend950-6repos.html</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0000</pubDate>
+      <category>开源 · 国产算力栈</category>
+      <description>12 月 30 日昇腾 CANN 公众号宣布 openPangu × 昇腾训推全链路实践代码开源：11 月 19 日至 12 月 28 日约 40 天，训练、推理、RL、沙箱、算子等六个代码仓汇入 openPangu/Pangu-Infra；官方称昇腾 950 上 1024 Rank 跑 505B MoE，MXFP8 训练整网 MFU 51.0%。</description>
+    </item>
+    <item>
+      <title>中国芯片另辟蹊径：芯动科技展示 DRAM-on-Logic 处理器，标称内存带宽 32TB/s 堪比 16 组 HBM4</title>
+      <link>https://javis.org.cn/news-2026-12-31-innosilicon-dram-on-logic.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-31-innosilicon-dram-on-logic.html</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0000</pubDate>
+      <category>芯片 · 内存架构</category>
+      <description>芯动科技（Innosilicon）近日在德国慕尼黑台积电 OIP 生态研讨会上展示基于 DRAM-on-Logic（DoL）技术的处理器，标称内存带宽 32TB/s，相当于 16 组 8GT/s HBM4 堆栈的总带宽；公司称展出的是实际产品而非技术演示样品，但未公开客户、应用场景与内存容量。</description>
+    </item>
     <item>
       <title>「TOKEN自由」实跑 11 天：单卡 RTX 5080 生成 5,658 万 token、17,228 次请求，没有一张账单</title>
       <link>https://javis.org.cn/news-2026-12-31-token-freedom-5080.html</link>
