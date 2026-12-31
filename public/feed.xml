@@ -6,7 +6,7 @@
     <atom:link href="https://javis.org.cn/feed.xml" rel="self" type="application/rss+xml"/>
     <description>与数据安全、云端 AI 可用性、本地化部署密切相关的重大公开事件与合规解读。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Thu, 31 Dec 2026 03:03:03 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 03:10:02 +0000</lastBuildDate>
     <item>
       <title>「TOKEN自由」实跑 11 天：单卡 RTX 5080 生成 5,658 万 token、17,228 次请求，没有一张账单</title>
       <link>https://javis.org.cn/news-2026-12-31-token-freedom-5080.html</link>
@@ -16,12 +16,12 @@
       <description>12 月 17 日至 28 日，JAVIS 本机单卡 RTX 5080 连续 11 天本地推理：17,228 次请求、生成 56,581,419 个 token、解码均值 312.7 tok/s，没有 API 账单、没遇限流。附 72.5 秒横版全片与全部数字口径（Basalt 仪表盘 2026-12-28 09:50 快照，一手实测）。</description>
     </item>
     <item>
-      <title>中国教育装备集团出海用上 AI 业务团队：121 国 18.3 万条线索，3,603 封邮件真实发出</title>
+      <title>某集团出海用上 AI 业务团队：121 国 18.3 万条线索，3,603 封邮件真实发出</title>
       <link>https://javis.org.cn/news-2026-12-31-zk-ai-agent.html</link>
       <guid isPermaLink="true">https://javis.org.cn/news-2026-12-31-zk-ai-agent.html</guid>
       <pubDate>Thu, 31 Dec 2026 00:00:00 +0000</pubDate>
       <category>AI 智能体 · 企业出海</category>
-      <description>JAVIS 为中科教育装备集团国际业务构建 AI 国际业务拓展智能体：121 个国家 183,415 条线索入库，3,603 封外发邮件与 126 条 LinkedIn 邀请真实发出，9+ 定时任务 7×24 无人值守。</description>
+      <description>JAVIS 为某集团国际业务构建 AI 国际业务拓展智能体：121 个国家 183,415 条线索入库，3,603 封外发邮件与 126 条 LinkedIn 邀请真实发出，9+ 定时任务 7×24 无人值守。</description>
     </item>
     <item>
       <title>公安部年末预警：黑客借助AI入侵银企直联盗取资金，攻击周期从以周压缩到小时级</title>
