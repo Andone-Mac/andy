@@ -6,7 +6,15 @@
     <atom:link href="https://javis.org.cn/feed.xml" rel="self" type="application/rss+xml"/>
     <description>与数据安全、云端 AI 可用性、本地化部署密切相关的重大公开事件与合规解读。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Wed, 30 Dec 2026 10:13:21 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 01:25:28 +0000</lastBuildDate>
+    <item>
+      <title>中国教育装备集团出海用上 AI 业务团队：121 国 18.3 万条线索，3,603 封邮件真实发出</title>
+      <link>https://javis.org.cn/news-2026-12-31-zk-ai-agent.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2026-12-31-zk-ai-agent.html</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0000</pubDate>
+      <category>AI 智能体 · 企业出海</category>
+      <description>JAVIS 为中科教育装备集团国际业务构建 AI 国际业务拓展智能体：121 个国家 183,415 条线索入库，3,603 封外发邮件与 126 条 LinkedIn 邀请真实发出，9+ 定时任务 7×24 无人值守。</description>
+    </item>
     <item>
       <title>公安部年末预警：黑客借助AI入侵银企直联盗取资金，攻击周期从以周压缩到小时级</title>
       <link>https://javis.org.cn/news-2026-12-30-mps-ai-bank-attack.html</link>
