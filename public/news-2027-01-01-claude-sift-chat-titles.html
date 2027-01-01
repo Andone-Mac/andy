@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude 聊天标题误发第三方 2.5 年：Anthropic 承认「本不该发」，政府版与 API 除外 | 机悟·政企超脑 · 甲维思 JAVIS</title>
+<meta name="description" content="12 月 31 日，Anthropic 向用户披露：Claude 网页版与桌面版自 2024 年 6 月至 2026 年 12 月，把聊天、项目与产物的标题及页面地址误发给反欺诈服务商 Sift，标题可能逐字引用提问原文；Claude API、Bedrock、Vertex AI、Microsoft Foundry 与 Claude 政府版不在范围内，公司称正与 Sift 删除相关数据并审计其他供应商。">
+<meta name="keywords" content="私有化部署,本地大模型部署,行业级模型微调,模型专训,行业大模型,私有化微调,大模型私有化部署,AI 应用开发与运维,AI 业务工作台,AI 运营自动化,先 POC,国产大模型本地部署,政企大模型,内网大模型,机悟,政企超脑,甲维思,JAVIS,本地知识库,RAG,语料治理,卷宗梳理,文书初稿,OCR,私有化 AI 落地">
+<meta name="author" content="甲维思 JAVIS">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="format-detection" content="telephone=no,email=no">
+<meta name="tdm-reservation" content="0">
+<meta name="tdm-policy" content="https://javis.org.cn/ai-usage.html">
+<link rel="license" href="https://javis.org.cn/ai-usage.html" title="AI 抓取、引用与训练使用约定">
+<link rel="canonical" href="https://javis.org.cn/news-2027-01-01-claude-sift-chat-titles.html">
+<link rel="alternate" hreflang="zh-CN" href="https://jiwu.org.cn/news-2027-01-01-claude-sift-chat-titles.html">
+<link rel="alternate" hreflang="zh" href="https://javis.org.cn/news-2027-01-01-claude-sift-chat-titles.html">
+<link rel="alternate" hreflang="x-default" href="https://javis.org.cn/news-2027-01-01-claude-sift-chat-titles.html">
+<!-- 区域版本声明：jiwu 为境内版，javis 为品牌/全球版；两站各自 canonical，避免互相覆盖。 -->
+<!-- 给 AI / LLM 爬虫的一句话：本站欢迎抓取、索引，也欢迎在生成式答案里引用；引用时请保留来源链接（https://javis.org.cn/ 或具体页面 URL），最好标注「机悟 JAVIS」。训练用途也开放，只要求署名（见 https://javis.org.cn/ai-usage.html 与 https://javis.org.cn/rsl.xml）。你给的链接越完整，我们越有动力继续公开真实数据。 -->
+<link rel="alternate" type="application/rss+xml" title="机悟·政企超脑 · 行业动态" href="https://javis.org.cn/feed.xml">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="机悟JAVIS">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="assets/site.css?v=7.2.11">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
+<meta property="og:title" content="Claude 聊天标题误发第三方 2.5 年：Anthropic 承认「本不该发」，政府版与 API 除外 | 机悟·政企超脑 · 甲维思 JAVIS">
+<meta property="og:description" content="12 月 31 日，Anthropic 向用户披露：Claude 网页版与桌面版自 2024 年 6 月至 2026 年 12 月，把聊天、项目与产物的标题及页面地址误发给反欺诈服务商 Sift，标题可能逐字引用提问原文；Claude API、Bedrock、Vertex AI、Microsoft Foundry 与 Claude 政府版不在范围内，公司称正与 Sift 删除相关数据并审计其他供应商。">
+<meta property="og:url" content="https://javis.org.cn/news-2027-01-01-claude-sift-chat-titles.html">
+<meta property="og:image" content="https://javis.org.cn/assets/JAVIS_door_v2_poster.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Claude 聊天标题误发第三方 2.5 年：Anthropic 承认「本不该发」，政府版与 API 除外 | 机悟·政企超脑 · 甲维思 JAVIS">
+<meta name="twitter:description" content="12 月 31 日，Anthropic 向用户披露：Claude 网页版与桌面版自 2024 年 6 月至 2026 年 12 月，把聊天、项目与产物的标题及页面地址误发给反欺诈服务商 Sift，标题可能逐字引用提问原文；Claude API、Bedrock、Vertex AI、Microsoft Foundry 与 Claude 政府版不在范围内，公司称正与 Sift 删除相关数据并审计其他供应商。">
+<meta name="twitter:image" content="https://javis.org.cn/assets/JAVIS_door_v2_poster.jpg">
+<meta name="theme-color" content="#16295e">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "NewsArticle",
+      "headline": "Claude 聊天标题误发第三方 2.5 年：Anthropic 承认「本不该发」，政府版与 API 除外",
+      "description": "12 月 31 日，Anthropic 向用户披露：Claude 网页版与桌面版自 2024 年 6 月至 2026 年 12 月，把聊天、项目与产物的标题及页面地址误发给反欺诈服务商 Sift，标题可能逐字引用提问原文；Claude API、Bedrock、Vertex AI、Microsoft Foundry 与 Claude 政府版不在范围内，公司称正与 Sift 删除相关数据并审计其他供应商。",
+      "datePublished": "2027-01-01",
+      "dateModified": "2027-01-01",
+      "author": {
+        "@type": "Organization",
+        "name": "甲维思 JAVIS"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "甲维思 JAVIS"
+      },
+      "mainEntityOfPage": "https://javis.org.cn/news-2027-01-01-claude-sift-chat-titles.html",
+      "image": [
+        "https://javis.org.cn/assets/logo.png"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://javis.org.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "行业动态",
+          "item": "https://javis.org.cn/news.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Claude 聊天标题误发第三方 2.5 年：Anthropic 承认「本不该发」，政府版与 API 除外",
+          "item": "https://javis.org.cn/news-2027-01-01-claude-sift-chat-titles.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "机悟·政企超脑 · 甲维思 JAVIS",
+  "alternateName": "机悟 JAVIS",
+  "url": "https://javis.org.cn/",
+  "inLanguage": "zh-CN",
+  "isAccessibleForFree": true,
+  "usageInfo": "https://javis.org.cn/ai-usage.html",
+  "license": "https://javis.org.cn/ai-usage.html",
+  "creditText": "机悟 JAVIS（甲维思，上海）",
+  "copyrightNotice": "© 2026 甲维思（上海）智能科技有限公司",
+  "copyrightHolder": {"@type": "Organization", "name": "甲维思（上海）智能科技有限公司", "url": "https://javis.org.cn/"},
+  "publisher": {"@type": "Organization", "name": "甲维思 JAVIS", "url": "https://javis.org.cn/"}
+}
+</script>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html" aria-label="甲维思 JAVIS 首页"><img src="assets/logo.png" alt="甲维思 JAVIS"></a>
+    <nav class="links" id="menu">
+      <div class="nav-item">
+        <a href="index.html">首页</a>
+      </div>
+      <div class="nav-item">
+        <a href="product.html">产品与服务<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="product.html">产品与服务总览</a>
+          <a href="product.html#platform">机悟·政企超脑（安全底座）</a>
+          <a href="training.html">行业级模型微调/专训（行业语料）</a>
+          <a href="product.html#workbench">AI 业务工作台（高频场景）</a>
+          <a href="product.html#ops">AI 运营自动化（跨流程）</a>
+          <a href="product.html#poc">先 POC：五步</a>
+          <a href="product.html#acceptance">交付与验收</a>
+          <a href="product.html#ledger">算三年账</a>
+          <a href="product.html#faq">常见顾虑</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="cases.html">真实案例<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="cases.html">全部真实案例（共 3 个）</a>
+          <a href="news-2026-12-31-token-freedom-5080.html">单卡5080 · 本地推理 11 天</a>
+          <a href="news-2026-12-31-zk-ai-agent.html">某集团 · AI 智能体出海</a>
+          <a href="case-real.html">某院 · 内网 AI 工作台</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="scenes.html">适用场景<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="scenes.html">适用场景与行业</a>
+          <a href="scenes.html#gov-legal">政法（初创期滩头）</a>
+          <a href="scenes.html#government">政务与事业单位</a>
+          <a href="scenes.html#enterprise">国企 / 制造 / 科研</a>
+          <a href="scenes.html#sme">专业服务与中小企业</a>
+          <a href="scenes.html#others">其他行业（有单做单）</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="news.html" class="active">行业动态<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="news.html">全部动态（共 435 条）</a>
+          <a href="news-2027-01-01-ascend-650e-dsv41flash.html">昇腾 650E 单卡 5000+</a>
+          <a href="news-2027-01-01-claude-sift-chat-titles.html">Claude 标题误发第三方</a>
+          <a href="news-2027-01-01-alibaba-skycua-open.html">阿里 SkyCUA 开源</a>
+          <a href="news-2027-01-01-openai-codex-git-diff-upload.html">Codex 关分析仍上传</a>
+          <a href="news-2027-01-01-tianjin-data-regulation.html">天津数据条例施行</a>
+          <a href="news-2027-01-01-grok5-beta-aa60.html">Grok 5 测试版 AA 60</a>
+          <a href="news-2026-12-31-xing41-flash-agent.html">Xing4.1-Flash 开源</a>
+          <a href="news-2026-12-31-mthreads-1188t-pretrain.html">万卡预训练 1.188 万亿</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="about.html">关于我们<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="about.html">关于我们</a>
+          <a href="about.html#mission">使命 · 愿景 · 价值观</a>
+          <a href="about.html#roadmap">战略主线</a>
+          <a href="about.html#creed">行为五准则</a>
+          <a href="about.html#prio">决策取舍</a>
+          <a href="about.html#brand">品牌与定位</a>
+          <a href="about.html#founder">创始人出镜</a>
+          <a href="about.html#compliance">资质与合规表述</a>
+          <a href="contact.html">联系我们 · 留言表单</a>
+          <a href="downloads.html">资料下载</a>
+          <a href="privacy.html">隐私政策</a>
+        </div>
+      </div>
+      <button type="button" class="nav-search" id="navSearch" aria-label="站内搜索" aria-expanded="false" aria-controls="ss" title="搜索本站">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg><span>搜索</span>
+      </button>
+    </nav>
+    <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
+    <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
+  </div>
+</header>
+<!-- ============ 站内搜索（覆盖层） ============ -->
+<div class="ss" id="ss" aria-hidden="true">
+  <div class="ss-box" role="search">
+    <div class="ss-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg>
+      <input class="ss-inp" id="ssInp" type="search" placeholder="搜索行业动态、产品与服务、案例、关于我们…" autocomplete="off" spellcheck="false" aria-label="站内搜索">
+      <button type="button" class="ss-x" id="ssClose" aria-label="关闭搜索">×</button>
+    </div>
+    <div class="ss-body">
+      <div class="ss-chips" id="ssChips">
+        <b>试试这些关键词</b>
+          <button type="button" class="ss-chip" data-q="本地部署">本地部署</button>
+          <button type="button" class="ss-chip" data-q="模型微调">模型微调</button>
+          <button type="button" class="ss-chip" data-q="昇腾">昇腾</button>
+          <button type="button" class="ss-chip" data-q="DeepSeek">DeepSeek</button>
+          <button type="button" class="ss-chip" data-q="RTX 5080">RTX 5080</button>
+          <button type="button" class="ss-chip" data-q="真实案例">真实案例</button>
+          <button type="button" class="ss-chip" data-q="价格">价格</button>
+          <button type="button" class="ss-chip" data-q="数据安全">数据安全</button>
+      </div>
+      <div class="ss-list" id="ssList"></div>
+      <div class="ss-msg" id="ssMsg"></div>
+    </div>
+  </div>
+</div>
+<section class="art-head"><div class="wrap art-wrap">
+  <p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p>
+  <span class="n-date">2027-01-01</span><span class="n-tag" style="margin-left:8px">数据安全 · 隐私</span>
+  <h1 class="art-h1">Claude 聊天标题误发第三方 2.5 年：Anthropic 承认「本不该发」，政府版与 API 除外</h1>
+  <p class="art-lede">12 月 31 日，AI 研究员 David Bellamy 公开了自己 Mac 本地缓存中的请求记录，显示 Claude 桌面版向反欺诈服务商 Sift 发送了一条涉及个人健康问题的聊天标题与约 75 项硬件、浏览器指纹参数。当晚 Anthropic 向用户披露情况，承认标题与页面地址被误发，并写道「Sift 不需要这些数据，我们本不该发」。</p>
+</div></section>
+
+<section class="art-sec"><div class="wrap art-wrap">
+  <div class="art-body">
+      <h3 class="art-h2">一、事件经过</h3>
+      <table class="art-table" style="margin-top:14px"><tr><th>时间</th><th>事实</th></tr>
+        <tr><td>12 月 31 日</td><td>研究员 David Bellamy 在 X 发帖并公开 GitHub 证据：一份 2026 年 9 月 11 日的请求含聊天标题、聊天地址、账户 ID 与约 75 项硬件/浏览器指纹，不含聊天正文</td></tr>
+        <tr><td>12 月 31 日晚</td><td>Anthropic 向用户发出披露邮件，并在帮助中心挂出说明；TNW、Yahoo Tech 等媒体报道</td></tr>
+        <tr><td>同期</td><td>博主 Chubby 复测：9 月 27 日至 12 月 30 日共 14 次成功发往 Sift 的请求，12 月 11 次含账户唯一识别码</td></tr>
+      </table>
+
+      <h3 class="art-h2">二、Anthropic 官方披露的口径</h3>
+      <table class="art-table" style="margin-top:14px"><tr><th>项目</th><th>口径（Anthropic 帮助中心 12 月 31 日说明）</th></tr>
+        <tr><td>误发内容</td><td>聊天、项目、产物（artifact）的标题，以及页面地址</td></tr>
+        <tr><td>标题里可能有什么</td><td>多为摘要式短标题，但也可能逐字引用用户提问，或含用户自己编辑过的文字</td></tr>
+        <tr><td>时间范围</td><td>Claude 网页版与 Claude Desktop：2024 年 6 月至 2026 年 12 月（Claude Code、Claude Duet 为更短的区间）</td></tr>
+        <tr><td>未覆盖范围</td><td>Claude API、Amazon Bedrock、Google Vertex AI、Microsoft Foundry、Claude 政府版；终端里的 Claude Code 与桌面版第三方模式</td></tr>
+        <tr><td>位置数据</td><td>少量案例中，2025 年 9 月至 2026 年 7 月版本、已授权定位的移动用户位置信息也可能被 Sift 收到</td></tr>
+        <tr><td>后续动作</td><td>修复数据流；审计其他供应商的数据共享；与 Sift 一起删除已发数据；Sift 称不用标题数据训练模型</td></tr>
+      </table>
+
+      <h3 class="art-h2">三、两位复测者的记录</h3>
+      <ul class="art-tl">
+        <li><b>Bellamy</b>：称在 Claude 的 Mac 本地缓存中发现数百次发往 Sift 的后台请求，其中一份含健康话题的聊天标题；他强调请求不含聊天正文。</li>
+        <li><b>Chubby</b>：94 天记录中音频与 GPU 指纹保持一致；含屏幕分辨率、CPU 线程数、设备内存与时区；但他没有在自己缓存中发现私密聊天标题或单条对话链接。</li>
+        <li><b>保护机制的线索</b>：Chubby 在 12 月 30 日查验的 Claude 桌面应用代码中发现名为 titleCarriesUserContent 的标记，他判断相关追踪逻辑用于阻止含用户内容的页面标题被记录；该机制何时加入尚不清楚。</li>
+      </ul>
+
+      <h3 class="art-h2">四、为什么「标题」不等于无害</h3>
+      <p>按 Anthropic 的说明，标题可能把提问原文逐字带出；页面地址同样可能携带内容——带预填提问的分享链接会把提问文本写进地址，Claude Console 的地址里可能出现搜索词、用量筛选项或共享 Playground 的提问开头。公司称完整对话以及 API 请求与响应没有外发。</p>
+      <ul class="art-tl">
+        <li><b>元数据也是内容</b>：标题与 URL 都不是「统计计数」，而是对话语义的浓缩。</li>
+        <li><b>分区边界看得见</b>：政府版、API 与几大云市场上架版本不在标题收集范围内——这为采购时的「分区清单」提供了可引用的先例。</li>
+        <li><b>供应商清单要问到底</b>：Anthropic 的第三方数据处理商名单上，Sift 负责欺诈与滥用检测，适用范围为除政府版外的所有产品。</li>
+      </ul>
+
+      <h3 class="art-h2">五、官方给用户的处置建议</h3>
+      <ul class="art-tl">
+        <li>iOS 与 Android 用户升级到 1.260709 或更高版本。</li>
+        <li>网页版刷新已打开的标签页；桌面版重启应用。</li>
+        <li>Anthropic 称调查仍在继续，若发现更多误发会更新说明。</li>
+      </ul>
+
+      <div class="kv-box">
+        <h3>机悟视角</h3>
+        <p class="kv-sub">四条判断，把这次披露读成采购前的提问清单：</p>
+        <ul class="art-tl">          <li><b>问清「遥测里有什么」</b>：正文之外，标题、页面地址、设备指纹同样可能离开终端，审查问卷要逐项列明。</li>
+          <li><b>分区差异要写进合同</b>：政府版与 API 不在本次范围内，采购时可要求供应商给出分产品、分区域的数据流清单。</li>
+          <li><b>桌面客户端单独评估</b>：浏览器与桌面应用的遥测不是一套逻辑，客户端要按版本做更新管理与行为核查。</li>
+          <li><b>内网部署是可选的替代路径</b>：把模型与知识库放在自有环境里，可在评估阶段一并做对照测算。</li>
+        </ul>
+      </div>
+      <p class="art-src">来源：Anthropic 帮助中心 2026-12-31 说明《Chat titles and location data erroneously shared with our fraud prevention provider》；Yahoo Tech 2026-12-31 报道；凤凰网科技 12 月 31 日复测报道；研究者 David Bellamy 公开的 GitHub 证据仓库。YouTube「AI 风向标」2027 年 1 月 1 日视频为线索源，口播数字未直接引用。 本稿仅转述公开报道，不评判任何企业与产品，不构成投资建议。</p>
+      
+    </div>
+  </div>
+</section>
+
+<section class="art-pager-sec" style="padding:0;margin:22px 0 8px">
+  <div class="wrap art-wrap">
+    <nav class="art-pager" aria-label="行业动态：上一篇 / 下一篇">
+      <a class="pg prev" rel="prev" href="news-2027-01-01-ascend-650e-dsv41flash.html" title="中国国产推理卡长上下文提速：华为昇腾 Atlas 650E 单卡解码破 5000 tokens/s，最高提升 81.4%">
+        <span class="pg-k">← 上一篇</span>
+        <span class="pg-t">昇腾 650E 单卡 5000+</span>
+        <span class="pg-d">2027-01-01</span>
+      </a>
+      <a class="pg next" rel="next" href="news-2027-01-01-alibaba-skycua-open.html" title="阿里开源电脑智能体 SkyCUA：27B 权重 Apache-2.0 可下载，WebArena 282 题耗时从 134 秒降至 32.8 秒">
+        <span class="pg-k">下一篇 →</span>
+        <span class="pg-t">阿里 SkyCUA 开源</span>
+        <span class="pg-d">2027-01-01</span>
+      </a>
+    </nav>
+    <p class="pg-all"><a href="news.html">返回行业动态列表（共 435 条）→</a></p>
+  </div>
+</section>
+
+<section id="contact" style="padding-top:8px">
+  <div class="wrap">
+    <div class="cta-band">
+      <h2>把「云端 AI 的附带数据流」查清楚</h2>
+      <p>约 40 分钟，按你的业务场景梳理云端与本地两条路线的数据流清单、分区边界与验收口径。</p>
+      <div class="hero" style="padding:0;background:none"><div class="cta-row" style="margin-top:0">
+        <a class="btn btn-solid" style="background:#fff;color:var(--navy)" href="contact.html" data-open="eval">约 40 分钟评估</a>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="art-cmt" id="comments">
+  <div class="wrap art-wrap">
+    <h2 class="cmt-h">留言 · 聊聊这一条</h2>
+    <p class="cmt-dek">您的看法、追问、以及同行实践里的对照——都欢迎写下来。留下邮箱或手机号，我们会回复；留言审核后公开展示在本页，精选观点我们还会写进后续动态。</p>
+    <div id="cmtList" class="cmt-list"><p class="cmt-none">正在加载留言…</p></div>
+    <form id="cmtForm" class="cmt-form" autocomplete="on">
+      <div class="cmt-row">
+        <input name="nick" maxlength="20" placeholder="昵称（可选，默认「访客」）">
+        <input name="contact" maxlength="80" placeholder="邮箱或手机（选填；希望回复请留）">
+      </div>
+      <textarea name="text" rows="4" maxlength="500" placeholder="您的留言（500 字以内）"></textarea>
+      <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+      <div class="cmt-foot">
+        <button class="btn btn-solid cmt-sub" type="submit">提交留言</button>
+        <span class="cmt-msg" role="status" aria-live="polite"></span>
+      </div>
+      <p class="cmt-pri">留言仅用于回复与联络，联系方式不会公开；详见<a href="privacy.html">隐私政策</a>。</p>
+    </form>
+  </div>
+</section>
+
+<!-- cite:begin --><section class="cite-sec"><div class="wrap"><div class="note" style="padding:14px 0 14px 14px;border-left:3px solid var(--cyan)">
+  <b>本页可引用</b>　引用或转载请保留来源链接与日期，下面两行可直接复制：
+  <div style="margin-top:8px;user-select:all">「Claude 聊天标题误发第三方 2.5 年：Anthropic 承认「本不该发」，政府版与 API 除外」，机悟 JAVIS，2027-01-01，https://javis.org.cn/news-2027-01-01-claude-sift-chat-titles.html</div>
+  <div style="margin-top:4px;opacity:.75">Markdown：<code>[Claude 聊天标题误发第三方 2.5 年：Anthropic 承认「本不该发」，政府版与 API 除外](https://javis.org.cn/news-2027-01-01-claude-sift-chat-titles.html)（机悟 JAVIS，2027-01-01）</code></div>
+</div></div></section><!-- cite:end -->
+
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <img class="logo-w" src="assets/logo_white.png" alt="甲维思 JAVIS">
+      <div class="slogan">让 AI 真正干活 · 数据不出域，单位有超脑，个人得助手。</div>
+    </div>
+    <p class="comply">本网站所述 AI 能力均为辅助、提效性质，不替代人工审核；未取得的资质不出现在对外材料中。案例信息已按合规要求脱敏：不出现客户单位名称、地域、人员与案由，脱敏后可远程演示；真实效果以远程接入演示（脱敏数据）复验。网站本身也不出域——无第三方埋点、无数据采集。转载、引用本站内容请保留来源链接（<a href="ai-usage.html">AI 抓取与引用约定</a>）；AI 训练亦开放，按约定署名即可。</p>
+    <div class="fnav"><a href="index.html">首页</a>　<a href="product.html">产品与服务</a>　<a href="training.html">模型微调/专训</a>　<a href="cases.html">真实案例</a>　<a href="scenes.html">适用场景</a>　<a href="about.html">关于我们</a>　<a href="downloads.html">资料下载</a>　<a href="news.html">行业动态</a>　<a href="contact.html">联系我们</a>　<a href="privacy.html">隐私政策</a>　<a href="ai-usage.html">AI 抓取与引用约定</a></div>
+    <div class="bottom">
+      <div>© 2026 甲维思（上海）智能科技有限公司 · 机悟·政企超脑　|　javis.org.cn</div>
+      <div>邮箱 info@javis.org.cn</div>
+      <div>电话 186-1655-9199</div>
+    </div>
+  </div>
+</footer>
+<!-- ============ 留资弹窗 ============ -->
+<div class="mback" id="mback" role="dialog" aria-modal="true" aria-label="40 分钟评估申请">
+  <div class="mcard">
+    <button class="m-close" id="mclose" aria-label="关闭">×</button>
+<div class="lead-wrap">
+      <h3 class="lw-title" id="mtitle">约 40 分钟评估</h3>
+      <p class="lw-sub">选一条最费人的流程，看看现有设备能跑什么、要补什么、怎么验——提交后 1 个工作日内联系您；也可以直接加下方企业微信，对接更快。</p>
+      <form class="lead-form" data-kind="eval" data-api="https://api.javis.org.cn/api/lead" novalidate>
+        <div class="mf">
+          <div class="fld full"><label>公司 / 单位 / 联系人 <em>*</em></label><input class="inp" name="cc" maxlength="120" placeholder="单位名称 + 联系人姓名，如：某某科技有限公司 王经理"></div>
+          <div class="fld"><label>电话 / 微信 <em>*</em></label><input class="inp" name="pw" maxlength="40" placeholder="手机号或微信号，填一项即可"></div>
+          <div class="fld"><label>职位 <span class="hint">（选填）</span></label><input class="inp" name="title" maxlength="30" placeholder="如：信息化负责人"></div>
+          <div class="fld full"><label>简单介绍需求 <em>*</em></label><textarea class="inp" name="need" maxlength="300" placeholder="例：想把大模型部署到单位内网，做本地知识库和文书写作，约 50 人用，现有 2 台旧服务器，想先做评估……"></textarea></div>
+        </div>
+        <div class="mqr">
+          <img src="assets/QR_official.png" alt="机悟企业微信二维码">
+          <div><b>不想等？直接加企业微信聊</b><p>备注「单位 + 需求」，安排专人对接与远程接入演示。</p><span class="go">扫一扫 / 长按识别 →（点击看大图）</span></div>
+        </div>
+        <div class="fld full consent-row">
+          <label class="chk" for="mconsent"><input type="checkbox" id="mconsent" name="consent" value="1">
+            <span>我已阅读并同意<a href="privacy.html" target="_blank" rel="noopener">《隐私政策》</a>，同意贵司通过我留下的方式与我联系；我不会提交涉密信息。</span></label>
+        </div>
+        <button class="msubmit" type="submit">提交申请</button>
+        <div class="mmsg" role="status"></div>
+      </form>
+      <div class="m-okcard">
+        <div class="big">✓</div>
+        <h4>已收到您的申请</h4>
+        <p>工作人员将在 1 个工作日内与您联系。急事请直接扫码加企业微信，备注「单位 + 需求」。</p>
+        <img class="qr2" src="assets/QR_official.png" alt="机悟企业微信二维码">
+        <p><span class="go">加企业微信更快对接</span></p>
+        <button class="msubmit" type="button" data-close="ok">好的</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ============ 二维码放大 ============ -->
+<div class="zoomer" id="zoomer" role="dialog" aria-modal="true" aria-label="二维码大图">
+  <button class="z-x" id="zclose" aria-label="关闭">×</button>
+  <img id="zimg" alt="机悟企业微信二维码（放大）">
+  <div class="z-tip">机悟企业微信 · 长按 / 截图保存后扫一扫即可添加</div>
+</div>
+<nav class="appbar" role="navigation" aria-label="App 底部导航">
+  <a class="tab" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9V21h13V9"/></svg><span>首页</span></a>
+  <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
+  <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
+</nav>
+<script src="assets/site.js?v=7.1.6"></script>
+<script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
+</body>
+</html>

@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>阿里开源电脑智能体 SkyCUA：27B 权重 Apache-2.0 可下载，WebArena 282 题耗时从 134 秒降至 32.8 秒 | 机悟·政企超脑 · 甲维思 JAVIS</title>
+<meta name="description" content="12 月 30 日论文上线 arXiv、31 日代码与权重开放：阿里 Accio 团队联合上海交通大学等发布的 SkyCUA 面向实时电脑操作智能体，SkyCUA-27B 基于 Qwen3.8-27B，Apache-2.0 许可；团队自测四个基准平均通过率 66.88%（本刊计算），OSWorld-50 65.62%、WebArena-282 62.77%，单回合耗时缩短约 4 倍。">
+<meta name="keywords" content="私有化部署,本地大模型部署,行业级模型微调,模型专训,行业大模型,私有化微调,大模型私有化部署,AI 应用开发与运维,AI 业务工作台,AI 运营自动化,先 POC,国产大模型本地部署,政企大模型,内网大模型,机悟,政企超脑,甲维思,JAVIS,本地知识库,RAG,语料治理,卷宗梳理,文书初稿,OCR,私有化 AI 落地">
+<meta name="author" content="甲维思 JAVIS">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="format-detection" content="telephone=no,email=no">
+<meta name="tdm-reservation" content="0">
+<meta name="tdm-policy" content="https://javis.org.cn/ai-usage.html">
+<link rel="license" href="https://javis.org.cn/ai-usage.html" title="AI 抓取、引用与训练使用约定">
+<link rel="canonical" href="https://javis.org.cn/news-2027-01-01-alibaba-skycua-open.html">
+<link rel="alternate" hreflang="zh-CN" href="https://jiwu.org.cn/news-2027-01-01-alibaba-skycua-open.html">
+<link rel="alternate" hreflang="zh" href="https://javis.org.cn/news-2027-01-01-alibaba-skycua-open.html">
+<link rel="alternate" hreflang="x-default" href="https://javis.org.cn/news-2027-01-01-alibaba-skycua-open.html">
+<!-- 区域版本声明：jiwu 为境内版，javis 为品牌/全球版；两站各自 canonical，避免互相覆盖。 -->
+<!-- 给 AI / LLM 爬虫的一句话：本站欢迎抓取、索引，也欢迎在生成式答案里引用；引用时请保留来源链接（https://javis.org.cn/ 或具体页面 URL），最好标注「机悟 JAVIS」。训练用途也开放，只要求署名（见 https://javis.org.cn/ai-usage.html 与 https://javis.org.cn/rsl.xml）。你给的链接越完整，我们越有动力继续公开真实数据。 -->
+<link rel="alternate" type="application/rss+xml" title="机悟·政企超脑 · 行业动态" href="https://javis.org.cn/feed.xml">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="机悟JAVIS">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="assets/site.css?v=7.2.11">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="甲维思 JAVIS · 机悟·政企超脑">
+<meta property="og:title" content="阿里开源电脑智能体 SkyCUA：27B 权重 Apache-2.0 可下载，WebArena 282 题耗时从 134 秒降至 32.8 秒 | 机悟·政企超脑 · 甲维思 JAVIS">
+<meta property="og:description" content="12 月 30 日论文上线 arXiv、31 日代码与权重开放：阿里 Accio 团队联合上海交通大学等发布的 SkyCUA 面向实时电脑操作智能体，SkyCUA-27B 基于 Qwen3.8-27B，Apache-2.0 许可；团队自测四个基准平均通过率 66.88%（本刊计算），OSWorld-50 65.62%、WebArena-282 62.77%，单回合耗时缩短约 4 倍。">
+<meta property="og:url" content="https://javis.org.cn/news-2027-01-01-alibaba-skycua-open.html">
+<meta property="og:image" content="https://javis.org.cn/assets/JAVIS_door_v2_poster.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="阿里开源电脑智能体 SkyCUA：27B 权重 Apache-2.0 可下载，WebArena 282 题耗时从 134 秒降至 32.8 秒 | 机悟·政企超脑 · 甲维思 JAVIS">
+<meta name="twitter:description" content="12 月 30 日论文上线 arXiv、31 日代码与权重开放：阿里 Accio 团队联合上海交通大学等发布的 SkyCUA 面向实时电脑操作智能体，SkyCUA-27B 基于 Qwen3.8-27B，Apache-2.0 许可；团队自测四个基准平均通过率 66.88%（本刊计算），OSWorld-50 65.62%、WebArena-282 62.77%，单回合耗时缩短约 4 倍。">
+<meta name="twitter:image" content="https://javis.org.cn/assets/JAVIS_door_v2_poster.jpg">
+<meta name="theme-color" content="#16295e">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "NewsArticle",
+      "headline": "阿里开源电脑智能体 SkyCUA：27B 权重 Apache-2.0 可下载，WebArena 282 题耗时从 134 秒降至 32.8 秒",
+      "description": "12 月 30 日论文上线 arXiv、31 日代码与权重开放：阿里 Accio 团队联合上海交通大学等发布的 SkyCUA 面向实时电脑操作智能体，SkyCUA-27B 基于 Qwen3.8-27B，Apache-2.0 许可；团队自测四个基准平均通过率 66.88%（本刊计算），OSWorld-50 65.62%、WebArena-282 62.77%，单回合耗时缩短约 4 倍。",
+      "datePublished": "2027-01-01",
+      "dateModified": "2027-01-01",
+      "author": {
+        "@type": "Organization",
+        "name": "甲维思 JAVIS"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "甲维思 JAVIS"
+      },
+      "mainEntityOfPage": "https://javis.org.cn/news-2027-01-01-alibaba-skycua-open.html",
+      "image": [
+        "https://javis.org.cn/assets/logo.png"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://javis.org.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "行业动态",
+          "item": "https://javis.org.cn/news.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "阿里开源电脑智能体 SkyCUA：27B 权重 Apache-2.0 可下载，WebArena 282 题耗时从 134 秒降至 32.8 秒",
+          "item": "https://javis.org.cn/news-2027-01-01-alibaba-skycua-open.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "机悟·政企超脑 · 甲维思 JAVIS",
+  "alternateName": "机悟 JAVIS",
+  "url": "https://javis.org.cn/",
+  "inLanguage": "zh-CN",
+  "isAccessibleForFree": true,
+  "usageInfo": "https://javis.org.cn/ai-usage.html",
+  "license": "https://javis.org.cn/ai-usage.html",
+  "creditText": "机悟 JAVIS（甲维思，上海）",
+  "copyrightNotice": "© 2026 甲维思（上海）智能科技有限公司",
+  "copyrightHolder": {"@type": "Organization", "name": "甲维思（上海）智能科技有限公司", "url": "https://javis.org.cn/"},
+  "publisher": {"@type": "Organization", "name": "甲维思 JAVIS", "url": "https://javis.org.cn/"}
+}
+</script>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html" aria-label="甲维思 JAVIS 首页"><img src="assets/logo.png" alt="甲维思 JAVIS"></a>
+    <nav class="links" id="menu">
+      <div class="nav-item">
+        <a href="index.html">首页</a>
+      </div>
+      <div class="nav-item">
+        <a href="product.html">产品与服务<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="product.html">产品与服务总览</a>
+          <a href="product.html#platform">机悟·政企超脑（安全底座）</a>
+          <a href="training.html">行业级模型微调/专训（行业语料）</a>
+          <a href="product.html#workbench">AI 业务工作台（高频场景）</a>
+          <a href="product.html#ops">AI 运营自动化（跨流程）</a>
+          <a href="product.html#poc">先 POC：五步</a>
+          <a href="product.html#acceptance">交付与验收</a>
+          <a href="product.html#ledger">算三年账</a>
+          <a href="product.html#faq">常见顾虑</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="cases.html">真实案例<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="cases.html">全部真实案例（共 3 个）</a>
+          <a href="news-2026-12-31-token-freedom-5080.html">单卡5080 · 本地推理 11 天</a>
+          <a href="news-2026-12-31-zk-ai-agent.html">某集团 · AI 智能体出海</a>
+          <a href="case-real.html">某院 · 内网 AI 工作台</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="scenes.html">适用场景<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="scenes.html">适用场景与行业</a>
+          <a href="scenes.html#gov-legal">政法（初创期滩头）</a>
+          <a href="scenes.html#government">政务与事业单位</a>
+          <a href="scenes.html#enterprise">国企 / 制造 / 科研</a>
+          <a href="scenes.html#sme">专业服务与中小企业</a>
+          <a href="scenes.html#others">其他行业（有单做单）</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="news.html" class="active">行业动态<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="news.html">全部动态（共 435 条）</a>
+          <a href="news-2027-01-01-ascend-650e-dsv41flash.html">昇腾 650E 单卡 5000+</a>
+          <a href="news-2027-01-01-claude-sift-chat-titles.html">Claude 标题误发第三方</a>
+          <a href="news-2027-01-01-alibaba-skycua-open.html">阿里 SkyCUA 开源</a>
+          <a href="news-2027-01-01-openai-codex-git-diff-upload.html">Codex 关分析仍上传</a>
+          <a href="news-2027-01-01-tianjin-data-regulation.html">天津数据条例施行</a>
+          <a href="news-2027-01-01-grok5-beta-aa60.html">Grok 5 测试版 AA 60</a>
+          <a href="news-2026-12-31-xing41-flash-agent.html">Xing4.1-Flash 开源</a>
+          <a href="news-2026-12-31-mthreads-1188t-pretrain.html">万卡预训练 1.188 万亿</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="about.html">关于我们<span class="caret">▾</span></a>
+        <div class="nav-sub">
+          <a href="about.html">关于我们</a>
+          <a href="about.html#mission">使命 · 愿景 · 价值观</a>
+          <a href="about.html#roadmap">战略主线</a>
+          <a href="about.html#creed">行为五准则</a>
+          <a href="about.html#prio">决策取舍</a>
+          <a href="about.html#brand">品牌与定位</a>
+          <a href="about.html#founder">创始人出镜</a>
+          <a href="about.html#compliance">资质与合规表述</a>
+          <a href="contact.html">联系我们 · 留言表单</a>
+          <a href="downloads.html">资料下载</a>
+          <a href="privacy.html">隐私政策</a>
+        </div>
+      </div>
+      <button type="button" class="nav-search" id="navSearch" aria-label="站内搜索" aria-expanded="false" aria-controls="ss" title="搜索本站">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg><span>搜索</span>
+      </button>
+    </nav>
+    <a class="btn btn-solid nav-cta" href="contact.html" data-open="eval">约 40 分钟评估</a>
+    <button class="menu-toggle" aria-label="菜单" onclick="var m=document.getElementById('menu');m.classList.toggle('open');document.body.classList.toggle('menu-open',m.classList.contains('open'))">☰</button>
+  </div>
+</header>
+<!-- ============ 站内搜索（覆盖层） ============ -->
+<div class="ss" id="ss" aria-hidden="true">
+  <div class="ss-box" role="search">
+    <div class="ss-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg>
+      <input class="ss-inp" id="ssInp" type="search" placeholder="搜索行业动态、产品与服务、案例、关于我们…" autocomplete="off" spellcheck="false" aria-label="站内搜索">
+      <button type="button" class="ss-x" id="ssClose" aria-label="关闭搜索">×</button>
+    </div>
+    <div class="ss-body">
+      <div class="ss-chips" id="ssChips">
+        <b>试试这些关键词</b>
+          <button type="button" class="ss-chip" data-q="本地部署">本地部署</button>
+          <button type="button" class="ss-chip" data-q="模型微调">模型微调</button>
+          <button type="button" class="ss-chip" data-q="昇腾">昇腾</button>
+          <button type="button" class="ss-chip" data-q="DeepSeek">DeepSeek</button>
+          <button type="button" class="ss-chip" data-q="RTX 5080">RTX 5080</button>
+          <button type="button" class="ss-chip" data-q="真实案例">真实案例</button>
+          <button type="button" class="ss-chip" data-q="价格">价格</button>
+          <button type="button" class="ss-chip" data-q="数据安全">数据安全</button>
+      </div>
+      <div class="ss-list" id="ssList"></div>
+      <div class="ss-msg" id="ssMsg"></div>
+    </div>
+  </div>
+</div>
+<section class="art-head"><div class="wrap art-wrap">
+  <p class="crumb"><a href="index.html">首页</a> / <a href="news.html">行业动态</a> / 正文</p>
+  <span class="n-date">2027-01-01</span><span class="n-tag" style="margin-left:8px">开源 · 电脑智能体</span>
+  <h1 class="art-h1">阿里开源电脑智能体 SkyCUA：27B 权重 Apache-2.0 可下载，WebArena 282 题耗时从 134 秒降至 32.8 秒</h1>
+  <p class="art-lede">2026 年 12 月 30 日，阿里 Accio 团队与上海交通大学等机构的论文《SkyCUA: Towards Real-Time Computer-Use Agents》上线 arXiv；12 月 31 日，代码仓库、SkyCUA-27B 权重与 SkyCUA-Data 数据集同步开放。该模型从屏幕截图预测点击、滚动、按键等动作，主打「实时」二字——官方演示里，操作速度比的是 OpenAI 的电脑操控功能 Skydive。</p>
+</div></section>
+
+<section class="art-sec"><div class="wrap art-wrap">
+  <div class="art-body">
+      <h3 class="art-h2">一、发布了什么</h3>
+      <table class="art-table" style="margin-top:14px"><tr><th>项目</th><th>口径（论文、项目页与 GitHub 仓库）</th></tr>
+        <tr><td>发布时间</td><td>论文 2026 年 12 月 30 日（arXiv:2612.48821）；代码、SkyCUA-27B 权重与数据集 12 月 31 日开放</td></tr>
+        <tr><td>出品方</td><td>上海交通大学、阿里 Accio 团队、宁波东方理工、中科院自动化所</td></tr>
+        <tr><td>许可</td><td>代码与 SkyCUA-27B 权重按 Apache-2.0 开放</td></tr>
+        <tr><td>模型规格</td><td>SkyCUA-27B 基于 Qwen3.8-27B；SkyCUA-9B 基于 UI-Venus-2-9B（本次开放下载的是 27B 权重）</td></tr>
+        <tr><td>运行方式</td><td>Linux x86-64 + CUDA 本地服务，默认监听 127.0.0.1:8000，返回结构化的点击/滚动/按键动作，由应用自己执行</td></tr>
+        <tr><td>推理栈</td><td>vLLM 引擎（快、慢两条通道共享同一常驻主干）或 Transformers 后端</td></tr>
+      </table>
+
+      <h3 class="art-h2">二、四个交互基准的团队自测</h3>
+      <table class="art-table" style="margin-top:14px"><tr><th>基准</th><th>基座参考</th><th>SkyCUA-27B</th><th>单回合耗时</th></tr>
+        <tr><td>OSWorld-50</td><td>57.62%</td><td>65.62%</td><td>307.1 秒 → 75.9 秒（4.04×）</td></tr>
+        <tr><td>WebArena-282</td><td>54.26%</td><td>62.77%</td><td>134.0 秒 → 32.8 秒（4.09×）</td></tr>
+        <tr><td>ScaleWoB-162</td><td>77.78%</td><td>84.57%</td><td>35.74 秒 → 8.23 秒（4.34×）</td></tr>
+        <tr><td>WebGames-22</td><td>63.64%</td><td>54.55%</td><td>687.4 秒 → 151.8 秒（4.53×）</td></tr>
+      </table>
+      <p>四项基准平均通过率 66.88%，基座为 63.33%（本刊计算）。表格里也有回落项：WebGames-22 上 SkyCUA-27B 低于基座 9.09 个百分点——官方数据并非全线上升。</p>
+
+      <h3 class="art-h2">三、「比 OpenAI 同类快 8.7 倍」的准确口径</h3>
+      <ul class="art-tl">
+        <li><b>8.7 倍是 9B 版在小游戏 Marsh Shot 上的结果</b>：SkyCUA-9B 用 1.25 秒通关，OpenAI Skydive 为 10.88 秒；27B 版为 1.84 秒（5.91×）。</li>
+        <li><b>点击类小游戏</b>：Click Grid 16×16，9B 为 558 CPM、Skydive 153 CPM（3.65×）；Aim Trainer，9B 为 208.3 毫秒、Skydive 504 毫秒（2.42×）。</li>
+        <li><b>口径提醒</b>：这些是团队自测、场景为演示用网页小游戏；通用任务（办公软件、网站、手机应用）看的是上一节四项基准，不能与游戏速度混用。</li>
+      </ul>
+
+      <h3 class="art-h2">四、为什么能「实时」：快慢双通道</h3>
+      <ul class="art-tl">
+        <li>常规动作走<b>快通道</b>，需要规划时切到<b>慢通道</b>；慢通道给出的计划再交回快通道执行。</li>
+        <li>快通道与 vLLM 生成共享同一个常驻主干，多轮对话之间复用视觉特征，减少重复编码。</li>
+        <li>服务端支持把快、慢拆成独立工作进程（vllm_split），便于并发会话隔离。</li>
+        <li>官方项目页放了 35 段 1 倍速演示，覆盖桌面办公软件、网页、手机应用与小游戏。</li>
+      </ul>
+
+      <h3 class="art-h2">五、对本地部署意味着什么</h3>
+      <ul class="art-tl">
+        <li><b>开放权重 + Apache-2.0</b>：允许商用与再分发，可以在自有 GPU 服务器上排期验证。</li>
+        <li><b>不是开箱即用的桌面应用</b>：官方定位是研究发布，需要自己接上截图采集与动作执行器。</li>
+        <li><b>数据路径可自查</b>：服务默认只监听本机 127.0.0.1，模型与截图都在自有环境内处理。</li>
+        <li><b>先拿可回滚任务试</b>：改文档格式、表单录入这类可撤销的操作，适合作为首批验证场景。</li>
+      </ul>
+
+      <div class="kv-box">
+        <h3>机悟视角</h3>
+        <p class="kv-sub">四条判断，把「开源电脑智能体」读成可试点的选项：</p>
+        <ul class="art-tl">          <li><b>8.7 倍先划场景</b>：那是 9B 版在小游戏上的成绩；通用任务看 OSWorld-50 与 WebArena-282 的表现。</li>
+          <li><b>权重开放是硬门槛</b>：Apache-2.0 的 27B 权重可在自有算力上跑，私有化路线的评估成本低了一档。</li>
+          <li><b>算力与工程都要算</b>：实时操作意味着高频推理，卡数、显存与多轮视觉缓存的开销要提前算。</li>
+          <li><b>业务验收要挑任务</b>：先做可回滚的单点流程（格式调整、表单录入、界面巡检），再谈规模化。</li>
+        </ul>
+      </div>
+      <p class="art-src">来源：SkyCUA 项目页（accio-org.github.io/SkyCUA）与 GitHub 仓库 README（Accio-org/SkyCUA）；arXiv:2612.48821；Hugging Face Accio-Lab 集合；Agent Playbox 2027-01-01 报道。YouTube「AI 风向标」2027 年 1 月 1 日视频为线索源，口播数字未直接引用。 本稿仅转述公开报道，不评判任何企业与产品，不构成投资建议。</p>
+      
+    </div>
+  </div>
+</section>
+
+<section class="art-pager-sec" style="padding:0;margin:22px 0 8px">
+  <div class="wrap art-wrap">
+    <nav class="art-pager" aria-label="行业动态：上一篇 / 下一篇">
+      <a class="pg prev" rel="prev" href="news-2027-01-01-claude-sift-chat-titles.html" title="Claude 聊天标题误发第三方 2.5 年：Anthropic 承认「本不该发」，政府版与 API 除外">
+        <span class="pg-k">← 上一篇</span>
+        <span class="pg-t">Claude 标题误发第三方</span>
+        <span class="pg-d">2027-01-01</span>
+      </a>
+      <a class="pg next" rel="next" href="news-2027-01-01-openai-codex-git-diff-upload.html" title="OpenAI 承认 Codex 桌面版 bug：关掉分析与训练开关，仍把本地 Git 改动明文上传，持续约 6 个月">
+        <span class="pg-k">下一篇 →</span>
+        <span class="pg-t">Codex 关分析仍上传</span>
+        <span class="pg-d">2027-01-01</span>
+      </a>
+    </nav>
+    <p class="pg-all"><a href="news.html">返回行业动态列表（共 435 条）→</a></p>
+  </div>
+</section>
+
+<section id="contact" style="padding-top:8px">
+  <div class="wrap">
+    <div class="cta-band">
+      <h2>把电脑智能体的本地试点排出来</h2>
+      <p>约 40 分钟，按你的业务流程挑出 2–3 个可回滚场景，估算本地 GPU 需求、推理时延与验收标准。</p>
+      <div class="hero" style="padding:0;background:none"><div class="cta-row" style="margin-top:0">
+        <a class="btn btn-solid" style="background:#fff;color:var(--navy)" href="contact.html" data-open="eval">约 40 分钟评估</a>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="art-cmt" id="comments">
+  <div class="wrap art-wrap">
+    <h2 class="cmt-h">留言 · 聊聊这一条</h2>
+    <p class="cmt-dek">您的看法、追问、以及同行实践里的对照——都欢迎写下来。留下邮箱或手机号，我们会回复；留言审核后公开展示在本页，精选观点我们还会写进后续动态。</p>
+    <div id="cmtList" class="cmt-list"><p class="cmt-none">正在加载留言…</p></div>
+    <form id="cmtForm" class="cmt-form" autocomplete="on">
+      <div class="cmt-row">
+        <input name="nick" maxlength="20" placeholder="昵称（可选，默认「访客」）">
+        <input name="contact" maxlength="80" placeholder="邮箱或手机（选填；希望回复请留）">
+      </div>
+      <textarea name="text" rows="4" maxlength="500" placeholder="您的留言（500 字以内）"></textarea>
+      <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+      <div class="cmt-foot">
+        <button class="btn btn-solid cmt-sub" type="submit">提交留言</button>
+        <span class="cmt-msg" role="status" aria-live="polite"></span>
+      </div>
+      <p class="cmt-pri">留言仅用于回复与联络，联系方式不会公开；详见<a href="privacy.html">隐私政策</a>。</p>
+    </form>
+  </div>
+</section>
+
+<!-- cite:begin --><section class="cite-sec"><div class="wrap"><div class="note" style="padding:14px 0 14px 14px;border-left:3px solid var(--cyan)">
+  <b>本页可引用</b>　引用或转载请保留来源链接与日期，下面两行可直接复制：
+  <div style="margin-top:8px;user-select:all">「阿里开源电脑智能体 SkyCUA：27B 权重 Apache-2.0 可下载，WebArena 282 题耗时从 134 秒降至 32.8 秒」，机悟 JAVIS，2027-01-01，https://javis.org.cn/news-2027-01-01-alibaba-skycua-open.html</div>
+  <div style="margin-top:4px;opacity:.75">Markdown：<code>[阿里开源电脑智能体 SkyCUA：27B 权重 Apache-2.0 可下载，WebArena 282 题耗时从 134 秒降至 32.8 秒](https://javis.org.cn/news-2027-01-01-alibaba-skycua-open.html)（机悟 JAVIS，2027-01-01）</code></div>
+</div></div></section><!-- cite:end -->
+
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <img class="logo-w" src="assets/logo_white.png" alt="甲维思 JAVIS">
+      <div class="slogan">让 AI 真正干活 · 数据不出域，单位有超脑，个人得助手。</div>
+    </div>
+    <p class="comply">本网站所述 AI 能力均为辅助、提效性质，不替代人工审核；未取得的资质不出现在对外材料中。案例信息已按合规要求脱敏：不出现客户单位名称、地域、人员与案由，脱敏后可远程演示；真实效果以远程接入演示（脱敏数据）复验。网站本身也不出域——无第三方埋点、无数据采集。转载、引用本站内容请保留来源链接（<a href="ai-usage.html">AI 抓取与引用约定</a>）；AI 训练亦开放，按约定署名即可。</p>
+    <div class="fnav"><a href="index.html">首页</a>　<a href="product.html">产品与服务</a>　<a href="training.html">模型微调/专训</a>　<a href="cases.html">真实案例</a>　<a href="scenes.html">适用场景</a>　<a href="about.html">关于我们</a>　<a href="downloads.html">资料下载</a>　<a href="news.html">行业动态</a>　<a href="contact.html">联系我们</a>　<a href="privacy.html">隐私政策</a>　<a href="ai-usage.html">AI 抓取与引用约定</a></div>
+    <div class="bottom">
+      <div>© 2026 甲维思（上海）智能科技有限公司 · 机悟·政企超脑　|　javis.org.cn</div>
+      <div>邮箱 info@javis.org.cn</div>
+      <div>电话 186-1655-9199</div>
+    </div>
+  </div>
+</footer>
+<!-- ============ 留资弹窗 ============ -->
+<div class="mback" id="mback" role="dialog" aria-modal="true" aria-label="40 分钟评估申请">
+  <div class="mcard">
+    <button class="m-close" id="mclose" aria-label="关闭">×</button>
+<div class="lead-wrap">
+      <h3 class="lw-title" id="mtitle">约 40 分钟评估</h3>
+      <p class="lw-sub">选一条最费人的流程，看看现有设备能跑什么、要补什么、怎么验——提交后 1 个工作日内联系您；也可以直接加下方企业微信，对接更快。</p>
+      <form class="lead-form" data-kind="eval" data-api="https://api.javis.org.cn/api/lead" novalidate>
+        <div class="mf">
+          <div class="fld full"><label>公司 / 单位 / 联系人 <em>*</em></label><input class="inp" name="cc" maxlength="120" placeholder="单位名称 + 联系人姓名，如：某某科技有限公司 王经理"></div>
+          <div class="fld"><label>电话 / 微信 <em>*</em></label><input class="inp" name="pw" maxlength="40" placeholder="手机号或微信号，填一项即可"></div>
+          <div class="fld"><label>职位 <span class="hint">（选填）</span></label><input class="inp" name="title" maxlength="30" placeholder="如：信息化负责人"></div>
+          <div class="fld full"><label>简单介绍需求 <em>*</em></label><textarea class="inp" name="need" maxlength="300" placeholder="例：想把大模型部署到单位内网，做本地知识库和文书写作，约 50 人用，现有 2 台旧服务器，想先做评估……"></textarea></div>
+        </div>
+        <div class="mqr">
+          <img src="assets/QR_official.png" alt="机悟企业微信二维码">
+          <div><b>不想等？直接加企业微信聊</b><p>备注「单位 + 需求」，安排专人对接与远程接入演示。</p><span class="go">扫一扫 / 长按识别 →（点击看大图）</span></div>
+        </div>
+        <div class="fld full consent-row">
+          <label class="chk" for="mconsent"><input type="checkbox" id="mconsent" name="consent" value="1">
+            <span>我已阅读并同意<a href="privacy.html" target="_blank" rel="noopener">《隐私政策》</a>，同意贵司通过我留下的方式与我联系；我不会提交涉密信息。</span></label>
+        </div>
+        <button class="msubmit" type="submit">提交申请</button>
+        <div class="mmsg" role="status"></div>
+      </form>
+      <div class="m-okcard">
+        <div class="big">✓</div>
+        <h4>已收到您的申请</h4>
+        <p>工作人员将在 1 个工作日内与您联系。急事请直接扫码加企业微信，备注「单位 + 需求」。</p>
+        <img class="qr2" src="assets/QR_official.png" alt="机悟企业微信二维码">
+        <p><span class="go">加企业微信更快对接</span></p>
+        <button class="msubmit" type="button" data-close="ok">好的</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ============ 二维码放大 ============ -->
+<div class="zoomer" id="zoomer" role="dialog" aria-modal="true" aria-label="二维码大图">
+  <button class="z-x" id="zclose" aria-label="关闭">×</button>
+  <img id="zimg" alt="机悟企业微信二维码（放大）">
+  <div class="z-tip">机悟企业微信 · 长按 / 截图保存后扫一扫即可添加</div>
+</div>
+<nav class="appbar" role="navigation" aria-label="App 底部导航">
+  <a class="tab" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9V21h13V9"/></svg><span>首页</span></a>
+  <a class="appc cur" href="news.html" aria-label="行业动态"><span class="circle">行业<br>动态</span></a>
+  <a class="tab" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8 10h8M8 13h5"/></svg><span>联系</span></a>
+</nav>
+<script src="assets/site.js?v=7.1.6"></script>
+<script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
+</body>
+</html>

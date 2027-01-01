@@ -6,7 +6,55 @@
     <atom:link href="https://javis.org.cn/feed.xml" rel="self" type="application/rss+xml"/>
     <description>与数据安全、云端 AI 可用性、本地化部署密切相关的重大公开事件与合规解读。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Thu, 31 Dec 2026 10:11:22 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 10:11:43 +0000</lastBuildDate>
+    <item>
+      <title>中国国产推理卡长上下文提速：华为昇腾 Atlas 650E 单卡解码破 5000 tokens/s，最高提升 81.4%</title>
+      <link>https://javis.org.cn/news-2027-01-01-ascend-650e-dsv41flash.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2027-01-01-ascend-650e-dsv41flash.html</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 +0000</pubDate>
+      <category>国产算力 · 本地推理</category>
+      <description>12 月 31 日华为计算官微宣布：Atlas 650E 深度适配 DeepInfer 算子库并完成 DeepSeek-V4.1-Flash 部署优化，128K 上下文实测单卡纯解码吞吐突破 5000 tokens/s、平均单字时延低至 8.1 毫秒；基于 vLLM-Ascend v0.35.0rc POC 版本，128K 纯解码较上版提升 61.7%，16K 场景最高提升 81.4%；单机 8 卡开启 Engram 主机内存卸载后可运行完整模型，最高支持 100 万上下文。</description>
+    </item>
+    <item>
+      <title>Claude 聊天标题误发第三方 2.5 年：Anthropic 承认「本不该发」，政府版与 API 除外</title>
+      <link>https://javis.org.cn/news-2027-01-01-claude-sift-chat-titles.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2027-01-01-claude-sift-chat-titles.html</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 +0000</pubDate>
+      <category>数据安全 · 隐私</category>
+      <description>12 月 31 日，Anthropic 向用户披露：Claude 网页版与桌面版自 2024 年 6 月至 2026 年 12 月，把聊天、项目与产物的标题及页面地址误发给反欺诈服务商 Sift，标题可能逐字引用提问原文；Claude API、Bedrock、Vertex AI、Microsoft Foundry 与 Claude 政府版不在范围内，公司称正与 Sift 删除相关数据并审计其他供应商。</description>
+    </item>
+    <item>
+      <title>阿里开源电脑智能体 SkyCUA：27B 权重 Apache-2.0 可下载，WebArena 282 题耗时从 134 秒降至 32.8 秒</title>
+      <link>https://javis.org.cn/news-2027-01-01-alibaba-skycua-open.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2027-01-01-alibaba-skycua-open.html</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 +0000</pubDate>
+      <category>开源 · 电脑智能体</category>
+      <description>12 月 30 日论文上线 arXiv、31 日代码与权重开放：阿里 Accio 团队联合上海交通大学等发布的 SkyCUA 面向实时电脑操作智能体，SkyCUA-27B 基于 Qwen3.8-27B，Apache-2.0 许可；团队自测四个基准平均通过率 66.88%（本刊计算），OSWorld-50 65.62%、WebArena-282 62.77%，单回合耗时缩短约 4 倍。</description>
+    </item>
+    <item>
+      <title>OpenAI 承认 Codex 桌面版 bug：关掉分析与训练开关，仍把本地 Git 改动明文上传，持续约 6 个月</title>
+      <link>https://javis.org.cn/news-2027-01-01-openai-codex-git-diff-upload.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2027-01-01-openai-codex-git-diff-upload.html</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 +0000</pubDate>
+      <category>数据安全 · 代码外传</category>
+      <description>12 月 31 日，OpenAI Codex 技术经理 Tibo Sottiaux 在 X 上承认：2026 年 6 月发布引入的 bug 让 Codex 桌面版绕过分析设置检查，把本地 Git 改动明文发到分析服务器——包括不在 .gitignore 里的未跟踪文件，如 .env.local、密钥与证书；每轮最多约 1 MiB。OpenAI 称已禁用该功能、服务端丢弃事件并删除相关数据。</description>
+    </item>
+    <item>
+      <title>《天津市数据条例》今天起施行：10 章 63 条，厘清数据持有、使用、经营权益边界</title>
+      <link>https://javis.org.cn/news-2027-01-01-tianjin-data-regulation.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2027-01-01-tianjin-data-regulation.html</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 +0000</pubDate>
+      <category>合规 · 数据要素</category>
+      <description>2027 年 1 月 1 日起，《天津市数据条例》正式施行，共 10 章 63 条：落实数据产权结构性分置制度，加强数据产权登记管理，分主体、分类别、分场景厘清数据持有、使用、经营等权益边界；同时统筹全市数据资源体系、推进公共数据开放与授权运营，并压实数据处理者安全主体责任。</description>
+    </item>
+    <item>
+      <title>Grok 5 测试版开放：AA 智能指数 60 排第四，API 每百万 token 输入 2 美元、输出 6 美元</title>
+      <link>https://javis.org.cn/news-2027-01-01-grok5-beta-aa60.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2027-01-01-grok5-beta-aa60.html</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 +0000</pubDate>
+      <category>国际 · 模型发布</category>
+      <description>2026 年 12 月 31 日，SpaceXSI（原 xAI）开放 Grok 5 测试版：Artificial Analysis 智能指数 60，排第四（Opus 5.6 为 65、Fable 5.2 为 62、GPT-6.3 Astra 为 61）；官方自建 TeslaBench 得 85.3%，API 标准价每百万 token 输入 2 美元、输出 6 美元，测试期五折；Ultra 订阅（200 美元/月）已可用。</description>
+    </item>
     <item>
       <title>中国电信开源 Xing4.1-Flash：8192 张昇腾 910C 训出 285B，1M 上下文主打智能体编程</title>
       <link>https://javis.org.cn/news-2026-12-31-xing41-flash-agent.html</link>
