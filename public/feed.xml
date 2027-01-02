@@ -6,7 +6,7 @@
     <atom:link href="https://javis.org.cn/feed.xml" rel="self" type="application/rss+xml"/>
     <description>与数据安全、云端 AI 可用性、本地化部署密切相关的重大公开事件与合规解读。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sat, 02 Jan 2027 10:11:58 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 19:44:48 +0000</lastBuildDate>
     <item>
       <title>中国国产 124B 多模态模型开源：蚂蚁 LLaDA3.0-Air-Preview 自投机解码提速最高 3.27 倍，MIT 协议开放</title>
       <link>https://javis.org.cn/news-2027-01-02-llada30-air-preview.html</link>
@@ -14,6 +14,14 @@
       <pubDate>Sat, 02 Jan 2027 00:00:00 +0000</pubDate>
       <category>国产开源 · 本地推理</category>
       <description>12 月 30 日，蚂蚁集团 inclusionAI 在 Hugging Face 以 MIT 协议开放 LLaDA3.0-Air-Preview：124B 总参、5.5B 激活的多模态 MoE，底座 Ling-3.2-Air；把块扩散起草与同一主干的因果核验合在一起做自投机解码，官方模型卡称 16 项任务端到端提速最高 3.27 倍；完整权重约 233 GiB，官方 SGLang 预设要求 4 张支持 BF16 与 FlashAttention-3 的 GPU，原生上下文 262,144 tokens。</description>
+    </item>
+    <item>
+      <title>同一份 Qwen4 权重，两张卡：RTX 5080 升级 Basalt 0.12.0，RX 7900 XTX 换新量化后 32K 提示 5440 t/s</title>
+      <link>https://javis.org.cn/news-2027-01-03-qwen4-dual-gpu-summary.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2027-01-03-qwen4-dual-gpu-summary.html</guid>
+      <pubDate>Sun, 03 Jan 2027 00:00:00 +0000</pubDate>
+      <category>本地实测 · 双卡部署</category>
+      <description>本机双卡 A/B：5080 上 Basalt 0.12.0 解码持平、40K 预填 +2.8%，spec32 是上限；7900 XTX 调优后短提示 235–239 t/s、32K 提示 prefill 5440 / decode 151。单机小样本，区间引用，两卡不同模型版本/量化/引擎不可直接比快慢。</description>
     </item>
     <item>
       <title>《广州市人工智能发展促进条例》1 月 1 日施行：22 条聚焦四环节，事业单位与国企率先落实示范应用清单</title>
