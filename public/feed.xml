@@ -6,7 +6,55 @@
     <atom:link href="https://javis.org.cn/feed.xml" rel="self" type="application/rss+xml"/>
     <description>与数据安全、云端 AI 可用性、本地化部署密切相关的重大公开事件与合规解读。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Fri, 01 Jan 2027 10:11:43 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 10:11:58 +0000</lastBuildDate>
+    <item>
+      <title>中国国产 124B 多模态模型开源：蚂蚁 LLaDA3.0-Air-Preview 自投机解码提速最高 3.27 倍，MIT 协议开放</title>
+      <link>https://javis.org.cn/news-2027-01-02-llada30-air-preview.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2027-01-02-llada30-air-preview.html</guid>
+      <pubDate>Sat, 02 Jan 2027 00:00:00 +0000</pubDate>
+      <category>国产开源 · 本地推理</category>
+      <description>12 月 30 日，蚂蚁集团 inclusionAI 在 Hugging Face 以 MIT 协议开放 LLaDA3.0-Air-Preview：124B 总参、5.5B 激活的多模态 MoE，底座 Ling-3.2-Air；把块扩散起草与同一主干的因果核验合在一起做自投机解码，官方模型卡称 16 项任务端到端提速最高 3.27 倍；完整权重约 233 GiB，官方 SGLang 预设要求 4 张支持 BF16 与 FlashAttention-3 的 GPU，原生上下文 262,144 tokens。</description>
+    </item>
+    <item>
+      <title>《广州市人工智能发展促进条例》1 月 1 日施行：22 条聚焦四环节，事业单位与国企率先落实示范应用清单</title>
+      <link>https://javis.org.cn/news-2027-01-02-guangzhou-ai-regulation.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2027-01-02-guangzhou-ai-regulation.html</guid>
+      <pubDate>Sat, 02 Jan 2027 00:00:00 +0000</pubDate>
+      <category>政策 · 政企应用</category>
+      <description>《广州市人工智能发展促进条例》2027 年 1 月 1 日起施行，共 22 条，聚焦要素、场景、生态、监管四个环节：建全市算力协同调度平台与算法和模型辅导中心，每年编制需求、能力、示范应用「三张清单」，要求国家机关、事业单位、国有企业率先落实示范应用清单，列入清单的产品达到公开招标数额标准的可依法采用公开招标以外方式采购。发布会披露：广州今年新增备案大模型 109 款、累计 177 款，居全国第三、全省第一；智能算力约 2.8 万 P，2027 年底有望突破 20 万 P。</description>
+    </item>
+    <item>
+      <title>美国多州 AI 法规 1 月 1 日集中生效：纽约 RAISE 法案要求 72 小时内上报重大安全事故，首违最高罚 100 万美元</title>
+      <link>https://javis.org.cn/news-2027-01-02-us-state-ai-laws-jan1.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2027-01-02-us-state-ai-laws-jan1.html</guid>
+      <pubDate>Sat, 02 Jan 2027 00:00:00 +0000</pubDate>
+      <category>合规 · 数据安全</category>
+      <description>当地时间 1 月 1 日，美国纽约州《负责任人工智能安全与教育法案》（RAISE Act）正式生效：前沿模型开发商发生重大安全事故须在 72 小时内上报，并公开透明度报告；年营收超 5 亿美元的大型开发商另须发布安全框架；首次违规最高罚 100 万美元、后续最高 300 万美元。同日科罗拉多州修订后的自动化决策规则、加州聊天机器人玩具禁售令与 AI 裁员披露义务等多部州级法规一并落地，第一财经称另有 10 个州涉医疗、临床决策与聊天机器人的新规将在近期生效。</description>
+    </item>
+    <item>
+      <title>开源大模型的省算力路线：Arcee 发布 426B 循环模型 Neo-Flash，每 token 只激活 7.04B，训练算力省约 24%</title>
+      <link>https://javis.org.cn/news-2027-01-02-arcee-neo-flash-426b.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2027-01-02-arcee-neo-flash-426b.html</guid>
+      <pubDate>Sat, 02 Jan 2027 00:00:00 +0000</pubDate>
+      <category>开源权重 · 本地推理</category>
+      <description>1 月 1 日，美国 Arcee 在 Hugging Face 发布新一代预训练基座 Neo-Flash-Base 与 Neo-Lite-Base：Neo-Flash 总参 426B、单次前向激活 7.04B（计入三层循环后每 token 权重激活 13.19B），中间 24 层循环 3 遍把等效深度从 48 层拉到 96 层，专家稀疏度 144×（576 个路由专家取 top-4）；18 万亿 tokens 训练约 19 天、用 2016 张 GB300，原生 512K 上下文，权重以 OpenMDW-1.1 许可开放。官方称在代码评测上比上代 Trinity Large 高 5.16 分、训练算力少约 24%。</description>
+    </item>
+    <item>
+      <title>内存换代叠加价格回落：三星停产 P-Die DDR5、Q-Die 接棒，最后一批样品 3 月完成出货</title>
+      <link>https://javis.org.cn/news-2027-01-02-samsung-pdie-ddr5-qdie.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2027-01-02-samsung-pdie-ddr5-qdie.html</guid>
+      <pubDate>Sat, 02 Jan 2027 00:00:00 +0000</pubDate>
+      <category>算力硬件 · 内存价格</category>
+      <description>1 月 2 日，据外媒 Wccftech 报道，存储厂商宇瞻（Apacer）一份在社交平台流传的备忘录显示：三星正逐步淘汰旧款 P-Die DDR5，由新一代 Q-Die 接替；已于 2026 年 9 月 30 日停止供应 16GB、32GB、64GB 规格的 P-Die DDR5，最后一批样品将在 2027 年 3 月出货，客户此后可改订同容量规格的 Q-Die 模组。IT之家同日报道提到，随着 DRAM 库存增加、模组厂采购需求减弱，内存现货价格近期开始回落。</description>
+    </item>
+    <item>
+      <title>2000 亿参数只激活 70 亿：Apodex 发布科研基座模型 Flash 1.0，API 定价与 DeepSeek V4.1 Flash 持平</title>
+      <link>https://javis.org.cn/news-2027-01-02-apodex-flash-1-0.html</link>
+      <guid isPermaLink="true">https://javis.org.cn/news-2027-01-02-apodex-flash-1-0.html</guid>
+      <pubDate>Sat, 02 Jan 2027 00:00:00 +0000</pubDate>
+      <category>国际大模型 · API 价格</category>
+      <description>1 月 1 日，硅谷公司 Apodex 通过 PR Newswire 宣布 Apodex Flash 1.0 开放 API：面向科研发现、从零训练的基础模型，2000 亿总参、每 token 激活约 70 亿。公司称未缓存输入每百万 tokens 0.15 美元、缓存输入 0.003 美元、输出 0.60 美元，与 DeepSeek 2026 年 12 月 29 日公布的 V4.1 Flash 价格一致，全天同价。Artificial Analysis 对其监督微调后、强化学习前版本测得的智能指数为 31，FrontierPhysics 4.00%，Terminal-Bench 4.1 43.00%。</description>
+    </item>
     <item>
       <title>中国国产推理卡长上下文提速：华为昇腾 Atlas 650E 单卡解码破 5000 tokens/s，最高提升 81.4%</title>
       <link>https://javis.org.cn/news-2027-01-01-ascend-650e-dsv41flash.html</link>
